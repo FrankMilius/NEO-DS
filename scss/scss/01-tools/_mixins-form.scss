@@ -119,6 +119,13 @@
     height: var(--mod-input-height-md, var(--nc-input-height-md));
     padding: var(--mod-input-padding-y-md, var(--nc-input-padding-y-md)) var(--mod-input-padding-x-md, var(--nc-input-padding-x-md));
     font-size: var(--mod-input-font-size-md, var(--nc-input-font-size-md));
+
+    // Touch-Geraete: mindestens 16px, sonst zoomt iPhone-Safari beim Antippen
+    // in die Seite (I25, Entscheidung Frank 28.11.2026: pointer: coarse,
+    // im ganzen Design System)
+    @media (pointer: coarse) {
+      font-size: var(--mod-input-font-size-touch, var(--nc-form-control-font-size-touch));
+    }
   } @else if $size == 'lg' {
     height: var(--mod-input-height-lg, var(--nc-input-height-lg));
     padding: var(--mod-input-padding-y-lg, var(--nc-input-padding-y-lg)) var(--mod-input-padding-x-lg, var(--nc-input-padding-x-lg));

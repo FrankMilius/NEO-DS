@@ -1,5 +1,5 @@
 # input Component Spec
-> Version 2.1.0 | Status: stable | Layer: atom
+> Version 2.2.0 | Status: stable | Layer: atom
 
 Tags: `interactive`, `form`, `text-input`
 
@@ -94,6 +94,7 @@ Base classes: `nc-input`
 | `--nc-input-border-width` | — | `--mod-input-border-width` |
 | `--nc-input-font-family` | — | `--mod-input-font-family` |
 | `--nc-form-control-font-size` | — | — |
+| `--nc-form-control-font-size-touch` | — | — |
 
 ### Colors (Outlined)
 | Token | CSS Property | Override |

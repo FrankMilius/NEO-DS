@@ -88,6 +88,7 @@ Systems (Button, Card, Accordion …) — ausgeschrieben, ohne Kürzel
 | Kategorie-Reiter | Tabs, Filter-Tabs, Pills | die Filterreiter des Content Feeds, im Magazin je Blog-Kategorie (Content Feed › Magazin, I15 22.11.2026) |
 | Zwischentitel | Subheading, H3, Zwischenüberschrift | die Überschrift „Neueste Artikel“ zwischen Aufmacher und Raster im Magazin |
 | RSS-Feed | Feed, News-Feed, Atom | Adresse, unter der Feed-Leser neue Blog-Artikel abholen; Link im Kopf „Als RSS-Feed abonnieren“ |
+| Touch-Geräte | Mobile, Handy, pointer: coarse | Geräte mit Fingerbedienung statt Maus (Telefon, Tablet, auch Touch-Laptop); dort gilt für Felder mindestens 16 px Schrift, damit iPhone-Safari nicht hineinzoomt (Form › Schrift › „Control Font Size Touch“, I25 28.11.2026) |
 | Entwurf | „Recipe im Status draft“ | Kennzeichen; „Recipe“ nur mit technischen Namen |
 | Gesperrt / Bearbeitbar, Version | Locked, Unlocked | Sperre einer Komponente |
 | Variante: NEO · Kunde | Theme-Set, Neo / Customer | nur im lokalen Betrieb (Entscheidung E3); wählt die Variante **innerhalb** eines Themes. Weitere Kunden = weitere Themes. In Drupal unsichtbar. |

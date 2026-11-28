@@ -20,6 +20,13 @@ Was beim Arbeiten auffällt und nicht in den laufenden Commit gehört. Ein Eintr
 - **Textzeile im Feld 8,75 px statt 8 px unter der Oberkante.** Zeilenhöhe `--lh-relaxed` (1,5 × 15 = 22,5 px) in 24 px Inhaltshöhe. Genau 8 px nur mit 24 px Zeilenhöhe (1,6) für md — würde lg (16 px Schrift, 22 px Inhalt) überlaufen lassen.
 - **Docs-Generator überschreibt Handabschnitte.** `node scripts/update-docs-from-recipes.cjs --component form-field` ersetzt den Abschnitt „Pflicht und Optional“ in `docs/content/form-field.html` durch eine erzeugte Tabelle „Requirement-Modifier“; in I24 nur die Token-Zeilen übernommen. `npm run generate:stories` ändert 17 fremde Stories (wie in I14 bekannt).
 
+## Formularfelder (Nebenbefunde I25, 28.11.2026)
+
+- **/form/contact: Label nicht im Design-System-Stil.** Das Drupal-Kontaktformular setzt am Label `js-form-required form-required` statt `nc-form-label`: 15,2 px, normal statt 15 px fett. Weg: in neo_fe (Vorverarbeitung des Formularelements) `nc-form-label` ergänzen.
+- **/form/contact: Textbereich nur 40 px hoch.** Der `textarea` trägt `nc-input nc-input--textarea` statt `nc-textarea` und bekommt damit die feste Feldhöhe. Weg: in neo_fe `nc-textarea` statt `nc-input` an Textbereiche.
+- **Feldgrößen sm und lg auf Touch-Geräten unter 16 px.** Die Touch-Regel aus I25 sitzt nur in `form-control-size('md')`; sm (`--fs-xs`) und lg (`--fs-base`, fließend) zoomen in iPhone-Safari weiter.
+- **Konfig-App: Feld-Tokens aus I24 ohne Untergruppe.** `nc-form-control-focus-offset` steht in der Gruppe Form, aber in keiner Untergruppe und ist dort nicht einstellbar (`nc-form-control-font-size` hat I25 in die neue Untergruppe „Schrift“ gelegt).
+
 ## Theme-Konfigurator (Plan v2, Stand 30.09.2026)
 
 - **Komponenten-Tokens reagieren nicht auf bereichsweises Dunkel (Design System)**: Das DS deklariert `--nc-<komponente>-*` auf `:root` mit `var(--fnd-…)` — aufgelöst wird dort. Ein `.neo-dark-theme` auf einem Block (Drupal: `neo-dark-theme neo-surface`) bindet `--fnd-*` neu, die Komponentenfarben bleiben hell. Gesehen am Footer „Simple (Dark)“: nur der Rahmen dunkel, Text Graphit 400 auf hellem Grund. Seitenweites Dunkel (Klasse auf `<html>`) ist nicht betroffen. Die Konfig-App umgeht es in der Vorschau (`lib/vorschau-variablen.js`, fae801d). Weg im DS: Komponenten-Tokens zusätzlich auf `.neo-light-theme, .neo-dark-theme, .customer-*-theme` ausgeben (wie schon bei `--nc-segmented-*`), dann in Drupal prüfen. `nc-footer--inverse` hat im SCSS keine Regel.

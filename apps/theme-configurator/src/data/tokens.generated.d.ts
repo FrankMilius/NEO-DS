@@ -1690,6 +1690,7 @@ export declare const componentTokenGroups: {
     ref?: string
     darkDefault?: string
     group?: string
+    description?: string
     optionen?: {
       id: string
       label: string

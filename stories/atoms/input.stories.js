@@ -1,6 +1,6 @@
 // ============================================================
 // Input — Auto-generated from input-recipe.json
-// Version: 2.1.0 | Status: stable
+// Version: 2.2.0 | Status: stable
 // DO NOT EDIT DIRECTLY — run: npm run generate:stories
 // ============================================================
 
@@ -10,7 +10,7 @@ export default {
   parameters: {
     docs: {
       description: {
-        component: `**Input** v2.1.0 (stable)
+        component: `**Input** v2.2.0 (stable)
 
 Input ist immer ein <input> Element mit type='text|email|url|tel|password|search|number|color'.
 

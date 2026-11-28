@@ -3,7 +3,7 @@
   "meta": {
     "schemaVersion": "3.1.0",
     "component": "form-block",
-    "version": "1.2.1",
+    "version": "1.3.0",
     "status": "stable",
     "tags": [
       "layout",
@@ -27,6 +27,12 @@
       "form"
     ],
     "changelog": [
+      {
+        "version": "1.3.0",
+        "changes": [
+          "I25 (28.11.2026, Entscheidung Frank): Felder im Block folgen den Feld-Tokens aus I24 (40px, 15px, Fokusring aus form-control-base). Eigene Mindesthoehe 44px, Feldschrift 16px (--nc-form-block-nc-input-font-size, entfernt) und eigener Fokusring mit 2px Abstand entfallen; der Senden-Knopf behaelt 44px. 16px auf Touch-Geraeten regelt --nc-form-control-font-size-touch fuer alle Felder."
+        ]
+      },
       {
         "version": "1.2.1",
         "changes": [

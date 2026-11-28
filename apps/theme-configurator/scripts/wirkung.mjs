@@ -33,7 +33,11 @@ const DATEI = resolve(APP, 'src/data/token-wirkung.json')
 // Hero-Medium wirkt nur vor dem Einflug (:not(.is-revealed)), die Bühne zeigt
 // den Endzustand. Trifft heute nur nc-hero-secondary-motion-*; ein künftiges
 // motion-Token, das in Ruhe wirken müsste, ginge hier ebenso als Zustand durch.
-const ZUSTAND = /hover|active|focus|pressed|visited|disabled|selected|checked|open|expanded|current|loading|skeleton|transition|duration|delay|anim|motion|ease|drag|placeholder|scrolled|sticky|print/
+// „-touch$“ (I25, 28.11.2026): Werte nur für Touch-Geräte (@media (pointer:
+// coarse)), etwa nc-form-control-font-size-touch — die Bühne läuft mit Maus.
+// Nur am Namensende, damit die Touch-Ziel-Tokens (…-touch-target-min) nicht
+// mitgemeint sind.
+const ZUSTAND = /hover|active|focus|pressed|visited|disabled|selected|checked|open|expanded|current|loading|skeleton|transition|duration|delay|anim|motion|ease|drag|placeholder|scrolled|sticky|print|-touch$/
 /** Rang: höher = schlechter. Ratsche verbietet Anstieg. */
 export const RANG = { wirkt: 0, zustand: 1, bewusst: 1, 'ohne-pruefwert': 1, 'ohne-buehne': 1, 'ohne-wirkung': 2, unbenutzt: 2 }
 export const TOT = new Set(['ohne-wirkung', 'unbenutzt'])

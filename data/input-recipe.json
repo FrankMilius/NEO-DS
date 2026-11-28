@@ -3,7 +3,7 @@
   "meta": {
     "schemaVersion": "3.1.0",
     "component": "input",
-    "version": "2.1.0",
+    "version": "2.2.0",
     "status": "stable",
     "tags": [
       "interactive",
@@ -16,6 +16,7 @@
       "docs": "/docs/input-docs"
     },
     "changelog": {
+      "2.2.0": "I25 (28.11.2026): Feldtext auf Touch-Geraeten (pointer: coarse) mindestens 16px ueber nc-form-control-font-size-touch in form-control-size('md'), gegen das Zoomen in iPhone-Safari; gilt fuer Input, Textarea und Select.",
       "2.1.0": "I24 (28.11.2026): Formularfelder im Flohmarkt-Stil — Ecken 8px (nc-form-control-radius = radius-lg), md seitlich 12px, oben 7px (Text 8px unter der Oberkante), Schrift fest 15px (nc-form-control-font-size), Fokusring 1px abgesetzt mit kraeftigem Rahmen (nc-form-control-focus-offset, border-strong).",
       "2.0.0": "Variant-Achse (outlined/filled/borderless), Floating Labels, Content-States, Affixe, Touch-Target-Validierung"
     },
@@ -439,7 +440,8 @@
           "nc-input-radius",
           "nc-input-border-width",
           "nc-input-font-family",
-          "nc-form-control-font-size"
+          "nc-form-control-font-size",
+          "nc-form-control-font-size-touch"
         ]
       },
       "core-colors": {

@@ -413,6 +413,8 @@
   --nc-form-control-transition-duration:         var(--fnd-motion-duration-200);
   // Schrift fest statt mitwachsend: Feldtext 15px (I24)
   --nc-form-control-font-size:                   0.9375rem;               // 15px
+  // Feldtext auf Touch-Geraeten (pointer: coarse): 16px gegen das Zoomen in iPhone-Safari (I25)
+  --nc-form-control-font-size-touch:             1rem;                    // 16px
 
   // -- Filled Variant --
   --nc-form-control-filled-bg:                   var(--fnd-color-background-secondary);

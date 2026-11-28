@@ -10654,6 +10654,13 @@ export const componentTokenGroups = [
         "label": "Control Font Size",
         "type": "size",
         "default": "0.9375rem"
+      },
+      {
+        "id": "nc-form-control-font-size-touch",
+        "label": "Control Font Size Touch",
+        "type": "size",
+        "default": "1rem",
+        "description": "Feldtext auf Touch-Geräten, mindestens 16 px gegen das Zoomen in iPhone-Safari (I25)"
       }
     ],
     "subgroups": [
@@ -10663,6 +10670,14 @@ export const componentTokenGroups = [
         "tokenIds": [
           "nc-form-control-radius",
           "nc-form-control-border-width"
+        ]
+      },
+      {
+        "id": "typography",
+        "label": "Schrift",
+        "tokenIds": [
+          "nc-form-control-font-size",
+          "nc-form-control-font-size-touch"
         ]
       },
       {
@@ -10708,7 +10723,6 @@ export const componentTokenGroups = [
         "id": "alle",
         "label": "Alle Tokens",
         "tokenIds": [
-          "nc-form-block-nc-input-font-size",
           "nc-form-block-error-margin",
           "nc-form-block-error-padding",
           "nc-form-block-success-gap",
@@ -10721,12 +10735,6 @@ export const componentTokenGroups = [
       }
     ],
     "tokens": [
-      {
-        "id": "nc-form-block-nc-input-font-size",
-        "label": "Nc Input Font Size",
-        "type": "size",
-        "default": "1rem"
-      },
       {
         "id": "nc-form-block-error-margin",
         "label": "Error Margin",

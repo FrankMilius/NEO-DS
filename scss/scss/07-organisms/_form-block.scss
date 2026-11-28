@@ -156,24 +156,14 @@
 }
 
 /* >>> aufgenommen: form-block */
-.nc-form-block .nc-input,
-.nc-form-block .nc-select,
+// Felder im Block folgen den Feldwerten des Design Systems (I24: 40 px, 15 px,
+// Fokusring aus form-control-base). Bis I25 standen hier eigene Werte fuer
+// Mindesthoehe (44 px), Feldschrift (16 px) und Fokusring (2 px Abstand) —
+// entfernt nach Entscheidung Frank 28.11.2026. 16 px auf Touch-Geraeten regelt
+// jetzt form-control-size('md') fuer alle Felder. Der Senden-Knopf ist kein
+// Feld und behaelt seine Mindesthoehe.
 .nc-form-block .nc-form-block__submit {
   min-block-size: 2.75rem;
-}
-
-.nc-form-block .nc-input,
-.nc-form-block .nc-textarea,
-.nc-form-block .nc-select {
-  font-size: var(--nc-form-block-nc-input-font-size);
-}
-
-.nc-form-block .nc-input:focus-visible,
-.nc-form-block .nc-textarea:focus-visible,
-.nc-form-block .nc-select:focus-visible,
-.nc-form-block .nc-checkbox__input:focus-visible + .nc-checkbox__control {
-  outline: 2px solid var(--fnd-color-interactive-focus);
-  outline-offset: 2px;
 }
 
 .nc-form-block__error {
