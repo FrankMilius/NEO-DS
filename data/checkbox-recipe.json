@@ -3,7 +3,7 @@
   "meta": {
     "schemaVersion": "3.1.0",
     "component": "checkbox",
-    "version": "2.0.0",
+    "version": "2.1.0",
     "status": "stable",
     "tags": [
       "interactive",
@@ -16,6 +16,12 @@
       "docs": "/docs/checkbox-docs"
     },
     "changelog": [
+      {
+        "version": "2.1.0",
+        "changes": [
+          "I24 (28.11.2026): Formularfelder im Flohmarkt-Stil — md 18px, Abstand zum Text 10px, Text 15px / 1.45, Zeile mind. 32px (nc-checkbox-font-size, -line-height, -min-height)."
+        ]
+      },
       {
         "version": "2.0.0",
         "changes": [
@@ -70,7 +76,7 @@
   "axes": {
     "size": {
       "label": "Size",
-      "description": "3 Groessenabstufungen — sm (16px) / md (20px, Standard) / lg (24px)",
+      "description": "3 Groessenabstufungen — sm (16px) / md (18px, Standard) / lg (24px)",
       "values": {
         "sm": {
           "modifier": "nc-checkbox--sm",
@@ -298,7 +304,10 @@
         "label": "Label",
         "tokens": [
           "nc-checkbox-label-gap",
-          "nc-checkbox-label-color"
+          "nc-checkbox-label-color",
+          "nc-checkbox-font-size",
+          "nc-checkbox-line-height",
+          "nc-checkbox-min-height"
         ]
       },
       "interaction": {

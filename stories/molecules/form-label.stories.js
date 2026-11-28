@@ -1,6 +1,6 @@
 // ============================================================
 // FormLabel — Auto-generated from form-label-recipe.json
-// Version: 2.0.0 | Status: stable
+// Version: 2.1.0 | Status: stable
 // DO NOT EDIT DIRECTLY — run: npm run generate:stories
 // ============================================================
 
@@ -10,7 +10,7 @@ export default {
   parameters: {
     docs: {
       description: {
-        component: `**FormLabel** v2.0.0 (stable)
+        component: `**FormLabel** v2.1.0 (stable)
 
 Semantisch ein <label for='input-id'> Element.
 

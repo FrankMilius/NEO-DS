@@ -1,7 +1,7 @@
 {
   "$schema": "../data/component-spec-schema.json",
   "component": "checkbox",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "status": "stable",
   "layer": "atom",
   "tags": [
@@ -45,7 +45,7 @@
   "variants": {
     "size": {
       "label": "Size",
-      "description": "3 Groessenabstufungen — sm (16px) / md (20px, Standard) / lg (24px)",
+      "description": "3 Groessenabstufungen — sm (16px) / md (18px, Standard) / lg (24px)",
       "values": [
         {
           "value": "sm",
@@ -201,6 +201,15 @@
         },
         {
           "token": "--nc-checkbox-label-color"
+        },
+        {
+          "token": "--nc-checkbox-font-size"
+        },
+        {
+          "token": "--nc-checkbox-line-height"
+        },
+        {
+          "token": "--nc-checkbox-min-height"
         }
       ],
       "Interaction": [
@@ -250,6 +259,9 @@
       "--mod-checkbox-border-error",
       "--mod-checkbox-label-gap",
       "--mod-checkbox-label-color",
+      "--mod-checkbox-font-size",
+      "--mod-checkbox-line-height",
+      "--mod-checkbox-min-height",
       "--mod-checkbox-transition-duration",
       "--mod-checkbox-focus-ring-offset",
       "--mod-checkbox-card-bg",

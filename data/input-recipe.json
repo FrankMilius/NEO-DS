@@ -3,7 +3,7 @@
   "meta": {
     "schemaVersion": "3.1.0",
     "component": "input",
-    "version": "2.0.0",
+    "version": "2.1.0",
     "status": "stable",
     "tags": [
       "interactive",
@@ -16,6 +16,7 @@
       "docs": "/docs/input-docs"
     },
     "changelog": {
+      "2.1.0": "I24 (28.11.2026): Formularfelder im Flohmarkt-Stil — Ecken 8px (nc-form-control-radius = radius-lg), md seitlich 12px, oben 7px (Text 8px unter der Oberkante), Schrift fest 15px (nc-form-control-font-size), Fokusring 1px abgesetzt mit kraeftigem Rahmen (nc-form-control-focus-offset, border-strong).",
       "2.0.0": "Variant-Achse (outlined/filled/borderless), Floating Labels, Content-States, Affixe, Touch-Target-Validierung"
     },
     "layer": "atom",
@@ -437,7 +438,8 @@
           "nc-input-font-size-lg",
           "nc-input-radius",
           "nc-input-border-width",
-          "nc-input-font-family"
+          "nc-input-font-family",
+          "nc-form-control-font-size"
         ]
       },
       "core-colors": {
@@ -537,7 +539,8 @@
       "interaction": {
         "label": "Interaction",
         "tokens": [
-          "nc-input-transition-duration"
+          "nc-input-transition-duration",
+          "nc-form-control-focus-offset"
         ]
       }
     }

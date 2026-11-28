@@ -3,7 +3,7 @@
   "meta": {
     "schemaVersion": "3.1.0",
     "component": "textarea",
-    "version": "2.0.0",
+    "version": "2.1.0",
     "status": "stable",
     "tags": [
       "interactive",
@@ -16,6 +16,12 @@
       "docs": "/docs/textarea-docs"
     },
     "changelog": [
+      {
+        "version": "2.1.0",
+        "changes": [
+          "I24 (28.11.2026): Formularfelder im Flohmarkt-Stil — Zeilenhoehe 1.55 (nc-textarea-line-height); Ecken, Innenabstand, Schrift und Fokus wie das Eingabefeld."
+        ]
+      },
       {
         "version": "2.0.0",
         "changes": [
@@ -352,7 +358,8 @@
           "nc-textarea-max-height",
           "nc-textarea-padding",
           "nc-textarea-resize",
-          "nc-textarea-font-family"
+          "nc-textarea-font-family",
+          "nc-textarea-line-height"
         ]
       },
       "core-colors": {

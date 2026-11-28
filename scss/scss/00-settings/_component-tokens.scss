@@ -393,20 +393,26 @@
 
   // -- Outlined (Default) --
   --nc-form-control-font-family:                 var(--font-ui);   // Schriftrolle Bedienelemente
+  // Kartenflaeche: dieselbe Rolle wie --nc-card-bg (Flohmarkt-Stil, I24, 28.11.2026)
   --nc-form-control-bg:                          var(--fnd-color-surface-elevated);
   --nc-form-control-color:                       var(--fnd-color-text-primary);
   // Bedienrahmen, nicht Trennlinie: WCAG 1.4.11 verlangt 3:1 fuer den Rand,
   // der ein Eingabefeld ueberhaupt erkennbar macht. border-primary ist die
   // leise Trennlinie und erreicht 1,49 — dafuer war sie nie gedacht.
   --nc-form-control-border-color:                var(--fnd-color-border-control);
-  --nc-form-control-radius:                      var(--fnd-radius-sm);
+  // 8px wie die Karte; gilt fuer alle Groessen sm/md/lg (I24, 28.11.2026)
+  --nc-form-control-radius:                      var(--fnd-radius-lg);
   --nc-form-control-border-width:                var(--fnd-border-width-xs);
   --nc-form-control-placeholder-color:           var(--fnd-color-text-tertiary);
   --nc-form-control-border-hover:                var(--fnd-color-border-strong);
-  --nc-form-control-border-focus:                var(--fnd-color-interactive-focus);
+  // Fokus: Ring in Fokusfarbe (--fnd-focus-ring-color) 1px abgesetzt, Rahmen kraeftig (I24)
+  --nc-form-control-border-focus:                var(--fnd-color-border-strong);
+  --nc-form-control-focus-offset:                1px;                     // optisch, eng am Feld
   --nc-form-control-border-error:                var(--fnd-color-border-danger);
   --nc-form-control-border-success:              var(--fnd-color-border-success);
   --nc-form-control-transition-duration:         var(--fnd-motion-duration-200);
+  // Schrift fest statt mitwachsend: Feldtext 15px (I24)
+  --nc-form-control-font-size:                   0.9375rem;               // 15px
 
   // -- Filled Variant --
   --nc-form-control-filled-bg:                   var(--fnd-color-background-secondary);
@@ -431,13 +437,14 @@
   --nc-input-height-md: var(--fnd-size-md);
   --nc-input-height-lg: var(--fnd-size-lg);
   --nc-input-padding-x-sm: var(--fnd-spacing-03);              // 12px
-  --nc-input-padding-x-md: var(--fnd-spacing-04);              // 16px
+  --nc-input-padding-x-md: var(--fnd-spacing-03);              // 12px
   --nc-input-padding-x-lg: var(--fnd-spacing-05);              // 20px
   --nc-input-padding-y-sm: var(--fnd-spacing-01);              // 4px
-  --nc-input-padding-y-md: var(--fnd-spacing-02);              // 8px
+  // Text beginnt 8px unter der Oberkante: 1px Rahmen + 7px Innenabstand (I24)
+  --nc-input-padding-y-md: calc(var(--fnd-spacing-02) - var(--nc-form-control-border-width));
   --nc-input-padding-y-lg: var(--fnd-spacing-03);              // 12px
   --nc-input-font-size-sm: var(--fs-xs);
-  --nc-input-font-size-md: var(--fs-base);
+  --nc-input-font-size-md: var(--nc-form-control-font-size);   // 15px
   --nc-input-font-size-lg: var(--fs-base);
 
   // -- Shared Aliases (kaskadieren von --nc-form-control-*) --
@@ -509,6 +516,8 @@
   --nc-textarea-min-height: 80px;
   --nc-textarea-max-height: none;
   --nc-textarea-padding: var(--fnd-spacing-03) var(--fnd-spacing-04);
+  // Ruhiger Fliesstext im Feld (I24)
+  --nc-textarea-line-height: 1.55;
   --nc-textarea-resize: vertical;
   --nc-textarea-scrollbar-width: thin;
   --nc-textarea-actions-gap: var(--fnd-spacing-02);
@@ -529,10 +538,12 @@
   // Form Label Tokens
   // ---------------------------------------------------------------------------
 
-  --nc-form-label-font-size: var(--fs-base);
-  --nc-form-label-font-weight: var(--fnd-font-weight-semibold);
+  // Label fett und so gross wie der Feldtext (I24)
+  --nc-form-label-font-size: var(--nc-form-control-font-size);    // 15px
+  --nc-form-label-font-weight: var(--fnd-font-weight-bold);
   --nc-form-label-color: var(--fnd-color-text-primary);
-  --nc-form-label-gap: var(--fnd-spacing-02);                  // 8px gap zum Input
+  // 4px Abstand + 2px Klickbereich = 6px vom Labeltext zum Feld (I24)
+  --nc-form-label-gap: var(--fnd-spacing-01);                  // 4px
   --nc-form-label-padding-block: 2px;                          // Erweiterter Klickbereich (Fitts' Law)
   --nc-form-label-min-height: 24px;                            // WCAG 2.5.8 Target Size Minimum
   --nc-form-label-required-color: var(--fnd-color-text-danger);   // Sternchen ist Schrift: Text-Rolle (AA), nicht feedback 500
@@ -553,7 +564,8 @@
   // Form Hint Tokens
   // ---------------------------------------------------------------------------
 
-  --nc-form-hint-font-size: var(--fs-sm);
+  // Fest statt mitwachsend (I24)
+  --nc-form-hint-font-size: 0.8125rem;                         // 13px
   --nc-form-hint-color: var(--fnd-color-text-secondary);
   --nc-form-hint-gap: var(--fnd-spacing-01);                   // 4px
   --nc-form-hint-link-color: var(--fnd-color-interactive-default);
@@ -564,8 +576,9 @@
   // Form Error Tokens
   // ---------------------------------------------------------------------------
 
-  --nc-form-error-font-size: var(--fs-sm);
-  --nc-form-error-font-weight: var(--fnd-font-weight-medium);
+  // Fest statt mitwachsend (I24)
+  --nc-form-error-font-size: 0.8125rem;                        // 13px
+  --nc-form-error-font-weight: var(--fnd-font-weight-semibold);
   // Schrift braucht die Text-Rollen (AA): feedback-danger ist Stufe 500 und
   // erreicht als Schrift nur ~3:1 (Befund 29.09.2026).
   --nc-form-error-color: var(--fnd-color-text-danger);
@@ -586,7 +599,7 @@
 
   // -- Geometry --
   --nc-checkbox-size-sm: 16px;
-  --nc-checkbox-size-md: 20px;
+  --nc-checkbox-size-md: 18px;
   --nc-checkbox-size-lg: 24px;
   --nc-checkbox-radius: var(--fnd-radius-sm);                  // 4px
   --nc-checkbox-border-width: var(--fnd-border-width-sm);      // 2px
@@ -605,7 +618,11 @@
   --nc-checkbox-disabled-opacity: var(--fnd-opacity-disabled);
 
   // -- Label --
-  --nc-checkbox-label-gap: var(--fnd-spacing-03);              // 12px
+  --nc-checkbox-label-gap: calc(var(--fnd-spacing-02) + 2px);  // 10px
+  // Zeile im Flohmarkt-Stil: Text 15px / 1.45, mind. 32px hoch (I24)
+  --nc-checkbox-font-size: var(--nc-form-control-font-size);   // 15px
+  --nc-checkbox-line-height: 1.45;
+  --nc-checkbox-min-height: 32px;
   --nc-checkbox-label-color: var(--fnd-color-text-primary);
 
   // -- Error --
@@ -3010,7 +3027,7 @@
   --nc-toolbar-bg:                var(--fnd-color-background-base);
   --nc-toolbar-border:            var(--fnd-color-border-secondary);
   --nc-toolbar-border-width:      var(--fnd-border-width-xs);      // 1px
-  --nc-toolbar-radius:            var(--nc-input-radius);            // 4px
+  --nc-toolbar-radius:            var(--nc-input-radius);            // Erbt vom Input (8px seit I24)
 
   // Gruppen-Separator
   --nc-toolbar-separator-color:   var(--fnd-color-border-secondary);
@@ -3993,7 +4010,7 @@
 :where(.neo-light-theme, .neo-dark-theme, .customer-light-theme, .customer-dark-theme) {
   --nc-search-width:              320px;
   --nc-search-max-width:          100%;
-  --nc-search-input-radius:       var(--nc-input-radius);            // Erbt vom Input (4px), ueberschreibbar
+  --nc-search-input-radius:       var(--nc-input-radius);            // Erbt vom Input (8px seit I24), ueberschreibbar
   --nc-search-input-height:       var(--nc-input-height-md);         // Erbt vom Input (40px), ueberschreibbar
 
   // Ergebnisliste

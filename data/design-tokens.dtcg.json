@@ -12556,7 +12556,7 @@
       "nc-checkbox-size-md": {
         "$type": "dimension",
         "$value": {
-          "value": 20,
+          "value": 18,
           "unit": "px"
         },
         "$extensions": {
@@ -12690,12 +12690,11 @@
         }
       },
       "nc-checkbox-label-gap": {
-        "$value": "{foundation._configurator.spacing.03}",
+        "$value": "calc(var(--fnd-spacing-02) + 2px)",
         "$extensions": {
           "de.neocosmo": {
             "label": "Label Gap",
-            "cssType": "spacing",
-            "ref": "spacing-03"
+            "cssType": "spacing"
           }
         }
       },
@@ -12806,6 +12805,37 @@
           "de.neocosmo": {
             "label": "Card Padding",
             "cssType": "spacing"
+          }
+        }
+      },
+      "nc-checkbox-font-size": {
+        "$value": "{components.form.nc-form-control-font-size}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Font Size",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-checkbox-line-height": {
+        "$value": "1.45",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Line Height",
+            "cssType": "number"
+          }
+        }
+      },
+      "nc-checkbox-min-height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        },
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Min Height",
+            "cssType": "size"
           }
         }
       }
@@ -17816,7 +17846,7 @@
         }
       },
       "nc-form-control-radius": {
-        "$value": "{foundation._configurator.radius.sm}",
+        "$value": "{foundation._configurator.radius.lg}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Control Radius",
@@ -17854,12 +17884,12 @@
         }
       },
       "nc-form-control-border-focus": {
-        "$value": "{semantic.interactive-focus}",
+        "$value": "{semantic.border-strong}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Control Border Focus",
             "cssType": "color",
-            "ref": "interactive-focus"
+            "ref": "border-strong"
           }
         }
       },
@@ -17977,6 +18007,32 @@
             "label": "Control Minimal Border Focus",
             "cssType": "color",
             "ref": "interactive-focus"
+          }
+        }
+      },
+      "nc-form-control-focus-offset": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1,
+          "unit": "px"
+        },
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Control Focus Offset",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-form-control-font-size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.9375,
+          "unit": "rem"
+        },
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Control Font Size",
+            "cssType": "size"
           }
         }
       }
@@ -18098,7 +18154,11 @@
         }
       },
       "nc-form-error-font-size": {
-        "$value": "var(--fs-sm)",
+        "$type": "dimension",
+        "$value": {
+          "value": 0.8125,
+          "unit": "rem"
+        },
         "$extensions": {
           "de.neocosmo": {
             "label": "Font Size",
@@ -18107,7 +18167,7 @@
         }
       },
       "nc-form-error-font-weight": {
-        "$value": "{foundation._configurator.typography.weight-medium}",
+        "$value": "{foundation._configurator.typography.weight-semibold}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Font Weight",
@@ -18192,7 +18252,11 @@
         }
       },
       "nc-form-hint-font-size": {
-        "$value": "var(--fs-sm)",
+        "$type": "dimension",
+        "$value": {
+          "value": 0.8125,
+          "unit": "rem"
+        },
         "$extensions": {
           "de.neocosmo": {
             "label": "Font Size",
@@ -18257,7 +18321,7 @@
         }
       },
       "nc-form-label-font-size": {
-        "$value": "var(--fs-base)",
+        "$value": "{components.form.nc-form-control-font-size}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Font Size",
@@ -18266,7 +18330,7 @@
         }
       },
       "nc-form-label-font-weight": {
-        "$value": "{foundation._configurator.typography.weight-semibold}",
+        "$value": "{foundation._configurator.typography.weight-bold}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Font Weight",
@@ -18284,7 +18348,7 @@
         }
       },
       "nc-form-label-gap": {
-        "$value": "{foundation._configurator.spacing.02}",
+        "$value": "{foundation._configurator.spacing.01}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Gap",
@@ -20353,11 +20417,7 @@
         }
       },
       "nc-input-radius": {
-        "$type": "dimension",
-        "$value": {
-          "value": 4,
-          "unit": "px"
-        },
+        "$value": "{components.form.nc-form-control-radius}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Radius",
@@ -20466,12 +20526,12 @@
         }
       },
       "nc-input-padding-x-md": {
-        "$value": "{foundation._configurator.spacing.04}",
+        "$value": "{foundation._configurator.spacing.03}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Padding X MD",
             "cssType": "spacing",
-            "ref": "spacing-04"
+            "ref": "spacing-03"
           }
         }
       },
@@ -20496,12 +20556,11 @@
         }
       },
       "nc-input-padding-y-md": {
-        "$value": "{foundation._configurator.spacing.02}",
+        "$value": "calc(var(--fnd-spacing-02) - var(--nc-form-control-border-width))",
         "$extensions": {
           "de.neocosmo": {
             "label": "Padding Y MD",
-            "cssType": "spacing",
-            "ref": "spacing-02"
+            "cssType": "spacing"
           }
         }
       },
@@ -20525,7 +20584,7 @@
         }
       },
       "nc-input-font-size-md": {
-        "$value": "var(--fs-base)",
+        "$value": "{components.form.nc-form-control-font-size}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Font Size MD",
@@ -30765,6 +30824,15 @@
           "de.neocosmo": {
             "label": "Font Family",
             "cssType": "fontFamily"
+          }
+        }
+      },
+      "nc-textarea-line-height": {
+        "$value": "1.55",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Line Height",
+            "cssType": "number"
           }
         }
       }

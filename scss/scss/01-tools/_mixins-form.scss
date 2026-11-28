@@ -75,6 +75,8 @@
 
   &:focus-visible {
     @include focus-ring;
+    // Ring eng am Feld (Flohmarkt-Stil, I24)
+    outline-offset: var(--mod-form-control-focus-offset, var(--nc-form-control-focus-offset));
     border-color: var(--mod-input-border-focus, var(--nc-input-border-focus));
   }
 

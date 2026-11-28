@@ -1,6 +1,6 @@
 // ============================================================
 // Checkbox — Auto-generated from checkbox-recipe.json
-// Version: 2.0.0 | Status: stable
+// Version: 2.1.0 | Status: stable
 // DO NOT EDIT DIRECTLY — run: npm run generate:stories
 // ============================================================
 
@@ -10,7 +10,7 @@ export default {
   parameters: {
     docs: {
       description: {
-        component: `**Checkbox** v2.0.0 (stable)
+        component: `**Checkbox** v2.1.0 (stable)
 
 Wrapper ist ein <label class='nc-checkbox'> — Klick auf Label aktiviert Input.
 

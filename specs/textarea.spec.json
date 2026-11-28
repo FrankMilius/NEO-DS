@@ -1,7 +1,7 @@
 {
   "$schema": "../data/component-spec-schema.json",
   "component": "textarea",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "status": "stable",
   "layer": "atom",
   "tags": [
@@ -213,6 +213,9 @@
         },
         {
           "token": "--nc-textarea-font-family"
+        },
+        {
+          "token": "--nc-textarea-line-height"
         }
       ],
       "Colors (Outlined)": [
@@ -266,6 +269,7 @@
       "--mod-textarea-max-height",
       "--mod-textarea-resize",
       "--mod-textarea-font-family",
+      "--mod-textarea-line-height",
       "--mod-form-control-filled-bg",
       "--mod-form-control-filled-border-bottom",
       "--mod-form-control-filled-color",

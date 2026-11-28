@@ -1,6 +1,6 @@
 // ============================================================
 // FormHint — Auto-generated from form-hint-recipe.json
-// Version: 2.0.0 | Status: stable
+// Version: 2.1.0 | Status: stable
 // DO NOT EDIT DIRECTLY — run: npm run generate:stories
 // ============================================================
 
@@ -10,7 +10,7 @@ export default {
   parameters: {
     docs: {
       description: {
-        component: `**FormHint** v2.0.0 (stable)
+        component: `**FormHint** v2.1.0 (stable)
 
 Flexbox-Layout: Icon + Text nebeneinander, align-items: flex-start.
 

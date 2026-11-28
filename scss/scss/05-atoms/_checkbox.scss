@@ -42,6 +42,9 @@
 @mixin checkbox-base {
   @include form-check-base;
   gap: var(--mod-checkbox-label-gap, var(--nc-checkbox-label-gap));
+  // Zeile im Flohmarkt-Stil: 15px Text, mind. 32px hoch (I24)
+  min-height: var(--mod-checkbox-min-height, var(--nc-checkbox-min-height));
+  font-size: var(--mod-checkbox-font-size, var(--nc-checkbox-font-size));
 }
 
 /// Custom Control Box.
@@ -72,7 +75,7 @@
 /// Label-Text neben der Checkbox.
 @mixin checkbox-label {
   color: var(--mod-checkbox-label-color, var(--nc-checkbox-label-color));
-  line-height: var(--lh-normal);
+  line-height: var(--mod-checkbox-line-height, var(--nc-checkbox-line-height));
   cursor: inherit;
 }
 

@@ -1,5 +1,5 @@
 # textarea Component Spec
-> Version 2.0.0 | Status: stable | Layer: atom
+> Version 2.1.0 | Status: stable | Layer: atom
 
 Tags: `interactive`, `form`, `text-input`
 
@@ -88,6 +88,7 @@ Base classes: `nc-textarea`
 | `--nc-textarea-padding` | — | — |
 | `--nc-textarea-resize` | — | `--mod-textarea-resize` |
 | `--nc-textarea-font-family` | — | `--mod-textarea-font-family` |
+| `--nc-textarea-line-height` | — | `--mod-textarea-line-height` |
 
 ### Colors (Outlined)
 | Token | CSS Property | Override |

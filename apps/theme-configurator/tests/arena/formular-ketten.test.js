@@ -104,7 +104,7 @@ describe('Token-Erbe zwischen Komponenten', () => {
   })
   it('loeseKette folgt der Kette mit Store-Aenderungen bis zum Foundation-Wert', () => {
     // Standard: Suche → Input → Formular-Basis → Foundation
-    expect(loeseKette('var(--nc-search-input-radius)', {})).toEqual({ wert: '4px', quelle: 'nc-search-input-radius' })
+    expect(loeseKette('var(--nc-search-input-radius)', {})).toEqual({ wert: 'var(--fnd-radius-lg)', quelle: 'nc-search-input-radius' })
     expect(loeseKette('var(--nc-input-radius)', { 'nc-input-radius': 'var(--fnd-radius-lg)' })).toEqual({ wert: 'var(--fnd-radius-lg)', quelle: 'nc-input-radius' })
     expect(loeseKette('var(--nc-search-input-radius)', { 'nc-input-radius': 'var(--fnd-radius-lg)' }).wert).toBe('var(--fnd-radius-lg)')
     expect(loeseKette('12px', {})).toEqual({ wert: '12px', quelle: null })

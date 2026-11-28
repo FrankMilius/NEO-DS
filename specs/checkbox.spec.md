@@ -1,5 +1,5 @@
 # checkbox Component Spec
-> Version 2.0.0 | Status: stable | Layer: atom
+> Version 2.1.0 | Status: stable | Layer: atom
 
 Tags: `interactive`, `form`, `selection`
 
@@ -23,7 +23,7 @@ Root element: `.nc-checkbox`
 
 ## Variants
 ### Size (`size`)
-3 Groessenabstufungen — sm (16px) / md (20px, Standard) / lg (24px)
+3 Groessenabstufungen — sm (16px) / md (18px, Standard) / lg (24px)
 
 | Value | CSS Modifier | Default |
 | --- | --- | --- |
@@ -97,6 +97,9 @@ Base classes: `nc-checkbox`
 | --- | --- | --- |
 | `--nc-checkbox-label-gap` | — | `--mod-checkbox-label-gap` |
 | `--nc-checkbox-label-color` | — | `--mod-checkbox-label-color` |
+| `--nc-checkbox-font-size` | — | `--mod-checkbox-font-size` |
+| `--nc-checkbox-line-height` | — | `--mod-checkbox-line-height` |
+| `--nc-checkbox-min-height` | — | `--mod-checkbox-min-height` |
 
 ### Interaction
 | Token | CSS Property | Override |

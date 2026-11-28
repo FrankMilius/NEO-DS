@@ -5824,7 +5824,7 @@
           "description": "Size SM"
         },
         "nc-checkbox-size-md": {
-          "value": "20px",
+          "value": "18px",
           "type": "sizing",
           "description": "Size MD"
         },
@@ -5889,8 +5889,8 @@
           "description": "Disabled Opacity"
         },
         "nc-checkbox-label-gap": {
-          "value": "{foundation.spacing.03}",
-          "type": "spacing",
+          "value": "calc(var(--fnd-spacing-02) + 2px)",
+          "type": "other",
           "description": "Label Gap"
         },
         "nc-checkbox-label-color": {
@@ -5947,6 +5947,21 @@
           "value": "{foundation.spacing.04}",
           "type": "spacing",
           "description": "Card Padding"
+        },
+        "nc-checkbox-font-size": {
+          "value": "{components.form.nc-form-control-font-size}",
+          "type": "fontSizes",
+          "description": "Font Size"
+        },
+        "nc-checkbox-line-height": {
+          "value": "1.45",
+          "type": "lineHeights",
+          "description": "Line Height"
+        },
+        "nc-checkbox-min-height": {
+          "value": "32px",
+          "type": "sizing",
+          "description": "Min Height"
         }
       },
       "chip": {
@@ -8393,7 +8408,7 @@
           "description": "Control Border Color"
         },
         "nc-form-control-radius": {
-          "value": "{foundation.radius.sm}",
+          "value": "{foundation.radius.lg}",
           "type": "borderRadius",
           "description": "Control Radius"
         },
@@ -8413,7 +8428,7 @@
           "description": "Control Border Hover"
         },
         "nc-form-control-border-focus": {
-          "value": "{semantic.interactive-focus}",
+          "value": "{semantic.border-strong}",
           "type": "color",
           "description": "Control Border Focus"
         },
@@ -8476,6 +8491,16 @@
           "value": "{semantic.interactive-focus}",
           "type": "color",
           "description": "Control Minimal Border Focus"
+        },
+        "nc-form-control-focus-offset": {
+          "value": "1px",
+          "type": "spacing",
+          "description": "Control Focus Offset"
+        },
+        "nc-form-control-font-size": {
+          "value": "0.9375rem",
+          "type": "fontSizes",
+          "description": "Control Font Size"
         }
       },
       "form-block": {
@@ -8527,12 +8552,12 @@
       },
       "form-error": {
         "nc-form-error-font-size": {
-          "value": "var(--fs-sm)",
-          "type": "other",
+          "value": "0.8125rem",
+          "type": "fontSizes",
           "description": "Font Size"
         },
         "nc-form-error-font-weight": {
-          "value": "{foundation.typography.weight-medium}",
+          "value": "{foundation.typography.weight-semibold}",
           "type": "fontWeights",
           "description": "Font Weight"
         },
@@ -8571,8 +8596,8 @@
       },
       "form-hint": {
         "nc-form-hint-font-size": {
-          "value": "var(--fs-sm)",
-          "type": "other",
+          "value": "0.8125rem",
+          "type": "fontSizes",
           "description": "Font Size"
         },
         "nc-form-hint-color": {
@@ -8603,12 +8628,12 @@
       },
       "form-label": {
         "nc-form-label-font-size": {
-          "value": "var(--fs-base)",
-          "type": "other",
+          "value": "{components.form.nc-form-control-font-size}",
+          "type": "fontSizes",
           "description": "Font Size"
         },
         "nc-form-label-font-weight": {
-          "value": "{foundation.typography.weight-semibold}",
+          "value": "{foundation.typography.weight-bold}",
           "type": "fontWeights",
           "description": "Font Weight"
         },
@@ -8618,7 +8643,7 @@
           "description": "Color"
         },
         "nc-form-label-gap": {
-          "value": "{foundation.spacing.02}",
+          "value": "{foundation.spacing.01}",
           "type": "spacing",
           "description": "Gap"
         },
@@ -9652,7 +9677,7 @@
           "description": "Height LG"
         },
         "nc-input-radius": {
-          "value": "4px",
+          "value": "{components.form.nc-form-control-radius}",
           "type": "borderRadius",
           "description": "Radius"
         },
@@ -9707,7 +9732,7 @@
           "description": "Padding X SM"
         },
         "nc-input-padding-x-md": {
-          "value": "{foundation.spacing.04}",
+          "value": "{foundation.spacing.03}",
           "type": "spacing",
           "description": "Padding X MD"
         },
@@ -9722,8 +9747,8 @@
           "description": "Padding Y SM"
         },
         "nc-input-padding-y-md": {
-          "value": "{foundation.spacing.02}",
-          "type": "spacing",
+          "value": "calc(var(--fnd-spacing-02) - var(--nc-form-control-border-width))",
+          "type": "other",
           "description": "Padding Y MD"
         },
         "nc-input-padding-y-lg": {
@@ -9737,8 +9762,8 @@
           "description": "Font Size SM"
         },
         "nc-input-font-size-md": {
-          "value": "var(--fs-base)",
-          "type": "other",
+          "value": "{components.form.nc-form-control-font-size}",
+          "type": "fontSizes",
           "description": "Font Size MD"
         },
         "nc-input-font-size-lg": {
@@ -14813,6 +14838,11 @@
           "value": "{components.input.nc-form-control-font-family}",
           "type": "fontFamilies",
           "description": "Font Family"
+        },
+        "nc-textarea-line-height": {
+          "value": "1.55",
+          "type": "lineHeights",
+          "description": "Line Height"
         }
       },
       "timeline": {

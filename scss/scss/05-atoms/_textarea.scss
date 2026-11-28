@@ -46,7 +46,7 @@
   min-height: var(--mod-textarea-min-height, var(--nc-textarea-min-height));
   max-height: var(--mod-textarea-max-height, var(--nc-textarea-max-height));
   resize: var(--mod-textarea-resize, var(--nc-textarea-resize));
-  line-height: var(--lh-relaxed);
+  line-height: var(--mod-textarea-line-height, var(--nc-textarea-line-height));
   scrollbar-width: var(--mod-textarea-scrollbar-width, var(--nc-textarea-scrollbar-width));
 
   // Webkit Scrollbar Fallback

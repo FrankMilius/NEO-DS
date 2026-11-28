@@ -3,7 +3,7 @@
   "meta": {
     "schemaVersion": "3.1.0",
     "component": "form-label",
-    "version": "2.0.0",
+    "version": "2.1.0",
     "status": "stable",
     "tags": [
       "form",
@@ -17,6 +17,12 @@
       "docs": "/docs/form-label-docs"
     },
     "changelog": [
+      {
+        "version": "2.1.0",
+        "changes": [
+          "I24 (28.11.2026): Formularfelder im Flohmarkt-Stil — Label fett, 15px fest wie der Feldtext, 6px vom Labeltext zum Feld (nc-form-label-gap = spacing-01 plus 2px Klickbereich)."
+        ]
+      },
       {
         "version": "2.0.0",
         "changes": [

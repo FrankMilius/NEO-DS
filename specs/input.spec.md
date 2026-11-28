@@ -1,5 +1,5 @@
 # input Component Spec
-> Version 2.0.0 | Status: stable | Layer: atom
+> Version 2.1.0 | Status: stable | Layer: atom
 
 Tags: `interactive`, `form`, `text-input`
 
@@ -93,6 +93,7 @@ Base classes: `nc-input`
 | `--nc-input-radius` | — | `--mod-input-radius` |
 | `--nc-input-border-width` | — | `--mod-input-border-width` |
 | `--nc-input-font-family` | — | `--mod-input-font-family` |
+| `--nc-form-control-font-size` | — | — |
 
 ### Colors (Outlined)
 | Token | CSS Property | Override |
@@ -180,6 +181,7 @@ Base classes: `nc-input`
 | Token | CSS Property | Override |
 | --- | --- | --- |
 | `--nc-input-transition-duration` | — | `--mod-input-transition-duration` |
+| `--nc-form-control-focus-offset` | — | `--mod-form-control-focus-offset` |
 
 ## Keyboard Interactions
 | Key | Action | Notes |

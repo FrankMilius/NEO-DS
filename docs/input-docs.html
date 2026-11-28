@@ -334,16 +334,18 @@
       <tr><td><code class="docs__token">--nc-input-height-md</code></td><td>var(--fnd-size-md)</td><td></td></tr>
       <tr><td><code class="docs__token">--nc-input-height-lg</code></td><td>var(--fnd-size-lg)</td><td></td></tr>
       <tr><td><code class="docs__token">--nc-input-padding-x-sm</code></td><td>12px</td><td>var(--fnd-spacing-03)</td></tr>
-      <tr><td><code class="docs__token">--nc-input-padding-x-md</code></td><td>16px</td><td>var(--fnd-spacing-04)</td></tr>
+      <tr><td><code class="docs__token">--nc-input-padding-x-md</code></td><td>12px</td><td>var(--fnd-spacing-03)</td></tr>
       <tr><td><code class="docs__token">--nc-input-padding-x-lg</code></td><td>20px</td><td>var(--fnd-spacing-05)</td></tr>
       <tr><td><code class="docs__token">--nc-input-padding-y-sm</code></td><td>4px</td><td>var(--fnd-spacing-01)</td></tr>
-      <tr><td><code class="docs__token">--nc-input-padding-y-md</code></td><td>8px</td><td>var(--fnd-spacing-02)</td></tr>
+      <tr><td><code class="docs__token">--nc-input-padding-y-md</code></td><td>calc(var(--fnd-spacing-02) - var(--nc-form-control-border-width))</td><td></td></tr>
       <tr><td><code class="docs__token">--nc-input-padding-y-lg</code></td><td>12px</td><td>var(--fnd-spacing-03)</td></tr>
       <tr><td><code class="docs__token">--nc-input-font-size-sm</code></td><td>var(--fs-xs)</td><td></td></tr>
-      <tr><td><code class="docs__token">--nc-input-font-size-md</code></td><td>var(--fs-base)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-input-font-size-md</code></td><td>15px</td><td></td></tr>
       <tr><td><code class="docs__token">--nc-input-font-size-lg</code></td><td>var(--fs-base)</td><td></td></tr>
       <tr><td><code class="docs__token">--nc-input-radius</code></td><td>var(--nc-form-control-radius)</td><td></td></tr>
       <tr><td><code class="docs__token">--nc-input-border-width</code></td><td>var(--nc-form-control-border-width)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-input-font-family</code></td><td>var(--nc-form-control-font-family)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-form-control-font-size</code></td><td>15px</td><td></td></tr>
     </tbody>
     </table>
   </div>
@@ -352,8 +354,8 @@
     <table class="nc-data-table__table">
     <thead><tr><th>Token</th><th>Wert</th><th>Beschreibung</th></tr></thead>
     <tbody>
-      <tr><td><code class="docs__token">--nc-form-control-bg</code></td><td>var(--fnd-color-background-base)</td><td></td></tr>
-      <tr><td><code class="docs__token">--nc-form-control-border-color</code></td><td>var(--fnd-color-border-primary)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-form-control-bg</code></td><td>var(--fnd-color-surface-elevated)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-form-control-border-color</code></td><td>var(--fnd-color-border-control)</td><td></td></tr>
       <tr><td><code class="docs__token">--nc-form-control-color</code></td><td>var(--fnd-color-text-primary)</td><td></td></tr>
     </tbody>
     </table>
@@ -483,6 +485,7 @@
     <thead><tr><th>Token</th><th>Wert</th><th>Beschreibung</th></tr></thead>
     <tbody>
       <tr><td><code class="docs__token">--nc-input-transition-duration</code></td><td>var(--nc-form-control-transition-duration)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-form-control-focus-offset</code></td><td>1px</td><td>optisch, eng am Feld</td></tr>
     </tbody>
     </table>
   </div>
@@ -587,19 +590,21 @@
       <tr><td><code class="docs__token">--nc-input-height-md</code></td><td>var(--fnd-size-md)</td><td>var(--fnd-size-md)</td></tr>
       <tr><td><code class="docs__token">--nc-input-height-lg</code></td><td>var(--fnd-size-lg)</td><td>var(--fnd-size-lg)</td></tr>
       <tr><td><code class="docs__token">--nc-input-padding-x-sm</code></td><td>12px</td><td>var(--fnd-spacing-03)</td></tr>
-      <tr><td><code class="docs__token">--nc-input-padding-x-md</code></td><td>16px</td><td>var(--fnd-spacing-04)</td></tr>
+      <tr><td><code class="docs__token">--nc-input-padding-x-md</code></td><td>12px</td><td>var(--fnd-spacing-03)</td></tr>
       <tr><td><code class="docs__token">--nc-input-padding-x-lg</code></td><td>20px</td><td>var(--fnd-spacing-05)</td></tr>
       <tr><td><code class="docs__token">--nc-input-padding-y-sm</code></td><td>4px</td><td>var(--fnd-spacing-01)</td></tr>
-      <tr><td><code class="docs__token">--nc-input-padding-y-md</code></td><td>8px</td><td>var(--fnd-spacing-02)</td></tr>
+      <tr><td><code class="docs__token">--nc-input-padding-y-md</code></td><td>calc(var(--fnd-spacing-02) - var(--nc-form-control-border-width))</td><td>&mdash;</td></tr>
       <tr><td><code class="docs__token">--nc-input-padding-y-lg</code></td><td>12px</td><td>var(--fnd-spacing-03)</td></tr>
       <tr><td><code class="docs__token">--nc-input-font-size-sm</code></td><td>var(--fs-xs)</td><td>var(--fs-xs)</td></tr>
-      <tr><td><code class="docs__token">--nc-input-font-size-md</code></td><td>var(--fs-base)</td><td>var(--fs-base)</td></tr>
+      <tr><td><code class="docs__token">--nc-input-font-size-md</code></td><td>15px</td><td>&mdash;</td></tr>
       <tr><td><code class="docs__token">--nc-input-font-size-lg</code></td><td>var(--fs-base)</td><td>var(--fs-base)</td></tr>
       <tr><td><code class="docs__token">--nc-input-radius</code></td><td>var(--nc-form-control-radius)</td><td>&mdash;</td></tr>
       <tr><td><code class="docs__token">--nc-input-border-width</code></td><td>var(--nc-form-control-border-width)</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-input-font-family</code></td><td>var(--nc-form-control-font-family)</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-form-control-font-size</code></td><td>15px</td><td>&mdash;</td></tr>
       <tr><td colspan="3" style="padding: var(--fnd-spacing-02); background: var(--fnd-color-background-secondary); font-weight: 600;">Colors (Outlined)</td></tr>
-      <tr><td><code class="docs__token">--nc-form-control-bg</code></td><td>var(--fnd-color-background-base)</td><td>var(--fnd-color-background-base)</td></tr>
-      <tr><td><code class="docs__token">--nc-form-control-border-color</code></td><td>var(--fnd-color-border-primary)</td><td>var(--fnd-color-border-primary)</td></tr>
+      <tr><td><code class="docs__token">--nc-form-control-bg</code></td><td>var(--fnd-color-surface-elevated)</td><td>var(--fnd-color-surface-elevated)</td></tr>
+      <tr><td><code class="docs__token">--nc-form-control-border-color</code></td><td>var(--fnd-color-border-control)</td><td>var(--fnd-color-border-control)</td></tr>
       <tr><td><code class="docs__token">--nc-form-control-color</code></td><td>var(--fnd-color-text-primary)</td><td>var(--fnd-color-text-primary)</td></tr>
       <tr><td colspan="3" style="padding: var(--fnd-spacing-02); background: var(--fnd-color-background-secondary); font-weight: 600;">Colors (Filled)</td></tr>
       <tr><td><code class="docs__token">--nc-form-control-filled-bg</code></td><td>var(--fnd-color-background-secondary)</td><td>var(--fnd-color-background-secondary)</td></tr>
@@ -645,6 +650,7 @@
       <tr><td><code class="docs__token">--nc-input-clear-color-hover</code></td><td>var(--fnd-color-text-primary)</td><td>var(--fnd-color-text-primary)</td></tr>
       <tr><td colspan="3" style="padding: var(--fnd-spacing-02); background: var(--fnd-color-background-secondary); font-weight: 600;">Interaction</td></tr>
       <tr><td><code class="docs__token">--nc-input-transition-duration</code></td><td>var(--nc-form-control-transition-duration)</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-form-control-focus-offset</code></td><td>1px</td><td>&mdash;</td></tr>
     </tbody>
     </table>
   </div>

@@ -1,5 +1,5 @@
 # form-error Component Spec
-> Version 1.0.0 | Status: stable | Layer: molecule
+> Version 1.1.0 | Status: stable | Layer: molecule
 
 Tags: `form`, `validation`, `feedback`
 

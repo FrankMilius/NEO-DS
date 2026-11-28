@@ -1,6 +1,6 @@
 // AUTO-GENERATED from data/design-tokens.json — DO NOT EDIT DIRECTLY.
 // Token Contract v2.0.0 — Theme Configurator App Data Model
-// Generated: 2026-11-23
+// Generated: 2026-11-28
 
 // ==========================================================================
 // NEO Theme Configurator — Token Data Model (Generated)
@@ -6577,7 +6577,7 @@ export const componentTokenGroups = [
         "id": "nc-checkbox-size-md",
         "label": "Size MD",
         "type": "size",
-        "default": "20px"
+        "default": "18px"
       },
       {
         "id": "nc-checkbox-size-lg",
@@ -6656,7 +6656,7 @@ export const componentTokenGroups = [
         "id": "nc-checkbox-label-gap",
         "label": "Label Gap",
         "type": "spacing",
-        "ref": "spacing-03"
+        "default": "calc(var(--fnd-spacing-02) + 2px)"
       },
       {
         "id": "nc-checkbox-label-color",
@@ -6723,6 +6723,24 @@ export const componentTokenGroups = [
         "label": "Card Padding",
         "type": "spacing",
         "default": "var(--fnd-spacing-04)"
+      },
+      {
+        "id": "nc-checkbox-font-size",
+        "label": "Font Size",
+        "type": "size",
+        "default": "var(--nc-form-control-font-size)"
+      },
+      {
+        "id": "nc-checkbox-line-height",
+        "label": "Line Height",
+        "type": "number",
+        "default": "1.45"
+      },
+      {
+        "id": "nc-checkbox-min-height",
+        "label": "Min Height",
+        "type": "size",
+        "default": "32px"
       }
     ],
     "subgroups": [
@@ -10527,7 +10545,7 @@ export const componentTokenGroups = [
         "id": "nc-form-control-radius",
         "label": "Control Radius",
         "type": "radius",
-        "default": "var(--fnd-radius-sm)"
+        "default": "var(--fnd-radius-lg)"
       },
       {
         "id": "nc-form-control-border-width",
@@ -10551,7 +10569,7 @@ export const componentTokenGroups = [
         "id": "nc-form-control-border-focus",
         "label": "Control Border Focus",
         "type": "color",
-        "ref": "interactive-focus"
+        "ref": "border-strong"
       },
       {
         "id": "nc-form-control-border-error",
@@ -10624,6 +10642,18 @@ export const componentTokenGroups = [
         "label": "Control Minimal Border Focus",
         "type": "color",
         "ref": "interactive-focus"
+      },
+      {
+        "id": "nc-form-control-focus-offset",
+        "label": "Control Focus Offset",
+        "type": "size",
+        "default": "1px"
+      },
+      {
+        "id": "nc-form-control-font-size",
+        "label": "Control Font Size",
+        "type": "size",
+        "default": "0.9375rem"
       }
     ],
     "subgroups": [
@@ -10756,13 +10786,13 @@ export const componentTokenGroups = [
         "id": "nc-form-error-font-size",
         "label": "Font Size",
         "type": "size",
-        "default": "var(--fs-sm)"
+        "default": "0.8125rem"
       },
       {
         "id": "nc-form-error-font-weight",
         "label": "Font Weight",
         "type": "fontWeight",
-        "default": "var(--fnd-font-weight-medium)"
+        "default": "var(--fnd-font-weight-semibold)"
       },
       {
         "id": "nc-form-error-color",
@@ -10820,7 +10850,7 @@ export const componentTokenGroups = [
         "id": "nc-form-hint-font-size",
         "label": "Font Size",
         "type": "size",
-        "default": "var(--fs-sm)"
+        "default": "0.8125rem"
       },
       {
         "id": "nc-form-hint-color",
@@ -10881,13 +10911,13 @@ export const componentTokenGroups = [
         "id": "nc-form-label-font-size",
         "label": "Font Size",
         "type": "size",
-        "default": "var(--fs-base)"
+        "default": "var(--nc-form-control-font-size)"
       },
       {
         "id": "nc-form-label-font-weight",
         "label": "Font Weight",
         "type": "fontWeight",
-        "default": "var(--fnd-font-weight-semibold)"
+        "default": "var(--fnd-font-weight-bold)"
       },
       {
         "id": "nc-form-label-color",
@@ -10899,7 +10929,7 @@ export const componentTokenGroups = [
         "id": "nc-form-label-gap",
         "label": "Gap",
         "type": "size",
-        "default": "var(--fnd-spacing-02)"
+        "default": "var(--fnd-spacing-01)"
       },
       {
         "id": "nc-form-label-required-color",
@@ -12561,7 +12591,7 @@ export const componentTokenGroups = [
         "id": "nc-input-radius",
         "label": "Radius",
         "type": "size",
-        "default": "4px"
+        "default": "var(--nc-form-control-radius)"
       },
       {
         "id": "nc-input-bg",
@@ -12627,7 +12657,7 @@ export const componentTokenGroups = [
         "id": "nc-input-padding-x-md",
         "label": "Padding X MD",
         "type": "spacing",
-        "ref": "spacing-04"
+        "ref": "spacing-03"
       },
       {
         "id": "nc-input-padding-x-lg",
@@ -12645,7 +12675,7 @@ export const componentTokenGroups = [
         "id": "nc-input-padding-y-md",
         "label": "Padding Y MD",
         "type": "spacing",
-        "ref": "spacing-02"
+        "default": "calc(var(--fnd-spacing-02) - var(--nc-form-control-border-width))"
       },
       {
         "id": "nc-input-padding-y-lg",
@@ -12663,7 +12693,7 @@ export const componentTokenGroups = [
         "id": "nc-input-font-size-md",
         "label": "Font Size MD",
         "type": "font-size",
-        "default": "var(--fs-base)"
+        "default": "var(--nc-form-control-font-size)"
       },
       {
         "id": "nc-input-font-size-lg",
@@ -20948,6 +20978,12 @@ export const componentTokenGroups = [
         "label": "Font Family",
         "type": "fontFamily",
         "default": "var(--nc-form-control-font-family)"
+      },
+      {
+        "id": "nc-textarea-line-height",
+        "label": "Line Height",
+        "type": "number",
+        "default": "1.55"
       }
     ],
     "subGroups": [

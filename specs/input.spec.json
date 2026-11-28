@@ -1,7 +1,7 @@
 {
   "$schema": "../data/component-spec-schema.json",
   "component": "input",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "status": "stable",
   "layer": "atom",
   "tags": [
@@ -248,6 +248,9 @@
         },
         {
           "token": "--nc-input-font-family"
+        },
+        {
+          "token": "--nc-form-control-font-size"
         }
       ],
       "Colors (Outlined)": [
@@ -379,6 +382,9 @@
       "Interaction": [
         {
           "token": "--nc-input-transition-duration"
+        },
+        {
+          "token": "--nc-form-control-focus-offset"
         }
       ]
     },
@@ -429,7 +435,8 @@
       "--mod-input-clear-size",
       "--mod-input-clear-color",
       "--mod-input-clear-color-hover",
-      "--mod-input-transition-duration"
+      "--mod-input-transition-duration",
+      "--mod-form-control-focus-offset"
     ]
   },
   "keyboard": {

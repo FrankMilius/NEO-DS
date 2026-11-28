@@ -1,6 +1,6 @@
 // ============================================================
 // FormError — Auto-generated from form-error-recipe.json
-// Version: 1.0.0 | Status: stable
+// Version: 1.1.0 | Status: stable
 // DO NOT EDIT DIRECTLY — run: npm run generate:stories
 // ============================================================
 
@@ -10,7 +10,7 @@ export default {
   parameters: {
     docs: {
       description: {
-        component: `**FormError** v1.0.0 (stable)
+        component: `**FormError** v1.1.0 (stable)
 
 Flexbox-Layout: Icon + Text nebeneinander, align-items: flex-start.
 
