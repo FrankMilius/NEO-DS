@@ -34,6 +34,7 @@
 // replays it like bento-grid's reveal.
 import { BILD_SRC, esc } from './_helfer.js'
 import { spieleEin, alle } from './_bewegung.js'
+import { anbinden } from 'neo-behaviors'
 
 // Portrait placeholder for the secondary media (phone screenshot, 9:19.5)
 const APP_SRC = 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 390 845%22 width=%22117%22 height=%22253%22%3E%3Crect width=%22390%22 height=%22845%22 fill=%22%23eef0f3%22/%3E%3Crect width=%22390%22 height=%2290%22 fill=%22%23c9ced6%22/%3E%3Crect x=%2224%22 y=%22130%22 width=%22342%22 height=%22190%22 rx=%2212%22 fill=%22%23aab1bc%22/%3E%3Crect x=%2224%22 y=%22350%22 width=%22342%22 height=%2224%22 rx=%226%22 fill=%22%23c9ced6%22/%3E%3Crect x=%2224%22 y=%22390%22 width=%22240%22 height=%2224%22 rx=%226%22 fill=%22%23c9ced6%22/%3E%3C/svg%3E'
@@ -95,7 +96,48 @@ function medium (variante, zweit) {
 </div>`
 }
 
+// Wortwechsel (I19, 24.11.2026): Markup wie das Beispiel der Musterseite
+// (docs/content/hero.html, Marke hero-wortwechsel:beispiel), Platzhalter statt
+// Screenshots. is-ready zeigt die Laufleiste, die ohne Verhalten verborgen ist.
+// Dritter Claim aktiv, damit erledigte Segmente (nc-hero-ww-seg-done) zu sehen sind.
+const WORTE = ['kommunizieren', 'informieren', 'zusammen|arbeiten', 'Wissen teilen', 'vernetzen', 'organisieren']
+const PAUSE = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z" /><path d="M14 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z" /></svg>'
+
+function wortwechsel (m) {
+  const blockKlassen = [...new Set([...m.klassen, 'nc-hero--cw-xwide', 'is-ready'])]
+  // dritter Claim aktiv: zeigt die Trennstelle und zwei erledigte Segmente
+  const AKTIV = 2
+  const worte = WORTE.map((w, i) => `<span class="nc-hero__ww-word${i === AKTIV ? ' is-on' : ''}">${w.split('|').map(esc).join('<span class="nc-hero__ww-break">-<br></span>')}</span>`).join('')
+  const segmente = WORTE.map((w, i) => `<button type="button" class="nc-hero__ww-seg${i < AKTIV ? ' is-done' : ''}"${i === AKTIV ? ' aria-current="true"' : ''} aria-label="Claim ${i + 1} von ${WORTE.length}: ${esc(w.replace('|', ''))}"><i></i></button>`).join('\n')
+  return `<div class="ra-desktop">
+<section class="${blockKlassen.join(' ')}"${m.attrs} data-tone="lime">
+<div class="nc-hero__glow" aria-hidden="true"></div>
+<div class="nc-hero__grid">
+<div class="nc-hero__content">
+<p class="nc-hero__kicker">Social Intranet · Kommunikation · KI</p>
+<h1 class="nc-hero__title"><span class="nc-hero__ww-static">Intelligent</span> <span class="nc-hero__ww-words" aria-hidden="true">${worte}</span><span class="u-sr-only" data-ww-current>zusammenarbeiten</span></h1>
+<div class="nc-hero__subtitle">\n<p>neo workplace ist die KI-basierte Social-Intranet-Plattform für Kommunikation, Wissen und Zusammenarbeit.</p>\n</div>
+${aktionen()}
+</div>
+<div class="nc-hero__ww-screens">
+<div class="nc-hero__ww-stage has-app" role="img" aria-label="Startseite, davor die App">
+<div class="nc-hero__ww-web"><img class="is-on" src="${BILD_SRC}" alt="" /></div>
+<div class="nc-hero__ww-app"><div class="nc-hero__ww-phone"><img class="is-on" src="${APP_SRC}" alt="" /></div></div>
+</div>
+<div class="nc-hero__ww-bar">
+<button type="button" class="nc-story-gallery__paddle nc-hero__ww-pause" aria-label="Wechsel anhalten">${PAUSE}</button>
+<div class="nc-hero__ww-segs">
+${segmente}
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>`
+}
+
 const vorlage = (zelle, m) => {
+  if (m.wert('variant') === 'wortwechsel') return wortwechsel(m)
   const art = m.specimen.render?.compositionType
   const voll = art === 'full-anatomy'
   const slots = m.specimen.render?.slots
@@ -153,9 +195,13 @@ export default vorlage
  * time, with einblenden bound meanwhile (only then the SCSS hides it).
  */
 export const abspielen = {
-  hinweis: 'Zweites Medium (secondaryMotion): is-revealed weg und wieder an — der Einflug des DS läuft ab. Auf der Website setzt neo-behaviors einblenden die Klasse beim Sichtbarwerden.',
+  hinweis: 'Zweites Medium (secondaryMotion): is-revealed weg und wieder an — der Einflug des DS läuft ab. Auf der Website setzt neo-behaviors einblenden die Klasse beim Sichtbarwerden. Wortwechsel: neo-behaviors hero-wortwechsel wechselt die Claims im Takt der Dauer je Claim.',
   starten (zelle) {
-    return alle([...zelle.querySelectorAll('.nc-hero__media[data-animation^="fly-in-"]')].map((medium) => {
+    // Wortwechsel (I19 Phase 4): das Verhalten der Website bindet in der
+    // Zelle; die Dauer je Claim liest es aus --nc-hero-ww-duration, also auch
+    // aus dem Wert, den die Konfig-App setzt. Aufraeumen stellt die Zelle her.
+    const wortwechsel = zelle.querySelector('.nc-hero--wortwechsel') ? [anbinden(zelle, ['hero-wortwechsel'])] : []
+    return alle([...wortwechsel, ...[...zelle.querySelectorAll('.nc-hero__media[data-animation^="fly-in-"]')].map((medium) => {
       const vorher = medium.getAttribute('data-neo-behavior')
       medium.setAttribute('data-neo-behavior', [vorher, 'einblenden'].filter(Boolean).join(' '))
       const anhalten = spieleEin(medium, 'is-revealed')
@@ -164,6 +210,6 @@ export const abspielen = {
         if (vorher === null) medium.removeAttribute('data-neo-behavior')
         else medium.setAttribute('data-neo-behavior', vorher)
       }
-    }))
+    })])
   }
 }

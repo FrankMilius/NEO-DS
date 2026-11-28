@@ -1,7 +1,7 @@
 {
   "$schema": "../data/component-spec-schema.json",
   "component": "hero",
-  "version": "2.5.0",
+  "version": "2.7.1",
   "status": "stable",
   "layer": "organism",
   "tags": [
@@ -60,6 +60,66 @@
         "selector": ".nc-hero__badges",
         "required": false,
         "description": "Badge-Zeile ueber der Headline: .nc-badge-row.nc-hero__badges mit .nc-label; auf dunklem Hero eigener Schleier (--nc-badge-row-hero-*)."
+      },
+      {
+        "name": "ww-words",
+        "selector": ".nc-hero__ww-words",
+        "required": false,
+        "description": "Variante wortwechsel: Stapel der wechselnden Woerter in der Ueberschrift (aria-hidden); alle Woerter liegen in einer Rasterzelle, die Textspalte ist so breit wie das laengste. Immer Lime."
+      },
+      {
+        "name": "ww-word",
+        "selector": ".nc-hero__ww-word",
+        "required": false,
+        "description": "Ein Wort des Stapels; .is-on sichtbar, .is-off blendet aus. Das Verhalten zerlegt es in .nc-hero__ww-letter (--i) fuer den Buchstaben-Aufbau."
+      },
+      {
+        "name": "ww-break",
+        "selector": ".nc-hero__ww-break",
+        "required": false,
+        "description": "Trennstelle im Wort („zusammen-arbeiten“), nur sichtbar, solange Text und Screens nebeneinander stehen."
+      },
+      {
+        "name": "ww-current",
+        "selector": "[data-ww-current]",
+        "required": false,
+        "description": "Aktuelles Wort fuer Screenreader (.u-sr-only mit data-ww-current, nicht live; Haken des Verhaltens, keine eigene Klasse); das Verhalten fuehrt es nach."
+      },
+      {
+        "name": "ww-screens",
+        "selector": ".nc-hero__ww-screens",
+        "required": false,
+        "description": "Screens-Block rechts: Screens plus Laufleistenzone oben und unten als Rand (Rahmen oben = unten)."
+      },
+      {
+        "name": "ww-stage",
+        "selector": ".nc-hero__ww-stage",
+        "required": false,
+        "description": "Screens (role=\"img\", aria-label aus data-ww-label des Web-Bilds); .has-app, wenn der Claim einen App-Screen hat."
+      },
+      {
+        "name": "ww-web",
+        "selector": ".nc-hero__ww-web",
+        "required": false,
+        "description": "Web-Screen 4:3 mit je einem Bild pro Claim; Zuschnitt per --z (Zoom) und --x (Ausschnitt waagerecht) am Bild."
+      },
+      {
+        "name": "ww-app",
+        "selector": ".nc-hero__ww-app",
+        "required": false,
+        "description": "App-Screen rechts unten, 20 % breit, darin .nc-hero__ww-phone mit Bildern data-ww-index."
+      },
+      {
+        "name": "ww-bar",
+        "selector": ".nc-hero__ww-bar",
+        "required": false,
+        "description": "Laufleiste frei unter den Screens: Start/Pause (.nc-hero__ww-pause, nc-story-gallery__paddle) und Segmente (.nc-hero__ww-seg, aria-current, .is-done). Verborgen, bis das Verhalten is-ready setzt."
+      },
+      {
+        "name": "glow",
+        "selector": ".nc-hero__glow",
+        "required": false,
+        "description": "Leuchten hinter den Screens (aria-hidden), Ton per data-tone lime/blue."
       }
     ],
     "notes": [
@@ -82,7 +142,7 @@
   "variants": {
     "variant": {
       "label": "Variant",
-      "description": "Visuelle Variante — picture, mockup, split",
+      "description": "Visuelle Variante — picture, mockup, split, wortwechsel",
       "values": [
         {
           "value": "picture",
@@ -101,6 +161,12 @@
           "cssModifier": null,
           "default": false,
           "label": "mockup"
+        },
+        {
+          "value": "wortwechsel",
+          "cssModifier": "nc-hero--wortwechsel",
+          "default": false,
+          "label": "wortwechsel"
         }
       ]
     },
@@ -619,6 +685,217 @@
         {
           "token": "--nc-hero-secondary-motion-easing"
         }
+      ],
+      "Wortwechsel": [
+        {
+          "token": "--nc-hero-ww-viewport"
+        },
+        {
+          "token": "--nc-hero-ww-accent"
+        },
+        {
+          "token": "--nc-hero-ww-accent-alt"
+        },
+        {
+          "token": "--nc-hero-ww-claim-size"
+        },
+        {
+          "token": "--nc-hero-ww-claim-size-mobile"
+        },
+        {
+          "token": "--nc-hero-ww-claim-weight"
+        },
+        {
+          "token": "--nc-hero-ww-claim-tracking"
+        },
+        {
+          "token": "--nc-hero-ww-claim-line-height"
+        },
+        {
+          "token": "--nc-hero-ww-kicker-size"
+        },
+        {
+          "token": "--nc-hero-ww-kicker-size-mobile"
+        },
+        {
+          "token": "--nc-hero-ww-kicker-tracking"
+        },
+        {
+          "token": "--nc-hero-ww-kicker-tracking-mobile"
+        },
+        {
+          "token": "--nc-hero-ww-kicker-weight"
+        },
+        {
+          "token": "--nc-hero-ww-kicker-color"
+        },
+        {
+          "token": "--nc-hero-ww-sub-size"
+        },
+        {
+          "token": "--nc-hero-ww-sub-weight"
+        },
+        {
+          "token": "--nc-hero-ww-sub-line-height"
+        },
+        {
+          "token": "--nc-hero-ww-sub-color"
+        },
+        {
+          "token": "--nc-hero-ww-sub-max-width"
+        },
+        {
+          "token": "--nc-hero-ww-text-gap"
+        },
+        {
+          "token": "--nc-hero-ww-text-gap-mobile"
+        },
+        {
+          "token": "--nc-hero-ww-columns"
+        },
+        {
+          "token": "--nc-hero-ww-column-gap"
+        },
+        {
+          "token": "--nc-hero-ww-row-gap-mobile"
+        },
+        {
+          "token": "--nc-hero-ww-bar-gap"
+        },
+        {
+          "token": "--nc-hero-ww-bar-height"
+        },
+        {
+          "token": "--nc-hero-ww-bar-zone"
+        },
+        {
+          "token": "--nc-hero-ww-frame"
+        },
+        {
+          "token": "--nc-hero-ww-frame-mobile"
+        },
+        {
+          "token": "--nc-hero-ww-top-mobile"
+        },
+        {
+          "token": "--nc-hero-ww-stage-ratio"
+        },
+        {
+          "token": "--nc-hero-ww-stage-width"
+        },
+        {
+          "token": "--nc-hero-ww-web-width"
+        },
+        {
+          "token": "--nc-hero-ww-web-ratio"
+        },
+        {
+          "token": "--nc-hero-ww-web-radius"
+        },
+        {
+          "token": "--nc-hero-ww-web-bg"
+        },
+        {
+          "token": "--nc-hero-ww-web-shadow"
+        },
+        {
+          "token": "--nc-hero-ww-ring"
+        },
+        {
+          "token": "--nc-hero-ww-app-width"
+        },
+        {
+          "token": "--nc-hero-ww-phone-ratio"
+        },
+        {
+          "token": "--nc-hero-ww-phone-radius"
+        },
+        {
+          "token": "--nc-hero-ww-phone-border"
+        },
+        {
+          "token": "--nc-hero-ww-phone-frame"
+        },
+        {
+          "token": "--nc-hero-ww-phone-shadow"
+        },
+        {
+          "token": "--nc-hero-ww-seg-width"
+        },
+        {
+          "token": "--nc-hero-ww-seg-height"
+        },
+        {
+          "token": "--nc-hero-ww-seg-gap"
+        },
+        {
+          "token": "--nc-hero-ww-seg-line"
+        },
+        {
+          "token": "--nc-hero-ww-seg-track"
+        },
+        {
+          "token": "--nc-hero-ww-seg-done"
+        },
+        {
+          "token": "--nc-hero-ww-glow-opacity"
+        },
+        {
+          "token": "--nc-hero-ww-glow-blur"
+        }
+      ],
+      "Wortwechsel · Bewegung": [
+        {
+          "token": "--nc-hero-ww-duration"
+        },
+        {
+          "token": "--nc-hero-ww-ease"
+        },
+        {
+          "token": "--nc-hero-ww-ease-app"
+        },
+        {
+          "token": "--nc-hero-ww-letter-duration"
+        },
+        {
+          "token": "--nc-hero-ww-letter-delay"
+        },
+        {
+          "token": "--nc-hero-ww-letter-delay-step"
+        },
+        {
+          "token": "--nc-hero-ww-word-fade-duration"
+        },
+        {
+          "token": "--nc-hero-ww-fade-duration"
+        },
+        {
+          "token": "--nc-hero-ww-shot-duration"
+        },
+        {
+          "token": "--nc-hero-ww-shot-delay"
+        },
+        {
+          "token": "--nc-hero-ww-app-duration"
+        },
+        {
+          "token": "--nc-hero-ww-app-delay"
+        },
+        {
+          "token": "--nc-hero-ww-phone-delay"
+        },
+        {
+          "token": "--nc-hero-ww-glow-duration"
+        },
+        {
+          "token": "--nc-hero-ww-intro-duration"
+        },
+        {
+          "token": "--nc-hero-ww-rise-duration"
+        },
+        {
+          "token": "--nc-hero-ww-rise-delay"
+        }
       ]
     },
     "modTokens": [
@@ -693,7 +970,7 @@
   "keyboard": {
     "Tab": {
       "action": "focus-next",
-      "note": "No own interaction: links and buttons in document order. The fly-in of the secondary media (.nc-hero__media-secondary) is visual only (opacity, transform); the image is never focusable."
+      "note": "No own interaction: links and buttons in document order. The fly-in of the secondary media (.nc-hero__media-secondary) is visual only (opacity, transform); the image is never focusable. Variante wortwechsel (Verhalten hero-wortwechsel): der Start/Pause-Knopf (.nc-hero__ww-pause) und die Segmente der Laufleiste (.nc-hero__ww-seg) sind Knoepfe in der Tab-Folge; Enter und Leertaste loesen sie nativ aus (Knopf: anhalten/fortsetzen, bei reduzierter Bewegung naechster Claim; Segment: diesen Claim zeigen)."
     }
   },
   "testSelectors": null,
@@ -704,6 +981,22 @@
         "reason": "string"
       },
       "note": "Fired at .nc-hero__media[data-animation=\"fly-in-right|fly-in-bottom\"] when the secondary media is revealed (behavior einblenden): reason \"sicht\" (15 % in view), \"reduzierte-bewegung\" or \"ohne-beobachter\" (immediately). Rebinding an already revealed root does not fire."
+    },
+    "hero-wortwechsel-change": {
+      "bubbles": true,
+      "detail": {
+        "index": "number",
+        "previousIndex": "number"
+      },
+      "note": "Variante wortwechsel: gefeuert an der Wurzel .nc-hero--wortwechsel bei jedem Wechsel des Claims (Takt, Segment, Knopf bei reduzierter Bewegung). Der Stand beim Binden meldet nicht."
+    },
+    "hero-wortwechsel-autoplay": {
+      "bubbles": true,
+      "detail": {
+        "playing": "boolean",
+        "reason": "string"
+      },
+      "note": "Variante wortwechsel: gefeuert an der Wurzel, wenn der Takt per Knopf anhaelt oder weiterlaeuft (reason \"knopf\"). Bei reduzierter Bewegung laeuft kein Takt und es gibt kein Ereignis."
     }
   },
   "a11y": {

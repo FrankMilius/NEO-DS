@@ -1378,6 +1378,145 @@ Story Gallery: alle Felder deutsch (I16 Phase 7, 23.11.2026, ohne App-Version �
   (vorher „Card Height“, „Gap“, „Radius“, „Title Size“ … „Cursor Paddle Is
   Visible Opacity“). Token-Namen und Werte unverändert.
 
+Story Gallery: Kartenhöhe auf dem Handy (I18 Phase 8, 24.11.2026, ohne App-Version — Daten und Arena-Vorlage):
+
+- Geometrie: drei neue Felder „Kartenhöhe (Handy)“
+  (`nc-story-gallery-card-height-mobile`, 280px), „Nächste Karte sichtbar
+  (Handy)“ (`nc-story-gallery-peek-mobile`, `var(--fnd-size-xs)` = 24 px) und
+  „Schmalstes Kartenformat (Handy)“ (`nc-story-gallery-ratio-min-mobile`, 1).
+- Die Höhe gilt für die Medienfläche, nicht für die ganze Karte. Bis 768 px
+  ist keine Karte breiter als der Scroller minus „Nächste Karte sichtbar“
+  (bei 390 px: 334 px); unter etwa 328 px Fensterbreite hat diese Grenze
+  Vorrang vor dem schmalsten Format.
+- Bisher wirkte die Handy-Höhe nie: Drupal setzte `--sg-card-height` inline.
+  Twig und Arena-Vorlage setzen jetzt `--sg-card-height-block`.
+- Wirkung: „Kartenhöhe (Handy)“ und „Nächste Karte sichtbar (Handy)“ wirken;
+  „Schmalstes Kartenformat (Handy)“ ohne Wirkung in der Vorschau (keine
+  Hochkant-Karte), auf der Website gemessen mit `npm run pruefen:sg-handy`.
+
+Story Gallery: Anordnung auf der Fläche (I18 Phase 9, 24.11.2026, ohne App-Version — Recipe und Arena-Vorlage):
+
+- Neue Achse „Anordnung“ in der Vorschau: unten (bisher), rechts, links,
+  ganz. Auf der Website wählt die Redaktion sie je Karte im Karten-Editor
+  von Drupal („Anordnung auf der Fläche“, vier Knöpfe mit Bildchen); ohne
+  Wahl zeigt ein Hochformat den ganzen Screen.
+- Keine neuen Tokens: die Anordnung nutzt die Felder der Untergruppe
+  „Medienfläche“ (Innenabstand, Ecken, Schatten). Prüfung auf der Website:
+  `npm run pruefen:sg-anordnung`.
+
+Shot: schlichte Rahmen und Telefon (I18 Phase 10, 24.11.2026, ohne App-Version — Daten, Recipe 1.2.0, Arena-Vorlage):
+
+- „Browser-Rahmen“ schlicht und überall (E7 Frank, auch Feature-Liste):
+  „Leiste — Fläche/Linie/Punkte“ jetzt aus der Semantik (surface-elevated,
+  border-hairline, border-primary), „Rahmen — Schatten“ `var(--fnd-shadow-lg)`,
+  „Leiste — Innenabstand“ aus der Abstandsskala. Die Adresse erscheint nur,
+  wenn die Karte eine nennt.
+- Neue Untergruppe „Telefon-Rahmen“: „Telefon — Randbreite“, „— Ecken“,
+  „— Farbe“, „— Seitenverhältnis“ (`nc-shot-phone-*`). Vorschau-Achse
+  „Rahmen“ hat den Wert „telefon“. Ohne Rahmenart wird ein Hochformat zum
+  Telefon, sonst zum Browser.
+- Wirkung: die Telefon-Tokens „ohne Wirkung“ bzw. „ohne Prüfwert“, weil die
+  Vorschau im Grundzustand den Browser-Rahmen zeigt; auf der Website gemessen
+  mit `npm run pruefen:sg-rahmen`.
+
+Story Gallery: Kartenflächen zur Wahl (I18 Phase 11, 24.11.2026, ohne App-Version — nur Daten):
+
+- Medienfläche: vier neue Felder „Fläche „Akzent““, „„Neutral““, „„Hell““,
+  „„Dunkel““ (`nc-story-gallery-stage-bg-{akzent,neutral,hell,dunkel}`);
+  „Medienfläche – Farbe (Vorgabe)“ zeigt auf „Akzent“.
+- Auf der Website wählt die Redaktion die Fläche im Block („Kartenfläche“,
+  Drupal-Feld) und je Karte im Karten-Editor: Vorgaben, ergänzende Paletten
+  (alle Stufen, ohne Neo Blue/Neo Darkblue) oder ein eigener Farbwert.
+  Prüfung: `npm run pruefen:sg-flaeche`.
+
+Hero: Variante Wortwechsel (I19 Phase 1, 24.11.2026, ohne App-Version — Daten und Arena-Vorlage, wie I16 Phase 5):
+
+- Komponente Hero: neue Variante „wortwechsel“ (Recipe 2.6.0) mit der
+  Token-Gruppe „wortwechsel“ — 52 Tokens `--nc-hero-ww-*` (Claim, Kicker,
+  Untertitel, Bühne, Web- und App-Screen, Laufleiste, Leuchten). Eigene
+  Untergruppe und Feldtexte in der App folgen in Phase 4.
+- Arena: `src/arena-templates/hero.js` zeichnet die Variante mit
+  Platzhalterbildern, drittem Claim aktiv und zwei erledigten Segmenten;
+  Test in `tests/arena/layout-block.test.js`.
+- Wirkungsstand festgeschrieben (`src/data/token-wirkung.json`): wirkt 2018
+  (vorher 1970); von den 52 neuen Tokens wirken 48, vier ohne Prüfwert
+  (`-accent-alt`, `-columns`, `-web-ratio`, `-phone-ratio`; BACKLOG).
+- Prüfung auf der Website: `npm run pruefen:hero-ww`.
+
+Hero: Wortwechsel bewegt sich (I19 Phase 2, 24.11.2026, ohne App-Version — nur Daten):
+
+- 17 weitere Tokens der Gruppe „wortwechsel“ für die Bewegung, darunter
+  „Wortwechsel — Dauer je Claim“ (`--nc-hero-ww-duration`, 5 s; das Verhalten
+  `hero-wortwechsel` liest sie), Buchstaben-Aufbau, Überblenden, Einfahren der
+  App, Umlauf des Leuchtens. Die Arena zeigt den ruhenden Zustand; die
+  Wirkungsprüfung führt die Dauern als „Zustand“.
+- Verhalten `hero-wortwechsel` (neo-behaviors 0.23.0, Recipe hero 2.7.0):
+  Takt, Start/Pause, reduzierte Bewegung, Rahmen-Ausgleich, Füllen; Tests in
+  `tests/behaviors/hero-wortwechsel.test.js`.
+
+Laufband und Logo-Leiste: Pause-Knopf wie die Story-Gallery-Pfeile (I19 Phase 3, 24.11.2026, ohne App-Version — nur Daten):
+
+- Komponente Laufband, Untergruppe „Pause-Knopf“: neu „Pause-Knopf — Fläche“
+  (`nc-marquee-pause-bg`), „— Schatten“ (`-shadow`) und „— Schatten (Hover)“
+  (`-shadow-hover`). Größe und Farbe zeigen jetzt auf die Pfeil-Tokens der
+  Story Gallery.
+- Entfernt: `nc-marquee-pause-padding-inline`, `-gap`, `-font-size`,
+  `-border` (der Knopf hat keinen Rand und keine sichtbare Beschriftung
+  mehr). Gespeicherte Werte dieser Tokens verwirft die App beim Laden mit
+  Hinweis (wie seit R14 Paket 5).
+- Wirkungsstand festgeschrieben (`src/data/token-wirkung.json`).
+
+Hero: Untergruppen Wortwechsel (I19 Phase 4, 24.11.2026, ohne App-Version — Daten und Arena-Vorlage):
+
+- „Hero“ hat zwei neue Untergruppen: „Wortwechsel“ (52 Felder: Claim,
+  Kicker, Untertitel, Screens, Web- und App-Screen, Laufleiste, Leuchten)
+  und „Wortwechsel · Bewegung“ (17 Dauern und Kurven, darunter „Dauer je
+  Claim“). Drei Feldnamen sagen „Screens“ statt „Bühne“ (BEGRIFFE.md).
+- Neue Begriffe in `BEGRIFFE.md`: Wortwechsel, Claim, Screens · Web-Screen ·
+  App-Screen, Laufleiste · Segment, Leuchten.
+- „Abspielen“ in der Hero-Arena bindet in der Zelle „wortwechsel“ das
+  Verhalten `hero-wortwechsel`; die eingestellte Dauer je Claim gilt dort
+  (gemessen in Chromium: 1,2 s am Theme-Bereich → Wechsel nach 1242 und
+  2444 ms).
+
+Story Gallery: sanfter Rand, keine Titelzeilen-Reserve (I21 Phase 1, 25.11.2026, ohne App-Version — nur Daten):
+
+- Neues Feld „Sanfter Rand – Breite“ (`nc-story-gallery-fade-width`,
+  `clamp(24px, 4vw, 64px)`): die Spur reicht bis an den Fensterrand, der
+  Verlauf zur Transparenz liegt nur im Seitenrand und ist höchstens so breit
+  wie dieser. Prüfung: `npm run pruefen:sg-rand`.
+- Feld „Titelzeilen“ (`nc-story-gallery-title-lines`) entfernt — Titel
+  halten keine Zeilen mehr frei.
+
+Story Gallery: fluide Höhe (I21 Phase 2, 25.11.2026, ohne App-Version — nur Daten):
+
+- Ab 769 px richtet sich die Medienhöhe nach der sichtbaren Fensterhöhe:
+  höchstens der Blockwert und die Stufe des Breakpoints („Kartenhöhe –
+  höchstens ab 769/960/1200/1600 px“, 340/400/460/520 px), sonst Fensterhöhe
+  minus Navigation minus „Platz für Text und Leiste“ (400 px), mindestens
+  „Kartenhöhe – Mindestwert“ (300 px). „Kartenbreite – Mindestwert“ (20rem)
+  hält schmale Karten lesbar.
+- Titelgröße, Textgröße und die Abstände Bild zu Titel, Titel zu Text und
+  zur Fußleiste sind jetzt Obergrenzen: in niedrigen Fenstern werden sie bis
+  zu ihrem neuen „… – Mindestwert“ kleiner, in hohen gilt der eingestellte
+  Wert. Das Handy bleibt unverändert.
+- Die Stufen, der Mindestwert der Höhe, „Platz für Text und Leiste“ und
+  „Abstand Titel zu Text – Mindestwert“ wirken nur bei bestimmten
+  Fenstergrößen und zeigen in der festen Vorschaufläche keine Wirkung
+  (Wirkungsstand „ohne Wirkung“). Prüfung: `npm run pruefen:sg-fluide`.
+
+Story Gallery: volle Breite ab 1920 px und Text über die ganze Karte (I22, 26.11.2026, ohne App-Version — nur Daten):
+
+- „Spaltenbreite (Zeichen je Zeile)“ (`nc-story-gallery-caption-max-width`)
+  steht jetzt auf 100 %: die Bildunterschrift läuft über die ganze
+  Kartenbreite, auf breiten 16:9-Karten bis rund 90 Zeichen je Zeile. Eine
+  Angabe in ch (z. B. 38ch) begrenzt sie wieder.
+- Ohne neues Feld: In einem Container ohne Seitenrand (Breite „voll“, ab
+  1920 px) behält der Kopf seine volle Breite, und der Verlauf am Rand der
+  Spur liegt im Einzug bis zur Inhaltskante, höchstens „Sanfter Rand – Breite“
+  breit. Prüfung: `npm run pruefen:sg-rand -- --voll` und
+  `npm run pruefen:sg-kante -- --voll`.
+
 ## Bekannte Grenzen
 
 - **Speichern in Drupal:** Vertrag, App und Server stehen — Drupal-Modul

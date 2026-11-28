@@ -1,5 +1,5 @@
 # hero Component Spec
-> Version 2.5.0 | Status: stable | Layer: organism
+> Version 2.7.1 | Status: stable | Layer: organism
 
 Tags: `display`, `content`, `hero`, `landing`
 
@@ -16,6 +16,16 @@ Root element: `.nc-hero`
 | cards | `.nc-hero__cards` | No | Kennzahlen-Raster. Nutzt .nc-metric, kein eigenes Bauteil. |
 | mark | `.nc-hero__mark` | No | Hervorhebung INNERHALB der Ueberschrift. Immer Balken — auch mit nc-hero--mark-tint (Entscheidung 06.10.2026); Tinte nur mit dem Element-Modifier .nc-hero__mark--tint. Nicht zu verwechseln mit .nc-hero__highlight, dem Eintrag der Merkmalsliste. |
 | badges | `.nc-hero__badges` | No | Badge-Zeile ueber der Headline: .nc-badge-row.nc-hero__badges mit .nc-label; auf dunklem Hero eigener Schleier (--nc-badge-row-hero-*). |
+| ww-words | `.nc-hero__ww-words` | No | Variante wortwechsel: Stapel der wechselnden Woerter in der Ueberschrift (aria-hidden); alle Woerter liegen in einer Rasterzelle, die Textspalte ist so breit wie das laengste. Immer Lime. |
+| ww-word | `.nc-hero__ww-word` | No | Ein Wort des Stapels; .is-on sichtbar, .is-off blendet aus. Das Verhalten zerlegt es in .nc-hero__ww-letter (--i) fuer den Buchstaben-Aufbau. |
+| ww-break | `.nc-hero__ww-break` | No | Trennstelle im Wort („zusammen-arbeiten“), nur sichtbar, solange Text und Screens nebeneinander stehen. |
+| ww-current | `[data-ww-current]` | No | Aktuelles Wort fuer Screenreader (.u-sr-only mit data-ww-current, nicht live; Haken des Verhaltens, keine eigene Klasse); das Verhalten fuehrt es nach. |
+| ww-screens | `.nc-hero__ww-screens` | No | Screens-Block rechts: Screens plus Laufleistenzone oben und unten als Rand (Rahmen oben = unten). |
+| ww-stage | `.nc-hero__ww-stage` | No | Screens (role="img", aria-label aus data-ww-label des Web-Bilds); .has-app, wenn der Claim einen App-Screen hat. |
+| ww-web | `.nc-hero__ww-web` | No | Web-Screen 4:3 mit je einem Bild pro Claim; Zuschnitt per --z (Zoom) und --x (Ausschnitt waagerecht) am Bild. |
+| ww-app | `.nc-hero__ww-app` | No | App-Screen rechts unten, 20 % breit, darin .nc-hero__ww-phone mit Bildern data-ww-index. |
+| ww-bar | `.nc-hero__ww-bar` | No | Laufleiste frei unter den Screens: Start/Pause (.nc-hero__ww-pause, nc-story-gallery__paddle) und Segmente (.nc-hero__ww-seg, aria-current, .is-done). Verborgen, bis das Verhalten is-ready setzt. |
+| glow | `.nc-hero__glow` | No | Leuchten hinter den Screens (aria-hidden), Ton per data-tone lime/blue. |
 
 ### DOM Notes
 - Grid: 2-Spalten ab 768px (split: 50/50 buendig). Content: text-inverse, gap 1rem.
@@ -34,13 +44,14 @@ Root element: `.nc-hero`
 
 ## Variants
 ### Variant (`variant`)
-Visuelle Variante — picture, mockup, split
+Visuelle Variante — picture, mockup, split, wortwechsel
 
 | Value | CSS Modifier | Default |
 | --- | --- | --- |
 | picture | — |  |
 | split | `.nc-hero--split` |  |
 | mockup | — |  |
+| wortwechsel | `.nc-hero--wortwechsel` |  |
 
 ### Alignment (`alignment`)
 Content-Ausrichtung — start (default) oder center
@@ -270,15 +281,94 @@ Base classes: `nc-hero`
 | `--nc-hero-secondary-motion-delay` | — | `--mod-hero-secondary-motion-delay` |
 | `--nc-hero-secondary-motion-easing` | — | `--mod-hero-secondary-motion-easing` |
 
+### Wortwechsel
+| Token | CSS Property | Override |
+| --- | --- | --- |
+| `--nc-hero-ww-viewport` | — | — |
+| `--nc-hero-ww-accent` | — | — |
+| `--nc-hero-ww-accent-alt` | — | — |
+| `--nc-hero-ww-claim-size` | — | — |
+| `--nc-hero-ww-claim-size-mobile` | — | — |
+| `--nc-hero-ww-claim-weight` | — | — |
+| `--nc-hero-ww-claim-tracking` | — | — |
+| `--nc-hero-ww-claim-line-height` | — | — |
+| `--nc-hero-ww-kicker-size` | — | — |
+| `--nc-hero-ww-kicker-size-mobile` | — | — |
+| `--nc-hero-ww-kicker-tracking` | — | — |
+| `--nc-hero-ww-kicker-tracking-mobile` | — | — |
+| `--nc-hero-ww-kicker-weight` | — | — |
+| `--nc-hero-ww-kicker-color` | — | — |
+| `--nc-hero-ww-sub-size` | — | — |
+| `--nc-hero-ww-sub-weight` | — | — |
+| `--nc-hero-ww-sub-line-height` | — | — |
+| `--nc-hero-ww-sub-color` | — | — |
+| `--nc-hero-ww-sub-max-width` | — | — |
+| `--nc-hero-ww-text-gap` | — | — |
+| `--nc-hero-ww-text-gap-mobile` | — | — |
+| `--nc-hero-ww-columns` | — | — |
+| `--nc-hero-ww-column-gap` | — | — |
+| `--nc-hero-ww-row-gap-mobile` | — | — |
+| `--nc-hero-ww-bar-gap` | — | — |
+| `--nc-hero-ww-bar-height` | — | — |
+| `--nc-hero-ww-bar-zone` | — | — |
+| `--nc-hero-ww-frame` | — | — |
+| `--nc-hero-ww-frame-mobile` | — | — |
+| `--nc-hero-ww-top-mobile` | — | — |
+| `--nc-hero-ww-stage-ratio` | — | — |
+| `--nc-hero-ww-stage-width` | — | — |
+| `--nc-hero-ww-web-width` | — | — |
+| `--nc-hero-ww-web-ratio` | — | — |
+| `--nc-hero-ww-web-radius` | — | — |
+| `--nc-hero-ww-web-bg` | — | — |
+| `--nc-hero-ww-web-shadow` | — | — |
+| `--nc-hero-ww-ring` | — | — |
+| `--nc-hero-ww-app-width` | — | — |
+| `--nc-hero-ww-phone-ratio` | — | — |
+| `--nc-hero-ww-phone-radius` | — | — |
+| `--nc-hero-ww-phone-border` | — | — |
+| `--nc-hero-ww-phone-frame` | — | — |
+| `--nc-hero-ww-phone-shadow` | — | — |
+| `--nc-hero-ww-seg-width` | — | — |
+| `--nc-hero-ww-seg-height` | — | — |
+| `--nc-hero-ww-seg-gap` | — | — |
+| `--nc-hero-ww-seg-line` | — | — |
+| `--nc-hero-ww-seg-track` | — | — |
+| `--nc-hero-ww-seg-done` | — | — |
+| `--nc-hero-ww-glow-opacity` | — | — |
+| `--nc-hero-ww-glow-blur` | — | — |
+
+### Wortwechsel · Bewegung
+| Token | CSS Property | Override |
+| --- | --- | --- |
+| `--nc-hero-ww-duration` | — | — |
+| `--nc-hero-ww-ease` | — | — |
+| `--nc-hero-ww-ease-app` | — | — |
+| `--nc-hero-ww-letter-duration` | — | — |
+| `--nc-hero-ww-letter-delay` | — | — |
+| `--nc-hero-ww-letter-delay-step` | — | — |
+| `--nc-hero-ww-word-fade-duration` | — | — |
+| `--nc-hero-ww-fade-duration` | — | — |
+| `--nc-hero-ww-shot-duration` | — | — |
+| `--nc-hero-ww-shot-delay` | — | — |
+| `--nc-hero-ww-app-duration` | — | — |
+| `--nc-hero-ww-app-delay` | — | — |
+| `--nc-hero-ww-phone-delay` | — | — |
+| `--nc-hero-ww-glow-duration` | — | — |
+| `--nc-hero-ww-intro-duration` | — | — |
+| `--nc-hero-ww-rise-duration` | — | — |
+| `--nc-hero-ww-rise-delay` | — | — |
+
 ## Keyboard Interactions
 | Key | Action | Notes |
 | --- | --- | --- |
-| `Tab` | focus-next | No own interaction: links and buttons in document order. The fly-in of the secondary media (.nc-hero__media-secondary) is visual only (opacity, transform); the image is never focusable. |
+| `Tab` | focus-next | No own interaction: links and buttons in document order. The fly-in of the secondary media (.nc-hero__media-secondary) is visual only (opacity, transform); the image is never focusable. Variante wortwechsel (Verhalten hero-wortwechsel): der Start/Pause-Knopf (.nc-hero__ww-pause) und die Segmente der Laufleiste (.nc-hero__ww-seg) sind Knoepfe in der Tab-Folge; Enter und Leertaste loesen sie nativ aus (Knopf: anhalten/fortsetzen, bei reduzierter Bewegung naechster Claim; Segment: diesen Claim zeigen). |
 
 ## Events
 | Event | Bubbles | Detail |
 | --- | --- | --- |
 | `einblenden` | Yes | `{"reason":"string"}` |
+| `hero-wortwechsel-change` | Yes | `{"index":"number","previousIndex":"number"}` |
+| `hero-wortwechsel-autoplay` | Yes | `{"playing":"boolean","reason":"string"}` |
 
 ## Accessibility
 Contrast Target: WCAG AA large text (3:1)

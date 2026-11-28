@@ -11557,6 +11557,87 @@ export const componentTokenGroups = [
         ]
       },
       {
+        "id": "wortwechsel",
+        "label": "Wortwechsel",
+        "tokenIds": [
+          "nc-hero-ww-viewport",
+          "nc-hero-ww-accent",
+          "nc-hero-ww-accent-alt",
+          "nc-hero-ww-claim-size",
+          "nc-hero-ww-claim-size-mobile",
+          "nc-hero-ww-claim-weight",
+          "nc-hero-ww-claim-tracking",
+          "nc-hero-ww-claim-line-height",
+          "nc-hero-ww-kicker-size",
+          "nc-hero-ww-kicker-size-mobile",
+          "nc-hero-ww-kicker-tracking",
+          "nc-hero-ww-kicker-tracking-mobile",
+          "nc-hero-ww-kicker-weight",
+          "nc-hero-ww-kicker-color",
+          "nc-hero-ww-sub-size",
+          "nc-hero-ww-sub-weight",
+          "nc-hero-ww-sub-line-height",
+          "nc-hero-ww-sub-color",
+          "nc-hero-ww-sub-max-width",
+          "nc-hero-ww-text-gap",
+          "nc-hero-ww-text-gap-mobile",
+          "nc-hero-ww-columns",
+          "nc-hero-ww-column-gap",
+          "nc-hero-ww-row-gap-mobile",
+          "nc-hero-ww-bar-gap",
+          "nc-hero-ww-bar-height",
+          "nc-hero-ww-bar-zone",
+          "nc-hero-ww-frame",
+          "nc-hero-ww-frame-mobile",
+          "nc-hero-ww-top-mobile",
+          "nc-hero-ww-stage-ratio",
+          "nc-hero-ww-stage-width",
+          "nc-hero-ww-web-width",
+          "nc-hero-ww-web-ratio",
+          "nc-hero-ww-web-radius",
+          "nc-hero-ww-web-bg",
+          "nc-hero-ww-web-shadow",
+          "nc-hero-ww-ring",
+          "nc-hero-ww-app-width",
+          "nc-hero-ww-phone-ratio",
+          "nc-hero-ww-phone-radius",
+          "nc-hero-ww-phone-border",
+          "nc-hero-ww-phone-frame",
+          "nc-hero-ww-phone-shadow",
+          "nc-hero-ww-seg-width",
+          "nc-hero-ww-seg-height",
+          "nc-hero-ww-seg-gap",
+          "nc-hero-ww-seg-line",
+          "nc-hero-ww-seg-track",
+          "nc-hero-ww-seg-done",
+          "nc-hero-ww-glow-opacity",
+          "nc-hero-ww-glow-blur"
+        ]
+      },
+      {
+        "id": "wortwechsel-bewegung",
+        "label": "Wortwechsel · Bewegung",
+        "tokenIds": [
+          "nc-hero-ww-duration",
+          "nc-hero-ww-ease",
+          "nc-hero-ww-ease-app",
+          "nc-hero-ww-letter-duration",
+          "nc-hero-ww-letter-delay",
+          "nc-hero-ww-letter-delay-step",
+          "nc-hero-ww-word-fade-duration",
+          "nc-hero-ww-fade-duration",
+          "nc-hero-ww-shot-duration",
+          "nc-hero-ww-shot-delay",
+          "nc-hero-ww-app-duration",
+          "nc-hero-ww-app-delay",
+          "nc-hero-ww-phone-delay",
+          "nc-hero-ww-glow-duration",
+          "nc-hero-ww-intro-duration",
+          "nc-hero-ww-rise-duration",
+          "nc-hero-ww-rise-delay"
+        ]
+      },
+      {
         "id": "typography",
         "label": "Typografie",
         "tokenIds": [
@@ -12028,6 +12109,420 @@ export const componentTokenGroups = [
         "label": "Zweites Medium — Einflug-Kurve",
         "type": "generic",
         "default": "ease-out"
+      },
+      {
+        "id": "nc-hero-ww-viewport",
+        "label": "Wortwechsel — Sichtbare Höhe unter der Kopfzeile",
+        "type": "size",
+        "default": "calc(100svh - var(--nc-nav-height) - 1px)"
+      },
+      {
+        "id": "nc-hero-ww-accent",
+        "label": "Wortwechsel — Akzent (Lime)",
+        "type": "color",
+        "default": "var(--fnd-color-background-accent)"
+      },
+      {
+        "id": "nc-hero-ww-accent-alt",
+        "label": "Wortwechsel — Akzent 2 (Blau)",
+        "type": "color",
+        "default": "var(--fnd-primitive-neo-blue-500)"
+      },
+      {
+        "id": "nc-hero-ww-claim-size",
+        "label": "Wortwechsel — Claim — Größe",
+        "type": "size",
+        "default": "clamp(2.5rem, min(5.8cqi, calc(var(--nc-hero-ww-viewport) * 0.11)), 5.5rem)"
+      },
+      {
+        "id": "nc-hero-ww-claim-size-mobile",
+        "label": "Wortwechsel — Claim — Größe mobil",
+        "type": "size",
+        "default": "clamp(2rem, 9.4cqi, 4.5rem)"
+      },
+      {
+        "id": "nc-hero-ww-claim-weight",
+        "label": "Wortwechsel — Claim — Gewicht",
+        "type": "fontWeight",
+        "default": "var(--fnd-font-weight-semibold)"
+      },
+      {
+        "id": "nc-hero-ww-claim-tracking",
+        "label": "Wortwechsel — Claim — Laufweite",
+        "type": "generic",
+        "default": "-0.045em"
+      },
+      {
+        "id": "nc-hero-ww-claim-line-height",
+        "label": "Wortwechsel — Claim — Zeilenhöhe",
+        "type": "generic",
+        "default": "0.98"
+      },
+      {
+        "id": "nc-hero-ww-kicker-size",
+        "label": "Wortwechsel — Kicker — Größe",
+        "type": "size",
+        "default": "0.875rem"
+      },
+      {
+        "id": "nc-hero-ww-kicker-size-mobile",
+        "label": "Wortwechsel — Kicker — Größe mobil",
+        "type": "size",
+        "default": "0.6875rem"
+      },
+      {
+        "id": "nc-hero-ww-kicker-tracking",
+        "label": "Wortwechsel — Kicker — Laufweite",
+        "type": "generic",
+        "default": "0.22em"
+      },
+      {
+        "id": "nc-hero-ww-kicker-tracking-mobile",
+        "label": "Wortwechsel — Kicker — Laufweite mobil",
+        "type": "generic",
+        "default": "0.16em"
+      },
+      {
+        "id": "nc-hero-ww-kicker-weight",
+        "label": "Wortwechsel — Kicker — Gewicht",
+        "type": "fontWeight",
+        "default": "var(--fnd-font-weight-regular)"
+      },
+      {
+        "id": "nc-hero-ww-kicker-color",
+        "label": "Wortwechsel — Kicker — Farbe",
+        "type": "color",
+        "default": "color-mix(in srgb, var(--nc-hero-color) 62%, transparent)"
+      },
+      {
+        "id": "nc-hero-ww-sub-size",
+        "label": "Wortwechsel — Untertitel — Größe",
+        "type": "size",
+        "default": "clamp(1rem, min(1.6cqi, calc(var(--nc-hero-ww-viewport) * 0.026)), 1.375rem)"
+      },
+      {
+        "id": "nc-hero-ww-sub-weight",
+        "label": "Wortwechsel — Untertitel — Gewicht",
+        "type": "fontWeight",
+        "default": "var(--fnd-font-weight-light)"
+      },
+      {
+        "id": "nc-hero-ww-sub-line-height",
+        "label": "Wortwechsel — Untertitel — Zeilenhöhe",
+        "type": "generic",
+        "default": "1.5"
+      },
+      {
+        "id": "nc-hero-ww-sub-color",
+        "label": "Wortwechsel — Untertitel — Farbe",
+        "type": "color",
+        "default": "color-mix(in srgb, var(--nc-hero-color) 74%, transparent)"
+      },
+      {
+        "id": "nc-hero-ww-sub-max-width",
+        "label": "Wortwechsel — Untertitel — maximale Breite",
+        "type": "size",
+        "default": "30em"
+      },
+      {
+        "id": "nc-hero-ww-text-gap",
+        "label": "Wortwechsel — Textabstand",
+        "type": "spacing",
+        "default": "max(var(--fnd-spacing-04), calc(var(--nc-hero-ww-viewport) * 0.026))"
+      },
+      {
+        "id": "nc-hero-ww-text-gap-mobile",
+        "label": "Wortwechsel — Textabstand mobil",
+        "type": "spacing",
+        "default": "18px"
+      },
+      {
+        "id": "nc-hero-ww-columns",
+        "label": "Wortwechsel — Spalten Text | Screens",
+        "type": "generic",
+        "default": "minmax(min-content, 38fr) minmax(0, 62fr)"
+      },
+      {
+        "id": "nc-hero-ww-column-gap",
+        "label": "Wortwechsel — Spaltenabstand",
+        "type": "spacing",
+        "default": "max(28px, 2.5%)"
+      },
+      {
+        "id": "nc-hero-ww-row-gap-mobile",
+        "label": "Wortwechsel — Zeilenabstand mobil",
+        "type": "spacing",
+        "default": "40px"
+      },
+      {
+        "id": "nc-hero-ww-bar-gap",
+        "label": "Wortwechsel — Laufleiste — Abstand zu den Screens",
+        "type": "spacing",
+        "default": "var(--fnd-spacing-06)"
+      },
+      {
+        "id": "nc-hero-ww-bar-height",
+        "label": "Wortwechsel — Laufleiste — Höhe",
+        "type": "size",
+        "default": "var(--nc-story-gallery-paddle-size)"
+      },
+      {
+        "id": "nc-hero-ww-bar-zone",
+        "label": "Wortwechsel — Laufleiste — Zone (Abstand + Höhe)",
+        "type": "size",
+        "default": "calc(var(--nc-hero-ww-bar-gap) + var(--nc-hero-ww-bar-height))"
+      },
+      {
+        "id": "nc-hero-ww-frame",
+        "label": "Wortwechsel — Rahmen oben und unten",
+        "type": "spacing",
+        "default": "max(clamp(28px, calc(var(--nc-hero-ww-viewport) * 0.07), 88px), calc(2 * var(--nc-hero-ww-bar-gap)))"
+      },
+      {
+        "id": "nc-hero-ww-frame-mobile",
+        "label": "Wortwechsel — Rahmen unten mobil",
+        "type": "spacing",
+        "default": "max(28px, calc(2 * var(--nc-hero-ww-bar-gap)))"
+      },
+      {
+        "id": "nc-hero-ww-top-mobile",
+        "label": "Wortwechsel — Rahmen oben mobil",
+        "type": "spacing",
+        "default": "28px"
+      },
+      {
+        "id": "nc-hero-ww-stage-ratio",
+        "label": "Wortwechsel — Screens — Seitenverhältnis",
+        "type": "generic",
+        "default": "1.389"
+      },
+      {
+        "id": "nc-hero-ww-stage-width",
+        "label": "Wortwechsel — Screens — Breite",
+        "type": "size",
+        "default": "min(100%, max(260px, calc((var(--nc-hero-ww-viewport) - 2 * var(--nc-hero-ww-frame) - var(--nc-hero-ww-bar-zone)) * var(--nc-hero-ww-stage-ratio))))"
+      },
+      {
+        "id": "nc-hero-ww-web-width",
+        "label": "Wortwechsel — Web-Screen — Breite",
+        "type": "size",
+        "default": "96%"
+      },
+      {
+        "id": "nc-hero-ww-web-ratio",
+        "label": "Wortwechsel — Web-Screen — Format",
+        "type": "generic",
+        "default": "4 / 3"
+      },
+      {
+        "id": "nc-hero-ww-web-radius",
+        "label": "Wortwechsel — Web-Screen — Radius",
+        "type": "radius",
+        "default": "var(--fnd-radius-xl)"
+      },
+      {
+        "id": "nc-hero-ww-web-bg",
+        "label": "Wortwechsel — Web-Screen — Fläche",
+        "type": "color",
+        "default": "var(--fnd-neutral-50)"
+      },
+      {
+        "id": "nc-hero-ww-web-shadow",
+        "label": "Wortwechsel — Web-Screen — Schatten",
+        "type": "shadow",
+        "default": "var(--fnd-elevation-overlay)"
+      },
+      {
+        "id": "nc-hero-ww-ring",
+        "label": "Wortwechsel — Screens — Haarlinie",
+        "type": "color",
+        "default": "color-mix(in srgb, var(--fnd-color-always-light) 14%, transparent)"
+      },
+      {
+        "id": "nc-hero-ww-app-width",
+        "label": "Wortwechsel — App — Breite",
+        "type": "size",
+        "default": "28%"
+      },
+      {
+        "id": "nc-hero-ww-phone-ratio",
+        "label": "Wortwechsel — App — Format",
+        "type": "generic",
+        "default": "1206 / 2622"
+      },
+      {
+        "id": "nc-hero-ww-phone-radius",
+        "label": "Wortwechsel — App — Radius",
+        "type": "generic",
+        "default": "16% / 7.4%"
+      },
+      {
+        "id": "nc-hero-ww-phone-border",
+        "label": "Wortwechsel — App — Rahmenstärke",
+        "type": "size",
+        "default": "5px"
+      },
+      {
+        "id": "nc-hero-ww-phone-frame",
+        "label": "Wortwechsel — App — Rahmenfarbe",
+        "type": "color",
+        "default": "var(--fnd-color-always-dark)"
+      },
+      {
+        "id": "nc-hero-ww-phone-shadow",
+        "label": "Wortwechsel — App — Schatten",
+        "type": "shadow",
+        "default": "var(--fnd-elevation-overlay)"
+      },
+      {
+        "id": "nc-hero-ww-seg-width",
+        "label": "Wortwechsel — Laufleiste — Segmentbreite",
+        "type": "size",
+        "default": "34px"
+      },
+      {
+        "id": "nc-hero-ww-seg-height",
+        "label": "Wortwechsel — Laufleiste — Segment-Klickhöhe",
+        "type": "size",
+        "default": "24px"
+      },
+      {
+        "id": "nc-hero-ww-seg-gap",
+        "label": "Wortwechsel — Laufleiste — Segmentabstand",
+        "type": "spacing",
+        "default": "6px"
+      },
+      {
+        "id": "nc-hero-ww-seg-line",
+        "label": "Wortwechsel — Laufleiste — Linienstärke",
+        "type": "size",
+        "default": "3px"
+      },
+      {
+        "id": "nc-hero-ww-seg-track",
+        "label": "Wortwechsel — Laufleiste — Spur",
+        "type": "color",
+        "default": "color-mix(in srgb, var(--fnd-color-always-light) 22%, transparent)"
+      },
+      {
+        "id": "nc-hero-ww-seg-done",
+        "label": "Wortwechsel — Laufleiste — erledigt",
+        "type": "color",
+        "default": "color-mix(in srgb, var(--fnd-color-always-light) 50%, transparent)"
+      },
+      {
+        "id": "nc-hero-ww-glow-opacity",
+        "label": "Wortwechsel — Leuchten — Deckkraft",
+        "type": "opacity",
+        "default": "0.42"
+      },
+      {
+        "id": "nc-hero-ww-glow-blur",
+        "label": "Wortwechsel — Leuchten — Unschärfe",
+        "type": "size",
+        "default": "90px"
+      },
+      {
+        "id": "nc-hero-ww-duration",
+        "label": "Wortwechsel — Dauer je Claim",
+        "type": "duration",
+        "default": "5s"
+      },
+      {
+        "id": "nc-hero-ww-ease",
+        "label": "Wortwechsel — Bewegungskurve",
+        "type": "generic",
+        "default": "cubic-bezier(0.2, 0.7, 0.1, 1)"
+      },
+      {
+        "id": "nc-hero-ww-ease-app",
+        "label": "Wortwechsel — Bewegungskurve der App",
+        "type": "generic",
+        "default": "cubic-bezier(0.7, 0, 0.2, 1)"
+      },
+      {
+        "id": "nc-hero-ww-letter-duration",
+        "label": "Wortwechsel — Buchstaben — Dauer",
+        "type": "duration",
+        "default": "0.55s"
+      },
+      {
+        "id": "nc-hero-ww-letter-delay",
+        "label": "Wortwechsel — Buchstaben — Verzögerung",
+        "type": "duration",
+        "default": "0.38s"
+      },
+      {
+        "id": "nc-hero-ww-letter-delay-step",
+        "label": "Wortwechsel — Buchstaben — Versatz je Buchstabe",
+        "type": "duration",
+        "default": "42ms"
+      },
+      {
+        "id": "nc-hero-ww-word-fade-duration",
+        "label": "Wortwechsel — Wort — Ausblenden",
+        "type": "duration",
+        "default": "0.35s"
+      },
+      {
+        "id": "nc-hero-ww-fade-duration",
+        "label": "Wortwechsel — Überblenden — Dauer",
+        "type": "duration",
+        "default": "0.7s"
+      },
+      {
+        "id": "nc-hero-ww-shot-duration",
+        "label": "Wortwechsel — Web-Screen — Bewegung",
+        "type": "duration",
+        "default": "0.9s"
+      },
+      {
+        "id": "nc-hero-ww-shot-delay",
+        "label": "Wortwechsel — Web-Screen — Verzögerung",
+        "type": "duration",
+        "default": "0.18s"
+      },
+      {
+        "id": "nc-hero-ww-app-duration",
+        "label": "Wortwechsel — App — Einfahren",
+        "type": "duration",
+        "default": "0.9s"
+      },
+      {
+        "id": "nc-hero-ww-app-delay",
+        "label": "Wortwechsel — App — Verzögerung",
+        "type": "duration",
+        "default": "0.2s"
+      },
+      {
+        "id": "nc-hero-ww-phone-delay",
+        "label": "Wortwechsel — App-Bild — Verzögerung",
+        "type": "duration",
+        "default": "0.3s"
+      },
+      {
+        "id": "nc-hero-ww-glow-duration",
+        "label": "Wortwechsel — Leuchten — Umlauf",
+        "type": "duration",
+        "default": "20s"
+      },
+      {
+        "id": "nc-hero-ww-intro-duration",
+        "label": "Wortwechsel — Auftakt — Dauer",
+        "type": "duration",
+        "default": "1.4s"
+      },
+      {
+        "id": "nc-hero-ww-rise-duration",
+        "label": "Wortwechsel — Screens — Auftauchen",
+        "type": "duration",
+        "default": "1.6s"
+      },
+      {
+        "id": "nc-hero-ww-rise-delay",
+        "label": "Wortwechsel — Screens — Verzögerung",
+        "type": "duration",
+        "default": "0.4s"
       },
       {
         "id": "nc-hero-cards-kicker-size",
@@ -14155,16 +14650,15 @@ export const componentTokenGroups = [
         "label": "Pause-Knopf",
         "tokenIds": [
           "nc-marquee-pause-min-size",
-          "nc-marquee-pause-padding-inline",
-          "nc-marquee-pause-gap",
           "nc-marquee-pause-radius",
-          "nc-marquee-pause-font-size",
           "nc-marquee-pause-icon-size",
           "nc-marquee-pause-margin-block",
           "nc-marquee-pause-color",
           "nc-marquee-pause-color-hover",
-          "nc-marquee-pause-border",
-          "nc-marquee-pause-bg-hover"
+          "nc-marquee-pause-bg",
+          "nc-marquee-pause-bg-hover",
+          "nc-marquee-pause-shadow",
+          "nc-marquee-pause-shadow-hover"
         ]
       }
     ],
@@ -14179,19 +14673,7 @@ export const componentTokenGroups = [
         "id": "nc-marquee-pause-min-size",
         "label": "Pause Min Size",
         "type": "size",
-        "default": "2.5rem"
-      },
-      {
-        "id": "nc-marquee-pause-padding-inline",
-        "label": "Pause Padding Inline",
-        "type": "size",
-        "default": "var(--fnd-spacing-04)"
-      },
-      {
-        "id": "nc-marquee-pause-gap",
-        "label": "Pause Gap",
-        "type": "size",
-        "default": "var(--fnd-spacing-02)"
+        "default": "var(--nc-story-gallery-paddle-size)"
       },
       {
         "id": "nc-marquee-pause-radius",
@@ -14200,16 +14682,10 @@ export const componentTokenGroups = [
         "default": "var(--fnd-radius-full)"
       },
       {
-        "id": "nc-marquee-pause-font-size",
-        "label": "Pause Font Size",
-        "type": "size",
-        "default": "var(--nc-type-label-size)"
-      },
-      {
         "id": "nc-marquee-pause-icon-size",
         "label": "Pause Icon Size",
         "type": "size",
-        "default": "1rem"
+        "default": "1.25rem"
       },
       {
         "id": "nc-marquee-pause-margin-block",
@@ -14221,25 +14697,37 @@ export const componentTokenGroups = [
         "id": "nc-marquee-pause-color",
         "label": "Pause Color",
         "type": "color",
-        "ref": "text-secondary"
+        "default": "var(--nc-story-gallery-paddle-color)"
       },
       {
         "id": "nc-marquee-pause-color-hover",
         "label": "Pause Color Hover",
         "type": "color",
-        "ref": "text-primary"
+        "default": "var(--nc-story-gallery-paddle-color)"
       },
       {
-        "id": "nc-marquee-pause-border",
-        "label": "Pause Border",
+        "id": "nc-marquee-pause-bg",
+        "label": "Pause-Knopf — Fläche",
         "type": "color",
-        "ref": "border-primary"
+        "default": "var(--fnd-color-background-base)"
       },
       {
         "id": "nc-marquee-pause-bg-hover",
         "label": "Pause Bg Hover",
         "type": "color",
-        "ref": "text-primary"
+        "default": "var(--fnd-color-background-base)"
+      },
+      {
+        "id": "nc-marquee-pause-shadow",
+        "label": "Pause-Knopf — Schatten",
+        "type": "shadow",
+        "default": "var(--nc-story-gallery-paddle-shadow)"
+      },
+      {
+        "id": "nc-marquee-pause-shadow-hover",
+        "label": "Pause-Knopf — Schatten (Hover)",
+        "type": "shadow",
+        "default": "var(--fnd-shadow-lg)"
       }
     ]
   },
@@ -18169,6 +18657,16 @@ export const componentTokenGroups = [
         ]
       },
       {
+        "id": "telefon",
+        "label": "Telefon-Rahmen",
+        "tokenIds": [
+          "nc-shot-phone-bezel",
+          "nc-shot-phone-radius",
+          "nc-shot-phone-color",
+          "nc-shot-phone-ratio"
+        ]
+      },
+      {
         "id": "lupe",
         "label": "Lupe",
         "tokenIds": [
@@ -18224,7 +18722,7 @@ export const componentTokenGroups = [
         "id": "nc-shot-frame-shadow",
         "label": "Rahmen — Schatten",
         "type": "shadow",
-        "default": "0 24px 70px rgba(0, 0, 0, .45), 0 0 40px rgba(55, 233, 61, .05)"
+        "default": "var(--fnd-shadow-lg)"
       },
       {
         "id": "nc-shot-chrome-gap",
@@ -18236,25 +18734,25 @@ export const componentTokenGroups = [
         "id": "nc-shot-chrome-padding",
         "label": "Leiste — Innenabstand",
         "type": "spacing",
-        "default": ".55rem .8rem"
+        "default": "var(--fnd-spacing-02) var(--fnd-spacing-03)"
       },
       {
         "id": "nc-shot-chrome-bg",
         "label": "Leiste — Fläche",
         "type": "color",
-        "default": "#101a24"
+        "default": "var(--fnd-color-surface-elevated)"
       },
       {
         "id": "nc-shot-chrome-border",
         "label": "Leiste — Linie",
         "type": "color",
-        "default": "rgba(255, 255, 255, .06)"
+        "default": "var(--fnd-color-border-hairline)"
       },
       {
         "id": "nc-shot-chrome-dot-bg",
         "label": "Leiste — Punkte",
         "type": "color",
-        "default": "#2a3845"
+        "default": "var(--fnd-color-border-primary)"
       },
       {
         "id": "nc-shot-chrome-url-font-size",
@@ -18272,13 +18770,13 @@ export const componentTokenGroups = [
         "id": "nc-shot-chrome-url-color",
         "label": "Adresse — Text",
         "type": "color",
-        "default": "#7da58a"
+        "default": "var(--fnd-color-text-secondary)"
       },
       {
         "id": "nc-shot-chrome-url-bg",
         "label": "Adresse — Fläche",
         "type": "color",
-        "default": "#0a131c"
+        "default": "var(--fnd-color-background-secondary)"
       },
       {
         "id": "nc-shot-chrome-url-radius",
@@ -18291,6 +18789,30 @@ export const componentTokenGroups = [
         "label": "Adresse — Innenabstand",
         "type": "spacing",
         "default": ".25rem .8rem"
+      },
+      {
+        "id": "nc-shot-phone-bezel",
+        "label": "Telefon — Randbreite",
+        "type": "spacing",
+        "default": "var(--fnd-spacing-02)"
+      },
+      {
+        "id": "nc-shot-phone-radius",
+        "label": "Telefon — Ecken",
+        "type": "radius",
+        "default": "calc(var(--fnd-radius-4xl) * 2)"
+      },
+      {
+        "id": "nc-shot-phone-color",
+        "label": "Telefon — Farbe",
+        "type": "color",
+        "default": "var(--fnd-color-always-dark)"
+      },
+      {
+        "id": "nc-shot-phone-ratio",
+        "label": "Telefon — Seitenverhältnis",
+        "type": "number",
+        "default": "9 / 19.5"
       },
       {
         "id": "nc-shot-lens-border-width",
@@ -19160,7 +19682,10 @@ export const componentTokenGroups = [
         "label": "Geometrie",
         "tokenIds": [
           "nc-story-gallery-card-height",
+          "nc-story-gallery-card-height-mobile",
+          "nc-story-gallery-peek-mobile",
           "nc-story-gallery-ratio-min",
+          "nc-story-gallery-ratio-min-mobile",
           "nc-story-gallery-ratio-max",
           "nc-story-gallery-caption-max-width",
           "nc-story-gallery-gap",
@@ -19170,7 +19695,20 @@ export const componentTokenGroups = [
           "nc-story-gallery-radius",
           "nc-story-gallery-title-size",
           "nc-story-gallery-desc-size",
-          "nc-story-gallery-paddle-size"
+          "nc-story-gallery-paddle-size",
+          "nc-story-gallery-fade-width",
+          "nc-story-gallery-card-height-min",
+          "nc-story-gallery-card-height-sm",
+          "nc-story-gallery-card-height-md",
+          "nc-story-gallery-card-height-lg",
+          "nc-story-gallery-card-height-xl",
+          "nc-story-gallery-text-reserve",
+          "nc-story-gallery-card-min-width",
+          "nc-story-gallery-title-size-min",
+          "nc-story-gallery-desc-size-min",
+          "nc-story-gallery-caption-gap-min",
+          "nc-story-gallery-title-gap-min",
+          "nc-story-gallery-footer-spacing-min"
         ]
       },
       {
@@ -19179,8 +19717,7 @@ export const componentTokenGroups = [
         "tokenIds": [
           "nc-story-gallery-title-weight",
           "nc-story-gallery-title-line-height",
-          "nc-story-gallery-desc-line-height",
-          "nc-story-gallery-title-lines"
+          "nc-story-gallery-desc-line-height"
         ]
       },
       {
@@ -19200,6 +19737,10 @@ export const componentTokenGroups = [
         "label": "Medienfläche",
         "tokenIds": [
           "nc-story-gallery-stage-bg",
+          "nc-story-gallery-stage-bg-akzent",
+          "nc-story-gallery-stage-bg-neutral",
+          "nc-story-gallery-stage-bg-hell",
+          "nc-story-gallery-stage-bg-dunkel",
           "nc-story-gallery-stage-padding",
           "nc-story-gallery-stage-radius",
           "nc-story-gallery-stage-shadow"
@@ -19312,6 +19853,102 @@ export const componentTokenGroups = [
         "default": "var(--fnd-spacing-03)"
       },
       {
+        "id": "nc-story-gallery-card-height-mobile",
+        "label": "Kartenhöhe (Handy)",
+        "type": "size",
+        "default": "280px"
+      },
+      {
+        "id": "nc-story-gallery-peek-mobile",
+        "label": "Nächste Karte sichtbar (Handy)",
+        "type": "size",
+        "default": "var(--fnd-size-xs)"
+      },
+      {
+        "id": "nc-story-gallery-ratio-min-mobile",
+        "label": "Schmalstes Kartenformat (Handy)",
+        "type": "number",
+        "default": "1"
+      },
+      {
+        "id": "nc-story-gallery-fade-width",
+        "label": "Sanfter Rand – Breite",
+        "type": "size",
+        "default": "clamp(24px, 4vw, 64px)"
+      },
+      {
+        "id": "nc-story-gallery-card-height-min",
+        "label": "Kartenhöhe – Mindestwert",
+        "type": "size",
+        "default": "300px"
+      },
+      {
+        "id": "nc-story-gallery-card-height-sm",
+        "label": "Kartenhöhe – höchstens ab 769 px",
+        "type": "size",
+        "default": "340px"
+      },
+      {
+        "id": "nc-story-gallery-card-height-md",
+        "label": "Kartenhöhe – höchstens ab 960 px",
+        "type": "size",
+        "default": "400px"
+      },
+      {
+        "id": "nc-story-gallery-card-height-lg",
+        "label": "Kartenhöhe – höchstens ab 1200 px",
+        "type": "size",
+        "default": "460px"
+      },
+      {
+        "id": "nc-story-gallery-card-height-xl",
+        "label": "Kartenhöhe – höchstens ab 1600 px",
+        "type": "size",
+        "default": "520px"
+      },
+      {
+        "id": "nc-story-gallery-text-reserve",
+        "label": "Platz für Text und Leiste",
+        "type": "size",
+        "default": "400px"
+      },
+      {
+        "id": "nc-story-gallery-card-min-width",
+        "label": "Kartenbreite – Mindestwert",
+        "type": "size",
+        "default": "20rem"
+      },
+      {
+        "id": "nc-story-gallery-title-size-min",
+        "label": "Titelgröße – Mindestwert",
+        "type": "size",
+        "default": "1.125rem"
+      },
+      {
+        "id": "nc-story-gallery-desc-size-min",
+        "label": "Textgröße – Mindestwert",
+        "type": "size",
+        "default": "0.9375rem"
+      },
+      {
+        "id": "nc-story-gallery-caption-gap-min",
+        "label": "Abstand Bild zu Titel – Mindestwert",
+        "type": "spacing",
+        "default": "10px"
+      },
+      {
+        "id": "nc-story-gallery-title-gap-min",
+        "label": "Abstand Titel zu Text – Mindestwert",
+        "type": "spacing",
+        "default": "6px"
+      },
+      {
+        "id": "nc-story-gallery-footer-spacing-min",
+        "label": "Fußleiste – Abstand zur Galerie, Mindestwert",
+        "type": "spacing",
+        "default": "12px"
+      },
+      {
         "id": "nc-story-gallery-caption-gap",
         "label": "Abstand Bild zu Titel",
         "type": "spacing",
@@ -19357,19 +19994,37 @@ export const componentTokenGroups = [
         "id": "nc-story-gallery-caption-max-width",
         "label": "Spaltenbreite (Zeichen je Zeile)",
         "type": "size",
-        "default": "38ch"
-      },
-      {
-        "id": "nc-story-gallery-title-lines",
-        "label": "Titelzeilen",
-        "type": "number",
-        "default": "2"
+        "default": "100%"
       },
       {
         "id": "nc-story-gallery-stage-bg",
-        "label": "Medienfläche – Farbe",
+        "label": "Medienfläche – Farbe (Vorgabe)",
+        "type": "color",
+        "default": "var(--nc-story-gallery-stage-bg-akzent)"
+      },
+      {
+        "id": "nc-story-gallery-stage-bg-akzent",
+        "label": "Fläche „Akzent“",
         "type": "color",
         "default": "color-mix(in oklab, var(--fnd-color-background-accent) 12%, var(--fnd-color-background-tertiary))"
+      },
+      {
+        "id": "nc-story-gallery-stage-bg-neutral",
+        "label": "Fläche „Neutral“",
+        "type": "color",
+        "default": "var(--fnd-color-background-tertiary)"
+      },
+      {
+        "id": "nc-story-gallery-stage-bg-hell",
+        "label": "Fläche „Hell“",
+        "type": "color",
+        "default": "var(--fnd-color-background-secondary)"
+      },
+      {
+        "id": "nc-story-gallery-stage-bg-dunkel",
+        "label": "Fläche „Dunkel“",
+        "type": "color",
+        "default": "var(--fnd-neutral-800)"
       },
       {
         "id": "nc-story-gallery-stage-padding",

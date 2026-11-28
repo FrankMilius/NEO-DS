@@ -2473,21 +2473,23 @@
   --nc-marquee-duration:               20s;
 
   // -- Pause-Knopf des Laufbands (Plan v4, Phase 2, 12.10.2026) --
-  // .nc-marquee__pause bzw. .nc-logo-wall__pause vor der Spur: Symbol +
-  // Beschriftung „Laufband anhalten/fortsetzen" (WCAG 2.2.2). Hoehe 2.5rem
-  // (40 px) liegt ueber dem Mindestziel 24 x 24 px (2.5.8). Muster wie
-  // --nc-solution-tabs-autoplay-* (Plan v4, Phase 1).
-  --nc-marquee-pause-min-size:         2.5rem;
-  --nc-marquee-pause-padding-inline:   var(--fnd-spacing-04);
-  --nc-marquee-pause-gap:              var(--fnd-spacing-02);
+  // .nc-marquee__pause bzw. .nc-logo-wall__pause vor der Spur (WCAG 2.2.2).
+  // Seit I19 Phase 3 (24.11.2026, Entscheidung Frank) wie die Pfeile der
+  // Story Gallery: runder Knopf ohne Rand, Flaeche, Schatten, Symbol Tabler
+  // player-pause/-play; die Beschriftung bleibt nur fuer Screenreader.
+  // Groesse, Farbe und Schatten aus den Paddle-Tokens der Story Gallery.
+  --nc-marquee-pause-min-size:         var(--nc-story-gallery-paddle-size);
   --nc-marquee-pause-radius:           var(--fnd-radius-full);
-  --nc-marquee-pause-font-size:        var(--nc-type-label-size);
-  --nc-marquee-pause-icon-size:        1rem;
+  --nc-marquee-pause-icon-size:        1.25rem;
   --nc-marquee-pause-margin-block:     var(--fnd-spacing-04);
-  --nc-marquee-pause-color:            var(--fnd-color-text-secondary);
-  --nc-marquee-pause-color-hover:      var(--fnd-color-text-primary);
-  --nc-marquee-pause-border:           var(--fnd-color-border-primary);
-  --nc-marquee-pause-bg-hover:         color-mix(in srgb, var(--fnd-color-text-primary) 8%, transparent);
+  --nc-marquee-pause-color:            var(--nc-story-gallery-paddle-color);
+  --nc-marquee-pause-color-hover:      var(--nc-story-gallery-paddle-color);
+  // Flaeche wie der gerenderte Story-Gallery-Pfeil (background-base; zum
+  // Token --nc-story-gallery-paddle-bg siehe BACKLOG)
+  --nc-marquee-pause-bg:               var(--fnd-color-background-base);
+  --nc-marquee-pause-bg-hover:         var(--fnd-color-background-base);
+  --nc-marquee-pause-shadow:           var(--nc-story-gallery-paddle-shadow);
+  --nc-marquee-pause-shadow-hover:     var(--fnd-shadow-lg);
 
   // -- Animation (Staggered Fade-In) --
   --nc-logo-wall-fadein-duration:      0.4s;
@@ -3596,6 +3598,90 @@
   --nc-hero-secondary-motion-duration:      0.7s;
   --nc-hero-secondary-motion-delay:         0.3s;
   --nc-hero-secondary-motion-easing:        ease-out;
+
+  // -- Variante Wortwechsel (I19, 24.11.2026) --
+  // Werte aus dem abgenommenen Prototyp (hero-prototyp, 24.11.2026). Was dort
+  // das Skript rechnete, steht hier als Formel: sichtbare Hoehe unter der
+  // Kopfzeile (64 px + 1 px Linie), Rahmen, Buehnenbreite, Claim-Groesse.
+  --nc-hero-ww-viewport:        calc(100svh - var(--nc-nav-height) - 1px);
+  --nc-hero-ww-accent:          var(--fnd-color-background-accent);   // Lime
+  --nc-hero-ww-accent-alt:      var(--fnd-primitive-neo-blue-500);    // Neo Blue
+  // Claim: 5,8 % der Rasterbreite, hoechstens 11 % der sichtbaren Hoehe, 40–88 px
+  --nc-hero-ww-claim-size:      clamp(2.5rem, min(5.8cqi, calc(var(--nc-hero-ww-viewport) * 0.11)), 5.5rem);
+  --nc-hero-ww-claim-size-mobile: clamp(2rem, 9.4cqi, 4.5rem);
+  --nc-hero-ww-claim-weight:    var(--fnd-font-weight-semibold);
+  --nc-hero-ww-claim-tracking:  -0.045em;
+  --nc-hero-ww-claim-line-height: 0.98;
+  --nc-hero-ww-kicker-size:     0.875rem;
+  --nc-hero-ww-kicker-size-mobile: 0.6875rem;
+  --nc-hero-ww-kicker-tracking: 0.22em;
+  --nc-hero-ww-kicker-tracking-mobile: 0.16em;
+  --nc-hero-ww-kicker-weight:   var(--fnd-font-weight-regular);
+  --nc-hero-ww-kicker-color:    color-mix(in srgb, var(--nc-hero-color) 62%, transparent);
+  --nc-hero-ww-sub-size:        clamp(1rem, min(1.6cqi, calc(var(--nc-hero-ww-viewport) * 0.026)), 1.375rem);
+  --nc-hero-ww-sub-weight:      var(--fnd-font-weight-light);
+  --nc-hero-ww-sub-line-height: 1.5;
+  --nc-hero-ww-sub-color:       color-mix(in srgb, var(--nc-hero-color) 74%, transparent);
+  --nc-hero-ww-sub-max-width:   30em;
+  --nc-hero-ww-text-gap:        max(var(--fnd-spacing-04), calc(var(--nc-hero-ww-viewport) * 0.026));
+  --nc-hero-ww-text-gap-mobile: 18px;
+  // Raster: Text | Buehne. Die Textspalte ist mindestens so breit wie das laengste Wort.
+  --nc-hero-ww-columns:         minmax(min-content, 38fr) minmax(0, 62fr);
+  --nc-hero-ww-column-gap:      max(28px, 2.5%);
+  --nc-hero-ww-row-gap-mobile:  40px;
+  // Laufleiste frei unter der Buehne; Hoehe = Story-Gallery-Paddle
+  --nc-hero-ww-bar-gap:         var(--fnd-spacing-06);
+  --nc-hero-ww-bar-height:      var(--nc-story-gallery-paddle-size);
+  --nc-hero-ww-bar-zone:        calc(var(--nc-hero-ww-bar-gap) + var(--nc-hero-ww-bar-height));
+  // Rahmen oben = unten: 7 % der sichtbaren Hoehe (28–88 px), mindestens 2 × Abstand zur Laufleiste (Naehe 1:2)
+  --nc-hero-ww-frame:           max(clamp(28px, calc(var(--nc-hero-ww-viewport) * 0.07), 88px), calc(2 * var(--nc-hero-ww-bar-gap)));
+  --nc-hero-ww-frame-mobile:    max(28px, calc(2 * var(--nc-hero-ww-bar-gap)));
+  --nc-hero-ww-top-mobile:      28px;
+  // Buehne: Web 96 % breit im Format 4:3 → Seitenverhaeltnis 1,389. Die App sitzt
+  // rechts unten und waechst mit ihrer Breite nach oben links; ab rund 33 % waere
+  // sie hoeher als die Buehne. 28 % seit I20 (Frank 25.11.2026, vorher 20 %).
+  --nc-hero-ww-stage-ratio:     1.389;
+  --nc-hero-ww-stage-width:     min(100%, max(260px, calc((var(--nc-hero-ww-viewport) - 2 * var(--nc-hero-ww-frame) - var(--nc-hero-ww-bar-zone)) * var(--nc-hero-ww-stage-ratio))));
+  --nc-hero-ww-web-width:       96%;
+  --nc-hero-ww-web-ratio:       4 / 3;
+  --nc-hero-ww-web-radius:      var(--fnd-radius-xl);
+  --nc-hero-ww-web-bg:          var(--fnd-neutral-50);
+  --nc-hero-ww-web-shadow:      var(--fnd-elevation-overlay);
+  --nc-hero-ww-ring:            color-mix(in srgb, var(--fnd-color-always-light) 14%, transparent);
+  --nc-hero-ww-app-width:       28%;
+  --nc-hero-ww-phone-ratio:     1206 / 2622;
+  --nc-hero-ww-phone-radius:    16% / 7.4%;
+  --nc-hero-ww-phone-border:    5px;
+  --nc-hero-ww-phone-frame:     var(--fnd-color-always-dark);
+  --nc-hero-ww-phone-shadow:    var(--fnd-elevation-overlay);
+  // Laufleiste
+  --nc-hero-ww-seg-width:       34px;
+  --nc-hero-ww-seg-height:      24px;
+  --nc-hero-ww-seg-gap:         6px;
+  --nc-hero-ww-seg-line:        3px;
+  --nc-hero-ww-seg-track:       color-mix(in srgb, var(--fnd-color-always-light) 22%, transparent);
+  --nc-hero-ww-seg-done:        color-mix(in srgb, var(--fnd-color-always-light) 50%, transparent);
+  // Leuchten hinter der Buehne
+  --nc-hero-ww-glow-opacity:    0.42;
+  --nc-hero-ww-glow-blur:       90px;
+  // Bewegung (I19 Phase 2, Verhalten hero-wortwechsel liest die Dauer)
+  --nc-hero-ww-duration:        5s;          // Dauer je Claim
+  --nc-hero-ww-ease:            cubic-bezier(0.2, 0.7, 0.1, 1);
+  --nc-hero-ww-ease-app:        cubic-bezier(0.7, 0, 0.2, 1);
+  --nc-hero-ww-letter-duration: 0.55s;
+  --nc-hero-ww-letter-delay:    0.38s;
+  --nc-hero-ww-letter-delay-step: 42ms;
+  --nc-hero-ww-word-fade-duration: 0.35s;
+  --nc-hero-ww-fade-duration:   0.7s;
+  --nc-hero-ww-shot-duration:   0.9s;
+  --nc-hero-ww-shot-delay:      0.18s;
+  --nc-hero-ww-app-duration:    0.9s;
+  --nc-hero-ww-app-delay:       0.2s;
+  --nc-hero-ww-phone-delay:     0.3s;
+  --nc-hero-ww-glow-duration:   20s;
+  --nc-hero-ww-intro-duration:  1.4s;
+  --nc-hero-ww-rise-duration:   1.6s;
+  --nc-hero-ww-rise-delay:      0.4s;
 
   // -- Fuss: Badges und Kennzahlen unter den Aktionen --
   --nc-hero-footer-margin-top:     var(--fnd-spacing-08);
@@ -4881,18 +4967,52 @@
 :root,
 :where(.neo-light-theme, .neo-dark-theme, .customer-light-theme, .customer-dark-theme) {
   --nc-story-gallery-card-height:    420px;
+  // Handy (bis 768 px): eigene Höhe, und keine Karte breiter als der
+  // Scroller abzüglich eines Streifens der nächsten Karte (I18, 24.11.2026,
+  // Entscheidung Frank: 280 px, 24 px sichtbar, schmalstes Format 1:1)
+  --nc-story-gallery-card-height-mobile: 280px;
+  --nc-story-gallery-peek-mobile:    var(--fnd-size-xs);
+  --nc-story-gallery-ratio-min-mobile: 1;
+  // Sanfter Rand der Spur im Seitenrand (I21 Phase 1, 25.11.2026): höchstens
+  // so breit, nie breiter als der Seitenrand selbst
+  --nc-story-gallery-fade-width:     clamp(24px, 4vw, 64px);
+  // Fluide Höhe ab 769 px (I21 Phase 2, 25.11.2026, Empfehlung F Frank):
+  // Medienhöhe aus der sichtbaren Höhe minus Platz für Text und Leiste,
+  // höchstens die Stufe des Breakpoints (sm/md/lg/xl), mindestens -min;
+  // Karte nie schmaler als eine lesbare Textspalte. Die -min-Werte sind die
+  // Untergrenzen von Text und Abständen in niedrigen Fenstern.
+  --nc-story-gallery-card-height-min: 300px;
+  --nc-story-gallery-card-height-sm: 340px;
+  --nc-story-gallery-card-height-md: 400px;
+  --nc-story-gallery-card-height-lg: 460px;
+  --nc-story-gallery-card-height-xl: 520px;
+  --nc-story-gallery-text-reserve:   400px;
+  --nc-story-gallery-card-min-width: 20rem;
+  --nc-story-gallery-title-size-min: 1.125rem;
+  --nc-story-gallery-desc-size-min:  0.9375rem;
+  --nc-story-gallery-caption-gap-min: 10px;
+  --nc-story-gallery-title-gap-min:  6px;
+  --nc-story-gallery-footer-spacing-min: 12px;
   // Kartenbreite = Höhe × Seitenverhältnis, begrenzt auf 3:4 bis 3:2: zwei
   // verwandte Breiten statt Faktor 3 zwischen 9:16 und 16:9 (I16, 23.11.2026)
   --nc-story-gallery-ratio-min:      0.75;
   --nc-story-gallery-ratio-max:      1.5;
-  // Zeilenlänge der Bildunterschrift und Raum für den Titel, damit alle
-  // Beschreibungen einer Galerie auf einer Höhe beginnen (I16, 23.11.2026)
-  --nc-story-gallery-caption-max-width: 38ch;
-  --nc-story-gallery-title-lines:    2;
+  // Breite der Bildunterschrift (I16, 23.11.2026: 38ch; seit I22,
+  // 26.11.2026, Entscheidung Frank: ganze Kartenbreite — auf breiten
+  // 16:9-Karten bis rund 90 Zeichen je Zeile). Eine ch-Angabe begrenzt wieder.
+  --nc-story-gallery-caption-max-width: 100%;
   // Einheitliche Bühne für alle Medien: getönte Fläche, Innenabstand oben und
   // seitlich, Bildschirm mit Schatten und oben gerundeten Ecken (I16, 23.11.2026).
   // Die Mischung folgt dem Thema, im Dunkeln wird die Fläche von selbst dunkel.
-  --nc-story-gallery-stage-bg:       color-mix(in oklab, var(--fnd-color-background-accent) 12%, var(--fnd-color-background-tertiary));
+  // Kartenflächen zur Wahl (I18 Phase 11, 24.11.2026, E4 Frank): der Block
+  // setzt eine Vorauswahl, jede Karte kann sie übersteuern — als Vorgabe,
+  // als Stufe einer ergänzenden Palette oder als eigener Farbwert
+  // (includes/neo_story_gallery.inc in neo_fe prüft die Werte).
+  --nc-story-gallery-stage-bg-akzent: color-mix(in oklab, var(--fnd-color-background-accent) 12%, var(--fnd-color-background-tertiary));
+  --nc-story-gallery-stage-bg-neutral: var(--fnd-color-background-tertiary);
+  --nc-story-gallery-stage-bg-hell:  var(--fnd-color-background-secondary);
+  --nc-story-gallery-stage-bg-dunkel: var(--fnd-neutral-800);
+  --nc-story-gallery-stage-bg:       var(--nc-story-gallery-stage-bg-akzent);
   --nc-story-gallery-stage-padding:  var(--fnd-spacing-07);
   --nc-story-gallery-stage-radius:   var(--fnd-radius-md);
   --nc-story-gallery-stage-shadow:   var(--fnd-shadow-md);
@@ -5229,18 +5349,26 @@
 
   // -- Browser-Rahmen --
   --nc-shot-frame-radius: 14px;
-  --nc-shot-frame-shadow: 0 24px 70px rgba(0, 0, 0, .45), 0 0 40px rgba(55, 233, 61, .05);
+  // Schlicht seit I18 Phase 10 (24.11.2026, E7 Frank, gilt überall): helle
+  // Leiste aus der Semantik, weicher Schatten, Adresse nur auf Wunsch (url)
+  --nc-shot-frame-shadow: var(--fnd-shadow-lg);
   --nc-shot-chrome-gap: .5rem;
-  --nc-shot-chrome-padding: .55rem .8rem;
-  --nc-shot-chrome-bg: #101a24;
-  --nc-shot-chrome-border: rgba(255, 255, 255, .06);
-  --nc-shot-chrome-dot-bg: #2a3845;
+  --nc-shot-chrome-padding: var(--fnd-spacing-02) var(--fnd-spacing-03);
+  --nc-shot-chrome-bg: var(--fnd-color-surface-elevated);
+  --nc-shot-chrome-border: var(--fnd-color-border-hairline);
+  --nc-shot-chrome-dot-bg: var(--fnd-color-border-primary);
   --nc-shot-chrome-url-font-size: .62rem;
   --nc-shot-chrome-url-font-family: ui-monospace, Menlo, monospace;
-  --nc-shot-chrome-url-color: #7da58a;
-  --nc-shot-chrome-url-bg: #0a131c;
+  --nc-shot-chrome-url-color: var(--fnd-color-text-secondary);
+  --nc-shot-chrome-url-bg: var(--fnd-color-background-secondary);
   --nc-shot-chrome-url-radius: 6px;
   --nc-shot-chrome-url-padding: .25rem .8rem;
+  // -- Telefon-Rahmen (I18 Phase 10): schlichte Kontur, Seitenverhältnis
+  //    eines heutigen Telefons (der Screen füllt sie per Fokus-Crop) --
+  --nc-shot-phone-bezel: var(--fnd-spacing-02);
+  --nc-shot-phone-radius: calc(var(--fnd-radius-4xl) * 2);
+  --nc-shot-phone-color: var(--fnd-color-always-dark);
+  --nc-shot-phone-ratio: 9 / 19.5;
 
   // -- Lupe --
   --nc-shot-lens-border-width: 2px;

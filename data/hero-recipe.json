@@ -3,7 +3,7 @@
   "meta": {
     "schemaVersion": "3.1.0",
     "component": "hero",
-    "version": "2.5.0",
+    "version": "2.7.1",
     "status": "stable",
     "tags": [
       "display",
@@ -17,6 +17,24 @@
       "docs": "/docs/hero-docs"
     },
     "changelog": [
+      {
+        "version": "2.7.1",
+        "changes": [
+          "I19 Phase 4 (24.11.2026): Tokengruppe wortwechsel-bewegung (17 Dauern und Kurven) getrennt von wortwechsel (52), wie die Untergruppen „Wortwechsel“ und „Wortwechsel · Bewegung“ der Konfig-App. Feldnamen sagen „Screens“ statt „Bühne“ (BEGRIFFE.md). Anatomie: Elemente der Variante wortwechsel (ww-words … glow). Screenreader-Text als [data-ww-current] statt eigener Klasse (Klassenprüfung)."
+        ]
+      },
+      {
+        "version": "2.7.0",
+        "changes": [
+          "I19 Phase 2 (24.11.2026): Verhalten hero-wortwechsel (neo-behaviors, recipes [hero]) — Takt mit Buchstaben-Aufbau, Laufleiste, Start/Pause, reduzierte Bewegung (kein Takt, Knopf = naechster Claim), Fuellen des Bildschirms bei < 100 px Rest und Rahmen-Ausgleich, wenn der Text hoeher ist als die Buehne. Ereignisse hero-wortwechsel-change und hero-wortwechsel-autoplay. Bewegung als Tokens (17, u. a. --nc-hero-ww-duration 5s)."
+        ]
+      },
+      {
+        "version": "2.6.0",
+        "changes": [
+          "I19 (24.11.2026, Entscheidungen Frank): Variante wortwechsel (nc-hero--wortwechsel, renderHint hero-wortwechsel) — Wortstapel .nc-hero__ww-words/.nc-hero__ww-word, Bühne .nc-hero__ww-stage mit .nc-hero__ww-web und .nc-hero__ww-app, Laufleiste .nc-hero__ww-bar mit nc-story-gallery__paddle. Tokengruppe wortwechsel (52 Tokens --nc-hero-ww-*). Layout in CSS; Verhalten folgt (Phase 2)."
+        ]
+      },
       {
         "version": "2.5.0",
         "changes": [
@@ -133,6 +151,66 @@
         "element": ".nc-hero__badges",
         "optional": true,
         "description": "Badge-Zeile ueber der Headline: .nc-badge-row.nc-hero__badges mit .nc-label; auf dunklem Hero eigener Schleier (--nc-badge-row-hero-*)."
+      },
+      {
+        "name": "ww-words",
+        "element": ".nc-hero__ww-words",
+        "optional": true,
+        "description": "Variante wortwechsel: Stapel der wechselnden Woerter in der Ueberschrift (aria-hidden); alle Woerter liegen in einer Rasterzelle, die Textspalte ist so breit wie das laengste. Immer Lime."
+      },
+      {
+        "name": "ww-word",
+        "element": ".nc-hero__ww-word",
+        "optional": true,
+        "description": "Ein Wort des Stapels; .is-on sichtbar, .is-off blendet aus. Das Verhalten zerlegt es in .nc-hero__ww-letter (--i) fuer den Buchstaben-Aufbau."
+      },
+      {
+        "name": "ww-break",
+        "element": ".nc-hero__ww-break",
+        "optional": true,
+        "description": "Trennstelle im Wort („zusammen-arbeiten“), nur sichtbar, solange Text und Screens nebeneinander stehen."
+      },
+      {
+        "name": "ww-current",
+        "element": "[data-ww-current]",
+        "optional": true,
+        "description": "Aktuelles Wort fuer Screenreader (.u-sr-only mit data-ww-current, nicht live; Haken des Verhaltens, keine eigene Klasse); das Verhalten fuehrt es nach."
+      },
+      {
+        "name": "ww-screens",
+        "element": ".nc-hero__ww-screens",
+        "optional": true,
+        "description": "Screens-Block rechts: Screens plus Laufleistenzone oben und unten als Rand (Rahmen oben = unten)."
+      },
+      {
+        "name": "ww-stage",
+        "element": ".nc-hero__ww-stage",
+        "optional": true,
+        "description": "Screens (role=\"img\", aria-label aus data-ww-label des Web-Bilds); .has-app, wenn der Claim einen App-Screen hat."
+      },
+      {
+        "name": "ww-web",
+        "element": ".nc-hero__ww-web",
+        "optional": true,
+        "description": "Web-Screen 4:3 mit je einem Bild pro Claim; Zuschnitt per --z (Zoom) und --x (Ausschnitt waagerecht) am Bild."
+      },
+      {
+        "name": "ww-app",
+        "element": ".nc-hero__ww-app",
+        "optional": true,
+        "description": "App-Screen rechts unten, 20 % breit, darin .nc-hero__ww-phone mit Bildern data-ww-index."
+      },
+      {
+        "name": "ww-bar",
+        "element": ".nc-hero__ww-bar",
+        "optional": true,
+        "description": "Laufleiste frei unter den Screens: Start/Pause (.nc-hero__ww-pause, nc-story-gallery__paddle) und Segmente (.nc-hero__ww-seg, aria-current, .is-done). Verborgen, bis das Verhalten is-ready setzt."
+      },
+      {
+        "name": "glow",
+        "element": ".nc-hero__glow",
+        "optional": true,
+        "description": "Leuchten hinter den Screens (aria-hidden), Ton per data-tone lime/blue."
       }
     ],
     "convenience": [
@@ -201,7 +279,7 @@
   "axes": {
     "variant": {
       "label": "Variant",
-      "description": "Visuelle Variante — picture, mockup, split",
+      "description": "Visuelle Variante — picture, mockup, split, wortwechsel",
       "values": {
         "picture": {
           "modifier": null,
@@ -236,6 +314,19 @@
             "media": true,
             "mockup": true
           }
+        },
+        "wortwechsel": {
+          "modifier": "nc-hero--wortwechsel",
+          "tokenGroups": [
+            "wortwechsel",
+            "wortwechsel-bewegung"
+          ],
+          "renderHint": "hero-wortwechsel",
+          "slotConfig": {
+            "media": false,
+            "wortwechsel": true
+          },
+          "description": "Startseiten-Hero (I19): festes Wort plus wechselndes Wort, daneben je Claim ein Web-Screen (4:3) und optional ein App-Screen davor; Laufleiste mit Start/Pause (Story-Gallery-Paddle). Zusammen mit nc-hero--cw-xwide. Layout ohne Skript; Wechsel, Buchstaben-Aufbau und Füllen des Bildschirms bringt das Verhalten heroWortwechsel."
         }
       }
     },
@@ -712,6 +803,85 @@
           "nc-hero-secondary-motion-delay",
           "nc-hero-secondary-motion-easing"
         ]
+      },
+      "wortwechsel": {
+        "label": "Wortwechsel",
+        "tokens": [
+          "nc-hero-ww-viewport",
+          "nc-hero-ww-accent",
+          "nc-hero-ww-accent-alt",
+          "nc-hero-ww-claim-size",
+          "nc-hero-ww-claim-size-mobile",
+          "nc-hero-ww-claim-weight",
+          "nc-hero-ww-claim-tracking",
+          "nc-hero-ww-claim-line-height",
+          "nc-hero-ww-kicker-size",
+          "nc-hero-ww-kicker-size-mobile",
+          "nc-hero-ww-kicker-tracking",
+          "nc-hero-ww-kicker-tracking-mobile",
+          "nc-hero-ww-kicker-weight",
+          "nc-hero-ww-kicker-color",
+          "nc-hero-ww-sub-size",
+          "nc-hero-ww-sub-weight",
+          "nc-hero-ww-sub-line-height",
+          "nc-hero-ww-sub-color",
+          "nc-hero-ww-sub-max-width",
+          "nc-hero-ww-text-gap",
+          "nc-hero-ww-text-gap-mobile",
+          "nc-hero-ww-columns",
+          "nc-hero-ww-column-gap",
+          "nc-hero-ww-row-gap-mobile",
+          "nc-hero-ww-bar-gap",
+          "nc-hero-ww-bar-height",
+          "nc-hero-ww-bar-zone",
+          "nc-hero-ww-frame",
+          "nc-hero-ww-frame-mobile",
+          "nc-hero-ww-top-mobile",
+          "nc-hero-ww-stage-ratio",
+          "nc-hero-ww-stage-width",
+          "nc-hero-ww-web-width",
+          "nc-hero-ww-web-ratio",
+          "nc-hero-ww-web-radius",
+          "nc-hero-ww-web-bg",
+          "nc-hero-ww-web-shadow",
+          "nc-hero-ww-ring",
+          "nc-hero-ww-app-width",
+          "nc-hero-ww-phone-ratio",
+          "nc-hero-ww-phone-radius",
+          "nc-hero-ww-phone-border",
+          "nc-hero-ww-phone-frame",
+          "nc-hero-ww-phone-shadow",
+          "nc-hero-ww-seg-width",
+          "nc-hero-ww-seg-height",
+          "nc-hero-ww-seg-gap",
+          "nc-hero-ww-seg-line",
+          "nc-hero-ww-seg-track",
+          "nc-hero-ww-seg-done",
+          "nc-hero-ww-glow-opacity",
+          "nc-hero-ww-glow-blur"
+        ]
+      },
+      "wortwechsel-bewegung": {
+        "label": "Wortwechsel · Bewegung",
+        "tokens": [
+          "nc-hero-ww-duration",
+          "nc-hero-ww-ease",
+          "nc-hero-ww-ease-app",
+          "nc-hero-ww-letter-duration",
+          "nc-hero-ww-letter-delay",
+          "nc-hero-ww-letter-delay-step",
+          "nc-hero-ww-word-fade-duration",
+          "nc-hero-ww-fade-duration",
+          "nc-hero-ww-shot-duration",
+          "nc-hero-ww-shot-delay",
+          "nc-hero-ww-app-duration",
+          "nc-hero-ww-app-delay",
+          "nc-hero-ww-phone-delay",
+          "nc-hero-ww-glow-duration",
+          "nc-hero-ww-intro-duration",
+          "nc-hero-ww-rise-duration",
+          "nc-hero-ww-rise-delay"
+        ]
       }
     }
   },
@@ -1152,7 +1322,7 @@
   "keyboard": {
     "Tab": {
       "action": "focus-next",
-      "note": "No own interaction: links and buttons in document order. The fly-in of the secondary media (.nc-hero__media-secondary) is visual only (opacity, transform); the image is never focusable."
+      "note": "No own interaction: links and buttons in document order. The fly-in of the secondary media (.nc-hero__media-secondary) is visual only (opacity, transform); the image is never focusable. Variante wortwechsel (Verhalten hero-wortwechsel): der Start/Pause-Knopf (.nc-hero__ww-pause) und die Segmente der Laufleiste (.nc-hero__ww-seg) sind Knoepfe in der Tab-Folge; Enter und Leertaste loesen sie nativ aus (Knopf: anhalten/fortsetzen, bei reduzierter Bewegung naechster Claim; Segment: diesen Claim zeigen)."
     }
   },
   "events": {
@@ -1162,6 +1332,22 @@
         "reason": "string"
       },
       "note": "Fired at .nc-hero__media[data-animation=\"fly-in-right|fly-in-bottom\"] when the secondary media is revealed (behavior einblenden): reason \"sicht\" (15 % in view), \"reduzierte-bewegung\" or \"ohne-beobachter\" (immediately). Rebinding an already revealed root does not fire."
+    },
+    "hero-wortwechsel-change": {
+      "bubbles": true,
+      "detail": {
+        "index": "number",
+        "previousIndex": "number"
+      },
+      "note": "Variante wortwechsel: gefeuert an der Wurzel .nc-hero--wortwechsel bei jedem Wechsel des Claims (Takt, Segment, Knopf bei reduzierter Bewegung). Der Stand beim Binden meldet nicht."
+    },
+    "hero-wortwechsel-autoplay": {
+      "bubbles": true,
+      "detail": {
+        "playing": "boolean",
+        "reason": "string"
+      },
+      "note": "Variante wortwechsel: gefeuert an der Wurzel, wenn der Takt per Knopf anhaelt oder weiterlaeuft (reason \"knopf\"). Bei reduzierter Bewegung laeuft kein Takt und es gibt kein Ereignis."
     }
   }
 }

@@ -1,4 +1,4 @@
-/*! neo-behaviors 0.22.0 — NEO Design System. Gebaut aus packages/neo-behaviors (scripts/baue-behaviors.mjs). Nicht von Hand aendern. */
+/*! neo-behaviors 0.25.0 — NEO Design System. Gebaut aus packages/neo-behaviors (scripts/baue-behaviors.mjs). Nicht von Hand aendern. */
 (() => {
   // packages/neo-behaviors/kern.js
   var GEBUNDEN = /* @__PURE__ */ new WeakMap();
@@ -4640,6 +4640,33 @@
   // packages/neo-behaviors/shot.js
   var DARSTELLUNGEN = ["none", "frame", "kenburns", "lens", "hotspots", "compare"];
   var clamp01 = (v, d) => Math.min(1, Math.max(0, v == null ? d : v));
+  function shotSchaerfe({ bild, kasten, zoom = 1, dichte = 2, ganz = false }) {
+    const [bw, bh] = bild, [kw, kh] = kasten;
+    if (!(bw > 0 && bh > 0 && kw > 0 && kh > 0)) return { wert: 0, ampel: "rot", zoomMax: 1, mindestBreite: 0 };
+    const grund = ganz ? Math.min(kw / bw, kh / bh) : Math.max(kw / bw, kh / bh);
+    const z = ganz ? 1 : Math.max(1, Number(zoom) || 1);
+    const wert = Math.round(100 / (grund * z * dichte)) / 100;
+    const ohneZoom = 1 / (grund * dichte);
+    const auf = (x) => Math.ceil(x - 1e-9);
+    const mindestBreite = ganz ? auf(Math.min(kw * dichte, kh * dichte * bw / bh)) : auf(Math.max(kw, kh * bw / bh) * z * dichte);
+    return {
+      wert,
+      ampel: wert >= 1.2 ? "gruen" : wert >= 1 ? "gelb" : "rot",
+      // abgerundet, damit der höchste erlaubte Zoom die Schärfe 1 noch hält
+      zoomMax: ganz ? 1 : Math.floor(Math.min(3, Math.max(1, ohneZoom)) * 10) / 10,
+      mindestBreite
+    };
+  }
+  function shotKasten({ ratio = "4/3", hoehe = 420, handy = false }) {
+    const t = String(ratio).split("/").map(Number);
+    const r = t.length === 2 && t[0] > 0 && t[1] > 0 ? t[0] / t[1] : 4 / 3;
+    if (handy) return [Math.round(Math.min(280 * Math.min(Math.max(r, 1), 1.5), 334)), 280];
+    return [Math.round(hoehe * Math.min(Math.max(r, 0.75), 1.5)), hoehe];
+  }
+  var hochformat = (ratio) => {
+    const t = String(ratio || "").split("/").map((x) => parseFloat(x));
+    return t.length === 2 && t[0] > 0 && t[1] > 0 && t[0] < t[1];
+  };
   function setzeFokus(img, fokus, zoom) {
     const fx = (clamp01(fokus && fokus.x, 0.5) * 100).toFixed(2);
     const fy = (clamp01(fokus && fokus.y, 0.5) * 100).toFixed(2);
@@ -4678,9 +4705,9 @@
     },
     frame(c, o, dok) {
       const P = o.params || {};
-      const art2 = P.frame || "Browser";
+      const art2 = P.frame || (hochformat(P.ratio || o.ratio) ? "Telefon" : "Browser");
       const rahmen = dok.createElement("div");
-      rahmen.className = "nc-shot__frame" + (P.shadow === false ? "" : " nc-shot--shadow");
+      rahmen.className = "nc-shot__frame" + (art2 === "Telefon" ? " nc-shot__frame--telefon" : "") + (P.shadow === false ? "" : " nc-shot--shadow");
       if (art2 === "Browser") {
         const leiste = dok.createElement("div");
         leiste.className = "nc-shot__chrome-bar";
@@ -4689,10 +4716,12 @@
           punkt.className = "nc-shot__chrome-dot";
           leiste.appendChild(punkt);
         }
-        const adresse = dok.createElement("span");
-        adresse.className = "nc-shot__chrome-url";
-        adresse.textContent = P.url || "workplace.neocosmo.de";
-        leiste.appendChild(adresse);
+        if (P.url) {
+          const adresse = dok.createElement("span");
+          adresse.className = "nc-shot__chrome-url";
+          adresse.textContent = P.url;
+          leiste.appendChild(adresse);
+        }
         rahmen.appendChild(leiste);
       }
       const sicht = dok.createElement("div");
@@ -5270,7 +5299,7 @@
     de: { pause: "Laufband anhalten", play: "Laufband fortsetzen" },
     en: { pause: "Pause scrolling", play: "Resume scrolling" }
   };
-  var symbol = (b) => `<svg class="${b}__pause-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path class="${b}__pause-pause" d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/><path class="${b}__pause-play" d="M4.5 2.2 13.5 8l-9 5.8z"/></svg>`;
+  var symbol = (b) => `<svg class="${b}__pause-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path class="${b}__pause-pause" d="M6 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1zM14 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z"/><path class="${b}__pause-play" d="M7 4v16l13 -8z"/></svg>`;
   var marquee = {
     id: "marquee",
     selektor: ".nc-marquee, .nc-logo-wall--marquee",
@@ -5316,6 +5345,10 @@
         angelegt = true;
       }
       const k = knopf;
+      if (!angelegt) {
+        k.querySelectorAll(":scope > svg").forEach((alt) => alt.remove());
+        k.insertAdjacentHTML("afterbegin", symbol(b));
+      }
       const wurzelVerborgen = wurzel.getAttribute("aria-hidden") === "true";
       const spurHatteHidden = spur.getAttribute("aria-hidden");
       if (wurzelVerborgen) {
@@ -6436,6 +6469,215 @@
     }
   };
 
+  // packages/neo-behaviors/hero-wortwechsel.js
+  var TEXTE7 = {
+    de: { pause: "Wechsel anhalten", play: "Wechsel fortsetzen", next: "Nächster Claim", app: ", davor die App" },
+    en: { pause: "Pause word change", play: "Resume word change", next: "Next claim", app: ", with the app in front" }
+  };
+  var PFADE = {
+    pause: '<path d="M6 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z" /><path d="M14 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z" />',
+    play: '<path d="M7 4v16l13 -8z" />',
+    next: '<path d="M9 6l6 6l-6 6" />'
+  };
+  var symbol2 = (name) => `<svg data-symbol="${name}" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${PFADE[name]}</svg>`;
+  var VORGABE_MS3 = 5e3;
+  var REST_FUELLEN = 100;
+  function zerlege(el, zaehler7) {
+    for (const knoten of [...el.childNodes]) {
+      if (knoten.nodeType === 3) {
+        const teil = el.ownerDocument.createDocumentFragment();
+        for (const zeichen of knoten.textContent || "") {
+          const l = el.ownerDocument.createElement("span");
+          l.className = "nc-hero__ww-letter";
+          l.style.setProperty("--i", String(zaehler7.i++));
+          l.textContent = zeichen;
+          teil.appendChild(l);
+        }
+        knoten.replaceWith(teil);
+      } else if (knoten.nodeType === 1 && !/** @type {Element} */
+      knoten.matches("br")) {
+        zerlege(
+          /** @type {Element} */
+          knoten,
+          zaehler7
+        );
+      }
+    }
+  }
+  function wortText(wort) {
+    const kopie = (
+      /** @type {Element} */
+      wort.cloneNode(true)
+    );
+    kopie.querySelectorAll(".nc-hero__ww-break").forEach((b) => b.remove());
+    return (kopie.textContent || "").trim();
+  }
+  var heroWortwechsel = {
+    id: "hero-wortwechsel",
+    selektor: ".nc-hero--wortwechsel",
+    // Soll in Recipe hero (Variante wortwechsel), kein eigenes Recipe
+    recipes: ["hero"],
+    // Website-Bauteil: in Drupal nur per drupalSettings.neoBehaviors.nur
+    nurAusdruecklich: true,
+    /** @param {HTMLElement} wurzel @param {AbortSignal} signal */
+    binde(wurzel, signal) {
+      var _a, _b;
+      const worte = [...wurzel.querySelectorAll(".nc-hero__ww-word")];
+      if (worte.length < 2) return;
+      const ansicht = wurzel.ownerDocument.defaultView || window;
+      const vorher = {
+        html: wurzel.innerHTML,
+        klasse: wurzel.getAttribute("class"),
+        stil: wurzel.getAttribute("style"),
+        ton: wurzel.getAttribute("data-tone")
+      };
+      const webs = [...wurzel.querySelectorAll(".nc-hero__ww-web > img")];
+      const apps = (
+        /** @type {HTMLElement[]} */
+        [...wurzel.querySelectorAll(".nc-hero__ww-phone > img")]
+      );
+      const segmente = (
+        /** @type {HTMLButtonElement[]} */
+        [...wurzel.querySelectorAll(".nc-hero__ww-seg")]
+      );
+      const knopf = (
+        /** @type {HTMLButtonElement|null} */
+        wurzel.querySelector(".nc-hero__ww-pause")
+      );
+      const buehne = wurzel.querySelector(".nc-hero__ww-stage");
+      const text = (
+        /** @type {HTMLElement|null} */
+        wurzel.querySelector(".nc-hero__content")
+      );
+      const vorlesen = wurzel.querySelector("[data-ww-current]");
+      const texte = TEXTE7[spracheVon(wurzel)];
+      const ruhig = reduzierteBewegung(wurzel);
+      const dauer = dauerAus(wurzel, "--nc-hero-ww-duration", VORGABE_MS3);
+      const namen = worte.map(wortText);
+      const zaehler7 = { i: 0 };
+      worte.forEach((w) => {
+        zaehler7.i = 0;
+        zerlege(w, zaehler7);
+      });
+      let aktuell = Math.max(0, worte.findIndex((w) => w.classList.contains("is-on")));
+      let angehalten = false;
+      let zeitgeber = 0;
+      let start = 0;
+      let rest = dauer;
+      const tausche = (liste, i, alt) => liste.forEach((el, k) => {
+        el.classList.toggle("is-on", k === i);
+        el.classList.toggle("is-off", k === alt && k !== i);
+      });
+      const zeige = (i, alt) => {
+        var _a2;
+        tausche(worte, i, alt);
+        tausche(webs, i, alt);
+        const mitApp = apps.some((a) => Number(a.dataset.wwIndex) === i);
+        apps.forEach((a) => a.classList.toggle("is-on", Number(a.dataset.wwIndex) === i));
+        buehne == null ? void 0 : buehne.classList.toggle("has-app", mitApp);
+        wurzel.setAttribute("data-tone", i % 2 ? "blue" : "lime");
+        const label = (_a2 = webs[i]) == null ? void 0 : _a2.getAttribute("data-ww-label");
+        if (buehne && label) buehne.setAttribute("aria-label", label + (mitApp ? texte.app : ""));
+        if (vorlesen) vorlesen.textContent = namen[i];
+        segmente.forEach((s, k) => {
+          s.classList.toggle("is-done", k < i);
+          if (k === i) {
+            s.setAttribute("aria-current", "true");
+            s.innerHTML = "<i></i>";
+          } else s.removeAttribute("aria-current");
+        });
+      };
+      const stoppe = () => {
+        if (zeitgeber) ansicht.clearTimeout(zeitgeber);
+        zeitgeber = 0;
+      };
+      const plane = (ms) => {
+        stoppe();
+        if (ruhig || angehalten) return;
+        start = Date.now();
+        rest = ms;
+        zeitgeber = ansicht.setTimeout(() => wechsle((aktuell + 1) % worte.length), ms);
+      };
+      function wechsle(i) {
+        const alt = aktuell;
+        aktuell = i;
+        zeige(i, alt);
+        sende(wurzel, "hero-wortwechsel-change", { index: i, previousIndex: alt });
+        plane(dauer);
+      }
+      const setzeKnopf = () => {
+        if (!knopf) return;
+        const art2 = ruhig ? "next" : angehalten ? "play" : "pause";
+        knopf.innerHTML = symbol2(art2);
+        knopf.setAttribute("aria-label", ruhig ? texte.next : angehalten ? texte.play : texte.pause);
+      };
+      knopf == null ? void 0 : knopf.addEventListener("click", () => {
+        if (ruhig) return wechsle((aktuell + 1) % worte.length);
+        angehalten = !angehalten;
+        wurzel.classList.toggle("is-paused", angehalten);
+        if (angehalten) {
+          rest = Math.max(0, rest - (Date.now() - start));
+          stoppe();
+        } else plane(rest);
+        setzeKnopf();
+        sende(wurzel, "hero-wortwechsel-autoplay", { playing: !angehalten, reason: "knopf" });
+      }, { signal });
+      segmente.forEach((s, k) => s.addEventListener("click", () => {
+        rest = dauer;
+        if (k !== aktuell) return wechsle(k);
+        s.innerHTML = "<i></i>";
+        plane(dauer);
+      }, { signal }));
+      const messe = () => {
+        var _a2, _b2;
+        if (!((_b2 = (_a2 = ansicht.matchMedia) == null ? void 0 : _a2.call(ansicht, "(min-width: 960px)")) == null ? void 0 : _b2.matches)) {
+          wurzel.style.removeProperty("--_ww-ausgleich");
+          wurzel.style.removeProperty("--_ww-fuell");
+          return;
+        }
+        const t = (text == null ? void 0 : text.getBoundingClientRect().height) || 0;
+        const s = (buehne == null ? void 0 : buehne.getBoundingClientRect().height) || 0;
+        wurzel.style.setProperty("--_ww-ausgleich", `${Math.max(0, (t - s) / 2)}px`);
+        wurzel.style.setProperty("--_ww-fuell", "0px");
+        const kopf = wurzel.ownerDocument.querySelector(".site-header");
+        const kopfUnten = kopf ? kopf.getBoundingClientRect().height : 0;
+        const r = wurzel.getBoundingClientRect();
+        const oben = r.top + (ansicht.scrollY || 0);
+        const sichtbar = r.height - Math.max(0, kopfUnten - oben);
+        const restHoehe = ansicht.innerHeight - kopfUnten - sichtbar;
+        wurzel.style.setProperty("--_ww-fuell", `${restHoehe > 0 && restHoehe < REST_FUELLEN ? restHoehe / 2 : 0}px`);
+      };
+      let frame = 0;
+      ansicht.addEventListener("resize", () => {
+        if (!frame) frame = ansicht.setTimeout(() => {
+          frame = 0;
+          messe();
+        }, 16);
+      }, { signal });
+      (_b = (_a = wurzel.ownerDocument.fonts) == null ? void 0 : _a.ready) == null ? void 0 : _b.then(() => {
+        if (!signal.aborted) messe();
+      });
+      signal.addEventListener("abort", () => {
+        stoppe();
+        if (frame) ansicht.clearTimeout(frame);
+        wurzel.innerHTML = vorher.html;
+        for (
+          const [name, wert] of
+          /** @type {[string, string|null][]} */
+          [["class", vorher.klasse], ["style", vorher.stil], ["data-tone", vorher.ton]]
+        ) {
+          if (wert === null) wurzel.removeAttribute(name);
+          else wurzel.setAttribute(name, wert);
+        }
+      });
+      wurzel.classList.add("is-ready");
+      zeige(aktuell, -1);
+      setzeKnopf();
+      messe();
+      plane(dauer);
+    }
+  };
+
   // packages/neo-behaviors/footer.js
   var FOKUSSIERBAR3 = "a[href], button, input, select, textarea, summary, [tabindex]";
   function zielVon(knopf) {
@@ -6487,7 +6729,7 @@
   };
 
   // packages/neo-behaviors/form.js
-  var TEXTE7 = {
+  var TEXTE8 = {
     de: {
       fehlt: "Bitte @label angeben.",
       bestaetigen: "Bitte bestätigen Sie diese Angabe.",
@@ -6593,7 +6835,7 @@
         /** @type {HTMLFormElement} */
         wurzel
       );
-      const t = TEXTE7[spracheVon(formEl)];
+      const t = TEXTE8[spracheVon(formEl)];
       const dok = formEl.ownerDocument;
       const einheiten = einheitenVon(formEl);
       if (!einheiten.length) return;
@@ -7375,6 +7617,10 @@
     // Markup aus neo-theme.js. In Drupal nur per nur
     timeline,
     "hero-tom": heroTom,
+    // Website-Bauteil (I19 Phase 2, 24.11.2026): Hero-Variante Wortwechsel —
+    // Takt, Laufleiste, Start/Pause, Rahmen-Ausgleich und Fuellen. Soll im
+    // Recipe hero (BEHAVIORS['hero-wortwechsel'].recipes). In Drupal nur per nur
+    "hero-wortwechsel": heroWortwechsel,
     footer,
     // Website-Bauteil (Plan v4, Phase 8, 13.10.2026): Pruefung der
     // Formulare (Felder im Twig, vorher NeoForm.renderFields), Zusammenfassung
@@ -7418,7 +7664,7 @@
   // packages/neo-behaviors/package.json
   var package_default = {
     name: "neo-behaviors",
-    version: "0.22.0",
+    version: "0.25.0",
     private: true,
     description: "Verhalten der NEO-Bauteile (Tabs, Akkordeon, Select, Suche, Formular-Bauteile, Overlays, Navigation) — eine Quelle fuer Drupal, Doku und Theme-Konfigurator",
     type: "module",
@@ -7429,7 +7675,7 @@
   };
 
   // packages/neo-behaviors/drupal.js
-  var NeoBehaviors = Object.freeze({ anbinden, abbinden, BEHAVIORS, MIT_VERHALTEN, NUR_AUSDRUECKLICH, shotAufbauen, version: package_default.version });
+  var NeoBehaviors = Object.freeze({ anbinden, abbinden, BEHAVIORS, MIT_VERHALTEN, NUR_AUSDRUECKLICH, shotAufbauen, shotSchaerfe, shotKasten, version: package_default.version });
   var STANDARD = MIT_VERHALTEN.filter((id) => !NUR_AUSDRUECKLICH.includes(id));
   function nurListe(nur) {
     if (Array.isArray(nur)) return nur.filter((id) => typeof id === "string");
