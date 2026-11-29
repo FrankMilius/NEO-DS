@@ -16706,7 +16706,7 @@ export const componentTokenGroups = [
         "id": "nc-radio-size-md",
         "label": "Size MD",
         "type": "size",
-        "default": "20px"
+        "default": "var(--nc-checkbox-size-md)"
       },
       {
         "id": "nc-radio-size-lg",
@@ -16784,7 +16784,7 @@ export const componentTokenGroups = [
         "id": "nc-radio-label-gap",
         "label": "Label Gap",
         "type": "spacing",
-        "ref": "spacing-03"
+        "default": "var(--nc-checkbox-label-gap)"
       },
       {
         "id": "nc-radio-label-color",
@@ -16887,6 +16887,24 @@ export const componentTokenGroups = [
         "label": "Segmented Border",
         "type": "color",
         "ref": "border-secondary"
+      },
+      {
+        "id": "nc-radio-font-size",
+        "label": "Font Size",
+        "type": "size",
+        "default": "var(--nc-checkbox-font-size)"
+      },
+      {
+        "id": "nc-radio-line-height",
+        "label": "Line Height",
+        "type": "number",
+        "default": "var(--nc-checkbox-line-height)"
+      },
+      {
+        "id": "nc-radio-min-height",
+        "label": "Min Height",
+        "type": "size",
+        "default": "var(--nc-checkbox-min-height)"
       }
     ],
     "subgroups": [
@@ -16947,7 +16965,10 @@ export const componentTokenGroups = [
         "label": "Label",
         "tokenIds": [
           "nc-radio-label-gap",
-          "nc-radio-label-color"
+          "nc-radio-label-color",
+          "nc-radio-font-size",
+          "nc-radio-line-height",
+          "nc-radio-min-height"
         ]
       },
       {

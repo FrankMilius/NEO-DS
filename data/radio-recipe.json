@@ -3,7 +3,7 @@
   "meta": {
     "schemaVersion": "3.1.0",
     "component": "radio",
-    "version": "2.1.0",
+    "version": "2.2.0",
     "status": "stable",
     "tags": [
       "interactive",
@@ -16,6 +16,12 @@
       "docs": "/docs/radio-docs"
     },
     "changelog": [
+      {
+        "version": "2.2.0",
+        "changes": [
+          "I26 (29.11.2026): folgt der Checkbox aus I24 — md 18px, Abstand zum Text 10px, Text 15px / 1.45, Zeile mind. 32px. nc-radio-size-md und nc-radio-label-gap erben von der Checkbox; neu nc-radio-font-size, -line-height, -min-height (ebenfalls von der Checkbox geerbt)."
+        ]
+      },
       {
         "version": "2.1.0",
         "changes": [
@@ -79,7 +85,7 @@
   "axes": {
     "size": {
       "label": "Size",
-      "description": "3 Groessenabstufungen — sm (16px) / md (20px, Standard) / lg (24px)",
+      "description": "3 Groessenabstufungen — sm (16px) / md (18px, Standard) / lg (24px)",
       "values": {
         "sm": {
           "modifier": "nc-radio--sm",
@@ -287,7 +293,10 @@
         "label": "Label",
         "tokens": [
           "nc-radio-label-gap",
-          "nc-radio-label-color"
+          "nc-radio-label-color",
+          "nc-radio-font-size",
+          "nc-radio-line-height",
+          "nc-radio-min-height"
         ]
       },
       "interaction": {
