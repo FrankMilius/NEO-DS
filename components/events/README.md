@@ -22,6 +22,7 @@
 
 ## Dependencies
 
+- [`card`](../card/)
 - [`container`](../container/)
 - [`section`](../section/)
 

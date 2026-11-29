@@ -3,7 +3,7 @@
   "meta": {
     "schemaVersion": "3.1.0",
     "component": "card",
-    "version": "3.4.0",
+    "version": "3.5.0",
     "status": "stable",
     "tags": [
       "container",
@@ -17,6 +17,12 @@
       "docs": "/docs/card-docs"
     },
     "changelog": [
+      {
+        "version": "3.5.0",
+        "changes": [
+          "I27 (29.11.2026, Freigabe ausstehend): Hover „Fläche antwortet“ (Variante B aus dem neo-Workplace-Prototyp v24, Entscheidung Frank 29.11.2026) — Rahmen --fnd-color-border-control, Inhalt und Fußzeile mit einer Tönungsschicht aus 4 % Textfarbe (--nc-card-hover-surface, wirkt auch über --mod-card-bg), kein Anheben (--nc-card-hover-lift 0px), Schatten wie in Ruhe (--nc-card-shadow-hover = --nc-card-shadow), Leuchten aus (--nc-card-hover-glow-opacity 0). Navigierende Karte ohne Lime-Rahmen. Bildzoom und Pfeil bleiben. Lift und Glow bleiben in der Konfig-App einstellbar. In Ruhe unverändert."
+        ]
+      },
       {
         "version": "3.4.0",
         "changes": [

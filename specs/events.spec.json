@@ -1,7 +1,7 @@
 {
   "$schema": "../data/component-spec-schema.json",
   "component": "events",
-  "version": "1.3.1",
+  "version": "1.4.0",
   "status": "stable",
   "layer": "organism",
   "tags": [
@@ -63,7 +63,7 @@
         "name": "card",
         "selector": ".nc-events__card",
         "required": false,
-        "description": "Karte, vom Skript gebaut: <a href> (ganze Karte ist der Link), Rahmen border-secondary, Radius md; Hover: Schatten sm, Rahmen border-primary, 2 px angehoben."
+        "description": "Karte, vom Skript gebaut: <a href> (ganze Karte ist der Link), Rahmen border-secondary, Radius md; Hover (seit I27, 29.11.2026): wie die Karte — Rahmen --nc-card-hover-border, Fläche --nc-card-hover-surface, Hub --nc-card-hover-lift (Standard 0), kein Schatten."
       },
       {
         "name": "card-header",
