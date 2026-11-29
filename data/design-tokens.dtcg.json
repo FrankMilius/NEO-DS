@@ -25668,11 +25668,7 @@
         }
       },
       "nc-radio-size-md": {
-        "$type": "dimension",
-        "$value": {
-          "value": 20,
-          "unit": "px"
-        },
+        "$value": "{components.checkbox.nc-checkbox-size-md}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Size MD",
@@ -25803,12 +25799,11 @@
         }
       },
       "nc-radio-label-gap": {
-        "$value": "{foundation._configurator.spacing.03}",
+        "$value": "{components.checkbox.nc-checkbox-label-gap}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Label Gap",
-            "cssType": "spacing",
-            "ref": "spacing-03"
+            "cssType": "spacing"
           }
         }
       },
@@ -25974,6 +25969,33 @@
             "label": "Segmented Border",
             "cssType": "color",
             "ref": "border-secondary"
+          }
+        }
+      },
+      "nc-radio-font-size": {
+        "$value": "{components.checkbox.nc-checkbox-font-size}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Font Size",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-radio-line-height": {
+        "$value": "{components.checkbox.nc-checkbox-line-height}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Line Height",
+            "cssType": "number"
+          }
+        }
+      },
+      "nc-radio-min-height": {
+        "$value": "{components.checkbox.nc-checkbox-min-height}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Min Height",
+            "cssType": "size"
           }
         }
       }

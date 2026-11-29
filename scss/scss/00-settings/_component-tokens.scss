@@ -612,7 +612,7 @@
   --nc-checkbox-size-md: 18px;
   --nc-checkbox-size-lg: 24px;
   --nc-checkbox-radius: var(--fnd-radius-sm);                  // 4px
-  --nc-checkbox-border-width: var(--fnd-border-width-sm);      // 2px
+  --nc-checkbox-border-width: var(--fnd-border-width-sm);      // 1.5px
 
   // -- Colors --
   --nc-checkbox-bg: var(--fnd-color-surface-elevated);
@@ -657,9 +657,10 @@
 
   // -- Geometry --
   --nc-radio-size-sm: 16px;
-  --nc-radio-size-md: 20px;
+  // md wie die Checkbox aus I24 (18px), erbt von ihr (I26)
+  --nc-radio-size-md: var(--nc-checkbox-size-md);               // 18px
   --nc-radio-size-lg: 24px;
-  --nc-radio-border-width: var(--fnd-border-width-sm);         // 2px
+  --nc-radio-border-width: var(--fnd-border-width-sm);         // 1.5px
 
   // -- Colors --
   --nc-radio-bg: var(--fnd-color-surface-elevated);
@@ -676,7 +677,11 @@
   --nc-radio-disabled-opacity: var(--fnd-opacity-disabled);
 
   // -- Label --
-  --nc-radio-label-gap: var(--fnd-spacing-03);                 // 12px
+  // Zeile wie die Checkbox: 10px zum Text, Text 15px / 1.45, mind. 32px hoch (I26)
+  --nc-radio-label-gap: var(--nc-checkbox-label-gap);          // 10px
+  --nc-radio-font-size: var(--nc-checkbox-font-size);          // 15px
+  --nc-radio-line-height: var(--nc-checkbox-line-height);      // 1.45
+  --nc-radio-min-height: var(--nc-checkbox-min-height);        // 32px
   --nc-radio-label-color: var(--fnd-color-text-primary);
 
   // -- Error --

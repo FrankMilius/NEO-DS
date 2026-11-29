@@ -15,7 +15,6 @@ Was beim Arbeiten auffällt und nicht in den laufenden Commit gehört. Ein Eintr
 
 - **Großes Auswahlfeld: Text kann unter den Pfeil laufen.** `select-size('lg')` in `scss/scss/05-atoms/_select.scss` übernimmt das Innenpolster von `form-control-size('lg')` (20 px rechts), setzt aber kein eigenes `padding-inline-end`; der Pfeil (20 px) sitzt 20 px vom Rand. Weg: für lg `padding-inline-end: calc(var(--nc-input-padding-x-lg) + var(--nc-select-indicator-size) + var(--fnd-spacing-02))`. Bestand schon vor I24.
 - **Konfig-App: Vorgabe des Feldhintergrunds veraltet.** `nc-form-control-bg` steht in `data/design-tokens.json` (Gruppe Form) mit `ref: background-base`, das SCSS nutzt `surface-elevated`. `surface-elevated` kommt dort als `ref` sonst nicht vor — erst klären, ob die Konfig-App ihn auflöst. Bestand schon vor I24.
-- **Radio-Button nicht angeglichen.** I24 stellt die Checkbox auf 18 px, 15 px Text und 32 px Zeile; `nc-radio-*` bleibt 20 px. Frage im Punkt-Stand I24 offen.
 - **Hinweis und Fehler 8 px unter dem Feld, im Flohmarkt 6 px.** Im `nc-form-field` addieren sich `--nc-form-field-gap` (4 px) und `--nc-form-hint-gap`/`--nc-form-error-gap` (4 px). Nicht Teil der Vorgabe; bei Bedarf eines der beiden auf 2 px.
 - **Textzeile im Feld 8,75 px statt 8 px unter der Oberkante.** Zeilenhöhe `--lh-relaxed` (1,5 × 15 = 22,5 px) in 24 px Inhaltshöhe. Genau 8 px nur mit 24 px Zeilenhöhe (1,6) für md — würde lg (16 px Schrift, 22 px Inhalt) überlaufen lassen.
 - **Docs-Generator überschreibt Handabschnitte.** `node scripts/update-docs-from-recipes.cjs --component form-field` ersetzt den Abschnitt „Pflicht und Optional“ in `docs/content/form-field.html` durch eine erzeugte Tabelle „Requirement-Modifier“; in I24 nur die Token-Zeilen übernommen. `npm run generate:stories` ändert 17 fremde Stories (wie in I14 bekannt).
@@ -38,6 +37,12 @@ Was beim Arbeiten auffällt und nicht in den laufenden Commit gehört. Ein Eintr
 - **Doku- und Story-Generator mit Rückstand.** `npm run docs:sync-recipes` ändert 31 fremde Seiten in `docs/content/`, `npm run generate:stories` 17 fremde Stories (Versionsnummern). In I27 nur Karte, Bento-Grid und Events übernommen.
 - **Prototyp zieht nach.** Im neo-Workplace-Prototyp `text-decoration-skip-ink: auto` (statt `none`) und Link-Gewicht 550 (statt 650) setzen (Entscheidungen Frank 29.11.2026).
 - **Fertig-Gate: neue semantische Rolle braucht mehrere Generatoren.** Nach einer neuen Rolle in der Brücke: `npm run tokens` (Semantik, DTCG, Tokens Studio), `npm run registry`, `npm run components`; erzeugte Dateien vor `ci:lokal` stagen, sonst meldet „Generat aktuell“ einen Unterschied.
+
+## Radio und Checkbox (Nebenbefunde I26, 29.11.2026)
+
+- **Control 0,4 px zu hoch zur ersten Textzeile.** `form-check-size()` und `form-check-label-align()` in `scss/scss/01-tools/_mixins-form.scss` rechnen mit `--lh-normal` (1,4 → 21 px), das Label hat seit I24/I26 aber `--nc-checkbox-line-height` (1,45 → 21,75 px): Abstand oben 1,5 px statt 1,875 px. Gilt für Checkbox und Radio gleich. Weg: Mixins bekommen die Zeilenhöhe der Komponente (`--nc-#{$component}-line-height`) statt `--lh-normal`.
+- **Konfig-App: Checkbox-Tokens aus I24 ohne Untergruppe.** `nc-checkbox-font-size`, `-line-height`, `-min-height` stehen in `data/design-tokens.json` in keiner Untergruppe (beim Radio liegen sie in I26 unter „Label“). Weg: in die Untergruppe `label` der Checkbox aufnehmen.
+- **Recipe-Lint Radio: Untergruppen der Registry heißen anders als im Recipe** (`geometry` gegen `core-geometry` usw.), 5 Warnungen. Bestand schon vor I26.
 
 ## Theme-Konfigurator (Plan v2, Stand 30.09.2026)
 

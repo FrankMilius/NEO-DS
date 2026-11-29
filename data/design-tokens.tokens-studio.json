@@ -12315,7 +12315,7 @@
           "description": "Size SM"
         },
         "nc-radio-size-md": {
-          "value": "20px",
+          "value": "{components.checkbox.nc-checkbox-size-md}",
           "type": "sizing",
           "description": "Size MD"
         },
@@ -12380,7 +12380,7 @@
           "description": "Disabled Opacity"
         },
         "nc-radio-label-gap": {
-          "value": "{foundation.spacing.03}",
+          "value": "{components.checkbox.nc-checkbox-label-gap}",
           "type": "spacing",
           "description": "Label Gap"
         },
@@ -12468,6 +12468,21 @@
           "value": "{semantic.border-secondary}",
           "type": "color",
           "description": "Segmented Border"
+        },
+        "nc-radio-font-size": {
+          "value": "{components.checkbox.nc-checkbox-font-size}",
+          "type": "fontSizes",
+          "description": "Font Size"
+        },
+        "nc-radio-line-height": {
+          "value": "{components.checkbox.nc-checkbox-line-height}",
+          "type": "lineHeights",
+          "description": "Line Height"
+        },
+        "nc-radio-min-height": {
+          "value": "{components.checkbox.nc-checkbox-min-height}",
+          "type": "sizing",
+          "description": "Min Height"
         }
       },
       "range": {
