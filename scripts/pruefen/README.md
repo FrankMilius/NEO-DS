@@ -191,6 +191,29 @@ Schwarzpunkte von 0,20 bis 0,40. `--css` misst das gebaute Stylesheet
 selben Grid pixelgleich zum Original bleibt. Ausgang 0, wenn jeder Kanal ≤ Grenze; ein
 Lauf dauert wenige Sekunden.
 
+## `pruefen:link-signale` — antworten Links und Karten beim Hover? (I27)
+
+```bash
+npm run pruefen:link-signale                    # was DDEV ausliefert
+npm run pruefen:link-signale -- --css styles.css [--nur link,karte,bento,events]
+```
+
+Der Pixelvergleich sieht keine Hover-Zustände. Diese Prüfung fährt mit der
+Maus über einen Fließtext-Link (`/datenschutz`), eine navigierende Karte
+(`/loesungen`), eine Bento-Zelle und eine eingesetzte Events-Karte
+(`/musterseite-bauteile`) und vergleicht den berechneten Stil in Ruhe und
+beim Hover mit Variante B „Fläche antwortet“: Strich 1,5 px / 0,25 em ohne
+Dickenwechsel, Lime-Fläche 20 %; Karten ohne Anheben, Schatten-Sprung und
+Leuchten, Rahmen `border-control`, Fläche plus 4 % Textfarbe. Übergänge aus,
+Bewegung an (unter `reduce` wäre das Anheben ohnehin weg). Ausgang 0 alles
+wie verlangt; ein Lauf dauert etwa 15 s. `I27_ROH=1` gibt die Rohwerte aus.
+
+Befund 29.11.2026: In Rastern mit Einblenden gewinnt `.is-revealed > .nc-card
+{ transform: translateY(0) }` gegen das Anheben — dort hob sich auf der
+Website schon vorher nichts. Dort prüft der Befehl zusätzlich, dass
+`--nc-card-hover-lift` 0 ist; das Anheben selbst belegt die Events-Probe.
+Ruhewerte liest er erst nach dem Einblenden (`.is-revealed`).
+
 ## Parallel prüfen: was nicht geht (E10, 22.10.2026)
 
 Mehrere Worktrees dürfen gleichzeitig **bauen und reparieren**, aber nicht

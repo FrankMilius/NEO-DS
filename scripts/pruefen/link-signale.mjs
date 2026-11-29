@@ -1,0 +1,211 @@
+#!/usr/bin/env node
+// ==========================================================================
+// pruefen:link-signale — antworten Links und Karten beim Ueberfahren so, wie
+// Variante B „Flaeche antwortet“ es verlangt? (I27, 29.11.2026)
+//
+//   npm run pruefen:link-signale -- [--css <styles.css>] [--nur link,karte,bento,events]
+//
+// Der Pixelvergleich nimmt Seiten in Ruhe auf; Hover-Zustaende sieht er nicht.
+// Diese Pruefung faehrt mit der Maus ueber je ein Element und liest den
+// berechneten Stil in Ruhe und beim Hover:
+//
+//   link    Fliesstext-Link (a:not([class])) auf /datenschutz
+//           Strich 1.5px in Ruhe UND beim Hover, Abstand 0.25em, Luecken an
+//           Unterlaengen (skip-ink auto), Gewicht 550; Hover-Flaeche Lime 20 %.
+//   karte   navigierende Karte (.nc-card--navigational) auf /loesungen
+//   bento   Bento-Zelle (.nc-bento-grid__cell) auf /musterseite-bauteile
+//   events  Events-Karte (.nc-events__card) — kommt auf der Website nicht vor,
+//           deshalb als Probe in /musterseite-bauteile eingesetzt
+//           Karten: kein Anheben (transform none), Schatten wie in Ruhe, kein
+//           Leuchten (::after opacity 0), Rahmen = --fnd-color-border-control,
+//           Flaeche = Flaeche in Ruhe mit 4 % Textfarbe (ohne eigene Flaeche:
+//           --nc-card-bg mit 4 % Textfarbe).
+//
+// Befund 29.11.2026: In Rastern mit Einblenden (.nc-card-grid / .nc-bento-grid
+// mit data-neo-behavior~="einblenden") gewinnt `.is-revealed > .nc-card
+// { transform: translateY(0) }` gegen das Anheben — dort hob sich auf der
+// Website schon vorher nichts. Das Anheben belegt deshalb die Events-Probe.
+//
+// Uebergaenge werden abgeschaltet, damit der Endzustand sofort gilt.
+// Bewegung bleibt erlaubt (reducedMotion no-preference): Unter „reduce“
+// setzt die Karte transform ohnehin auf none, die Pruefung waere blind.
+//
+// Ohne --css gilt, was DDEV ausliefert. Ausgang 0 alles wie verlangt,
+// 1 mindestens eine Abweichung, 2 Aufruf- oder Seitenfehler.
+// ==========================================================================
+import { readFileSync } from 'node:fs'
+import { parseArgs } from 'node:util'
+import { lade } from './lib/einstellungen.mjs'
+import { chromium } from './lib/browser.mjs'
+
+const { values: a } = parseArgs({
+  options: {
+    css: { type: 'string' },
+    nur: { type: 'string', default: 'link,karte,bento,events' },
+  },
+})
+
+const einst = lade()
+const css = a.css ? readFileSync(a.css, 'utf8') : null
+const nur = new Set(a.nur.split(',').map((s) => s.trim()).filter(Boolean))
+
+const OHNE_UEBERGANG = '*,*::before,*::after{transition:none!important;animation:none!important}'
+
+// Probe fuer die Events-Karte: dasselbe Markup wie der Drupal-Block
+// neo-events-listing, auf das Noetigste gekuerzt.
+const EVENTS_PROBE = `<div class="nc-events" style="padding:24px;max-width:420px">
+  <a class="nc-events__card" href="#probe" data-probe="events">
+    <div class="nc-events__card-header"><span class="nc-events__card-type">Webinar</span>
+      <h3 class="nc-events__card-title">Probe I27</h3></div>
+    <div class="nc-events__card-meta">1. Dezember 2026</div>
+  </a></div>`
+
+const FAELLE = [
+  { id: 'link', seite: '/datenschutz', art: 'link', sel: 'main a:not([class])' },
+  { id: 'karte', seite: '/loesungen', art: 'karte', sel: '.nc-card--navigational' },
+  { id: 'bento', seite: '/musterseite-bauteile', art: 'karte', sel: '.nc-bento-grid__cell' },
+  { id: 'events', seite: '/musterseite-bauteile', art: 'karte', sel: '[data-probe="events"]', probe: EVENTS_PROBE },
+].filter((f) => nur.has(f.id))
+
+// Im Browser: berechnete Werte eines Elements, dazu die Sollfarben, die das
+// Theme auf genau dieser Seite liefert (ueber eine Probe aufgeloest).
+function markiere (sel) {
+  const el = [...document.querySelectorAll(sel)].find((e) => e.offsetParent && !e.closest('nav, header, footer'))
+  if (!el) return false
+  el.setAttribute('data-i27-ziel', '')
+  return true
+}
+
+function lies ({ art }) {
+  const el = document.querySelector('[data-i27-ziel]')
+  const farbe = (wert) => {
+    const p = document.createElement('span')
+    p.style.cssText = `position:absolute;visibility:hidden;color:${wert}`
+    el.append(p) // im Element aufloesen: dunkle Zellen tragen eigene Themewerte
+    const c = getComputedStyle(p).color
+    p.remove()
+    return c
+  }
+  const cs = getComputedStyle(el)
+  if (art === 'link') {
+    return {
+      dicke: cs.textDecorationThickness,
+      abstand: cs.textUnderlineOffset,
+      schrift: cs.fontSize,
+      skipInk: cs.textDecorationSkipInk,
+      gewicht: cs.fontWeight,
+      flaeche: cs.backgroundColor,
+      sollFlaeche: farbe('color-mix(in srgb, var(--fnd-color-background-accent) 20%, transparent)'),
+    }
+  }
+  // Sichtbare Flaeche: Inhaltsbereich, wenn er eine eigene Flaeche traegt,
+  // sonst die Karte selbst.
+  const innen = el.querySelector(':scope > .nc-card__content')
+  const innenBg = innen ? getComputedStyle(innen).backgroundColor : null
+  const transparent = (c) => !c || c === 'transparent' || /,\s*0\)$/.test(c) || / \/ 0\)$/.test(c)
+  return {
+    transform: cs.transform,
+    schatten: cs.boxShadow,
+    rahmen: cs.borderTopColor,
+    rahmenBreite: cs.borderTopWidth,
+    // Das Anheben selbst: In Einblend-Rastern ueberdeckt `.is-revealed`
+    // das transform, der Hub steckt dann nur noch im Token.
+    hub: cs.getPropertyValue('--nc-card-hover-lift').trim(),
+    imEinblenden: !!el.closest('[data-neo-behavior~="einblenden"]'),
+    flaeche: transparent(innenBg) ? cs.backgroundColor : innenBg,
+    // Leuchten nur, wo es ein ::after gibt — sonst meldet opacity stets 1
+    leuchten: getComputedStyle(el, '::after').content === 'none' ? '0' : getComputedStyle(el, '::after').opacity,
+    sollRahmen: farbe('var(--fnd-color-border-control)'),
+    karte: farbe('var(--nc-card-bg)'),
+    text: cs.color, // Textfarbe des Elements selbst, nicht der Seite
+  }
+}
+
+// Farben vergleichen: Kanaele 0–255 bzw. 0–1, Alpha getrennt.
+function kanaele (c) {
+  const z = (c.match(/[\d.]+/g) || []).map(Number)
+  if (c.startsWith('color(')) return { rgb: z.slice(0, 3).map((v) => v * 255), a: z[3] ?? 1 }
+  return { rgb: z.slice(0, 3), a: z[3] ?? 1 }
+}
+function gleicheFarbe (x, y) {
+  const p = kanaele(x), q = kanaele(y)
+  return p.rgb.every((v, i) => Math.abs(v - q.rgb[i]) <= 2) && Math.abs(p.a - q.a) <= 0.02
+}
+const px = (v) => parseFloat(v)
+
+function bewerte (f, ruhe, hover) {
+  const abw = []
+  const soll = (name, ok, ist, erwartet) => { if (!ok) abw.push(`${name}: ${ist} statt ${erwartet}`) }
+  if (f.art === 'link') {
+    soll('Strich in Ruhe', Math.abs(px(ruhe.dicke) - 1.5) < 0.01, ruhe.dicke, '1.5px')
+    soll('Strich beim Hover', Math.abs(px(hover.dicke) - 1.5) < 0.01, hover.dicke, '1.5px')
+    const sollAbstand = 0.25 * px(ruhe.schrift)
+    for (const [zustand, w] of [['in Ruhe', ruhe], ['beim Hover', hover]]) {
+      soll(`Abstand ${zustand}`, Math.abs(px(w.abstand) - sollAbstand) < 0.05, w.abstand, `${sollAbstand}px (0.25em bei ${ruhe.schrift})`)
+      soll(`Unterlaengen ${zustand}`, w.skipInk === 'auto', w.skipInk, 'auto')
+      soll(`Gewicht ${zustand}`, w.gewicht === '550', w.gewicht, '550')
+    }
+    soll('Flaeche in Ruhe', kanaele(ruhe.flaeche).a === 0, ruhe.flaeche, 'transparent')
+    soll('Flaeche beim Hover', gleicheFarbe(hover.flaeche, hover.sollFlaeche), hover.flaeche, `${hover.sollFlaeche} (Lime 20 %)`)
+  } else {
+    soll('Anheben', hover.transform === ruhe.transform, hover.transform, `${ruhe.transform} (wie in Ruhe)`)
+    // Im Einblend-Raster ist das transform blind (siehe Kopf) — dort muss
+    // zusaetzlich der Hub-Token 0 sein, sonst gilt das Anheben als nicht belegt.
+    if (hover.imEinblenden) soll('Hub-Token im Einblend-Raster', px(hover.hub || '0') === 0, `--nc-card-hover-lift ${hover.hub || '(leer)'}`, '0')
+    soll('Rahmen sichtbar', px(hover.rahmenBreite) > 0, hover.rahmenBreite, '> 0px')
+    soll('Schatten', hover.schatten === ruhe.schatten, hover.schatten, `${ruhe.schatten} (wie in Ruhe)`)
+    soll('Leuchten', Number(hover.leuchten) === 0, hover.leuchten, '0')
+    soll('Rahmen', gleicheFarbe(hover.rahmen, hover.sollRahmen), hover.rahmen, `${hover.sollRahmen} (border-control)`)
+    const basis = kanaele(ruhe.flaeche).a > 0 ? ruhe.flaeche : ruhe.karte
+    const b = kanaele(basis).rgb, t = kanaele(ruhe.text).rgb
+    const sollFlaeche = `rgb(${b.map((v, i) => Math.round(v * 0.96 + t[i] * 0.04)).join(', ')})`
+    soll('Flaeche', gleicheFarbe(hover.flaeche, sollFlaeche), hover.flaeche, `${sollFlaeche} (${basis} + 4 % Text)`)
+  }
+  return abw
+}
+
+const browser = await chromium().launch()
+const kontext = await browser.newContext({
+  baseURL: einst.ddevUrl,
+  viewport: { width: 1280, height: 900 },
+  ignoreHTTPSErrors: true,
+  reducedMotion: 'no-preference',
+})
+if (css !== null) await kontext.route(new RegExp(einst.cssRoute), (r) => r.fulfill({ body: css, contentType: 'text/css' }))
+const seite = await kontext.newPage()
+
+let aufrufFehler = false
+let abweichungen = 0
+for (const f of FAELLE) {
+  try {
+    const antwort = await seite.goto(f.seite, { waitUntil: 'networkidle', timeout: 45000 })
+    if (!antwort || antwort.status() >= 400) throw new Error(`HTTP ${antwort?.status() ?? 'ohne Antwort'}`)
+    await seite.addStyleTag({ content: OHNE_UEBERGANG })
+    if (f.probe) await seite.evaluate((html) => (document.querySelector('main') || document.body).insertAdjacentHTML('afterbegin', html), f.probe)
+    // Maus sicher abseits, dann Ruhe lesen
+    await seite.mouse.move(1, 1)
+    if (!(await seite.evaluate(markiere, f.sel))) throw new Error(`kein sichtbares ${f.sel}`)
+    const ziel = seite.locator('[data-i27-ziel]')
+    await ziel.scrollIntoViewIfNeeded()
+    // Ruhe erst lesen, wenn das Einblenden fertig ist (sonst Zwischenzustand)
+    await seite.waitForFunction(() => {
+      const r = document.querySelector('[data-i27-ziel]').closest('[data-neo-behavior~="einblenden"]')
+      return !r || r.classList.contains('is-revealed')
+    }, null, { timeout: 8000 })
+    const ruhe = await seite.evaluate(lies, { art: f.art })
+    await ziel.hover()
+    await seite.waitForTimeout(50)
+    const hover = await seite.evaluate(lies, { art: f.art })
+    if (process.env.I27_ROH) console.log(JSON.stringify({ ruhe, hover }))
+    const abw = bewerte(f, ruhe, hover)
+    abweichungen += abw.length
+    console.log(`${abw.length ? '✗' : '✓'} ${f.id.padEnd(6)} ${f.seite}${f.probe ? ' (Probe)' : ''}`)
+    for (const z of abw) console.log(`    - ${z}`)
+  } catch (e) {
+    aufrufFehler = true
+    console.log(`✗ ${f.id.padEnd(6)} ${f.seite}: ${e.message}`)
+  }
+}
+await browser.close()
+console.log(`\n${FAELLE.length} Faelle · ${abweichungen} Abweichung(en)${aufrufFehler ? ' · Seitenfehler' : ''}`)
+process.exit(aufrufFehler ? 2 : abweichungen ? 1 : 0)
