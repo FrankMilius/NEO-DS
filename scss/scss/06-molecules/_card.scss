@@ -809,7 +809,10 @@
 // Modifier nicht setzt, der Titel aber verlinkt ist.
 .nc-card--navigational,
 .nc-card:has(.nc-card__title-link) {
-  --nc-card-hover-border: var(--fnd-color-background-accent);
+  // Rahmen beim Hover: border-control wie jede Karte (I27, 29.11.2026) —
+  // vorher Lime. Das Leuchten behaelt den Akzent, steht aber auf
+  // Deckkraft 0 (--nc-card-hover-glow-opacity) und wirkt nur, wenn es
+  // jemand in der Konfig-App wieder einschaltet.
   --nc-card-hover-glow: var(--fnd-color-background-accent);
 }
 

@@ -18,8 +18,8 @@
 //           deshalb als Probe in /musterseite-bauteile eingesetzt
 //           Karten: kein Anheben (transform none), Schatten wie in Ruhe, kein
 //           Leuchten (::after opacity 0), Rahmen = --fnd-color-border-control,
-//           Flaeche = Flaeche in Ruhe mit 4 % Textfarbe (ohne eigene Flaeche:
-//           --nc-card-bg mit 4 % Textfarbe).
+//           sichtbare Flaeche = sichtbare Flaeche in Ruhe mit 4 % Textfarbe
+//           (alle Hintergrundschichten bis zum ersten deckenden Vorfahren).
 //
 // Befund 29.11.2026: In Rastern mit Einblenden (.nc-card-grid / .nc-bento-grid
 // mit data-neo-behavior~="einblenden") gewinnt `.is-revealed > .nc-card
@@ -98,11 +98,23 @@ function lies ({ art }) {
       sollFlaeche: farbe('color-mix(in srgb, var(--fnd-color-background-accent) 20%, transparent)'),
     }
   }
-  // Sichtbare Flaeche: Inhaltsbereich, wenn er eine eigene Flaeche traegt,
-  // sonst die Karte selbst.
+  // Sichtbare Flaeche: alle Hintergrundfarben vom Inhaltsbereich (falls
+  // vorhanden) ueber die Karte bis zum ersten deckenden Vorfahren
+  // uebereinandergelegt — so zaehlen auch durchscheinende Toenungsschichten.
+  const zerlege = (c) => {
+    const z = (c.match(/[\d.]+/g) || []).map(Number)
+    return c.startsWith('color(') ? [z[0] * 255, z[1] * 255, z[2] * 255, z[3] ?? 1] : [z[0], z[1], z[2], z[3] ?? 1]
+  }
+  const schichten = []
   const innen = el.querySelector(':scope > .nc-card__content')
-  const innenBg = innen ? getComputedStyle(innen).backgroundColor : null
-  const transparent = (c) => !c || c === 'transparent' || /,\s*0\)$/.test(c) || / \/ 0\)$/.test(c)
+  if (innen) schichten.push(zerlege(getComputedStyle(innen).backgroundColor))
+  for (let e = el; e; e = e.parentElement) {
+    const c = zerlege(getComputedStyle(e).backgroundColor)
+    schichten.push(c)
+    if (c[3] >= 0.999) break
+  }
+  let sichtbar = [255, 255, 255]
+  for (const [r, g, b, al] of schichten.reverse()) sichtbar = [r, g, b].map((v, i) => v * al + sichtbar[i] * (1 - al))
   return {
     transform: cs.transform,
     schatten: cs.boxShadow,
@@ -112,11 +124,10 @@ function lies ({ art }) {
     // das transform, der Hub steckt dann nur noch im Token.
     hub: cs.getPropertyValue('--nc-card-hover-lift').trim(),
     imEinblenden: !!el.closest('[data-neo-behavior~="einblenden"]'),
-    flaeche: transparent(innenBg) ? cs.backgroundColor : innenBg,
+    flaeche: `rgb(${sichtbar.map((v) => Math.round(v)).join(', ')})`,
     // Leuchten nur, wo es ein ::after gibt — sonst meldet opacity stets 1
     leuchten: getComputedStyle(el, '::after').content === 'none' ? '0' : getComputedStyle(el, '::after').opacity,
     sollRahmen: farbe('var(--fnd-color-border-control)'),
-    karte: farbe('var(--nc-card-bg)'),
     text: cs.color, // Textfarbe des Elements selbst, nicht der Seite
   }
 }
@@ -148,7 +159,8 @@ function bewerte (f, ruhe, hover) {
     soll('Flaeche in Ruhe', kanaele(ruhe.flaeche).a === 0, ruhe.flaeche, 'transparent')
     soll('Flaeche beim Hover', gleicheFarbe(hover.flaeche, hover.sollFlaeche), hover.flaeche, `${hover.sollFlaeche} (Lime 20 %)`)
   } else {
-    soll('Anheben', hover.transform === ruhe.transform, hover.transform, `${ruhe.transform} (wie in Ruhe)`)
+    const ohne = (t) => (t === 'matrix(1, 0, 0, 1, 0, 0)' ? 'none' : t)
+    soll('Anheben', ohne(hover.transform) === ohne(ruhe.transform), hover.transform, `${ruhe.transform} (wie in Ruhe)`)
     // Im Einblend-Raster ist das transform blind (siehe Kopf) — dort muss
     // zusaetzlich der Hub-Token 0 sein, sonst gilt das Anheben als nicht belegt.
     if (hover.imEinblenden) soll('Hub-Token im Einblend-Raster', px(hover.hub || '0') === 0, `--nc-card-hover-lift ${hover.hub || '(leer)'}`, '0')
@@ -156,7 +168,7 @@ function bewerte (f, ruhe, hover) {
     soll('Schatten', hover.schatten === ruhe.schatten, hover.schatten, `${ruhe.schatten} (wie in Ruhe)`)
     soll('Leuchten', Number(hover.leuchten) === 0, hover.leuchten, '0')
     soll('Rahmen', gleicheFarbe(hover.rahmen, hover.sollRahmen), hover.rahmen, `${hover.sollRahmen} (border-control)`)
-    const basis = kanaele(ruhe.flaeche).a > 0 ? ruhe.flaeche : ruhe.karte
+    const basis = ruhe.flaeche
     const b = kanaele(basis).rgb, t = kanaele(ruhe.text).rgb
     const sollFlaeche = `rgb(${b.map((v, i) => Math.round(v * 0.96 + t[i] * 0.04)).join(', ')})`
     soll('Flaeche', gleicheFarbe(hover.flaeche, sollFlaeche), hover.flaeche, `${sollFlaeche} (${basis} + 4 % Text)`)

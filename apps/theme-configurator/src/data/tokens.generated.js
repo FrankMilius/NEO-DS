@@ -1,6 +1,6 @@
 // AUTO-GENERATED from data/design-tokens.json — DO NOT EDIT DIRECTLY.
 // Token Contract v2.0.0 — Theme Configurator App Data Model
-// Generated: 2026-11-28
+// Generated: 2026-11-29
 
 // ==========================================================================
 // NEO Theme Configurator — Token Data Model (Generated)
@@ -4177,7 +4177,7 @@ export const componentTokenGroups = [
         "id": "nc-bento-grid-border-hover",
         "label": "Border Hover",
         "type": "color",
-        "default": "var(--fnd-color-interactive-default)"
+        "default": "var(--nc-card-hover-border)"
       },
       {
         "id": "nc-bento-grid-accent",
@@ -5526,7 +5526,7 @@ export const componentTokenGroups = [
         "label": "Shadow (Hover)",
         "type": "shadow",
         "group": "basis",
-        "ref": "elevation-raised"
+        "default": "xs"
       },
       {
         "id": "nc-card-border-width",
@@ -5624,7 +5624,7 @@ export const componentTokenGroups = [
         "label": "Hover Border Color",
         "type": "color",
         "group": "interactive",
-        "ref": "border-strong"
+        "ref": "border-control"
       },
       {
         "id": "nc-card-selected-border",
@@ -5785,13 +5785,13 @@ export const componentTokenGroups = [
         "id": "nc-card-hover-surface",
         "label": "Hover Surface",
         "type": "color",
-        "ref": "background-hover"
+        "default": "color-mix(in srgb, var(--nc-card-color) 4%, transparent)"
       },
       {
         "id": "nc-card-hover-lift",
         "label": "Hover Lift",
         "type": "size",
-        "default": "-6px"
+        "default": "0px"
       },
       {
         "id": "nc-card-hover-glow",
@@ -5803,7 +5803,7 @@ export const componentTokenGroups = [
         "id": "nc-card-hover-glow-opacity",
         "label": "Hover Glow Opacity",
         "type": "color",
-        "default": ".55"
+        "default": "0"
       },
       {
         "id": "nc-card-hover-duration",

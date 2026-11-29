@@ -3960,7 +3960,7 @@
             "id": "nc-bento-grid-border-hover",
             "label": "Border Hover",
             "type": "color",
-            "default": "var(--fnd-color-interactive-default)"
+            "default": "var(--nc-card-hover-border)"
           },
           {
             "id": "nc-bento-grid-accent",
@@ -5309,7 +5309,7 @@
             "label": "Shadow (Hover)",
             "type": "shadow",
             "group": "basis",
-            "ref": "elevation-raised"
+            "default": "xs"
           },
           {
             "id": "nc-card-border-width",
@@ -5407,7 +5407,7 @@
             "label": "Hover Border Color",
             "type": "color",
             "group": "interactive",
-            "ref": "border-strong"
+            "ref": "border-control"
           },
           {
             "id": "nc-card-selected-border",
@@ -5568,13 +5568,13 @@
             "id": "nc-card-hover-surface",
             "label": "Hover Surface",
             "type": "color",
-            "ref": "background-hover"
+            "default": "color-mix(in srgb, var(--nc-card-color) 4%, transparent)"
           },
           {
             "id": "nc-card-hover-lift",
             "label": "Hover Lift",
             "type": "size",
-            "default": "-6px"
+            "default": "0px"
           },
           {
             "id": "nc-card-hover-glow",
@@ -5586,7 +5586,7 @@
             "id": "nc-card-hover-glow-opacity",
             "label": "Hover Glow Opacity",
             "type": "color",
-            "default": ".55"
+            "default": "0"
           },
           {
             "id": "nc-card-hover-duration",

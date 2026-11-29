@@ -9604,7 +9604,7 @@
         }
       },
       "nc-bento-grid-border-hover": {
-        "$value": "{semantic.interactive-default}",
+        "$value": "{components.card.nc-card-hover-border}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Border Hover",
@@ -11232,13 +11232,12 @@
         }
       },
       "nc-card-shadow-hover": {
-        "$value": "{foundation._configurator.elevation.raised}",
+        "$value": "xs",
         "$extensions": {
           "de.neocosmo": {
             "label": "Shadow (Hover)",
             "cssType": "shadow",
-            "group": "basis",
-            "ref": "elevation-raised"
+            "group": "basis"
           }
         }
       },
@@ -11382,13 +11381,13 @@
         }
       },
       "nc-card-hover-border": {
-        "$value": "{semantic.border-strong}",
+        "$value": "{semantic.border-control}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Hover Border Color",
             "cssType": "color",
             "group": "interactive",
-            "ref": "border-strong"
+            "ref": "border-control"
           }
         }
       },
@@ -11645,19 +11644,18 @@
         }
       },
       "nc-card-hover-surface": {
-        "$value": "{semantic.background-hover}",
+        "$value": "color-mix(in srgb, var(--nc-card-color) 4%, transparent)",
         "$extensions": {
           "de.neocosmo": {
             "label": "Hover Surface",
-            "cssType": "color",
-            "ref": "background-hover"
+            "cssType": "color"
           }
         }
       },
       "nc-card-hover-lift": {
         "$type": "dimension",
         "$value": {
-          "value": -6,
+          "value": 0,
           "unit": "px"
         },
         "$extensions": {
@@ -11678,7 +11676,7 @@
         }
       },
       "nc-card-hover-glow-opacity": {
-        "$value": ".55",
+        "$value": "0",
         "$extensions": {
           "de.neocosmo": {
             "label": "Hover Glow Opacity",

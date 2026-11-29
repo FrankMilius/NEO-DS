@@ -82,13 +82,16 @@
   overflow: hidden;
   text-decoration: none;
   color: inherit;
-  transition: box-shadow 0.2s, border-color 0.2s, transform 0.2s;
+  @include transition-quick((border-color, background-color, transform));
 }
 
+// Hover wie die Karte (I27, 29.11.2026, „Flaeche antwortet“): Rahmen
+// border-control, Flaeche getoent, Hub aus dem Karten-Token (Standard 0),
+// kein Schatten. Vorher fest -2px und shadow-sm.
 .nc-events__card:hover {
-  box-shadow: var(--fnd-shadow-sm);
-  border-color: var(--fnd-color-border-primary);
-  transform: translateY(-2px);
+  border-color: var(--nc-card-hover-border);
+  background-color: var(--nc-card-hover-surface);
+  transform: translateY(var(--nc-card-hover-lift));
   text-decoration: none;
 }
 
