@@ -6997,6 +6997,29 @@
         }
       }
     },
+    "link-hover-bg": {
+      "$value": "color-mix(in srgb, var(--fnd-color-background-accent) 20%, transparent)",
+      "$extensions": {
+        "de.neocosmo": {
+          "css": "color-mix(in srgb, var(--fnd-color-background-accent) 20%, transparent)",
+          "modes": {
+            "neo-dark": {
+              "$value": "color-mix(in srgb, var(--fnd-color-background-accent) 20%, transparent)",
+              "css": "color-mix(in srgb, var(--fnd-color-background-accent) 20%, transparent)"
+            },
+            "customer-light": {
+              "$value": "color-mix(in srgb, var(--fnd-color-background-accent) 20%, transparent)",
+              "css": "color-mix(in srgb, var(--fnd-color-background-accent) 20%, transparent)"
+            },
+            "customer-dark": {
+              "$value": "color-mix(in srgb, var(--fnd-color-background-accent) 20%, transparent)",
+              "css": "color-mix(in srgb, var(--fnd-color-background-accent) 20%, transparent)"
+            }
+          },
+          "nurInBruecke": true
+        }
+      }
+    },
     "border-hairline": {
       "$value": "{primitives.neutralleitern.graphit.shades.200}",
       "$extensions": {
