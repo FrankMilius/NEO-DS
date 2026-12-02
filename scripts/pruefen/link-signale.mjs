@@ -12,11 +12,16 @@
 //   link    Fliesstext-Link (a:not([class])) auf /datenschutz
 //           Strich 1.5px in Ruhe UND beim Hover, Abstand 0.25em, Luecken an
 //           Unterlaengen (skip-ink auto), Gewicht 550; Hover-Flaeche Lime 20 %.
-//   karte   navigierende Karte (.nc-card--navigational) auf /loesungen
+//   karte   navigierende Karte (.nc-card--navigational) auf /loesungen —
+//           since 02.12.2026 "ink edge + highlighter" (variant 12): edge
+//           border-strong 2px (border + outline ring, offset -2x border),
+//           surface NOT tinted, lime highlighter (text-decoration-color =
+//           background-accent, text = on-accent) behind the kicker — or the
+//           title without a kicker — and the marked text does not move.
 //   bento   Bento-Zelle (.nc-bento-grid__cell) auf /musterseite-bauteile
 //   events  Events-Karte (.nc-events__card) — kommt auf der Website nicht vor,
 //           deshalb als Probe in /musterseite-bauteile eingesetzt
-//           Karten: kein Anheben (transform none), Schatten wie in Ruhe, kein
+//           Bento/Events: kein Anheben (transform none), Schatten wie in Ruhe, kein
 //           Leuchten (::after opacity 0), Rahmen = --fnd-color-border-control,
 //           sichtbare Flaeche = sichtbare Flaeche in Ruhe mit 4 % Textfarbe
 //           (alle Hintergrundschichten bis zum ersten deckenden Vorfahren).
@@ -62,7 +67,7 @@ const EVENTS_PROBE = `<div class="nc-events" style="padding:24px;max-width:420px
 
 const FAELLE = [
   { id: 'link', seite: '/datenschutz', art: 'link', sel: 'main a:not([class])' },
-  { id: 'karte', seite: '/loesungen', art: 'karte', sel: '.nc-card--navigational' },
+  { id: 'karte', seite: '/loesungen', art: 'navkarte', sel: '.nc-card--navigational' },
   { id: 'bento', seite: '/musterseite-bauteile', art: 'karte', sel: '.nc-bento-grid__cell' },
   { id: 'events', seite: '/musterseite-bauteile', art: 'karte', sel: '[data-probe="events"]', probe: EVENTS_PROBE },
 ].filter((f) => nur.has(f.id))
@@ -127,8 +132,28 @@ function lies ({ art }) {
     flaeche: `rgb(${sichtbar.map((v) => Math.round(v)).join(', ')})`,
     // Leuchten nur, wo es ein ::after gibt — sonst meldet opacity stets 1
     leuchten: getComputedStyle(el, '::after').content === 'none' ? '0' : getComputedStyle(el, '::after').opacity,
-    sollRahmen: farbe('var(--fnd-color-border-control)'),
+    sollRahmen: farbe(art === 'navkarte' ? 'var(--fnd-color-border-strong)' : 'var(--fnd-color-border-control)'),
     text: cs.color, // Textfarbe des Elements selbst, nicht der Seite
+    // Variant 12 only: outline ring and highlighter
+    ...(art === 'navkarte' ? (() => {
+      const m = el.querySelector('.nc-card__kicker') || el.querySelector('.nc-card__title')
+      const ms = getComputedStyle(m)
+      const box = m.getBoundingClientRect()
+      return {
+        ring: `${cs.outlineStyle} ${cs.outlineWidth} ${cs.outlineColor}`,
+        ringStil: cs.outlineStyle,
+        ringBreite: cs.outlineWidth,
+        ringAbstand: cs.outlineOffset,
+        ringFarbe: cs.outlineColor,
+        markerZiel: m.classList.contains('nc-card__kicker') ? 'kicker' : 'title',
+        markerStrich: ms.textDecorationLine,
+        markerFarbe: ms.textDecorationColor,
+        markerText: ms.color,
+        markerOrt: `${Math.round(box.left * 10) / 10},${Math.round(box.top * 10) / 10}`,
+        sollMarker: farbe('var(--fnd-color-background-accent)'),
+        sollMarkerText: farbe('var(--fnd-color-on-accent)'),
+      }
+    })() : {}),
   }
 }
 
@@ -167,6 +192,19 @@ function bewerte (f, ruhe, hover) {
     soll('Rahmen sichtbar', px(hover.rahmenBreite) > 0, hover.rahmenBreite, '> 0px')
     soll('Schatten', hover.schatten === ruhe.schatten, hover.schatten, `${ruhe.schatten} (wie in Ruhe)`)
     soll('Leuchten', Number(hover.leuchten) === 0, hover.leuchten, '0')
+    if (f.art === 'navkarte') {
+      soll('Rahmen', gleicheFarbe(hover.rahmen, hover.sollRahmen), hover.rahmen, `${hover.sollRahmen} (border-strong)`)
+      soll('Ring in Ruhe', ruhe.ringStil === 'none' || kanaele(ruhe.ringFarbe).a === 0, ruhe.ring, 'none')
+      soll('Ring', hover.ringStil === 'solid' && gleicheFarbe(hover.ringFarbe, hover.sollRahmen), hover.ring, `solid ${hover.sollRahmen}`)
+      soll('Ring-Breite', px(hover.ringBreite) === px(hover.rahmenBreite), hover.ringBreite, hover.rahmenBreite)
+      soll('Ring-Abstand', px(hover.ringAbstand) === -2 * px(hover.rahmenBreite), hover.ringAbstand, `${-2 * px(hover.rahmenBreite)}px`)
+      soll('Flaeche', gleicheFarbe(hover.flaeche, ruhe.flaeche), hover.flaeche, `${ruhe.flaeche} (wie in Ruhe)`)
+      soll(`Marker in Ruhe (${ruhe.markerZiel})`, kanaele(ruhe.markerFarbe).a === 0, ruhe.markerFarbe, 'transparent')
+      soll(`Marker (${hover.markerZiel})`, hover.markerStrich.includes('underline') && gleicheFarbe(hover.markerFarbe, hover.sollMarker), `${hover.markerStrich} ${hover.markerFarbe}`, `underline ${hover.sollMarker}`)
+      soll(`Markertext (${hover.markerZiel})`, gleicheFarbe(hover.markerText, hover.sollMarkerText), hover.markerText, hover.sollMarkerText)
+      soll(`Marker ortsfest (${hover.markerZiel})`, hover.markerOrt === ruhe.markerOrt, hover.markerOrt, ruhe.markerOrt)
+      return abw
+    }
     soll('Rahmen', gleicheFarbe(hover.rahmen, hover.sollRahmen), hover.rahmen, `${hover.sollRahmen} (border-control)`)
     const basis = ruhe.flaeche
     const b = kanaele(basis).rgb, t = kanaele(ruhe.text).rgb
