@@ -175,15 +175,18 @@ $type-min-floor: 12px !default;
   // -------------------------------------------------------------------------
   // Unterstriche
   // -------------------------------------------------------------------------
-  // Abstand des Unterstrichs zur Grundlinie. 4px statt der frueheren 3:
-  // Bei einer 2px starken Linie beruehrte der Strich bei kleineren Graden die
-  // Unterlaengen, und `text-decoration-skip-ink` schnitt ihn dort auf. Ein
-  // Pixel mehr Abstand laesst die Linie durchlaufen.
+  // Feiner Strich, relativer Abstand (I27, 29.11.2026, Variante B „Flaeche
+  // antwortet“ aus dem neo-Workplace-Prototyp v24): 1,5px statt 2px, Abstand
+  // 0,25em statt fester 4px — der Abstand waechst mit dem Schriftgrad, bei
+  // 16px sind es die bisherigen 4px. Beim Hover wird der Strich nicht mehr
+  // dicker; der Link antwortet mit einer Flaeche (--fnd-color-link-hover-bg).
   //
-  // Gilt fuer Fliesstext-Links UND fuer die Kante in Navigationslisten, damit
-  // beide auf derselben Hoehe sitzen.
-  --fnd-underline-offset: 4px;
-  --fnd-underline-thickness: 2px;
+  // Gilt fuer Fliesstext-Links UND fuer die Kante in Navigationslisten
+  // (Mega-Navigation, Shell-Linkleiste), damit beide auf derselben Hoehe
+  // sitzen und gleich stark sind (Entscheidung Frank 29.11.2026: ein
+  // Tokenpaar fuer alle Striche).
+  --fnd-underline-offset: .25em;
+  --fnd-underline-thickness: 1.5px;
 
   // --- Font families ---
   // Metrik-Fallbacks (Quick-Win M) direkt nach der Webschrift im Stack.

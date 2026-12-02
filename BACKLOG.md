@@ -15,7 +15,6 @@ Was beim Arbeiten auffällt und nicht in den laufenden Commit gehört. Ein Eintr
 
 - **Großes Auswahlfeld: Text kann unter den Pfeil laufen.** `select-size('lg')` in `scss/scss/05-atoms/_select.scss` übernimmt das Innenpolster von `form-control-size('lg')` (20 px rechts), setzt aber kein eigenes `padding-inline-end`; der Pfeil (20 px) sitzt 20 px vom Rand. Weg: für lg `padding-inline-end: calc(var(--nc-input-padding-x-lg) + var(--nc-select-indicator-size) + var(--fnd-spacing-02))`. Bestand schon vor I24.
 - **Konfig-App: Vorgabe des Feldhintergrunds veraltet.** `nc-form-control-bg` steht in `data/design-tokens.json` (Gruppe Form) mit `ref: background-base`, das SCSS nutzt `surface-elevated`. `surface-elevated` kommt dort als `ref` sonst nicht vor — erst klären, ob die Konfig-App ihn auflöst. Bestand schon vor I24.
-- **Radio-Button nicht angeglichen.** I24 stellt die Checkbox auf 18 px, 15 px Text und 32 px Zeile; `nc-radio-*` bleibt 20 px. Frage im Punkt-Stand I24 offen.
 - **Hinweis und Fehler 8 px unter dem Feld, im Flohmarkt 6 px.** Im `nc-form-field` addieren sich `--nc-form-field-gap` (4 px) und `--nc-form-hint-gap`/`--nc-form-error-gap` (4 px). Nicht Teil der Vorgabe; bei Bedarf eines der beiden auf 2 px.
 - **Textzeile im Feld 8,75 px statt 8 px unter der Oberkante.** Zeilenhöhe `--lh-relaxed` (1,5 × 15 = 22,5 px) in 24 px Inhaltshöhe. Genau 8 px nur mit 24 px Zeilenhöhe (1,6) für md — würde lg (16 px Schrift, 22 px Inhalt) überlaufen lassen.
 - **Docs-Generator überschreibt Handabschnitte.** `node scripts/update-docs-from-recipes.cjs --component form-field` ersetzt den Abschnitt „Pflicht und Optional“ in `docs/content/form-field.html` durch eine erzeugte Tabelle „Requirement-Modifier“; in I24 nur die Token-Zeilen übernommen. `npm run generate:stories` ändert 17 fremde Stories (wie in I14 bekannt).
@@ -26,6 +25,24 @@ Was beim Arbeiten auffällt und nicht in den laufenden Commit gehört. Ein Eintr
 - **/form/contact: Textbereich nur 40 px hoch.** Der `textarea` trägt `nc-input nc-input--textarea` statt `nc-textarea` und bekommt damit die feste Feldhöhe. Weg: in neo_fe `nc-textarea` statt `nc-input` an Textbereiche.
 - **Feldgrößen sm und lg auf Touch-Geräten unter 16 px.** Die Touch-Regel aus I25 sitzt nur in `form-control-size('md')`; sm (`--fs-xs`) und lg (`--fs-base`, fließend) zoomen in iPhone-Safari weiter.
 - **Konfig-App: Feld-Tokens aus I24 ohne Untergruppe.** `nc-form-control-focus-offset` steht in der Gruppe Form, aber in keiner Untergruppe und ist dort nicht einstellbar (`nc-form-control-font-size` hat I25 in die neue Untergruppe „Schrift“ gelegt).
+
+## Link-Signale (Nebenbefunde I27, 29.11.2026)
+
+- **Rolle 3 und 4 als eigener Punkt (Entscheidung Frank 29.11.2026).** Variante B aus dem neo-Workplace-Prototyp v24 kennt vier Rollen; I27 setzt nur Fließtext (1) und Objekte (2) um. Offen: Weiterführende Links („Alle anzeigen“, `a.link-with-arrow`, Content-Feed-RSS) mit Tinte und kleiner Fläche (3); Kopf- und Fußnavigation sollen beim Hover nie unterstreichen (4) — heute unterstreichen `.nc-footer` (Rechts- und Spaltenlinks), `.header nav` und `.panel-overview`.
+- **Einblenden überdeckt das Anheben.** In Rastern mit `data-neo-behavior~="einblenden"` gewinnt `.is-revealed > .nc-card { transform: translateY(0) }` (Card-Grid, Bento-Grid) gegen `--nc-card-hover-lift`. Wer „Hover Lift“ in der Konfig-App wieder setzt, sieht dort nichts. Bestand schon vor I27.
+- **Komponenten-Tokens in Bereichen mit Theme-Klasse.** Die Tokens stehen auf `:root, :where(.neo-*-theme, .customer-*-theme)`; jedes Element mit Theme-Klasse (z. B. dunkle Fläche `div.neo-dark-theme.neo-flaeche-ton` auf `/musterseite-bauteile`) deklariert sie neu. Eine Setzung auf `:root`/`body` (Konfig-App?) erreicht diese Bereiche nicht — klären, wohin die App schreibt.
+- **Tönung auf dunkler Kartenfläche ohne Theme-Klasse kaum sichtbar.** `--nc-card-hover-surface` mischt `--nc-card-color`; setzt ein Raster eine dunkle `--mod-card-bg` ohne `.neo-dark-theme`, bleibt die Textfarbe dunkel. Der Medienbereich der Karte wird nicht getönt (nur `__content` und `__footer`).
+- **Link-Regel gilt nicht unter den Customer-Themes.** `a:not([class])` in `03-elements/_mono-elements.scss` steht unter `.neo-*-theme` und `.neo-mono-*`, nicht unter `.customer-*-theme`. Bestand schon vor I27.
+- **Klassenlose Links in Mega-Navigations-Panels bekämen die Lime-Fläche.** Die Theme-Hover-Regel (0,3,1) schlägt `:where(...) .link-grid a:hover` (0,2,1). Heute gibt es dort keine klassenlosen Links; kämen welche aus einem Drupal-Menü, überdeckte die Fläche deren eigene.
+- **Doku- und Story-Generator mit Rückstand.** `npm run docs:sync-recipes` ändert 31 fremde Seiten in `docs/content/`, `npm run generate:stories` 17 fremde Stories (Versionsnummern). In I27 nur Karte, Bento-Grid und Events übernommen.
+- **Prototyp zieht nach.** Im neo-Workplace-Prototyp `text-decoration-skip-ink: auto` (statt `none`) und Link-Gewicht 550 (statt 650) setzen (Entscheidungen Frank 29.11.2026).
+- **Fertig-Gate: neue semantische Rolle braucht mehrere Generatoren.** Nach einer neuen Rolle in der Brücke: `npm run tokens` (Semantik, DTCG, Tokens Studio), `npm run registry`, `npm run components`; erzeugte Dateien vor `ci:lokal` stagen, sonst meldet „Generat aktuell“ einen Unterschied.
+
+## Radio und Checkbox (Nebenbefunde I26, 29.11.2026)
+
+- **Control 0,4 px zu hoch zur ersten Textzeile.** `form-check-size()` und `form-check-label-align()` in `scss/scss/01-tools/_mixins-form.scss` rechnen mit `--lh-normal` (1,4 → 21 px), das Label hat seit I24/I26 aber `--nc-checkbox-line-height` (1,45 → 21,75 px): Abstand oben 1,5 px statt 1,875 px. Gilt für Checkbox und Radio gleich. Weg: Mixins bekommen die Zeilenhöhe der Komponente (`--nc-#{$component}-line-height`) statt `--lh-normal`.
+- **Konfig-App: Checkbox-Tokens aus I24 ohne Untergruppe.** `nc-checkbox-font-size`, `-line-height`, `-min-height` stehen in `data/design-tokens.json` in keiner Untergruppe (beim Radio liegen sie in I26 unter „Label“). Weg: in die Untergruppe `label` der Checkbox aufnehmen.
+- **Recipe-Lint Radio: Untergruppen der Registry heißen anders als im Recipe** (`geometry` gegen `core-geometry` usw.), 5 Warnungen. Bestand schon vor I26.
 
 ## Theme-Konfigurator (Plan v2, Stand 30.09.2026)
 

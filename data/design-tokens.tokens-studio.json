@@ -2800,6 +2800,10 @@
         "value": "#161816bf",
         "type": "color"
       },
+      "link-hover-bg": {
+        "value": "color-mix(in srgb, var(--fnd-color-background-accent) 20%, transparent)",
+        "type": "other"
+      },
       "border-hairline": {
         "value": "{primitives.neutralleitern.graphit.shades.200}",
         "type": "color"
@@ -3297,6 +3301,10 @@
       "text-transparency-mid": {
         "value": "#f9fbf9bf",
         "type": "color"
+      },
+      "link-hover-bg": {
+        "value": "color-mix(in srgb, var(--fnd-color-background-accent) 20%, transparent)",
+        "type": "other"
       },
       "border-hairline": {
         "value": "{primitives.neutralleitern.graphit.shades.800}",
@@ -4559,7 +4567,7 @@
           "description": "Border"
         },
         "nc-bento-grid-border-hover": {
-          "value": "{semantic.interactive-default}",
+          "value": "{components.card.nc-card-hover-border}",
           "type": "color",
           "description": "Border Hover"
         },
@@ -5200,8 +5208,8 @@
           "description": "Shadow"
         },
         "nc-card-shadow-hover": {
-          "value": "{foundation.elevation.raised}",
-          "type": "boxShadow",
+          "value": "xs",
+          "type": "other",
           "description": "Shadow (Hover)"
         },
         "nc-card-border-width": {
@@ -5270,7 +5278,7 @@
           "description": "Description Line Height"
         },
         "nc-card-hover-border": {
-          "value": "{semantic.border-strong}",
+          "value": "{semantic.border-control}",
           "type": "color",
           "description": "Hover Border Color"
         },
@@ -5390,12 +5398,12 @@
           "description": "Label Color"
         },
         "nc-card-hover-surface": {
-          "value": "{semantic.background-hover}",
-          "type": "color",
+          "value": "color-mix(in srgb, var(--nc-card-color) 4%, transparent)",
+          "type": "other",
           "description": "Hover Surface"
         },
         "nc-card-hover-lift": {
-          "value": "-6px",
+          "value": "0px",
           "type": "sizing",
           "description": "Hover Lift"
         },
@@ -5405,7 +5413,7 @@
           "description": "Hover Glow"
         },
         "nc-card-hover-glow-opacity": {
-          "value": ".55",
+          "value": "0",
           "type": "color",
           "description": "Hover Glow Opacity"
         },
@@ -12307,7 +12315,7 @@
           "description": "Size SM"
         },
         "nc-radio-size-md": {
-          "value": "20px",
+          "value": "{components.checkbox.nc-checkbox-size-md}",
           "type": "sizing",
           "description": "Size MD"
         },
@@ -12372,7 +12380,7 @@
           "description": "Disabled Opacity"
         },
         "nc-radio-label-gap": {
-          "value": "{foundation.spacing.03}",
+          "value": "{components.checkbox.nc-checkbox-label-gap}",
           "type": "spacing",
           "description": "Label Gap"
         },
@@ -12460,6 +12468,21 @@
           "value": "{semantic.border-secondary}",
           "type": "color",
           "description": "Segmented Border"
+        },
+        "nc-radio-font-size": {
+          "value": "{components.checkbox.nc-checkbox-font-size}",
+          "type": "fontSizes",
+          "description": "Font Size"
+        },
+        "nc-radio-line-height": {
+          "value": "{components.checkbox.nc-checkbox-line-height}",
+          "type": "lineHeights",
+          "description": "Line Height"
+        },
+        "nc-radio-min-height": {
+          "value": "{components.checkbox.nc-checkbox-min-height}",
+          "type": "sizing",
+          "description": "Min Height"
         }
       },
       "range": {

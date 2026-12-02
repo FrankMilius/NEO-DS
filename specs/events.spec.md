@@ -1,5 +1,5 @@
 # events Component Spec
-> Version 1.3.1 | Status: stable | Layer: organism
+> Version 1.4.0 | Status: stable | Layer: organism
 
 Tags: `aufgenommen`, `organisms`
 
@@ -16,7 +16,7 @@ Root element: `.nc-events`
 | filter-select | `.nc-events__filter-select` | Yes | <select data-events-filter="type|category|year">, 44 px hoch, mindestens 160 px; Optionen fuellt das Skript. |
 | results-count | `.nc-events__results-count` | Yes | Trefferzahl („N Events gefunden"), body-s, text-tertiary; Text setzt das Skript. |
 | grid | `.nc-events__grid` | Yes | Raster der Karten (data-events-grid): auto-fill, Spur mindestens 300 px (hoechstens die Rasterbreite), gap spacing-05. |
-| card | `.nc-events__card` | No | Karte, vom Skript gebaut: <a href> (ganze Karte ist der Link), Rahmen border-secondary, Radius md; Hover: Schatten sm, Rahmen border-primary, 2 px angehoben. |
+| card | `.nc-events__card` | No | Karte, vom Skript gebaut: <a href> (ganze Karte ist der Link), Rahmen border-secondary, Radius md; Hover (seit I27, 29.11.2026): wie die Karte — Rahmen --nc-card-hover-border, Fläche --nc-card-hover-surface, Hub --nc-card-hover-lift (Standard 0), kein Schatten. |
 | card-header | `.nc-events__card-header` | No | Kopf der Karte (waechst): Typ, Titel, ggf. Untertitel, Meta. |
 | card-type | `.nc-events__card-type` | No | Gattung (Taxonomie-Name, solange er nicht geladen ist die Term-ID): caption, Versalien, interactive-default. Das Skript setzt das <span> immer, auch leer. |
 | card-title | `.nc-events__card-title` | No | Titel (<h3>), heading-s bold. |

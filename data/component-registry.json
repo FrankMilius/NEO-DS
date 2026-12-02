@@ -1,6 +1,6 @@
 {
   "$schema": "./component-registry-schema.json",
-  "generated": "2026-11-24",
+  "generated": "2026-11-29",
   "description": "Kanonisches Mapping ALLER NEO Design System Artefakte über alle 10 ITCSS-Schichten. AUTO-GENERIERT — nicht manuell bearbeiten. Neu generieren: node scripts/generate-component-registry.js",
   "foundations": {
     "typography": {
@@ -427,7 +427,7 @@
       "name": "color-semantic",
       "category": "foundation",
       "tokenSource": "data/design-tokens.json → semantic",
-      "tokenCount": 1021,
+      "tokenCount": 1025,
       "paths": {
         "scss": [
           "scss/scss/00-settings/_color-semantic.scss",
@@ -1776,6 +1776,7 @@
         "docs": null
       },
       "dependencies": [
+        "card",
         "container",
         "section"
       ],

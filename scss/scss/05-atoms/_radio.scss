@@ -13,7 +13,7 @@
 //
 // SIZES (3 Stufen):
 //   sm  →  16px
-//   md  →  20px    — DEFAULT
+//   md  →  18px    — DEFAULT (wie Checkbox, I26)
 //   lg  →  24px
 //
 // BEM-KLASSEN:
@@ -40,6 +40,9 @@
 @mixin radio-base {
   @include form-check-base;
   gap: var(--mod-radio-label-gap, var(--nc-radio-label-gap));
+  // Zeile wie die Checkbox: 15px Text, mind. 32px hoch (I26)
+  min-height: var(--mod-radio-min-height, var(--nc-radio-min-height));
+  font-size: var(--mod-radio-font-size, var(--nc-radio-font-size));
 }
 
 /// Custom Radio Circle.
@@ -81,7 +84,7 @@
 /// Label-Text neben dem Radio.
 @mixin radio-label {
   color: var(--mod-radio-label-color, var(--nc-radio-label-color));
-  line-height: var(--lh-normal);
+  line-height: var(--mod-radio-line-height, var(--nc-radio-line-height));
   cursor: inherit;
 }
 

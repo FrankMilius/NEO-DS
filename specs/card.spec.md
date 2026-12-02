@@ -1,5 +1,5 @@
 # card Component Spec
-> Version 3.4.0 | Status: stable | Layer: molecule
+> Version 3.5.0 | Status: stable | Layer: molecule
 
 Tags: `container`, `surface`, `interactive`, `layout`
 

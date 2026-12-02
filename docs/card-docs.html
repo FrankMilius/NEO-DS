@@ -807,13 +807,13 @@
     <table class="nc-data-table__table">
     <thead><tr><th>Token</th><th>Wert</th><th>Beschreibung</th></tr></thead>
     <tbody>
-      <tr><td><code class="docs__token">--nc-card-bg</code></td><td>var(--fnd-color-background-base)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-card-bg</code></td><td>var(--fnd-color-surface-elevated)</td><td></td></tr>
       <tr><td><code class="docs__token">--nc-card-color</code></td><td>var(--fnd-color-text-primary)</td><td></td></tr>
       <tr><td><code class="docs__token">--nc-card-border</code></td><td>var(--fnd-color-border-secondary)</td><td></td></tr>
-      <tr><td><code class="docs__token">--nc-card-radius</code></td><td>var(--fnd-radius-4xl)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-card-radius</code></td><td>var(--fnd-radius-lg)</td><td></td></tr>
       <tr><td><code class="docs__token">--nc-card-padding</code></td><td>var(--fnd-spacing-06)</td><td></td></tr>
       <tr><td><code class="docs__token">--nc-card-shadow</code></td><td>var(--fnd-elevation-base)</td><td></td></tr>
-      <tr><td><code class="docs__token">--nc-card-shadow-hover</code></td><td>var(--fnd-elevation-raised)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-card-shadow-hover</code></td><td>var(--nc-card-shadow)</td><td></td></tr>
       <tr><td><code class="docs__token">--nc-card-border-width</code></td><td>var(--fnd-border-width-xs)</td><td></td></tr>
       <tr><td><code class="docs__token">--nc-card-disabled-opacity</code></td><td>var(--fnd-opacity-disabled)</td><td></td></tr>
     </tbody>
@@ -836,13 +836,13 @@
     <table class="nc-data-table__table">
     <thead><tr><th>Token</th><th>Wert</th><th>Beschreibung</th></tr></thead>
     <tbody>
-      <tr><td><code class="docs__token">--nc-card-title-font-size</code></td><td>var(--fnd-typography-heading-m-font-size)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-card-title-font-size</code></td><td>var(--nc-block-subtitle-size, var(--fs-xl))</td><td></td></tr>
       <tr><td><code class="docs__token">--nc-card-title-font-weight</code></td><td>var(--fnd-font-weight-semibold)</td><td></td></tr>
       <tr><td><code class="docs__token">--nc-card-title-color</code></td><td>var(--fnd-color-text-primary)</td><td></td></tr>
-      <tr><td><code class="docs__token">--nc-card-title-line-height</code></td><td>1.3</td><td></td></tr>
-      <tr><td><code class="docs__token">--nc-card-description-font-size</code></td><td>var(--fnd-typography-body-m-font-size)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-card-title-line-height</code></td><td>var(--lh-heading)</td><td>kanonisch x1.15 (war 1.3)</td></tr>
+      <tr><td><code class="docs__token">--nc-card-description-font-size</code></td><td>var(--fnd-typography-paragraph-m-font-size)</td><td></td></tr>
       <tr><td><code class="docs__token">--nc-card-description-color</code></td><td>var(--fnd-color-text-secondary)</td><td></td></tr>
-      <tr><td><code class="docs__token">--nc-card-description-line-height</code></td><td>1.5</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-card-description-line-height</code></td><td>var(--lh-body)</td><td>kanonisch x1.6 (war 1.5)</td></tr>
     </tbody>
     </table>
   </div>
@@ -851,7 +851,8 @@
     <table class="nc-data-table__table">
     <thead><tr><th>Token</th><th>Wert</th><th>Beschreibung</th></tr></thead>
     <tbody>
-      <tr><td><code class="docs__token">--nc-card-hover-border</code></td><td>var(--fnd-color-border-strong)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-card-hover-border</code></td><td>var(--fnd-color-border-control)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-card-link-hover-decoration</code></td><td>none</td><td></td></tr>
     </tbody>
     </table>
   </div>
@@ -861,7 +862,7 @@
     <thead><tr><th>Token</th><th>Wert</th><th>Beschreibung</th></tr></thead>
     <tbody>
       <tr><td><code class="docs__token">--nc-card-selected-border</code></td><td>var(--fnd-color-interactive-default)</td><td></td></tr>
-      <tr><td><code class="docs__token">--nc-card-selected-bg</code></td><td>color-mix(in srgb, var(--fnd-color-interactive-default) 8%, transparent)</td><td>Toenung ueber der Kartenflaeche</td></tr>
+      <tr><td><code class="docs__token">--nc-card-selected-bg</code></td><td>color-mix(in srgb, var(--fnd-color-interactive-default) 8%, transparent)</td><td></td></tr>
       <tr><td><code class="docs__token">--nc-card-selected-ring-width</code></td><td>2px</td><td></td></tr>
     </tbody>
     </table>
@@ -897,7 +898,7 @@
     <thead><tr><th>Token</th><th>Wert</th><th>Beschreibung</th></tr></thead>
     <tbody>
       <tr><td><code class="docs__token">--nc-card-preview-media-ratio</code></td><td>var(--fnd-media-ratio-3-2)</td><td></td></tr>
-      <tr><td><code class="docs__token">--nc-card-preview-title-size</code></td><td>var(--fnd-typography-heading-xs-font-size)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-card-preview-title-size</code></td><td>var(--nc-block-subtitle-size)</td><td>Blockstufe, wie bisher sichtbar (R14, 21.10.2026)</td></tr>
     </tbody>
     </table>
   </div>
@@ -928,8 +929,8 @@
       <tr><td><code class="docs__token">--nc-card-padding</code></td><td>var(--fnd-spacing-06)</td><td></td></tr>
       <tr><td><code class="docs__token">--nc-card-content-padding</code></td><td>var(--fnd-spacing-06)</td><td></td></tr>
       <tr><td><code class="docs__token">--nc-card-footer-padding</code></td><td>0 var(--fnd-spacing-06) var(--fnd-spacing-06)</td><td></td></tr>
-      <tr><td><code class="docs__token">--nc-card-title-font-size</code></td><td>var(--fnd-typography-heading-m-font-size)</td><td></td></tr>
-      <tr><td><code class="docs__token">--nc-card-description-font-size</code></td><td>var(--fnd-typography-body-m-font-size)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-card-title-font-size</code></td><td>var(--nc-block-subtitle-size, var(--fs-xl))</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-card-description-font-size</code></td><td>var(--fnd-typography-paragraph-m-font-size)</td><td></td></tr>
     </tbody>
     </table>
   </div>
@@ -939,10 +940,27 @@
     <thead><tr><th>Token</th><th>Wert</th><th>Beschreibung</th></tr></thead>
     <tbody>
       <tr><td><code class="docs__token">--nc-card-padding</code></td><td>var(--fnd-spacing-06)</td><td></td></tr>
-      <tr><td><code class="docs__token">--nc-card-title-font-size</code></td><td>var(--fnd-typography-heading-m-font-size)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-card-content-padding</code></td><td>var(--fnd-spacing-06)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-card-footer-padding</code></td><td>0 var(--fnd-spacing-06) var(--fnd-spacing-06)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-card-title-font-size</code></td><td>var(--nc-block-subtitle-size, var(--fs-xl))</td><td></td></tr>
       <tr><td><code class="docs__token">--nc-card-title-font-weight</code></td><td>var(--fnd-font-weight-semibold)</td><td></td></tr>
-      <tr><td><code class="docs__token">--nc-card-title-line-height</code></td><td>1.3</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-card-title-line-height</code></td><td>var(--lh-heading)</td><td>kanonisch x1.15 (war 1.3)</td></tr>
       <tr><td><code class="docs__token">--nc-card-shadow</code></td><td>var(--fnd-elevation-base)</td><td></td></tr>
+    </tbody>
+    </table>
+  </div>
+  <h3 class="docs__section-title" style="font-size: var(--fnd-typography-heading-s-font-size);">Datums-Abzeichen</h3>
+  <div class="nc-data-table nc-data-table--static nc-data-table--striped">
+    <table class="nc-data-table__table">
+    <thead><tr><th>Token</th><th>Wert</th><th>Beschreibung</th></tr></thead>
+    <tbody>
+      <tr><td><code class="docs__token">--nc-card-date-badge-bg</code></td><td>var(--fnd-color-background-base)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-card-date-badge-color</code></td><td>var(--fnd-color-text-primary)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-card-date-badge-radius</code></td><td>var(--fnd-radius-sm)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-card-date-badge-padding</code></td><td>var(--fnd-spacing-02) var(--fnd-spacing-03)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-card-date-badge-offset</code></td><td>var(--fnd-spacing-04)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-card-date-badge-shadow</code></td><td>var(--fnd-elevation-raised)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-card-date-badge-day-size</code></td><td>var(--fs-xl)</td><td></td></tr>
     </tbody>
     </table>
   </div>
@@ -995,6 +1013,7 @@
       <tr><td><code class="docs__token">.nc-card__media</code></td><td>Element (optional)</td><td>media</td></tr>
       <tr><td><code class="docs__token">.nc-card__content</code></td><td>Element</td><td>content</td></tr>
       <tr><td><code class="docs__token">.nc-card__footer</code></td><td>Element (optional)</td><td>footer</td></tr>
+      <tr><td><code class="docs__token">.nc-card__date-badge</code></td><td>Element (optional)</td><td>date-badge</td></tr>
     </tbody>
     </table>
   </div>
@@ -1044,8 +1063,8 @@
     <thead><tr><th>Klasse</th><th>Wert</th><th>Beschreibung</th></tr></thead>
     <tbody>
       <tr><td><em>(kein Modifier)</em></td><td>default</td><td>Kontextueller Kontext der Card innerhalb eines Grid/Section-Layouts</td></tr>
-      <tr><td><code class="docs__token">.nc-card--tight</code></td><td>tight</td><td>Enger Raster-Kontext: Padding spacing-04, Titel fs-lg, Beschreibung paragraph-s (gebaut, Entscheidung 06.10.2026)</td></tr>
-      <tr><td><code class="docs__token">.nc-card--display</code></td><td>display</td><td>Hervorgehobener Kontext: Padding spacing-08, Titel fs-2xl; keine Flächenregeln (gebaut, Entscheidung 06.10.2026)</td></tr>
+      <tr><td><code class="docs__token">.nc-card--tight</code></td><td>tight</td><td>Kontextueller Kontext der Card innerhalb eines Grid/Section-Layouts</td></tr>
+      <tr><td><code class="docs__token">.nc-card--display</code></td><td>display</td><td>Kontextueller Kontext der Card innerhalb eines Grid/Section-Layouts</td></tr>
     </tbody>
     </table>
   </div>
@@ -1060,13 +1079,13 @@
     <thead><tr><th>Token</th><th>Default</th><th>Foundation</th></tr></thead>
     <tbody>
       <tr><td colspan="3" style="padding: var(--fnd-spacing-02); background: var(--fnd-color-background-secondary); font-weight: 600;">Basis</td></tr>
-      <tr><td><code class="docs__token">--nc-card-bg</code></td><td>var(--fnd-color-background-base)</td><td>var(--fnd-color-background-base)</td></tr>
+      <tr><td><code class="docs__token">--nc-card-bg</code></td><td>var(--fnd-color-surface-elevated)</td><td>var(--fnd-color-surface-elevated)</td></tr>
       <tr><td><code class="docs__token">--nc-card-color</code></td><td>var(--fnd-color-text-primary)</td><td>var(--fnd-color-text-primary)</td></tr>
       <tr><td><code class="docs__token">--nc-card-border</code></td><td>var(--fnd-color-border-secondary)</td><td>var(--fnd-color-border-secondary)</td></tr>
-      <tr><td><code class="docs__token">--nc-card-radius</code></td><td>var(--fnd-radius-4xl)</td><td>var(--fnd-radius-4xl)</td></tr>
+      <tr><td><code class="docs__token">--nc-card-radius</code></td><td>var(--fnd-radius-lg)</td><td>var(--fnd-radius-lg)</td></tr>
       <tr><td><code class="docs__token">--nc-card-padding</code></td><td>var(--fnd-spacing-06)</td><td>var(--fnd-spacing-06)</td></tr>
       <tr><td><code class="docs__token">--nc-card-shadow</code></td><td>var(--fnd-elevation-base)</td><td>var(--fnd-elevation-base)</td></tr>
-      <tr><td><code class="docs__token">--nc-card-shadow-hover</code></td><td>var(--fnd-elevation-raised)</td><td>var(--fnd-elevation-raised)</td></tr>
+      <tr><td><code class="docs__token">--nc-card-shadow-hover</code></td><td>var(--nc-card-shadow)</td><td>&mdash;</td></tr>
       <tr><td><code class="docs__token">--nc-card-border-width</code></td><td>var(--fnd-border-width-xs)</td><td>var(--fnd-border-width-xs)</td></tr>
       <tr><td><code class="docs__token">--nc-card-disabled-opacity</code></td><td>var(--fnd-opacity-disabled)</td><td>var(--fnd-opacity-disabled)</td></tr>
       <tr><td colspan="3" style="padding: var(--fnd-spacing-02); background: var(--fnd-color-background-secondary); font-weight: 600;">Spacing</td></tr>
@@ -1075,18 +1094,19 @@
       <tr><td><code class="docs__token">--nc-card-footer-padding</code></td><td>0 var(--fnd-spacing-06) var(--fnd-spacing-06)</td><td>&mdash;</td></tr>
       <tr><td><code class="docs__token">--nc-card-footer-gap</code></td><td>var(--fnd-spacing-03)</td><td>var(--fnd-spacing-03)</td></tr>
       <tr><td colspan="3" style="padding: var(--fnd-spacing-02); background: var(--fnd-color-background-secondary); font-weight: 600;">Typography</td></tr>
-      <tr><td><code class="docs__token">--nc-card-title-font-size</code></td><td>var(--fnd-typography-heading-m-font-size)</td><td>var(--fnd-typography-heading-m-font-size)</td></tr>
+      <tr><td><code class="docs__token">--nc-card-title-font-size</code></td><td>var(--nc-block-subtitle-size, var(--fs-xl))</td><td>&mdash;</td></tr>
       <tr><td><code class="docs__token">--nc-card-title-font-weight</code></td><td>var(--fnd-font-weight-semibold)</td><td>var(--fnd-font-weight-semibold)</td></tr>
       <tr><td><code class="docs__token">--nc-card-title-color</code></td><td>var(--fnd-color-text-primary)</td><td>var(--fnd-color-text-primary)</td></tr>
-      <tr><td><code class="docs__token">--nc-card-title-line-height</code></td><td>1.3</td><td>&mdash;</td></tr>
-      <tr><td><code class="docs__token">--nc-card-description-font-size</code></td><td>var(--fnd-typography-body-m-font-size)</td><td>var(--fnd-typography-body-m-font-size)</td></tr>
+      <tr><td><code class="docs__token">--nc-card-title-line-height</code></td><td>var(--lh-heading)</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-card-description-font-size</code></td><td>var(--fnd-typography-paragraph-m-font-size)</td><td>var(--fnd-typography-paragraph-m-font-size)</td></tr>
       <tr><td><code class="docs__token">--nc-card-description-color</code></td><td>var(--fnd-color-text-secondary)</td><td>var(--fnd-color-text-secondary)</td></tr>
-      <tr><td><code class="docs__token">--nc-card-description-line-height</code></td><td>1.5</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-card-description-line-height</code></td><td>var(--lh-body)</td><td>&mdash;</td></tr>
       <tr><td colspan="3" style="padding: var(--fnd-spacing-02); background: var(--fnd-color-background-secondary); font-weight: 600;">Interactive</td></tr>
-      <tr><td><code class="docs__token">--nc-card-hover-border</code></td><td>var(--fnd-color-border-strong)</td><td>var(--fnd-color-border-strong)</td></tr>
+      <tr><td><code class="docs__token">--nc-card-hover-border</code></td><td>var(--fnd-color-border-control)</td><td>var(--fnd-color-border-control)</td></tr>
+      <tr><td><code class="docs__token">--nc-card-link-hover-decoration</code></td><td>none</td><td>&mdash;</td></tr>
       <tr><td colspan="3" style="padding: var(--fnd-spacing-02); background: var(--fnd-color-background-secondary); font-weight: 600;">Selectable</td></tr>
       <tr><td><code class="docs__token">--nc-card-selected-border</code></td><td>var(--fnd-color-interactive-default)</td><td>var(--fnd-color-interactive-default)</td></tr>
-      <tr><td><code class="docs__token">--nc-card-selected-bg</code></td><td>color-mix(in srgb, var(--fnd-color-interactive-default) 8%, transparent)</td><td>color-mix(in srgb, var(--fnd-color-interactive-default) 8%, transparent)</td></tr>
+      <tr><td><code class="docs__token">--nc-card-selected-bg</code></td><td>color-mix(in srgb, var(--fnd-color-interactive-default) 8%, transparent)</td><td>&mdash;</td></tr>
       <tr><td><code class="docs__token">--nc-card-selected-ring-width</code></td><td>2px</td><td>&mdash;</td></tr>
       <tr><td colspan="3" style="padding: var(--fnd-spacing-02); background: var(--fnd-color-background-secondary); font-weight: 600;">Expandable</td></tr>
       <tr><td><code class="docs__token">--nc-card-summary-font-weight</code></td><td>var(--fnd-font-weight-semibold)</td><td>var(--fnd-font-weight-semibold)</td></tr>
@@ -1101,7 +1121,7 @@
       <tr><td><code class="docs__token">--nc-card-status-info-border</code></td><td>var(--fnd-color-feedback-info)</td><td>var(--fnd-color-feedback-info)</td></tr>
       <tr><td colspan="3" style="padding: var(--fnd-spacing-02); background: var(--fnd-color-background-secondary); font-weight: 600;">Preview</td></tr>
       <tr><td><code class="docs__token">--nc-card-preview-media-ratio</code></td><td>var(--fnd-media-ratio-3-2)</td><td>var(--fnd-media-ratio-3-2)</td></tr>
-      <tr><td><code class="docs__token">--nc-card-preview-title-size</code></td><td>var(--fnd-typography-heading-xs-font-size)</td><td>var(--fnd-typography-heading-xs-font-size)</td></tr>
+      <tr><td><code class="docs__token">--nc-card-preview-title-size</code></td><td>var(--nc-block-subtitle-size)</td><td>&mdash;</td></tr>
       <tr><td colspan="3" style="padding: var(--fnd-spacing-02); background: var(--fnd-color-background-secondary); font-weight: 600;">Summary</td></tr>
       <tr><td><code class="docs__token">--nc-card-summary-avatar-size</code></td><td>96px</td><td>&mdash;</td></tr>
       <tr><td><code class="docs__token">--nc-card-summary-avatar-radius</code></td><td>var(--fnd-radius-full)</td><td>var(--fnd-radius-full)</td></tr>
@@ -1111,14 +1131,30 @@
       <tr><td><code class="docs__token">--nc-card-padding</code></td><td>var(--fnd-spacing-06)</td><td>var(--fnd-spacing-06)</td></tr>
       <tr><td><code class="docs__token">--nc-card-content-padding</code></td><td>var(--fnd-spacing-06)</td><td>var(--fnd-spacing-06)</td></tr>
       <tr><td><code class="docs__token">--nc-card-footer-padding</code></td><td>0 var(--fnd-spacing-06) var(--fnd-spacing-06)</td><td>&mdash;</td></tr>
-      <tr><td><code class="docs__token">--nc-card-title-font-size</code></td><td>var(--fnd-typography-heading-m-font-size)</td><td>var(--fnd-typography-heading-m-font-size)</td></tr>
-      <tr><td><code class="docs__token">--nc-card-description-font-size</code></td><td>var(--fnd-typography-body-m-font-size)</td><td>var(--fnd-typography-body-m-font-size)</td></tr>
+      <tr><td><code class="docs__token">--nc-card-title-font-size</code></td><td>var(--nc-block-subtitle-size, var(--fs-xl))</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-card-description-font-size</code></td><td>var(--fnd-typography-paragraph-m-font-size)</td><td>var(--fnd-typography-paragraph-m-font-size)</td></tr>
       <tr><td colspan="3" style="padding: var(--fnd-spacing-02); background: var(--fnd-color-background-secondary); font-weight: 600;">Display Context</td></tr>
       <tr><td><code class="docs__token">--nc-card-padding</code></td><td>var(--fnd-spacing-06)</td><td>var(--fnd-spacing-06)</td></tr>
-      <tr><td><code class="docs__token">--nc-card-title-font-size</code></td><td>var(--fnd-typography-heading-m-font-size)</td><td>var(--fnd-typography-heading-m-font-size)</td></tr>
+      <tr><td><code class="docs__token">--nc-card-content-padding</code></td><td>var(--fnd-spacing-06)</td><td>var(--fnd-spacing-06)</td></tr>
+      <tr><td><code class="docs__token">--nc-card-footer-padding</code></td><td>0 var(--fnd-spacing-06) var(--fnd-spacing-06)</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-card-title-font-size</code></td><td>var(--nc-block-subtitle-size, var(--fs-xl))</td><td>&mdash;</td></tr>
       <tr><td><code class="docs__token">--nc-card-title-font-weight</code></td><td>var(--fnd-font-weight-semibold)</td><td>var(--fnd-font-weight-semibold)</td></tr>
-      <tr><td><code class="docs__token">--nc-card-title-line-height</code></td><td>1.3</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-card-title-line-height</code></td><td>var(--lh-heading)</td><td>&mdash;</td></tr>
       <tr><td><code class="docs__token">--nc-card-shadow</code></td><td>var(--fnd-elevation-base)</td><td>var(--fnd-elevation-base)</td></tr>
+      <tr><td colspan="3" style="padding: var(--fnd-spacing-02); background: var(--fnd-color-background-secondary); font-weight: 600;">Datums-Abzeichen</td></tr>
+      <tr><td><code class="docs__token">--nc-card-date-badge-bg</code></td><td>var(--fnd-color-background-base)</td><td>var(--fnd-color-background-base)</td></tr>
+      <tr><td><code class="docs__token">--nc-card-date-badge-color</code></td><td>var(--fnd-color-text-primary)</td><td>var(--fnd-color-text-primary)</td></tr>
+      <tr><td><code class="docs__token">--nc-card-date-badge-radius</code></td><td>var(--fnd-radius-sm)</td><td>var(--fnd-radius-sm)</td></tr>
+      <tr><td><code class="docs__token">--nc-card-date-badge-padding</code></td><td>var(--fnd-spacing-02) var(--fnd-spacing-03)</td><td>var(--fnd-spacing-02) var(--fnd-spacing-03)</td></tr>
+      <tr><td><code class="docs__token">--nc-card-date-badge-offset</code></td><td>var(--fnd-spacing-04)</td><td>var(--fnd-spacing-04)</td></tr>
+      <tr><td><code class="docs__token">--nc-card-date-badge-shadow</code></td><td>var(--fnd-elevation-raised)</td><td>var(--fnd-elevation-raised)</td></tr>
+      <tr><td><code class="docs__token">--nc-card-date-badge-day-size</code></td><td>var(--fs-xl)</td><td>var(--fs-xl)</td></tr>
+      <tr><td colspan="3" style="padding: var(--fnd-spacing-02); background: var(--fnd-color-background-secondary); font-weight: 600;">Bilder einfärben</td></tr>
+      <tr><td><code class="docs__token">--nc-card-medien-ton-gruen</code></td><td>var(--fnd-primitive-medien-gruen-500)</td><td>var(--fnd-primitive-medien-gruen-500)</td></tr>
+      <tr><td><code class="docs__token">--nc-card-medien-ton-aqua</code></td><td>var(--fnd-primitive-aqua-500)</td><td>var(--fnd-primitive-aqua-500)</td></tr>
+      <tr><td><code class="docs__token">--nc-card-medien-ton-lime</code></td><td>var(--fnd-accent-200)</td><td>var(--fnd-accent-200)</td></tr>
+      <tr><td><code class="docs__token">--nc-card-medien-ton-forest</code></td><td>var(--fnd-primitive-forest-300)</td><td>var(--fnd-primitive-forest-300)</td></tr>
+      <tr><td><code class="docs__token">--nc-card-medien-schwarzpunkt</code></td><td>0.26</td><td>&mdash;</td></tr>
     </tbody>
     </table>
   </div>
@@ -1131,6 +1167,7 @@
     <li>Selectable: Hidden &lt;input&gt; (sr-only), :has(:checked) fuer Selected-State.</li>
     <li>Footer-Actions haben z-index: 1 ueber dem Stretched Title-Link.</li>
     <li>Skeleton-State via --skeleton Modifier auf Root — kein JS noetig.</li>
+    <li>Bilder einfärben (I12): data-medien-ton=&quot;gruen|aqua|lime|forest&quot; an der Karte oder am umgebenden Card-Grid färbt .nc-card__media im Duoton (Token-Gruppe medien); die Karte schlägt das Grid, &quot;aus&quot; zeigt eine Karte im Original, ohne Attribut greift keine Regel. Bewusst keine Achse: Die Card-Bühne zeigt es über die Zusatzfläche &quot;Bilder einfärben&quot; (Entscheidung Frank 20.11.2026).</li>
   </ul>
 </section>
 <!-- AUTO:API:END -->

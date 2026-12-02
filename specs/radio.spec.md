@@ -1,5 +1,5 @@
 # radio Component Spec
-> Version 2.1.0 | Status: stable | Layer: atom
+> Version 2.2.0 | Status: stable | Layer: atom
 
 Tags: `interactive`, `form`, `selection`
 
@@ -25,7 +25,7 @@ Root element: `.nc-radio`
 
 ## Variants
 ### Size (`size`)
-3 Groessenabstufungen — sm (16px) / md (20px, Standard) / lg (24px)
+3 Groessenabstufungen — sm (16px) / md (18px, Standard) / lg (24px)
 
 | Value | CSS Modifier | Default |
 | --- | --- | --- |
@@ -98,6 +98,9 @@ Base classes: `nc-radio`
 | --- | --- | --- |
 | `--nc-radio-label-gap` | — | `--mod-radio-label-gap` |
 | `--nc-radio-label-color` | — | `--mod-radio-label-color` |
+| `--nc-radio-font-size` | — | `--mod-radio-font-size` |
+| `--nc-radio-line-height` | — | `--mod-radio-line-height` |
+| `--nc-radio-min-height` | — | `--mod-radio-min-height` |
 
 ### Interaction
 | Token | CSS Property | Override |

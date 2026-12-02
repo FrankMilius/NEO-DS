@@ -1,6 +1,6 @@
 // ============================================================
 // BentoGrid — Auto-generated from bento-grid-recipe.json
-// Version: 1.5.1 | Status: stable
+// Version: 1.6.0 | Status: stable
 // DO NOT EDIT DIRECTLY — run: npm run generate:stories
 // ============================================================
 
@@ -10,7 +10,7 @@ export default {
   parameters: {
     docs: {
       description: {
-        component: `**BentoGrid** v1.5.1 (stable)
+        component: `**BentoGrid** v1.6.0 (stable)
 
 Root .nc-bento-grid: CSS Grid, repeat(--nc-bento-grid-columns, 1fr), grid-auto-rows minmax(--nc-bento-grid-cell-min, auto).
 

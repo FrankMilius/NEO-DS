@@ -73,7 +73,9 @@
 // eigenen Linkstil; die Leiste selbst sieht im Ruhezustand keinen Unterstrich
 // vor. Deshalb bleibt der Unterstrich — in Schriftfarbe statt im Akzent, mit
 // Dicke und Abstand der Link-Tokens; Gewicht wie die Leiste. Hover wie in der
-// Leiste vorgesehen (Primaertext) und wie beim Link dicker. Fokus bleibt bei
+// Leiste vorgesehen (Primaertext); der Strich bleibt gleich stark (I27,
+// 29.11.2026: kein Dickenwechsel mehr, und als Steuerleiste keine Flaeche
+// wie beim Fliesstext-Link). Fokus bleibt bei
 // .nc-shell__linkbar a:focus-visible. Die Wurzel .nc-shell traegt die
 // Spezifitaet (0,3,1, :hover/:active 0,4,1). Die allgemeine Link-Regel
 // bleibt unveraendert.
@@ -89,7 +91,8 @@
 
 .nc-shell .nc-shell__linkbar a:not([class]):hover {
   color: var(--fnd-color-text-primary);
-  text-decoration-thickness: calc(var(--fnd-underline-thickness) + 1px);
+  // Die Flaeche der allgemeinen Link-Regel (03-elements) gilt hier nicht
+  background-color: transparent;
 }
 
 // Schalter in der Leiste: Die Standardwerte des Switch (Spur = background-
