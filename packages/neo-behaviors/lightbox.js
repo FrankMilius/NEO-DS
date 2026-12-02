@@ -27,9 +27,17 @@
 // nach unten ziehen ab 100 px schliesst (reason swipe).
 // Knopf-Zoom gleitet (.is-animated), bei reduzierter Bewegung nie (G3).
 //
+// Morph (Phase 3): ist die Karte des Bildes sichtbar, fliegt das Bild von
+// ihr in die Mitte und beim Schliessen zurueck (0,52 s, Kartenbild solange
+// versteckt); sonst blendet es ein (.is-pop). Reduzierte Bewegung: beides nicht.
+// Minikarte ab 1,05-fach: Rahmen = Ausschnitt, Klick zentriert dorthin.
+// Detailpunkte aus data-lightbox-punkte (JSON [{ x, y, text }], x/y 0–100,
+// hoechstens drei): Knopf „Detail 1: …“, Klick zoomt 2,6-fach darauf,
+// Hinweis mit „Naechster Punkt“; Bild ohne Punkte sperrt den Leistenknopf.
+//
 // Ereignisse: lightbox-open { index, view }, lightbox-close { reason },
-// lightbox-change { index }, lightbox-zoom { stufe }. Detailpunkte zeigt
-// Phase 3, Theater und Autoplay Phase 4.
+// lightbox-change { index }, lightbox-zoom { stufe }, lightbox-punkt
+// { index }. Theater und Autoplay folgen in Phase 4.
 // ==========================================================================
 import { sende } from './kern.js'
 import { dialogBehavior } from './_dialog.js'
@@ -42,6 +50,8 @@ const WISCHEN = 60
 const ZIEHEN_ZU = 100
 const DOPPELTIPP_MS = 300
 const TIPP_PX = 10
+const MORPH_MS = 520
+const PUNKT_ZOOM = 2.6
 
 const ZAEHLER = {
   de: (/** @type {number} */ i, /** @type {number} */ n) => `Bild ${i} von ${n}`,
@@ -97,6 +107,12 @@ export const lightbox = {
     let film = null
     /** @type {{ oeffne: (a: HTMLElement|null) => void, schliesse: (w: string) => void }|null} */
     let steuer = null
+    /** @type {{ x: number, y: number, text: string }[]} */
+    let punkte = []
+    let aktiv = -1
+    let morphUhr = 0
+    const minikarte = d.querySelector('.nc-lightbox__minimap')
+    const hinweis = d.querySelector('.nc-lightbox__hint')
 
     const ausloeser = () => /** @type {HTMLElement[]} */ ([...dok.querySelectorAll('[data-lightbox-src][aria-controls]')])
       .filter((e) => d.id && e.getAttribute('aria-controls') === d.id && !d.contains(e))
@@ -126,10 +142,25 @@ export const lightbox = {
       if (plus && ganzGross && dok.activeElement === plus) minus?.focus()
       if (minus) minus.disabled = ganzKlein
       if (plus) plus.disabled = ganzGross
+      // Minikarte: sichtbarer Ausschnitt in Prozent des Bildes
+      const rahmen = /** @type {HTMLElement|null} */ (minikarte?.querySelector('.nc-lightbox__minimap-frame'))
+      minikarte?.classList.toggle('is-visible', s >= 1.05)
+      if (rahmen) {
+        const f = flaeche()
+        const bw = masse.breite * z.k
+        const bh = masse.hoehe * z.k
+        /** @param {number} v */
+        const pz = (v) => `${Math.round(Math.min(100, Math.max(0, v)) * 100) / 100}%`
+        rahmen.style.left = pz(-z.x / bw * 100)
+        rahmen.style.top = pz(-z.y / bh * 100)
+        rahmen.style.width = pz(f.breite / bw * 100)
+        rahmen.style.height = pz(f.hoehe / bh * 100)
+      }
       if (!still && Math.abs(s - vorher) > 1e-6) sende(d, 'lightbox-zoom', { stufe: s })
     }
     /** @param {{ gleiten?: boolean, still?: boolean }} [o] */
     const einpasse = (o) => {
+      verstecke()
       const f = flaeche()
       fit = einpassen(masse, f, rand(f.breite))
       setze({ k: fit, x: 0, y: 0 }, o)
@@ -202,6 +233,25 @@ export const lightbox = {
         }
       }
 
+      minikarte?.querySelector('img')?.setAttribute('src', bild.getAttribute('src') || '')
+      try { punkte = JSON.parse(daten.lightboxPunkte || '[]') } catch { punkte = [] }
+      punkte = (Array.isArray(punkte) ? punkte : []).filter((p) => p && typeof p.text === 'string' && p.text.trim() &&
+        [p.x, p.y].every((v) => typeof v === 'number' && v >= 0 && v <= 100)).slice(0, 3)
+      ebene.querySelectorAll('.nc-lightbox__punkt').forEach((p) => p.remove())
+      punkte.forEach((p, i) => {
+        const k = dok.createElement('button')
+        k.type = 'button'
+        k.className = 'nc-lightbox__punkt'
+        k.style.left = `${p.x}%`
+        k.style.top = `${p.y}%`
+        k.dataset.punkt = String(i)
+        k.setAttribute('aria-label', `Detail ${i + 1}: ${p.text}`)
+        ebene.append(k)
+      })
+      const pk = knopf('punkte')
+      if (pk) pk.disabled = !punkte.length
+      verstecke()
+
       if (zaehler) zaehler.textContent = ZAEHLER[sprache](index + 1, n)
       const titel = d.querySelector('.nc-lightbox__heading')
       const text = d.querySelector('.nc-lightbox__text')
@@ -215,6 +265,55 @@ export const lightbox = {
           new ansicht.Image().src = groessteStufe(nb.lightboxSrcset, nb.lightboxSrc || '')
         }
       }
+    }
+
+    function verstecke () {
+      aktiv = -1
+      hinweis?.classList.remove('is-visible')
+      ebene.querySelectorAll('.nc-lightbox__punkt.is-active').forEach((p) => p.classList.remove('is-active'))
+    }
+    /** @param {number} i */
+    const zeigePunkt = (i) => {
+      const p = punkte[i]
+      if (!p) return
+      const f = flaeche()
+      const k = klemme(PUNKT_ZOOM * fit)
+      setze({ k, x: f.breite / 2 - p.x / 100 * masse.breite * k, y: f.hoehe / 2 - p.y / 100 * masse.hoehe * k }, { gleiten: true })
+      verstecke()
+      aktiv = i
+      ebene.querySelectorAll('.nc-lightbox__punkt')[i]?.classList.add('is-active')
+      const t = hinweis?.querySelector('.nc-lightbox__hint-text')
+      if (t) t.textContent = `${i + 1}/${punkte.length} · ${p.text}`
+      hinweis?.classList.add('is-visible')
+      sende(d, 'lightbox-punkt', { index: i })
+    }
+
+    // --- Morph (V2) ---------------------------------------------------------
+    // Rahmen der Karte des gezeigten Bildes, wenn sie im Fenster sichtbar ist
+    const kartenRahmen = () => {
+      const el = liste[index]
+      if (!el || reduziert()) return null
+      for (const k of [el.querySelector('img'), el]) {
+        const r = k?.getBoundingClientRect()
+        if (r && r.width > 0 && r.height > 0 && r.bottom > 0 && r.right > 0 && r.top < ansicht.innerHeight && r.left < ansicht.innerWidth) return r
+      }
+      return null
+    }
+    /** @param {DOMRect} r */
+    const anKarte = (r) => {
+      const f = flaeche()
+      ebene.style.transform = `translate(${r.left - f.links}px, ${r.top - f.oben}px) scale(${r.width / masse.breite})`
+    }
+    /** @param {string} klasse */
+    const fliege = (klasse) => {
+      const kb = /** @type {HTMLElement|null} */ (liste[index]?.querySelector('img'))
+      if (kb) kb.style.visibility = 'hidden'
+      d.classList.add(klasse)
+      ansicht.clearTimeout(morphUhr)
+      morphUhr = ansicht.setTimeout(() => {
+        d.classList.remove(klasse)
+        if (kb) kb.style.visibility = ''
+      }, MORPH_MS)
     }
 
     /** @param {number} schritt */
@@ -246,13 +345,36 @@ export const lightbox = {
         zeige(i < 0 ? 0 : i)
       },
       oeffnenDetail: () => ({ index, view: d.classList.contains('nc-lightbox--theater') ? 'theater' : 'lightbox' }),
-      verbinde: (_dialog, s) => { steuer = s }
+      verbinde: (_dialog, s) => { steuer = s },
+      vorSchliessen: () => {
+        const r = kartenRahmen()
+        if (!r) return 0
+        filmPause()
+        verstecke()
+        ebene.classList.add('is-animated')
+        anKarte(r)
+        fliege('is-closing')
+        return MORPH_MS
+      }
     }).binde(d, signal)
 
     // Vor den Zuhoerern aussen: erst einpassen, dann melden (eigenes Element zuerst)
     d.addEventListener('lightbox-open', (e) => {
       if (e.target !== d) return
-      einpasse({ still: true })
+      const r = kartenRahmen()
+      if (r) {
+        anKarte(r)
+        ebene.classList.remove('is-animated')
+        void ebene.offsetWidth
+        einpasse({ still: true, gleiten: true })
+        fliege('is-opening')
+      } else {
+        einpasse({ still: true })
+        if (!reduziert()) {
+          d.classList.add('is-pop')
+          ansicht.setTimeout(() => d.classList.remove('is-pop'), MORPH_MS)
+        }
+      }
       setzeAnker()
     }, { signal })
     d.addEventListener('close', () => {
@@ -264,7 +386,20 @@ export const lightbox = {
 
     // --- Knoepfe ----------------------------------------------------------
     d.addEventListener('click', (e) => {
-      const k = /** @type {HTMLButtonElement|null} */ (/** @type {Element} */ (e.target).closest?.('[data-lightbox-action]'))
+      const ziel = /** @type {Element} */ (e.target)
+      const punkt = /** @type {HTMLElement|null} */ (ziel.closest?.('.nc-lightbox__punkt'))
+      if (punkt) { zeigePunkt(Number(punkt.dataset.punkt)); return }
+      if (ziel.closest?.('.nc-lightbox__hint-next')) { zeigePunkt((aktiv + 1) % punkte.length); return }
+      if (minikarte && ziel.closest?.('.nc-lightbox__minimap')) {
+        const r = minikarte.getBoundingClientRect()
+        const me = /** @type {MouseEvent} */ (e)
+        const f = flaeche()
+        const fx = (me.clientX - r.left) / (r.width || 1)
+        const fy = (me.clientY - r.top) / (r.height || 1)
+        setze({ k: z.k, x: f.breite / 2 - fx * masse.breite * z.k, y: f.hoehe / 2 - fy * masse.hoehe * z.k }, { gleiten: true })
+        return
+      }
+      const k = /** @type {HTMLButtonElement|null} */ (ziel.closest?.('[data-lightbox-action]'))
       if (!k || !d.contains(k) || k.disabled) return
       switch (k.dataset.lightboxAction) {
         case 'zoom-in': zoomeAuf(z.k * SCHRITT, undefined, undefined, true); break

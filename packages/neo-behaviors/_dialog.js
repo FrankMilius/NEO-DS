@@ -30,6 +30,8 @@
 //                         Lightbox: { index, view })
 //   verbinde(d, { oeffne, schliesse }) Zugriff auf Oeffnen und Schliessen
 //                         mit eigenem Grund (Lightbox: Anker, Wischen)
+//   vorSchliessen(d, reason) Wartezeit in ms vor close() (Lightbox: Flug
+//                         zurueck zur Karte); 0 = sofort
 // ==========================================================================
 import { sende, fokussierbare, fokusFalle } from './kern.js'
 
@@ -42,7 +44,8 @@ import { sende, fokussierbare, fokusFalle } from './kern.js'
  *   schliessDetail?: (reason: string) => Record<string, unknown>,
  *   vorOeffnen?: (d: HTMLElement, ausloeser: HTMLElement|null) => void,
  *   oeffnenDetail?: (d: HTMLElement) => Record<string, unknown>,
- *   verbinde?: (d: HTMLElement, steuer: { oeffne: (ausloeser: HTMLElement|null) => void, schliesse: (warum: string) => void }) => void }} art
+ *   verbinde?: (d: HTMLElement, steuer: { oeffne: (ausloeser: HTMLElement|null) => void, schliesse: (warum: string) => void }) => void,
+ *   vorSchliessen?: (d: HTMLElement, reason: string) => number }} art
  */
 export function dialogBehavior (art) {
   return {
@@ -69,10 +72,17 @@ export function dialogBehavior (art) {
         }
         sende(dialog, `${art.praefix}-open`, art.oeffnenDetail ? art.oeffnenDetail(dialog) : {})
       }
+      let schliesstGerade = false
       const schliesse = (warum) => {
-        if (!dialog.open) return
-        grund = warum
-        dialog.close()
+        if (!dialog.open || schliesstGerade) return
+        const zu = () => {
+          schliesstGerade = false
+          if (!dialog.open) return
+          grund = warum
+          dialog.close()
+        }
+        const warte = art.vorSchliessen?.(dialog, warum) || 0
+        if (warte > 0) { schliesstGerade = true; (dok.defaultView || window).setTimeout(zu, warte) } else zu()
       }
 
       dok.addEventListener('click', (e) => {

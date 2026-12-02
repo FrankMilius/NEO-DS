@@ -60,18 +60,18 @@ const KARTEN = [
   { titel: 'Dritte Karte', text: 'Text drei', breite: 2000, hoehe: 1000 }
 ]
 
-function ausloeser (k, i, { id = 'lb', video = '' } = {}) {
+function ausloeser (k, i, { id = 'lb', video = '', punkte = null } = {}) {
   const n = i + 1
   return `<button type="button" class="ausloeser" aria-controls="${id}" aria-haspopup="dialog"
     data-lightbox-src="/bild-${n}-800.webp"
     data-lightbox-srcset="/bild-${n}-800.webp 800w, /bild-${n}-2400.webp 2400w, /bild-${n}-1600.webp 1600w"
     data-lightbox-breite="${k.breite}" data-lightbox-hoehe="${k.hoehe}"
-    data-lightbox-titel="${k.titel}" data-lightbox-text="${k.text}"${video ? ` data-lightbox-video="${video}"` : ''}>Karte ${n}</button>`
+    data-lightbox-titel="${k.titel}" data-lightbox-text="${k.text}"${video ? ` data-lightbox-video="${video}"` : ''}${punkte ? ` data-lightbox-punkte='${JSON.stringify(punkte)}'` : ''}><img class="kartenbild" src="/bild-${n}-800.webp" alt="">Karte ${n}</button>`
 }
 
-function aufbau ({ id = 'lb', lang = '', anker = null, video = -1 } = {}) {
+function aufbau ({ id = 'lb', lang = '', anker = null, video = -1, punkte = {} } = {}) {
   const dialog = lightboxMarkup({ inline: false, attrs: ` id="${id}"${anker !== null ? ` data-lightbox-anker="${anker}"` : ''}` })
-  const b = buehne(`<div${lang ? ` lang="${lang}"` : ''}>${KARTEN.map((k, i) => ausloeser(k, i, { id, video: i === video ? '/film.mp4' : '' })).join('')}${dialog}</div>`)
+  const b = buehne(`<div${lang ? ` lang="${lang}"` : ''}>${KARTEN.map((k, i) => ausloeser(k, i, { id, video: i === video ? '/film.mp4' : '', punkte: punkte[i] || null })).join('')}${dialog}</div>`)
   const d = /** @type {HTMLDialogElement} */ (b.querySelector('dialog.nc-lightbox'))
   const buehneEl = d.querySelector('.nc-lightbox__stage')
   buehneEl.getBoundingClientRect = () => /** @type {DOMRect} */ ({ left: 0, top: 0, width: 1000, height: 800, right: 1000, bottom: 800, x: 0, y: 0 })
@@ -438,5 +438,187 @@ describe('Lightbox: Video (G7) und reduzierte Bewegung (G3)', () => {
     knopf(z.d, 'zoom-in').click()
     knopf(z.d, 'next').click()
     expect(z.ebene.classList.contains('is-animated')).toBe(false)
+  })
+})
+
+// --------------------------------------------------------------------------
+// Phase 3: Morph (V2), Minikarte (V4), Detailpunkte (V3)
+// --------------------------------------------------------------------------
+const sichtbar = (el, r = { left: 100, top: 100, width: 400, height: 200 }) => {
+  el.getBoundingClientRect = () => /** @type {DOMRect} */ ({ ...r, right: r.left + r.width, bottom: r.top + r.height, x: r.left, y: r.top })
+}
+
+describe('Lightbox: Morph (V2)', () => {
+  beforeEach(() => { vi.useFakeTimers() })
+  afterEach(() => { vi.useRealTimers() })
+
+  it('sichtbare Karte: Bild fliegt von der Karte in die Mitte, Kartenbild solange versteckt', () => {
+    const { d, karten, ebene } = aufbau()
+    sichtbar(karten[0])
+    const kartenbild = karten[0].querySelector('img')
+    karten[0].click()
+    expect(d.classList.contains('is-opening')).toBe(true)
+    expect(d.classList.contains('is-pop')).toBe(false)
+    expect(kartenbild.style.visibility).toBe('hidden')
+    expect(ebene.classList.contains('is-animated')).toBe(true)
+    expect(ebene.style.transform).toBe('translate(48px, 174px) scale(0.452)')
+    vi.advanceTimersByTime(520)
+    expect(d.classList.contains('is-opening')).toBe(false)
+    expect(kartenbild.style.visibility).toBe('')
+  })
+
+  it('Schliessen fliegt zurueck zur Karte und schliesst danach', () => {
+    const { b, d, karten, ebene } = aufbau()
+    sichtbar(karten[0])
+    const zu = sammle(b, 'lightbox-close')
+    karten[0].click()
+    vi.advanceTimersByTime(520)
+    knopf(d, 'close').click()
+    expect(d.open).toBe(true)
+    expect(d.classList.contains('is-closing')).toBe(true)
+    // Karte bei (100, 100) mit 400 px Breite: Faktor 400 / 2000
+    expect(ebene.style.transform).toBe('translate(100px, 100px) scale(0.2)')
+    vi.advanceTimersByTime(520)
+    expect(d.open).toBe(false)
+    expect(d.classList.contains('is-closing')).toBe(false)
+    expect(zu[0].detail.reason).toBe('close-button')
+    expect(karten[0].querySelector('img').style.visibility).toBe('')
+  })
+
+  it('ohne sichtbare Karte kein Morph, sondern Einblenden; Schliessen sofort', () => {
+    const { d, karten } = aufbau()
+    karten[0].click()
+    expect(d.classList.contains('is-opening')).toBe(false)
+    expect(d.classList.contains('is-pop')).toBe(true)
+    knopf(d, 'close').click()
+    expect(d.open).toBe(false)
+  })
+
+  it('bei reduzierter Bewegung weder Flug noch Einblenden', () => {
+    window.matchMedia = vi.fn((q) => ({ matches: q === '(prefers-reduced-motion: reduce)' }))
+    const { d, karten } = aufbau()
+    sichtbar(karten[0])
+    karten[0].click()
+    expect(d.classList.contains('is-opening')).toBe(false)
+    expect(d.classList.contains('is-pop')).toBe(false)
+    expect(karten[0].querySelector('img').style.visibility).toBe('')
+    knopf(d, 'close').click()
+    expect(d.open).toBe(false)
+  })
+})
+
+describe('Lightbox: Minikarte (V4)', () => {
+  const minikarte = (d) => d.querySelector('.nc-lightbox__minimap')
+  const rahmen = (d) => d.querySelector('.nc-lightbox__minimap-frame')
+
+  it('erscheint ab 1,05-fach eingepasst, Rahmen = Ausschnitt in Prozent', () => {
+    const { d, karten } = aufbau()
+    karten[0].click()
+    expect(minikarte(d).classList.contains('is-visible')).toBe(false)
+    taste(knopf(d, 'close'), '+')
+    taste(knopf(d, 'close'), '+')
+    expect(minikarte(d).classList.contains('is-visible')).toBe(true)
+    // k = 0,452 × 2,25 = 1,017: Bild 2034 × 1017 px, Flaeche 1000 × 800
+    const k = 0.452 * 2.25
+    const breite = 1000 / (2000 * k) * 100
+    const hoehe = 800 / (1000 * k) * 100
+    const r = rahmen(d).style
+    expect(parseFloat(r.width)).toBeCloseTo(breite, 1)
+    expect(parseFloat(r.height)).toBeCloseTo(hoehe, 1)
+    // zur Mitte gezoomt: Ausschnitt mittig
+    expect(parseFloat(r.left)).toBeCloseTo((100 - breite) / 2, 1)
+    expect(parseFloat(r.top)).toBeCloseTo((100 - hoehe) / 2, 1)
+    expect(minikarte(d).querySelector('img').getAttribute('src')).toBe('/bild-1-2400.webp')
+  })
+
+  it('Schwelle genau bei 1,05: 1,04-fach verborgen, 1,06-fach sichtbar', () => {
+    const { d, karten, buehneEl } = aufbau()
+    karten[0].click()
+    // Mausrad: Faktor exp(−deltaY × 0,0018)
+    const rad = (f) => buehneEl.dispatchEvent(new WheelEvent('wheel', { bubbles: true, cancelable: true, deltaY: -Math.log(f) / 0.0018, clientX: 300, clientY: 300 }))
+    rad(1.04)
+    expect(minikarte(d).classList.contains('is-visible')).toBe(false)
+    rad(1.06 / 1.04)
+    expect(minikarte(d).classList.contains('is-visible')).toBe(true)
+  })
+
+  it('Klick zentriert den Ausschnitt auf die Stelle', () => {
+    const { d, karten, ebene } = aufbau()
+    karten[0].click()
+    taste(knopf(d, 'close'), '+')
+    taste(knopf(d, 'close'), '+')
+    const m = minikarte(d)
+    m.getBoundingClientRect = () => /** @type {DOMRect} */ ({ left: 800, top: 600, width: 200, height: 100, right: 1000, bottom: 700, x: 800, y: 600 })
+    // linkes oberes Viertel des Bildes (25 % / 25 %)
+    m.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: 850, clientY: 625 }))
+    const k = 0.452 * 2.25
+    const x = Math.min(0, Math.max(1000 - 2000 * k, 500 - 0.25 * 2000 * k))
+    const y = Math.min(0, Math.max(800 - 1000 * k, 400 - 0.25 * 1000 * k))
+    const [, tx, ty] = ebene.style.transform.match(/translate\(([-\d.]+)px, ([-\d.]+)px\)/)
+    expect(Number(tx)).toBeCloseTo(x, 1)
+    expect(Number(ty)).toBeCloseTo(y, 1)
+  })
+})
+
+describe('Lightbox: Detailpunkte (V3)', () => {
+  const PUNKTE = [{ x: 20, y: 30, text: 'Suche' }, { x: 70, y: 60, text: 'Aufmacher' }]
+  const punkte = (d) => [...d.querySelectorAll('.nc-lightbox__punkt')]
+
+  it('aus data-lightbox-punkte: Knopf mit aria-label, Lage in Prozent', () => {
+    const { d, karten } = aufbau({ punkte: { 0: PUNKTE } })
+    karten[0].click()
+    const p = punkte(d)
+    expect(p).toHaveLength(2)
+    expect(p[0].tagName).toBe('BUTTON')
+    expect(p[0].getAttribute('aria-label')).toBe('Detail 1: Suche')
+    expect(p[1].style.left).toBe('70%')
+    expect(p[1].style.top).toBe('60%')
+    expect(knopf(d, 'punkte').disabled).toBe(false)
+  })
+
+  it('hoechstens drei; ungueltige verworfen', () => {
+    const roh = [{ x: 10, y: 10, text: 'a' }, { x: 120, y: 10, text: 'zu weit' }, { x: 'x', y: 1, text: 'b' }, { x: 5, y: 5, text: '' }, { x: 1, y: 2, text: 'c' }, { x: 3, y: 4, text: 'd' }, { x: 9, y: 9, text: 'e' }]
+    const { d, karten } = aufbau({ punkte: { 0: roh } })
+    karten[0].click()
+    expect(punkte(d).map((p) => p.getAttribute('aria-label'))).toEqual(['Detail 1: a', 'Detail 2: c', 'Detail 3: d'])
+  })
+
+  it('Bild ohne Punkte: Knopf in der Leiste deaktiviert, keine Punkte', () => {
+    const { d, karten } = aufbau({ punkte: { 0: PUNKTE } })
+    karten[1].click()
+    expect(punkte(d)).toHaveLength(0)
+    expect(knopf(d, 'punkte').disabled).toBe(true)
+    knopf(d, 'previous').click()
+    expect(punkte(d)).toHaveLength(2)
+    expect(knopf(d, 'punkte').disabled).toBe(false)
+  })
+
+  it('Klick zoomt auf den Punkt (2,6-fach), Hinweis zeigt Text; lightbox-punkt wie im Recipe', () => {
+    const { b, d, karten } = aufbau({ punkte: { 0: PUNKTE } })
+    const ev = sammle(b, 'lightbox-punkt')
+    karten[0].click()
+    taste(knopf(d, 'close'), 'h')
+    punkte(d)[1].click()
+    expect(stufe(d)).toBe('260 %')
+    expect(punkte(d)[1].classList.contains('is-active')).toBe(true)
+    const hinweis = d.querySelector('.nc-lightbox__hint')
+    expect(hinweis.classList.contains('is-visible')).toBe(true)
+    expect(d.querySelector('.nc-lightbox__hint-text').textContent).toBe('2/2 · Aufmacher')
+    expect(ev).toHaveLength(1)
+    passtZumRecipe('lightbox', ev[0])
+    expect(ev[0].detail).toEqual({ index: 1 })
+  })
+
+  it('„Nächster Punkt“ fuehrt rundum weiter; Einpassen blendet den Hinweis aus', () => {
+    const { d, karten } = aufbau({ punkte: { 0: PUNKTE } })
+    karten[0].click()
+    punkte(d)[1].click()
+    d.querySelector('.nc-lightbox__hint-next').click()
+    expect(punkte(d)[0].classList.contains('is-active')).toBe(true)
+    expect(punkte(d)[1].classList.contains('is-active')).toBe(false)
+    expect(d.querySelector('.nc-lightbox__hint-text').textContent).toBe('1/2 · Suche')
+    knopf(d, 'fit').click()
+    expect(d.querySelector('.nc-lightbox__hint').classList.contains('is-visible')).toBe(false)
+    expect(punkte(d).some((p) => p.classList.contains('is-active'))).toBe(false)
   })
 })

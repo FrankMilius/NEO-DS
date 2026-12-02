@@ -3,7 +3,7 @@
   "meta": {
     "schemaVersion": "3.1.0",
     "component": "lightbox",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "stable",
     "label": "Lightbox",
     "description": "Bildansicht im Vollbild auf dunkler Fläche: ein Bild groß mit Detailzoom, Blättern, Minikarte und Detailpunkten; als Theatermodus die ganze Strecke mit Text daneben, Filmstreifen und Präsentation mit Autoplay. Natives <dialog>.",
@@ -41,6 +41,12 @@
         "version": "1.1.0",
         "changes": [
           "I29 Phase 2 (02.12.2026, Freigabe ausstehend): Verhalten lightbox in neo-behaviors 0.26.0 (lightbox.js, Zoomrechnung _zoom.js), nurAusdruecklich. Auslöser mit aria-controls und data-lightbox-src/-srcset/-breite/-hoehe/-titel/-text/-alt/-video; Öffnen über _dialog.js, Blättern rundum, Zoom (Knöpfe, Tasten, Doppelklick/-tipp, Mausrad, zwei Finger, Ziehen), Wischen und Ziehen nach unten, Direktlink #<data-lightbox-anker>-<n>, Video mit Ton, reduzierte Bewegung. Arena „Ausprobieren“ mit sechs Auslösern."
+        ]
+      },
+      {
+        "version": "1.2.0",
+        "changes": [
+          "I29 Phase 3 (02.12.2026, Freigabe ausstehend): Verhalten lightbox ergänzt. Morph (V2): ist die Karte des Bildes sichtbar und keine reduzierte Bewegung eingestellt, fliegt das Bild von ihr in die Mitte und beim Schließen zurück (0,52 s, .is-opening/.is-closing, Kartenbild solange versteckt; _dialog.js mit Anschluss vorSchliessen), sonst blendet es ein (.is-pop). Minikarte (V4) ab 1,05-fach mit Rahmen = Ausschnitt in Prozent, Klick zentriert dorthin. Detailpunkte (V3) aus data-lightbox-punkte (JSON [{ x, y, text }], x/y 0–100, höchstens drei, sonst verworfen): Knopf „Detail 1: …“, Klick zoomt 2,6-fach darauf, Hinweis „2/3 · Satz“ mit „Nächster Punkt“, Ereignis lightbox-punkt; Leistenknopf gesperrt bei einem Bild ohne Punkte."
         ]
       }
     ]

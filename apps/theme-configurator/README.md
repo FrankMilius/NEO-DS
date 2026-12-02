@@ -1547,6 +1547,11 @@ neo-behaviors 0.26.0):
 - Ohne Direktlink (`data-lightbox-anker=""`): die Navigation der App hängt
   selbst am Anker der Adresse.
 
+Lightbox (I29 Phase 3, 02.12.2026, ohne App-Version — Verhalten aus
+neo-behaviors 0.26.0): In „Ausprobieren“ fliegt das Bild vom Knopf in die
+Mitte und zurück, beim Zoomen erscheint die Minikarte. Detailpunkte zeigt die
+Arena erst mit der Story Gallery (Phase 5), weil die Knöpfe keine Punkte tragen.
+
 ## Bekannte Grenzen
 
 - **Speichern in Drupal:** Vertrag, App und Server stehen — Drupal-Modul

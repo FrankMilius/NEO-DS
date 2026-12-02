@@ -1459,10 +1459,21 @@
           }
           sende(dialog, `${art2.praefix}-open`, art2.oeffnenDetail ? art2.oeffnenDetail(dialog) : {});
         };
+        let schliesstGerade = false;
         const schliesse = (warum) => {
-          if (!dialog.open) return;
-          grund = warum;
-          dialog.close();
+          var _a2;
+          if (!dialog.open || schliesstGerade) return;
+          const zu = () => {
+            schliesstGerade = false;
+            if (!dialog.open) return;
+            grund = warum;
+            dialog.close();
+          };
+          const warte = ((_a2 = art2.vorSchliessen) == null ? void 0 : _a2.call(art2, dialog, warum)) || 0;
+          if (warte > 0) {
+            schliesstGerade = true;
+            (dok.defaultView || window).setTimeout(zu, warte);
+          } else zu();
         };
         dok.addEventListener("click", (e) => {
           var _a2, _b2;
@@ -7573,6 +7584,8 @@
   var ZIEHEN_ZU = 100;
   var DOPPELTIPP_MS = 300;
   var TIPP_PX = 10;
+  var MORPH_MS = 520;
+  var PUNKT_ZOOM = 2.6;
   var ZAEHLER = {
     de: (i, n) => `Bild ${i} von ${n}`,
     en: (i, n) => `Image ${i} of ${n}`
@@ -7637,6 +7650,11 @@
       let fit = 1;
       let film = null;
       let steuer = null;
+      let punkte = [];
+      let aktiv = -1;
+      let morphUhr = 0;
+      const minikarte = d.querySelector(".nc-lightbox__minimap");
+      const hinweis = d.querySelector(".nc-lightbox__hint");
       const ausloeser = () => (
         /** @type {HTMLElement[]} */
         [...dok.querySelectorAll("[data-lightbox-src][aria-controls]")].filter((e) => d.id && e.getAttribute("aria-controls") === d.id && !d.contains(e))
@@ -7667,9 +7685,25 @@
         if (plus && ganzGross && dok.activeElement === plus) minus == null ? void 0 : minus.focus();
         if (minus) minus.disabled = ganzKlein;
         if (plus) plus.disabled = ganzGross;
+        const rahmen = (
+          /** @type {HTMLElement|null} */
+          minikarte == null ? void 0 : minikarte.querySelector(".nc-lightbox__minimap-frame")
+        );
+        minikarte == null ? void 0 : minikarte.classList.toggle("is-visible", s >= 1.05);
+        if (rahmen) {
+          const f = flaeche();
+          const bw = masse.breite * z.k;
+          const bh = masse.hoehe * z.k;
+          const pz = (v) => `${Math.round(Math.min(100, Math.max(0, v)) * 100) / 100}%`;
+          rahmen.style.left = pz(-z.x / bw * 100);
+          rahmen.style.top = pz(-z.y / bh * 100);
+          rahmen.style.width = pz(f.breite / bw * 100);
+          rahmen.style.height = pz(f.hoehe / bh * 100);
+        }
         if (!still && Math.abs(s - vorher) > 1e-6) sende(d, "lightbox-zoom", { stufe: s });
       };
       const einpasse = (o) => {
+        verstecke();
         const f = flaeche();
         fit = einpassen(masse, f, rand(f.breite));
         setze({ k: fit, x: 0, y: 0 }, o);
@@ -7698,6 +7732,7 @@
         ansicht.history.replaceState(ansicht.history.state, "", ansicht.location.pathname + ansicht.location.search);
       };
       const zeige = (i) => {
+        var _a2;
         const n = liste.length;
         if (!n) return;
         filmPause();
@@ -7738,6 +7773,27 @@
             }, { once: true, signal });
           }
         }
+        (_a2 = minikarte == null ? void 0 : minikarte.querySelector("img")) == null ? void 0 : _a2.setAttribute("src", bild.getAttribute("src") || "");
+        try {
+          punkte = JSON.parse(daten.lightboxPunkte || "[]");
+        } catch {
+          punkte = [];
+        }
+        punkte = (Array.isArray(punkte) ? punkte : []).filter((p) => p && typeof p.text === "string" && p.text.trim() && [p.x, p.y].every((v) => typeof v === "number" && v >= 0 && v <= 100)).slice(0, 3);
+        ebene.querySelectorAll(".nc-lightbox__punkt").forEach((p) => p.remove());
+        punkte.forEach((p, i2) => {
+          const k = dok.createElement("button");
+          k.type = "button";
+          k.className = "nc-lightbox__punkt";
+          k.style.left = `${p.x}%`;
+          k.style.top = `${p.y}%`;
+          k.dataset.punkt = String(i2);
+          k.setAttribute("aria-label", `Detail ${i2 + 1}: ${p.text}`);
+          ebene.append(k);
+        });
+        const pk = knopf("punkte");
+        if (pk) pk.disabled = !punkte.length;
+        verstecke();
         if (zaehler7) zaehler7.textContent = ZAEHLER[sprache](index + 1, n);
         const titel = d.querySelector(".nc-lightbox__heading");
         const text = d.querySelector(".nc-lightbox__text");
@@ -7749,6 +7805,53 @@
             new ansicht.Image().src = groessteStufe(nb.lightboxSrcset, nb.lightboxSrc || "");
           }
         }
+      };
+      function verstecke() {
+        aktiv = -1;
+        hinweis == null ? void 0 : hinweis.classList.remove("is-visible");
+        ebene.querySelectorAll(".nc-lightbox__punkt.is-active").forEach((p) => p.classList.remove("is-active"));
+      }
+      const zeigePunkt = (i) => {
+        var _a2;
+        const p = punkte[i];
+        if (!p) return;
+        const f = flaeche();
+        const k = klemme(PUNKT_ZOOM * fit);
+        setze({ k, x: f.breite / 2 - p.x / 100 * masse.breite * k, y: f.hoehe / 2 - p.y / 100 * masse.hoehe * k }, { gleiten: true });
+        verstecke();
+        aktiv = i;
+        (_a2 = ebene.querySelectorAll(".nc-lightbox__punkt")[i]) == null ? void 0 : _a2.classList.add("is-active");
+        const t = hinweis == null ? void 0 : hinweis.querySelector(".nc-lightbox__hint-text");
+        if (t) t.textContent = `${i + 1}/${punkte.length} · ${p.text}`;
+        hinweis == null ? void 0 : hinweis.classList.add("is-visible");
+        sende(d, "lightbox-punkt", { index: i });
+      };
+      const kartenRahmen = () => {
+        const el = liste[index];
+        if (!el || reduziert()) return null;
+        for (const k of [el.querySelector("img"), el]) {
+          const r = k == null ? void 0 : k.getBoundingClientRect();
+          if (r && r.width > 0 && r.height > 0 && r.bottom > 0 && r.right > 0 && r.top < ansicht.innerHeight && r.left < ansicht.innerWidth) return r;
+        }
+        return null;
+      };
+      const anKarte = (r) => {
+        const f = flaeche();
+        ebene.style.transform = `translate(${r.left - f.links}px, ${r.top - f.oben}px) scale(${r.width / masse.breite})`;
+      };
+      const fliege = (klasse) => {
+        var _a2;
+        const kb = (
+          /** @type {HTMLElement|null} */
+          (_a2 = liste[index]) == null ? void 0 : _a2.querySelector("img")
+        );
+        if (kb) kb.style.visibility = "hidden";
+        d.classList.add(klasse);
+        ansicht.clearTimeout(morphUhr);
+        morphUhr = ansicht.setTimeout(() => {
+          d.classList.remove(klasse);
+          if (kb) kb.style.visibility = "";
+        }, MORPH_MS);
       };
       const blaettere = (schritt) => {
         if (liste.length < 2) return;
@@ -7778,11 +7881,34 @@
         oeffnenDetail: () => ({ index, view: d.classList.contains("nc-lightbox--theater") ? "theater" : "lightbox" }),
         verbinde: (_dialog, s) => {
           steuer = s;
+        },
+        vorSchliessen: () => {
+          const r = kartenRahmen();
+          if (!r) return 0;
+          filmPause();
+          verstecke();
+          ebene.classList.add("is-animated");
+          anKarte(r);
+          fliege("is-closing");
+          return MORPH_MS;
         }
       }).binde(d, signal);
       d.addEventListener("lightbox-open", (e) => {
         if (e.target !== d) return;
-        einpasse({ still: true });
+        const r = kartenRahmen();
+        if (r) {
+          anKarte(r);
+          ebene.classList.remove("is-animated");
+          void ebene.offsetWidth;
+          einpasse({ still: true, gleiten: true });
+          fliege("is-opening");
+        } else {
+          einpasse({ still: true });
+          if (!reduziert()) {
+            d.classList.add("is-pop");
+            ansicht.setTimeout(() => d.classList.remove("is-pop"), MORPH_MS);
+          }
+        }
         setzeAnker();
       }, { signal });
       d.addEventListener("close", () => {
@@ -7794,11 +7920,38 @@
         if (d.open) einpasse({ still: true });
       }, { signal });
       d.addEventListener("click", (e) => {
-        var _a2, _b;
+        var _a2, _b, _c, _d;
+        const ziel = (
+          /** @type {Element} */
+          e.target
+        );
+        const punkt = (
+          /** @type {HTMLElement|null} */
+          (_a2 = ziel.closest) == null ? void 0 : _a2.call(ziel, ".nc-lightbox__punkt")
+        );
+        if (punkt) {
+          zeigePunkt(Number(punkt.dataset.punkt));
+          return;
+        }
+        if ((_b = ziel.closest) == null ? void 0 : _b.call(ziel, ".nc-lightbox__hint-next")) {
+          zeigePunkt((aktiv + 1) % punkte.length);
+          return;
+        }
+        if (minikarte && ((_c = ziel.closest) == null ? void 0 : _c.call(ziel, ".nc-lightbox__minimap"))) {
+          const r = minikarte.getBoundingClientRect();
+          const me = (
+            /** @type {MouseEvent} */
+            e
+          );
+          const f = flaeche();
+          const fx = (me.clientX - r.left) / (r.width || 1);
+          const fy = (me.clientY - r.top) / (r.height || 1);
+          setze({ k: z.k, x: f.breite / 2 - fx * masse.breite * z.k, y: f.hoehe / 2 - fy * masse.hoehe * z.k }, { gleiten: true });
+          return;
+        }
         const k = (
           /** @type {HTMLButtonElement|null} */
-          /** @type {Element} */
-          (_b = (_a2 = e.target).closest) == null ? void 0 : _b.call(_a2, "[data-lightbox-action]")
+          (_d = ziel.closest) == null ? void 0 : _d.call(ziel, "[data-lightbox-action]")
         );
         if (!k || !d.contains(k) || k.disabled) return;
         switch (k.dataset.lightboxAction) {
