@@ -3,7 +3,7 @@
   "meta": {
     "schemaVersion": "3.1.0",
     "component": "lightbox",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "stable",
     "label": "Lightbox",
     "description": "Bildansicht im Vollbild auf dunkler Fläche: ein Bild groß mit Detailzoom, Blättern, Minikarte und Detailpunkten; als Theatermodus die ganze Strecke mit Text daneben, Filmstreifen und Präsentation mit Autoplay. Natives <dialog>.",
@@ -35,6 +35,12 @@
         "version": "1.0.0",
         "changes": [
           "I29 Phase 1 (02.12.2026, Freigabe ausstehend): neu. Organismus .nc-lightbox (07-organisms/_lightbox.scss) nach dem Entwurf „Story Gallery: Bilder vergrößern und Vollbild“ (Auswahl Frank 02.12.2026: V1, V2, V3, V4, V6, V7, G1–G7). Leiste mit Zähler, Zoomstufe und Knöpfen, Bühne mit Bildebene, Blätterknöpfen, Minikarte, Detailpunkten und Hinweis „Nächster Punkt“, Bildunterschrift; Theatermodus (--theater) mit Text daneben, Filmstreifen und Fortschrittsbalken; eingebettete Vorschau (--inline) für Doku und Konfig-App. Immer dunkle Fläche in jedem Farbmodus. Tokens --nc-lightbox-*, Konfig-App-Gruppe „Lightbox“. Noch ohne Verhalten (Phase 2 bis 4) und ohne Träger auf der Website (Story Gallery ab Phase 5)."
+        ]
+      },
+      {
+        "version": "1.1.0",
+        "changes": [
+          "I29 Phase 2 (02.12.2026, Freigabe ausstehend): Verhalten lightbox in neo-behaviors 0.26.0 (lightbox.js, Zoomrechnung _zoom.js), nurAusdruecklich. Auslöser mit aria-controls und data-lightbox-src/-srcset/-breite/-hoehe/-titel/-text/-alt/-video; Öffnen über _dialog.js, Blättern rundum, Zoom (Knöpfe, Tasten, Doppelklick/-tipp, Mausrad, zwei Finger, Ziehen), Wischen und Ziehen nach unten, Direktlink #<data-lightbox-anker>-<n>, Video mit Ton, reduzierte Bewegung. Arena „Ausprobieren“ mit sechs Auslösern."
         ]
       }
     ]

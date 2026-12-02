@@ -1537,6 +1537,16 @@ Lightbox (I29 Phase 1, 02.12.2026, ohne App-Version — Daten und Arena-Vorlage,
 - Auf der Website noch ohne Träger; die Story Gallery bindet die Lightbox in
   Phase 5 an.
 
+Lightbox (I29 Phase 2, 02.12.2026, ohne App-Version — Verhalten aus
+neo-behaviors 0.26.0):
+
+- „Ausprobieren“ in der Arena zeigt sechs Knöpfe „Bild 1 öffnen“ … und den
+  echten Dialog; Blättern, Zoom, Gesten und Schließen kommen aus dem Behavior
+  `lightbox`. „Übergang — Dauer“ und „— Kurve“ wirken hier beim Zoom über die
+  Knöpfe.
+- Ohne Direktlink (`data-lightbox-anker=""`): die Navigation der App hängt
+  selbst am Anker der Adresse.
+
 ## Bekannte Grenzen
 
 - **Speichern in Drupal:** Vertrag, App und Server stehen — Drupal-Modul

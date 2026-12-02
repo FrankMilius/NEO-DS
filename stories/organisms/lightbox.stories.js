@@ -1,6 +1,6 @@
 // ============================================================
 // Lightbox — Auto-generated from lightbox-recipe.json
-// Version: 1.0.0 | Status: stable
+// Version: 1.1.0 | Status: stable
 // DO NOT EDIT DIRECTLY — run: npm run generate:stories
 // ============================================================
 
@@ -10,7 +10,7 @@ export default {
   parameters: {
     docs: {
       description: {
-        component: `**Lightbox** v1.0.0 (stable)
+        component: `**Lightbox** v1.1.0 (stable)
 
 Bildansicht im Vollbild auf dunkler Fläche: ein Bild groß mit Detailzoom, Blättern, Minikarte und Detailpunkten; als Theatermodus die ganze Strecke mit Text daneben, Filmstreifen und Präsentation mit Autoplay. Natives <dialog>.
 

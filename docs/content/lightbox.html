@@ -231,6 +231,29 @@
               <li>Konfig-App: Komponenten &rsaquo; Lightbox (Fl&auml;che, Kn&ouml;pfe, Bild und Bewegung, Detailpunkte, Minikarte, Theatermodus).</li>
             </ul>
           </section>
+
+          <section class="docs__section" id="lightbox-verhalten">
+            <h2 class="docs__section-title">Verhalten</h2>
+            <p>Das Verhalten <code>lightbox</code> aus <code>neo-behaviors</code> bindet an <code>dialog.nc-lightbox</code>
+              (in Drupal nur ausdr&uuml;cklich). Die Bilder kommen aus dem Markup der Ausl&ouml;ser, nicht aus JSON:</p>
+            <ul>
+              <li>Ausl&ouml;ser: jedes Element mit <code>aria-controls</code> = <code>id</code> des Dialogs und
+                <code>data-lightbox-src</code>, in Dokument-Reihenfolge. Dazu <code>data-lightbox-srcset</code>
+                (beim &Ouml;ffnen l&auml;dt die gr&ouml;&szlig;te Stufe, die Nachbarn werden vorgeladen),
+                <code>data-lightbox-breite</code>/<code>-hoehe</code> (Originalma&szlig;e in px),
+                <code>data-lightbox-titel</code>/<code>-text</code>/<code>-alt</code> und
+                <code>data-lightbox-video</code> (Video mit Bedienelementen und Ton).</li>
+              <li>Bl&auml;ttern rundum mit den Pfeilkn&ouml;pfen, &larr;/&rarr; und Wischen ab 60&nbsp;px; der Z&auml;hler sagt
+                &bdquo;Bild 3 von 6&ldquo; an.</li>
+              <li>Zoom mit +/&minus;/0 und den Kn&ouml;pfen (&times;&nbsp;1,5), Doppelklick oder Doppeltipp (2,5-fach am Zeiger),
+                Mausrad und zwei Fingern; gezoomt l&auml;sst sich das Bild ziehen. Eingepasst schlie&szlig;t Ziehen nach unten
+                ab 100&nbsp;px.</li>
+              <li>Direktlink <code>#story-3</code> beim &Ouml;ffnen und Bl&auml;ttern, beim Schlie&szlig;en entfernt; mehrere
+                Galerien auf einer Seite bekommen je eigenen <code>data-lightbox-anker</code>, leer schaltet ihn ab.</li>
+              <li>Ereignisse <code>lightbox-open</code>, <code>-close</code>, <code>-change</code>, <code>-zoom</code>;
+                Detailpunkte, Minikarte und Theatermodus folgen mit I29 Phase&nbsp;3 und&nbsp;4.</li>
+            </ul>
+          </section>
         </div>
         <!-- ============================================================ -->
         <!-- TAB 2: Style                                                 -->

@@ -1,4 +1,4 @@
-/*! neo-behaviors 0.25.0 — NEO Design System. Gebaut aus packages/neo-behaviors (scripts/baue-behaviors.mjs). Nicht von Hand aendern. */
+/*! neo-behaviors 0.26.0 — NEO Design System. Gebaut aus packages/neo-behaviors (scripts/baue-behaviors.mjs). Nicht von Hand aendern. */
 (() => {
   // packages/neo-behaviors/kern.js
   var GEBUNDEN = /* @__PURE__ */ new WeakMap();
@@ -1427,7 +1427,7 @@
       selektor: art2.selektor,
       /** @param {HTMLElement} wurzel @param {AbortSignal} signal */
       binde(wurzel, signal) {
-        var _a;
+        var _a, _b;
         const dialog = (
           /** @type {HTMLDialogElement} */
           wurzel
@@ -1443,11 +1443,12 @@
           null
         );
         const oeffne = (ausloeser) => {
-          var _a2;
+          var _a2, _b2;
           if (dialog.open) return;
           zurueck = ausloeser;
+          (_a2 = art2.vorOeffnen) == null ? void 0 : _a2.call(art2, dialog, ausloeser);
           dialog.showModal();
-          const eigen = (_a2 = art2.fokusZiel) == null ? void 0 : _a2.call(art2, dialog);
+          const eigen = (_b2 = art2.fokusZiel) == null ? void 0 : _b2.call(art2, dialog);
           if (eigen) eigen.focus();
           else {
             const ziel = (
@@ -1456,7 +1457,7 @@
             );
             if (ziel && !dialog.contains(dok.activeElement)) ziel.focus();
           }
-          sende(dialog, `${art2.praefix}-open`, {});
+          sende(dialog, `${art2.praefix}-open`, art2.oeffnenDetail ? art2.oeffnenDetail(dialog) : {});
         };
         const schliesse = (warum) => {
           if (!dialog.open) return;
@@ -1464,10 +1465,10 @@
           dialog.close();
         };
         dok.addEventListener("click", (e) => {
-          var _a2, _b;
+          var _a2, _b2;
           const knopf = (
             /** @type {HTMLElement} */
-            (_b = (_a2 = e.target).closest) == null ? void 0 : _b.call(_a2, "[aria-controls]")
+            (_b2 = (_a2 = e.target).closest) == null ? void 0 : _b2.call(_a2, "[aria-controls]")
           );
           if (!knopf || !dialog.id || knopf.getAttribute("aria-controls") !== dialog.id || dialog.contains(knopf)) return;
           if (knopf.hasAttribute("disabled") || knopf.getAttribute("aria-disabled") === "true") return;
@@ -1509,6 +1510,7 @@
           zurueck = null;
         }, { signal });
         (_a = art2.scroll) == null ? void 0 : _a.call(art2, dialog, signal);
+        (_b = art2.verbinde) == null ? void 0 : _b.call(art2, dialog, { oeffne, schliesse });
       }
     };
   }
@@ -4099,8 +4101,8 @@
           /** @type {HTMLElement} */
           kopf.offsetHeight || 64
         ) : 0;
-        const rand = parseFloat(ansicht.getComputedStyle(ziel).scrollMarginTop) || 0;
-        return Math.max(rand, kopfHoehe + nav.offsetHeight);
+        const rand2 = parseFloat(ansicht.getComputedStyle(ziel).scrollMarginTop) || 0;
+        return Math.max(rand2, kopfHoehe + nav.offsetHeight);
       };
       let aktiv = ((_a = kapitel.find((k) => k.link.getAttribute("aria-current") === "true")) == null ? void 0 : _a.id) || null;
       const vorher = new Map(kapitel.map((k) => [k.link, k.link.getAttribute("aria-current")]));
@@ -4297,9 +4299,9 @@
           /** @type {HTMLElement} */
           kopf.offsetHeight || 64
         ) : 0;
-        const rand = parseFloat(ansicht.getComputedStyle(ziel).scrollMarginTop) || 0;
+        const rand2 = parseFloat(ansicht.getComputedStyle(ziel).scrollMarginTop) || 0;
         const klebt = verzeichnisUnterkante();
-        return Math.max(rand, kopfHoehe, klebt ? klebt + LUFT_VERZEICHNIS : 0);
+        return Math.max(rand2, kopfHoehe, klebt ? klebt + LUFT_VERZEICHNIS : 0);
       };
       function verzeichnisUnterkante() {
         if (!verzeichnis || !breit || breit.matches) return 0;
@@ -4984,10 +4986,10 @@
       text();
       setzeVergleich(huelle, regler.value);
       regler.addEventListener("input", melde, { signal });
-      const SCHRITT = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 10, PageDown: -10 };
+      const SCHRITT2 = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 10, PageDown: -10 };
       regler.addEventListener("keydown", (e) => {
         const v = +regler.value;
-        if (e.key in SCHRITT) setze(v + SCHRITT[e.key]);
+        if (e.key in SCHRITT2) setze(v + SCHRITT2[e.key]);
         else if (e.key === "Home") setze(min);
         else if (e.key === "End") setze(max);
         else return;
@@ -7540,6 +7542,418 @@
     }
   };
 
+  // packages/neo-behaviors/_zoom.js
+  function rand(breite) {
+    return breite < 600 ? 16 : 48;
+  }
+  function einpassen(bild, flaeche, abstand) {
+    const k = Math.min((flaeche.breite - 2 * abstand) / bild.breite, (flaeche.hoehe - 2 * abstand) / bild.hoehe);
+    return Math.max(0.01, Math.min(1, k));
+  }
+  function grenzen(eingepasst) {
+    return { min: eingepasst, max: Math.max(4 * eingepasst, 1.6) };
+  }
+  function begrenzen(z, bild, flaeche) {
+    const achse = (pos, laenge, platz) => {
+      const gross = Math.round(laenge * z.k * 1e3) / 1e3;
+      if (gross <= platz) return (platz - gross) / 2;
+      return Math.min(0, Math.max(platz - gross, pos));
+    };
+    return { k: z.k, x: achse(z.x, bild.breite, flaeche.breite), y: achse(z.y, bild.hoehe, flaeche.hoehe) };
+  }
+  function zoomAm(z, k, px, py) {
+    return { k, x: px - (px - z.x) / z.k * k, y: py - (py - z.y) / z.k * k };
+  }
+
+  // packages/neo-behaviors/lightbox.js
+  var SCHRITT = 1.5;
+  var DOPPEL = 2.5;
+  var RAD = 18e-4;
+  var WISCHEN = 60;
+  var ZIEHEN_ZU = 100;
+  var DOPPELTIPP_MS = 300;
+  var TIPP_PX = 10;
+  var ZAEHLER = {
+    de: (i, n) => `Bild ${i} von ${n}`,
+    en: (i, n) => `Image ${i} of ${n}`
+  };
+  function groessteStufe(srcset, src) {
+    let beste = src;
+    let breite = -1;
+    for (const teil of (srcset || "").split(",")) {
+      const [url, angabe] = teil.trim().split(/\s+/);
+      if (!url) continue;
+      const w = parseFloat(angabe || "0");
+      if (w > breite) {
+        breite = w;
+        beste = url;
+      }
+    }
+    return beste;
+  }
+  var lightbox = {
+    id: "lightbox",
+    selektor: "dialog.nc-lightbox",
+    // Website-Bauteil: in Drupal nur ueber drupalSettings.neoBehaviors.nur
+    nurAusdruecklich: true,
+    /** @param {HTMLElement} wurzel @param {AbortSignal} signal */
+    binde(wurzel, signal) {
+      var _a;
+      const d = (
+        /** @type {HTMLDialogElement} */
+        wurzel
+      );
+      if (typeof d.showModal !== "function") return;
+      const dok = d.ownerDocument;
+      const ansicht = (
+        /** @type {Window & typeof globalThis} */
+        dok.defaultView || window
+      );
+      const buehne = (
+        /** @type {HTMLElement|null} */
+        d.querySelector(".nc-lightbox__stage")
+      );
+      const ebene = (
+        /** @type {HTMLElement|null} */
+        d.querySelector(".nc-lightbox__layer")
+      );
+      const bild = (
+        /** @type {HTMLImageElement|null} */
+        d.querySelector(".nc-lightbox__image")
+      );
+      if (!buehne || !ebene || !bild) return;
+      const knopf = (a) => (
+        /** @type {HTMLButtonElement|null} */
+        d.querySelector(`[data-lightbox-action="${a}"]`)
+      );
+      const zaehler7 = d.querySelector(".nc-lightbox__count");
+      const stufeAnzeige = d.querySelector(".nc-lightbox__zoom-level");
+      const anker = d.hasAttribute("data-lightbox-anker") ? d.dataset.lightboxAnker || "" : "story";
+      const sprache = (((_a = d.closest("[lang]")) == null ? void 0 : _a.getAttribute("lang")) || dok.documentElement.lang || "de").slice(0, 2) === "en" ? "en" : "de";
+      let liste = [];
+      let index = 0;
+      let masse = { breite: 1600, hoehe: 1e3 };
+      let z = { k: 1, x: 0, y: 0 };
+      let fit = 1;
+      let film = null;
+      let steuer = null;
+      const ausloeser = () => (
+        /** @type {HTMLElement[]} */
+        [...dok.querySelectorAll("[data-lightbox-src][aria-controls]")].filter((e) => d.id && e.getAttribute("aria-controls") === d.id && !d.contains(e))
+      );
+      const reduziert = () => {
+        var _a2, _b;
+        return ((_b = (_a2 = ansicht.matchMedia) == null ? void 0 : _a2.call(ansicht, "(prefers-reduced-motion: reduce)")) == null ? void 0 : _b.matches) === true;
+      };
+      const flaeche = () => {
+        const r = buehne.getBoundingClientRect();
+        return { breite: r.width, hoehe: r.height, links: r.left, oben: r.top };
+      };
+      const stufe2 = () => z.k / fit;
+      const setze = (neu, { gleiten = false, still = false } = {}) => {
+        const vorher = stufe2();
+        z = begrenzen(neu, masse, flaeche());
+        ebene.classList.toggle("is-animated", gleiten && !reduziert());
+        ebene.style.transform = `translate(${z.x}px, ${z.y}px) scale(${z.k})`;
+        ebene.style.setProperty("--_lightbox-inv", (1 / z.k).toFixed(3));
+        const s = stufe2();
+        if (stufeAnzeige) stufeAnzeige.textContent = `${Math.round(s * 100)} %`;
+        buehne.classList.toggle("is-zoomed", s > 1.001);
+        const minus = knopf("zoom-out");
+        const plus = knopf("zoom-in");
+        const ganzKlein = s <= 1.001;
+        const ganzGross = z.k >= grenzen(fit).max - 1e-6;
+        if (minus && ganzKlein && dok.activeElement === minus) plus == null ? void 0 : plus.focus();
+        if (plus && ganzGross && dok.activeElement === plus) minus == null ? void 0 : minus.focus();
+        if (minus) minus.disabled = ganzKlein;
+        if (plus) plus.disabled = ganzGross;
+        if (!still && Math.abs(s - vorher) > 1e-6) sende(d, "lightbox-zoom", { stufe: s });
+      };
+      const einpasse = (o) => {
+        const f = flaeche();
+        fit = einpassen(masse, f, rand(f.breite));
+        setze({ k: fit, x: 0, y: 0 }, o);
+      };
+      const klemme = (k) => {
+        const g2 = grenzen(fit);
+        return Math.min(g2.max, Math.max(g2.min, k));
+      };
+      const zoomeAuf = (k, px, py, gleiten = false) => {
+        const f = flaeche();
+        setze(zoomAm(z, klemme(k), px != null ? px : f.breite / 2, py != null ? py : f.hoehe / 2), { gleiten });
+      };
+      const doppel = (px, py) => {
+        if (stufe2() > 1.001) einpasse({ gleiten: true });
+        else zoomeAuf(DOPPEL * fit, px, py, true);
+      };
+      const filmPause = () => {
+        if (film && !film.hidden) film.pause();
+      };
+      const setzeAnker = () => {
+        if (!d.open || !anker) return;
+        ansicht.history.replaceState(ansicht.history.state, "", `#${anker}-${index + 1}`);
+      };
+      const loescheAnker = () => {
+        if (!anker || !new RegExp(`^#${anker.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}-\\d+$`).test(ansicht.location.hash)) return;
+        ansicht.history.replaceState(ansicht.history.state, "", ansicht.location.pathname + ansicht.location.search);
+      };
+      const zeige = (i) => {
+        const n = liste.length;
+        if (!n) return;
+        filmPause();
+        index = (i % n + n) % n;
+        const el = liste[index];
+        const daten = el.dataset;
+        masse = { breite: Number(daten.lightboxBreite) || 1600, hoehe: Number(daten.lightboxHoehe) || 1e3 };
+        const ohneMasse = !Number(daten.lightboxBreite) || !Number(daten.lightboxHoehe);
+        ebene.style.cssText = `inset-inline-start: 0; inset-block-start: 0; inline-size: ${masse.breite}px; block-size: ${masse.hoehe}px;`;
+        if (daten.lightboxVideo) {
+          if (!film) {
+            film = dok.createElement("video");
+            film.className = "nc-lightbox__video";
+            film.controls = true;
+            film.playsInline = true;
+            film.preload = "metadata";
+            bild.after(film);
+          }
+          film.muted = false;
+          film.setAttribute("src", daten.lightboxVideo);
+          film.hidden = false;
+          bild.hidden = true;
+        } else {
+          if (film) film.hidden = true;
+          bild.hidden = false;
+          bild.removeAttribute("srcset");
+          bild.setAttribute("src", groessteStufe(daten.lightboxSrcset, daten.lightboxSrc || ""));
+          bild.setAttribute("width", String(masse.breite));
+          bild.setAttribute("height", String(masse.hoehe));
+          bild.setAttribute("alt", daten.lightboxAlt || daten.lightboxTitel || "");
+          if (ohneMasse) {
+            bild.addEventListener("load", () => {
+              if (!bild.naturalWidth || liste[index] !== el) return;
+              masse = { breite: bild.naturalWidth, hoehe: bild.naturalHeight };
+              ebene.style.inlineSize = `${masse.breite}px`;
+              ebene.style.blockSize = `${masse.hoehe}px`;
+              einpasse({ still: true });
+            }, { once: true, signal });
+          }
+        }
+        if (zaehler7) zaehler7.textContent = ZAEHLER[sprache](index + 1, n);
+        const titel = d.querySelector(".nc-lightbox__heading");
+        const text = d.querySelector(".nc-lightbox__text");
+        if (titel) titel.textContent = daten.lightboxTitel || "";
+        if (text) text.textContent = daten.lightboxText || "";
+        for (const j of new Set([index - 1, index + 1].map((k) => (k % n + n) % n))) {
+          const nb = liste[j].dataset;
+          if (j !== index && !nb.lightboxVideo && typeof ansicht.Image === "function") {
+            new ansicht.Image().src = groessteStufe(nb.lightboxSrcset, nb.lightboxSrc || "");
+          }
+        }
+      };
+      const blaettere = (schritt) => {
+        if (liste.length < 2) return;
+        zeige(index + schritt);
+        einpasse({ still: true });
+        setzeAnker();
+        sende(d, "lightbox-change", { index });
+      };
+      const punkteUmschalten = () => {
+        var _a2;
+        const an = !buehne.classList.contains("is-punkte");
+        buehne.classList.toggle("is-punkte", an);
+        (_a2 = knopf("punkte")) == null ? void 0 : _a2.setAttribute("aria-pressed", String(an));
+      };
+      dialogBehavior({
+        id: "lightbox",
+        selektor: "dialog.nc-lightbox",
+        praefix: "lightbox",
+        schliessen: '[data-lightbox-action="close"]',
+        hintergrundSchliesst: () => false,
+        fokusZiel: () => knopf("close"),
+        vorOeffnen: (_dialog, aus) => {
+          liste = ausloeser();
+          const i = aus ? liste.indexOf(aus) : -1;
+          zeige(i < 0 ? 0 : i);
+        },
+        oeffnenDetail: () => ({ index, view: d.classList.contains("nc-lightbox--theater") ? "theater" : "lightbox" }),
+        verbinde: (_dialog, s) => {
+          steuer = s;
+        }
+      }).binde(d, signal);
+      d.addEventListener("lightbox-open", (e) => {
+        if (e.target !== d) return;
+        einpasse({ still: true });
+        setzeAnker();
+      }, { signal });
+      d.addEventListener("close", () => {
+        filmPause();
+        ebene.classList.remove("is-animated");
+        loescheAnker();
+      }, { signal });
+      ansicht.addEventListener("resize", () => {
+        if (d.open) einpasse({ still: true });
+      }, { signal });
+      d.addEventListener("click", (e) => {
+        var _a2, _b;
+        const k = (
+          /** @type {HTMLButtonElement|null} */
+          /** @type {Element} */
+          (_b = (_a2 = e.target).closest) == null ? void 0 : _b.call(_a2, "[data-lightbox-action]")
+        );
+        if (!k || !d.contains(k) || k.disabled) return;
+        switch (k.dataset.lightboxAction) {
+          case "zoom-in":
+            zoomeAuf(z.k * SCHRITT, void 0, void 0, true);
+            break;
+          case "zoom-out":
+            zoomeAuf(z.k / SCHRITT, void 0, void 0, true);
+            break;
+          case "fit":
+            einpasse({ gleiten: true });
+            break;
+          case "punkte":
+            punkteUmschalten();
+            break;
+          case "next":
+            blaettere(1);
+            break;
+          case "previous":
+            blaettere(-1);
+            break;
+        }
+      }, { signal });
+      d.addEventListener("keydown", (e) => {
+        if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+        const handle = () => e.preventDefault();
+        switch (e.key) {
+          case "ArrowRight":
+            handle();
+            blaettere(1);
+            break;
+          case "ArrowLeft":
+            handle();
+            blaettere(-1);
+            break;
+          case "+":
+          case "=":
+            handle();
+            zoomeAuf(z.k * SCHRITT, void 0, void 0, true);
+            break;
+          case "-":
+            handle();
+            zoomeAuf(z.k / SCHRITT, void 0, void 0, true);
+            break;
+          case "0":
+            handle();
+            einpasse({ gleiten: true });
+            break;
+          case "h":
+          case "H":
+            handle();
+            punkteUmschalten();
+            break;
+        }
+      }, { signal });
+      const punktIn = (e) => {
+        const f = flaeche();
+        return { x: e.clientX - f.links, y: e.clientY - f.oben };
+      };
+      const aufKnopf = (t) => {
+        var _a2;
+        return !!/** @type {Element} */
+        ((_a2 = t == null ? void 0 : t.closest) == null ? void 0 : _a2.call(t, "button, a, video"));
+      };
+      buehne.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        const p = punktIn(e);
+        zoomeAuf(z.k * Math.exp(-e.deltaY * RAD), p.x, p.y);
+      }, { signal, passive: false });
+      buehne.addEventListener("dblclick", (e) => {
+        if (aufKnopf(e.target)) return;
+        const p = punktIn(e);
+        doppel(p.x, p.y);
+      }, { signal });
+      const zeiger = /* @__PURE__ */ new Map();
+      let start = null;
+      let kneifen = null;
+      let warKneifen = false;
+      let letzterTipp = { zeit: 0, x: 0, y: 0 };
+      const abstand = () => {
+        const [a, b] = [...zeiger.values()];
+        return Math.hypot(a.x - b.x, a.y - b.y) || 1;
+      };
+      const mitte = () => {
+        const [a, b] = [...zeiger.values()];
+        return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+      };
+      buehne.addEventListener("pointerdown", (e) => {
+        var _a2;
+        if (aufKnopf(e.target) || e.pointerType === "mouse" && e.button !== 0) return;
+        zeiger.set(e.pointerId, punktIn(e));
+        try {
+          (_a2 = buehne.setPointerCapture) == null ? void 0 : _a2.call(buehne, e.pointerId);
+        } catch {
+        }
+        if (zeiger.size === 1) {
+          const p = punktIn(e);
+          start = { x: p.x, y: p.y, zx: z.x, zy: z.y, gezoomt: stufe2() > 1.001, bewegt: false, typ: e.pointerType };
+          warKneifen = false;
+        } else if (zeiger.size === 2) {
+          kneifen = { abstand: abstand(), k: z.k };
+          warKneifen = true;
+        }
+      }, { signal });
+      buehne.addEventListener("pointermove", (e) => {
+        if (!zeiger.has(e.pointerId)) return;
+        const p = punktIn(e);
+        zeiger.set(e.pointerId, p);
+        if (kneifen && zeiger.size >= 2) {
+          const m = mitte();
+          setze(zoomAm(z, klemme(kneifen.k * abstand() / kneifen.abstand), m.x, m.y));
+          return;
+        }
+        if (!start || warKneifen) return;
+        const dx = p.x - start.x;
+        const dy = p.y - start.y;
+        if (Math.hypot(dx, dy) > TIPP_PX) start.bewegt = true;
+        if (start.gezoomt) setze({ k: z.k, x: start.zx + dx, y: start.zy + dy });
+      }, { signal });
+      const ende = (e) => {
+        if (!zeiger.has(e.pointerId)) return;
+        const p = punktIn(e);
+        zeiger.delete(e.pointerId);
+        if (zeiger.size < 2) kneifen = null;
+        if (zeiger.size || !start) return;
+        const s = start;
+        start = null;
+        if (warKneifen || e.type === "pointercancel") return;
+        const dx = p.x - s.x;
+        const dy = p.y - s.y;
+        if (!s.gezoomt && Math.abs(dx) > WISCHEN && Math.abs(dx) > Math.abs(dy)) {
+          blaettere(dx < 0 ? 1 : -1);
+          return;
+        }
+        if (!s.gezoomt && dy > ZIEHEN_ZU && dy > Math.abs(dx)) {
+          steuer == null ? void 0 : steuer.schliesse("swipe");
+          return;
+        }
+        if (s.bewegt || s.typ === "mouse") return;
+        const jetzt = Date.now();
+        if (jetzt - letzterTipp.zeit < DOPPELTIPP_MS && Math.hypot(p.x - letzterTipp.x, p.y - letzterTipp.y) < 3 * TIPP_PX) {
+          letzterTipp = { zeit: 0, x: 0, y: 0 };
+          doppel(p.x, p.y);
+        } else letzterTipp = { zeit: jetzt, x: p.x, y: p.y };
+      };
+      buehne.addEventListener("pointerup", ende, { signal });
+      buehne.addEventListener("pointercancel", ende, { signal });
+      const treffer = anker && ansicht.location.hash.match(new RegExp(`^#${anker.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}-(\\d+)$`));
+      if (treffer) {
+        const ziel = ausloeser()[Number(treffer[1]) - 1];
+        if (ziel) steuer == null ? void 0 : steuer.oeffne(ziel);
+      }
+    }
+  };
+
   // packages/neo-behaviors/index.js
   var BEHAVIORS = Object.freeze({
     tabs,
@@ -7636,6 +8050,10 @@
     // Link kopieren und die Blase an einer markierten Textstelle. In Drupal
     // nur per nur
     "share-bar": teilen,
+    // Website-Bauteil (I29 Phase 2, 02.12.2026): Lightbox — Bild gross
+    // ansehen (natives dialog), Blaettern, Zoom, Gesten, Direktlink. In
+    // Drupal nur per nur
+    lightbox,
     // Medien-Bauteil der Website (Entscheidung 07.10.2026): in Drupal nur per nur
     shot,
     toast,
@@ -7664,7 +8082,7 @@
   // packages/neo-behaviors/package.json
   var package_default = {
     name: "neo-behaviors",
-    version: "0.25.0",
+    version: "0.26.0",
     private: true,
     description: "Verhalten der NEO-Bauteile (Tabs, Akkordeon, Select, Suche, Formular-Bauteile, Overlays, Navigation) — eine Quelle fuer Drupal, Doku und Theme-Konfigurator",
     type: "module",
