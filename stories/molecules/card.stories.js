@@ -1,6 +1,6 @@
 // ============================================================
 // Card — Auto-generated from card-recipe.json
-// Version: 3.5.0 | Status: stable
+// Version: 3.6.0 | Status: stable
 // DO NOT EDIT DIRECTLY — run: npm run generate:stories
 // ============================================================
 
@@ -10,7 +10,7 @@ export default {
   parameters: {
     docs: {
       description: {
-        component: `**Card** v3.5.0 (stable)
+        component: `**Card** v3.6.0 (stable)
 
 Root-Element haengt vom Behavior ab: <article> (static), <a> (navigational-entire), <label> (selectable), <details> (expandable).
 
@@ -54,5 +54,20 @@ export const Default = {
 </svg>
 </span>
 </div>
-</a>`,
+</a>
+
+<!-- @quelle: I30 Entwurf Ü-A (Success Stories), Angaben von website.piipe.de/community/success-stories -->`,
+};
+
+export const Story = {
+  name: 'Story',
+  render: () => `<article class="nc-card nc-card--story" data-branche="Öffentliche Verwaltung">
+<div class="nc-card__media"><img src="/assets/muster/app-screen.svg" alt=""></div>
+<div class="nc-card__content">
+<span class="nc-card__kicker">Öffentliche Verwaltung</span>
+<h3 class="nc-card__title"><a class="nc-card__title-link" href="#story">Dataport</a></h3>
+<p class="nc-card__description">„Digitale Heimat gemeinsam gestalten“</p>
+<p class="nc-card__metric"><span class="nc-card__metric-value">6.800</span> <span class="nc-card__metric-label">Nutzer:innen, über 400 Editor:innen</span></p>
+</div>
+</article>`,
 };

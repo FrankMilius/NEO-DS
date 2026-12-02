@@ -1,6 +1,6 @@
 {
   "$schema": "./component-registry-schema.json",
-  "generated": "2026-11-29",
+  "generated": "2026-12-02",
   "description": "Kanonisches Mapping ALLER NEO Design System Artefakte über alle 10 ITCSS-Schichten. AUTO-GENERIERT — nicht manuell bearbeiten. Neu generieren: node scripts/generate-component-registry.js",
   "foundations": {
     "typography": {
@@ -2682,6 +2682,32 @@
       },
       "coverageScore": 5
     },
+    "metric-row": {
+      "name": "metric-row",
+      "layer": "molecule",
+      "paths": {
+        "recipe": "data/metric-row-recipe.json",
+        "scss": [
+          "scss/scss/06-molecules/_metric-row.scss"
+        ],
+        "story": "stories/molecules/metric-row.stories.js",
+        "arena": null,
+        "drupal": [],
+        "docs": "docs/metric-row-docs.html"
+      },
+      "dependencies": [
+        "metric"
+      ],
+      "coverage": {
+        "recipe": true,
+        "scss": true,
+        "story": true,
+        "arena": false,
+        "drupal": false,
+        "docs": true
+      },
+      "coverageScore": 4
+    },
     "mobile-drawer": {
       "name": "mobile-drawer",
       "layer": "organism",
@@ -3762,6 +3788,29 @@
       },
       "coverageScore": 5
     },
+    "story-feature": {
+      "name": "story-feature",
+      "layer": "organism",
+      "paths": {
+        "recipe": "data/story-feature-recipe.json",
+        "scss": [
+          "scss/scss/07-organisms/_story-feature.scss"
+        ],
+        "story": "stories/organisms/story-feature.stories.js",
+        "arena": null,
+        "drupal": [],
+        "docs": "docs/story-feature-docs.html"
+      },
+      "coverage": {
+        "recipe": true,
+        "scss": true,
+        "story": true,
+        "arena": false,
+        "drupal": false,
+        "docs": true
+      },
+      "coverageScore": 4
+    },
     "story-gallery": {
       "name": "story-gallery",
       "layer": "organism",
@@ -3793,6 +3842,33 @@
         "docs": false
       },
       "coverageScore": 5
+    },
+    "story-raster": {
+      "name": "story-raster",
+      "layer": "organism",
+      "paths": {
+        "recipe": "data/story-raster-recipe.json",
+        "scss": [
+          "scss/scss/07-organisms/_story-raster.scss"
+        ],
+        "story": "stories/organisms/story-raster.stories.js",
+        "arena": null,
+        "drupal": [],
+        "docs": "docs/story-raster-docs.html"
+      },
+      "dependencies": [
+        "card",
+        "chip"
+      ],
+      "coverage": {
+        "recipe": true,
+        "scss": true,
+        "story": true,
+        "arena": false,
+        "drupal": false,
+        "docs": true
+      },
+      "coverageScore": 4
     },
     "switch": {
       "name": "switch",
@@ -4636,13 +4712,13 @@
   },
   "stats": {
     "components": {
-      "total": 145,
-      "withRecipe": 138,
-      "withScss": 136,
-      "withStory": 138,
+      "total": 148,
+      "withRecipe": 141,
+      "withScss": 139,
+      "withStory": 141,
       "withArena": 139,
       "withDrupal": 38,
-      "withDocs": 96
+      "withDocs": 99
     },
     "foundations": {
       "total": 19,
@@ -4677,7 +4753,7 @@
     "coverageDistribution": {
       "6/6": 8,
       "5/6": 112,
-      "4/6": 14,
+      "4/6": 17,
       "3/6": 5,
       "1/6": 6
     }
@@ -4719,6 +4795,9 @@
         "breadcrumb-section",
         "card-grid-cq",
         "form-hp",
+        "metric-row",
+        "story-feature",
+        "story-raster",
         "tbl-icon"
       ],
       "missingDocs": [

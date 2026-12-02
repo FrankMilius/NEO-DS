@@ -3,6 +3,11 @@
 // ==========================================================================
 // Key-value fact display (term/description pairs).
 // Extracted from _site.scss for proper ITCSS placement.
+//
+// Seit I30 (02.12.2026) mit Component-Tokens (--nc-facts-*, Werte wie
+// vorher) und der Variante --steckbrief: Steckbrief der Success Story
+// (Entwurf D-A) — umrandet statt erhoben, Begriff klein ueber dem Wert,
+// Wert hervorgehoben; mit --sticky laeuft er neben dem Text mit.
 // ==========================================================================
 
 @use '../01-tools' as *;
@@ -10,10 +15,10 @@
 // Polster spacing-05 (Entscheidung 06.10.2026): vorher stiessen Titel und
 // Liste an den Rand der Flaeche.
 .nc-facts-block {
-  padding: var(--fnd-spacing-05);
-  background: var(--fnd-color-background-base);
-  border-radius: var(--fnd-radius-xl);
-  box-shadow: var(--fnd-elevation-raised);
+  padding: var(--mod-facts-padding, var(--nc-facts-padding));
+  background: var(--mod-facts-bg, var(--nc-facts-bg));
+  border-radius: var(--mod-facts-radius, var(--nc-facts-radius));
+  box-shadow: var(--mod-facts-shadow, var(--nc-facts-shadow));
 }
 
 .nc-facts-title {
@@ -29,10 +34,58 @@
 }
 
 .nc-facts-term {
-  font-weight: var(--fnd-font-weight-semibold);
+  font-weight: var(--mod-facts-term-weight, var(--nc-facts-term-weight));
 }
 
 .nc-facts-desc {
   margin: 0;
-  color: var(--fnd-color-text-secondary);
+  color: var(--mod-facts-desc-color, var(--nc-facts-desc-color));
+}
+
+// ---------------------------------------------------------------------------
+// Steckbrief (I30)
+// ---------------------------------------------------------------------------
+// Ein Paar je Zeile, Begriff ueber dem Wert. Die Begriffe sind leise, die
+// Werte tragen — umgekehrt zum Grundbauteil.
+
+.nc-facts-block--steckbrief {
+  --nc-facts-bg: var(--nc-facts-steckbrief-bg);
+  --nc-facts-shadow: none;
+  --nc-facts-radius: var(--nc-facts-steckbrief-radius);
+  --nc-facts-padding: var(--nc-facts-steckbrief-padding);
+
+  border: var(--nc-facts-steckbrief-border-width) solid var(--mod-facts-steckbrief-border, var(--nc-facts-steckbrief-border));
+
+  .nc-facts-title {
+    font-family: var(--font-mono);
+    font-size: var(--nc-mono-label-size-sm);
+    letter-spacing: var(--fnd-tracking-wide);
+    text-transform: uppercase;
+    margin-block-end: var(--fnd-spacing-05);
+  }
+
+  .nc-facts-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--nc-facts-steckbrief-gap);
+  }
+
+  .nc-facts-term {
+    font-weight: var(--fnd-font-weight-regular);
+    color: var(--mod-facts-steckbrief-term-color, var(--nc-facts-steckbrief-term-color));
+  }
+
+  // Wert direkt unter seinem Begriff, dichter als der Abstand zum naechsten Paar.
+  .nc-facts-desc {
+    margin-block-start: calc(var(--fnd-spacing-01) - var(--nc-facts-steckbrief-gap));
+    font-weight: var(--fnd-font-weight-semibold);
+    color: var(--mod-facts-steckbrief-desc-color, var(--nc-facts-steckbrief-desc-color));
+  }
+}
+
+// Laeuft neben dem Text mit (nur, wo daneben Platz ist).
+.nc-facts-block--sticky {
+  @include tablet-up {
+    position: sticky;
+    inset-block-start: var(--nc-facts-sticky-top);
+  }
 }

@@ -1,6 +1,6 @@
 // ============================================================
 // Facts — Auto-generated from facts-recipe.json
-// Version: 1.2.0 | Status: stable
+// Version: 1.3.0 | Status: stable
 // DO NOT EDIT DIRECTLY — run: npm run generate:stories
 // ============================================================
 
@@ -10,7 +10,7 @@ export default {
   parameters: {
     docs: {
       description: {
-        component: `**Facts** v1.2.0 (stable)
+        component: `**Facts** v1.3.0 (stable)
 
 Block: background-base, radius-xl, elevation-raised, padding spacing-05.
 
@@ -24,70 +24,27 @@ Block: background-base, radius-xl, elevation-raised, padding spacing-05.
 };
 
 export const Default = {
-  render: () => `<div style="border:1px dashed #92500a;border-radius:4px;padding:12px">
-  <p style="margin:0 0 10px;font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#92500a">
-    Kein echtes Markup hinterlegt
-  </p>
-  <p style="margin:0 0 12px;font:400 13px/1.5 system-ui,sans-serif;color:#595c59;max-width:62ch">
-    Was hier steht, ist aus der Anatomie des Recipes abgeleitet — die Slots als
-    Geschwister, ohne Schachtelung und ohne Zustaende. So sieht das Bauteil
-    nicht aus. Echtes Markup gehoert nach
-    <code style="font:inherit;font-family:ui-monospace,monospace">data/markup/facts.html</code>.
-  </p>
-  <div class="nc-facts-block">
-    <span class="nc-facts-list">list</span>
-    <span class="nc-facts-term">term</span>
-    <span class="nc-facts-desc">desc</span>
-  </div>
+  name: 'Standard',
+  render: () => `<div class="nc-facts-block">
+<p class="nc-facts-title">Auf einen Blick</p>
+<dl class="nc-facts-list">
+<dt class="nc-facts-term">Betrieb</dt><dd class="nc-facts-desc">Cloud oder On-Prem</dd>
+<dt class="nc-facts-term">Barrierefreiheit</dt><dd class="nc-facts-desc">WCAG-konform nach BITV 2.0</dd>
+</dl>
 </div>`,
 };
 
-export const FactsBlock = {
-  name: 'Facts Block',
-  render: () => `<div style="border:1px dashed #92500a;border-radius:4px;padding:12px">
-  <p style="margin:0 0 10px;font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#92500a">
-    Kein echtes Markup hinterlegt
-  </p>
-  <p style="margin:0 0 12px;font:400 13px/1.5 system-ui,sans-serif;color:#595c59;max-width:62ch">
-    Was hier steht, ist aus der Anatomie des Recipes abgeleitet — die Slots als
-    Geschwister, ohne Schachtelung und ohne Zustaende. So sieht das Bauteil
-    nicht aus. Echtes Markup gehoert nach
-    <code style="font:inherit;font-family:ui-monospace,monospace">data/markup/facts.html</code>.
-  </p>
-  <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center; ">
-  
-</div>
-</div>`,
-  parameters: {
-    docs: {
-      description: { story: 'Fakten-Block mit Titel und Term/Desc Paaren' },
-    },
-  },
-};
-
-export const LangeBegriffeundWerte = {
-  name: 'Lange Begriffe und Werte',
-  render: () => `<div style="border:1px dashed #92500a;border-radius:4px;padding:12px">
-  <p style="margin:0 0 10px;font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#92500a">
-    Kein echtes Markup hinterlegt
-  </p>
-  <p style="margin:0 0 12px;font:400 13px/1.5 system-ui,sans-serif;color:#595c59;max-width:62ch">
-    Was hier steht, ist aus der Anatomie des Recipes abgeleitet — die Slots als
-    Geschwister, ohne Schachtelung und ohne Zustaende. So sieht das Bauteil
-    nicht aus. Echtes Markup gehoert nach
-    <code style="font:inherit;font-family:ui-monospace,monospace">data/markup/facts.html</code>.
-  </p>
-  <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center; ">
-  <div class="nc-facts-block">
-    <span class="nc-facts-list">list</span>
-    <span class="nc-facts-term">term</span>
-    <span class="nc-facts-desc">desc</span>
-  </div>
-</div>
-</div>`,
-  parameters: {
-    docs: {
-      description: { story: 'Die Begriffsspalte ist auto breit, der Wert bricht um.' },
-    },
-  },
+export const Steckbrief = {
+  name: 'Steckbrief',
+  render: () => `<aside class="nc-facts-block nc-facts-block--steckbrief" aria-label="Steckbrief">
+<p class="nc-facts-title">Steckbrief</p>
+<dl class="nc-facts-list">
+<dt class="nc-facts-term">Branche</dt><dd class="nc-facts-desc">Informationsdienstleistungen für Kommunen</dd>
+<dt class="nc-facts-term">Nutzer:innen</dt><dd class="nc-facts-desc">6.800</dd>
+<dt class="nc-facts-term">Realisiert mit</dt><dd class="nc-facts-desc">PIIPE Workplace von NEOCOSMO</dd>
+<dt class="nc-facts-term">Partner</dt><dd class="nc-facts-desc">ORBIS Modern Work (Change Management)</dd>
+<dt class="nc-facts-term">Betrieb</dt><dd class="nc-facts-desc">On-Premise, eigenes Rechenzentrum</dd>
+<dt class="nc-facts-term">Go-Live</dt><dd class="nc-facts-desc">Mai 2022 · Relaunch September 2025</dd>
+</dl>
+</aside>`,
 };

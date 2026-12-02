@@ -1,0 +1,58 @@
+// ==========================================================================
+// 07-Organisms: Story Raster (Wirkungs-Raster mit Filter)  v1.0.0
+// ==========================================================================
+// Alle Success Stories als Karten (.nc-card--story) im Raster, darueber der
+// Branchen-Filter aus Chips (.nc-chip-group, Zahl je Chip vom Server).
+// Entwurf Ue-A, I30, 02.12.2026.
+//
+// Verhalten: neo-behaviors story-filter (data-story-filter an der Gruppe).
+// Ohne Skript bleibt die Gruppe [hidden] und alle Karten sind sichtbar.
+//
+// KLASSEN:
+//   .nc-story-raster           Block
+//   .nc-story-raster__filter   Chip-Gruppe (role=group) mit Beschriftung davor
+//   .nc-story-raster__label    Beschriftung „Branche“ vor den Chips
+//   .nc-story-raster__grid     Raster der Karten (1 / 2 / 3 Spalten)
+// ==========================================================================
+
+@use '../01-tools' as *;
+
+.nc-story-raster {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mod-story-raster-gap, var(--nc-story-raster-gap));
+
+  &__label {
+    margin-inline-end: var(--fnd-spacing-02);
+    font-family: var(--nc-story-raster-label-family);
+    font-size: var(--nc-story-raster-label-size);
+    letter-spacing: var(--nc-story-raster-label-tracking);
+    text-transform: uppercase;
+    color: var(--mod-story-raster-label-color, var(--nc-story-raster-label-color));
+  }
+
+  // Chips mindestens 44 px hoch: Tippziel (WCAG 2.5.8 empfiehlt 24, die
+  // Website haelt 44 fuer Filter ein).
+  &__filter .nc-chip {
+    min-block-size: var(--nc-story-raster-chip-min-height);
+  }
+
+  &__grid {
+    display: grid;
+    gap: var(--mod-story-raster-grid-gap, var(--nc-story-raster-grid-gap));
+    grid-template-columns: minmax(0, 1fr);
+
+    @include tablet-up {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include desktop-up {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    // Ausgefilterte Karten: [hidden] muss gegen display:flex der Karte gewinnen.
+    > [hidden] {
+      display: none;
+    }
+  }
+}

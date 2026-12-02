@@ -57,6 +57,7 @@ import { solutionTabs } from './solution-tabs.js'
 import { gallery } from './gallery.js'
 import { marquee } from './marquee.js'
 import { logoFilter } from './logo-filter.js'
+import { storyFilter } from './story-filter.js'
 import { fadeGallery } from './fade-gallery.js'
 import { carousel } from './carousel.js'
 import { productShowcase } from './product-showcase.js'
@@ -130,6 +131,9 @@ export const BEHAVIORS = Object.freeze({
   // Website component (22.11.2026): sector filter of the logo wall. In
   // Drupal only via nur
   'logo-filter': logoFilter,
+  // Website component (I30, 02.12.2026): industry filter of the
+  // success-story grid. In Drupal only via nur
+  'story-filter': storyFilter,
   // Website-Bauteile (Plan v4, Phase 6a, 12.10.2026): Ueberblend-Galerie
   // (Tabs-Muster) und Karussell (Punkte mit aria-current, Nachfuehren beim
   // Wischen) — die beiden Darstellungen des Blocks neo_fade_gallery. In

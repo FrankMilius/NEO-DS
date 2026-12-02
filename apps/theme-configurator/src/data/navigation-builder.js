@@ -49,7 +49,7 @@ const COMPONENT_ICONS = {
   tooltip: 'info-square', toast: 'bell', search: 'search',
   'logo-wall': 'brand-abstract', item: 'list',
   pagination: 'dots', stepper: 'list-numbers',
-  metric: 'chart-bar', 'empty-state': 'mood-empty',
+  metric: 'chart-bar', 'metric-row': 'chart-dots', 'empty-state': 'mood-empty',
   treeview: 'sitemap', 'file-upload': 'upload',
   timeline: 'timeline', 'otp-input': 'password',
   'checkbox-group': 'list-check', 'radio-group': 'circles',
@@ -75,6 +75,7 @@ const COMPONENT_ICONS = {
   shell: 'layout', 'card-grid': 'grid-dots',
   'card-grid-cta': 'grid-dots', 'hero-tom': 'photo',
   'hero-tmob': 'photo', 'story-gallery': 'book',
+  'story-feature': 'star', 'story-raster': 'layout-grid',
   'fade-gallery': 'slideshow',
   'navigation-orchestration': 'navigation',
   'navigation-tab-mega': 'layout-navbar',
@@ -120,7 +121,7 @@ const SUBGROUP_MAP = {
   toast: 'Feedback', search: 'Search & Toolbar',
   breadcrumb: 'Navigation', pagination: 'Navigation', treeview: 'Navigation',
   'nav-molecules': 'Navigation',
-  item: 'Data Display', metric: 'Data Display', 'empty-state': 'Data Display',
+  item: 'Data Display', metric: 'Data Display', 'metric-row': 'Data Display', 'empty-state': 'Data Display',
   stepper: 'Data Display', timeline: 'Data Display',
   'logo-wall': 'Content', testimonial: 'Content', 'text-only': 'Content',
   facts: 'Content', faq: 'Content', marquee: 'Content',
@@ -146,6 +147,7 @@ const SUBGROUP_MAP = {
   'feature-accordion': 'Content', 'card-grid': 'Content',
   'card-grid-cta': 'Content', 'hero-tom': 'Content', 'hero-tmob': 'Content',
   'story-gallery': 'Content', 'fade-gallery': 'Content',
+  'story-feature': 'Content', 'story-raster': 'Content',
   'psychedelic-bg': 'Content', 'parallax-bg': 'Content',
 }
 

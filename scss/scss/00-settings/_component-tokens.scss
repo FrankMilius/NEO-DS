@@ -4380,6 +4380,102 @@
 }
 
 // ---------------------------------------------------------------------------
+// Success Stories (I30, 02.12.2026)
+// ---------------------------------------------------------------------------
+// Story-Karte (.nc-card--story), Kennzahl-Leiste (.nc-metric-row),
+// Steckbrief (.nc-facts-block--steckbrief), Leitgeschichte
+// (.nc-story-feature) und Wirkungs-Raster (.nc-story-raster).
+// Nur semantische Farben: Im dunklen Block (.neo-dark-theme.neo-surface)
+// kippen sie von selbst, ein eigener Dunkel-Block ist nicht noetig.
+// Facts bekommt hier erstmals Tokens; die Grundwerte sind die bisherigen.
+
+:root,
+:where(.neo-light-theme, .neo-dark-theme, .customer-light-theme, .customer-dark-theme) {
+  // -- Story-Karte --
+  --nc-card-story-media-ratio:          16 / 10;
+  --nc-card-story-media-bg:             var(--fnd-color-background-secondary);
+  --nc-card-story-motto-color:          var(--fnd-color-text-secondary);
+  --nc-card-story-metric-rule:          var(--fnd-color-border-secondary);
+  --nc-card-story-metric-rule-width:    1px;
+  --nc-card-story-metric-value-family:  var(--font-heading);
+  --nc-card-story-metric-value-size:    var(--fs-3xl);
+  --nc-card-story-metric-value-weight:  var(--fnd-font-weight-medium);
+  --nc-card-story-metric-value-color:   var(--fnd-color-text-primary);
+  --nc-card-story-metric-label-size:    var(--fs-sm);
+  --nc-card-story-metric-label-color:   var(--fnd-color-text-secondary);
+
+  // -- Kennzahl-Leiste --
+  --nc-metric-row-item-min:             12rem;
+  --nc-metric-row-gap:                  var(--fnd-spacing-03);
+  --nc-metric-row-padding-block:        var(--fnd-spacing-06);
+  --nc-metric-row-padding-inline:       var(--fnd-spacing-06);
+  --nc-metric-row-rule-width:           2px;
+  --nc-metric-row-rule-color:           var(--fnd-color-text-primary);
+  --nc-metric-row-divider-width:        1px;
+  --nc-metric-row-divider-color:        var(--fnd-color-border-secondary);
+  --nc-metric-row-label-family:         var(--font-mono);
+  --nc-metric-row-label-size:           var(--nc-mono-label-size-sm);
+  --nc-metric-row-label-tracking:       var(--fnd-tracking-wide);
+  --nc-metric-row-label-transform:      uppercase;
+  --nc-metric-row-label-color:          var(--fnd-color-text-secondary);
+  --nc-metric-row-value-family:         var(--font-heading);
+  --nc-metric-row-value-size:           var(--fs-6xl);
+  --nc-metric-row-value-weight:         var(--fnd-font-weight-medium);
+  --nc-metric-row-value-tracking:       var(--fnd-tracking-tighter);
+  --nc-metric-row-value-color:          var(--fnd-color-text-primary);
+  // Akzentbalken unter der Leitzahl: reine Zierde wie --nc-hero-cards-rule-accent
+  // (hell 1,46:1, dunkel hoeher). Er traegt keine Information und ist kein
+  // Bedienelement, 1.4.11 greift nicht; die Zahl darueber hat AA.
+  --nc-metric-row-accent-color:         var(--fnd-color-background-accent);
+  --nc-metric-row-accent-width:         56px;
+  --nc-metric-row-accent-height:        6px;
+  --nc-metric-row-compact-value-size:   var(--fs-4xl);
+  --nc-metric-row-compact-item-min:     7rem;
+
+  // -- Facts / Steckbrief --
+  --nc-facts-padding:                   var(--fnd-spacing-05);
+  --nc-facts-bg:                        var(--fnd-color-background-base);
+  --nc-facts-radius:                    var(--fnd-radius-xl);
+  --nc-facts-shadow:                    var(--fnd-elevation-raised);
+  --nc-facts-term-weight:               var(--fnd-font-weight-semibold);
+  --nc-facts-desc-color:                var(--fnd-color-text-secondary);
+  --nc-facts-steckbrief-bg:             transparent;
+  --nc-facts-steckbrief-radius:         var(--fnd-radius-xl);
+  --nc-facts-steckbrief-padding:        var(--fnd-spacing-06);
+  --nc-facts-steckbrief-border:         var(--fnd-color-text-primary);
+  --nc-facts-steckbrief-border-width:   1px;
+  --nc-facts-steckbrief-gap:            var(--fnd-spacing-05);
+  --nc-facts-steckbrief-term-color:     var(--fnd-color-text-secondary);
+  --nc-facts-steckbrief-desc-color:     var(--fnd-color-text-primary);
+  --nc-facts-sticky-top:                var(--fnd-spacing-06);
+
+  // -- Leitgeschichte --
+  --nc-story-feature-bg:                var(--fnd-color-background-base);
+  --nc-story-feature-color:             var(--fnd-color-text-primary);
+  --nc-story-feature-muted:             var(--fnd-color-text-secondary);
+  --nc-story-feature-radius:            var(--fnd-radius-xl);
+  --nc-story-feature-padding:           var(--fnd-spacing-09);
+  --nc-story-feature-gap:               var(--fnd-spacing-06);
+  --nc-story-feature-kicker-family:     var(--font-mono);
+  --nc-story-feature-kicker-size:       var(--nc-mono-label-size-sm);
+  --nc-story-feature-kicker-tracking:   var(--fnd-tracking-wide);
+  --nc-story-feature-title-size:        var(--fs-5xl);
+  --nc-story-feature-title-weight:      var(--fnd-font-weight-medium);
+  --nc-story-feature-media-bg:          var(--fnd-color-background-secondary);
+  --nc-story-feature-media-inset:       var(--fnd-spacing-09);
+  --nc-story-feature-media-min-height:  27.5rem;
+
+  // -- Wirkungs-Raster --
+  --nc-story-raster-gap:                var(--fnd-spacing-06);
+  --nc-story-raster-grid-gap:           var(--fnd-spacing-06);
+  --nc-story-raster-label-family:       var(--font-mono);
+  --nc-story-raster-label-size:         var(--nc-mono-label-size-sm);
+  --nc-story-raster-label-tracking:     var(--fnd-tracking-wide);
+  --nc-story-raster-label-color:        var(--fnd-color-text-secondary);
+  --nc-story-raster-chip-min-height:    44px;
+}
+
+// ---------------------------------------------------------------------------
 // Shell Tokens
 // ---------------------------------------------------------------------------
 // Universelles Layout-System: Linkbar, Sidebars, Footerbar, Content.

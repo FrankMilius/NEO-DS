@@ -1,0 +1,91 @@
+// ==========================================================================
+// 06-Molecules: Metric Row (Kennzahl-Leiste)  v1.0.0
+// ==========================================================================
+// Zwei bis vier grosse Kennzahlen nebeneinander, getrennt durch Haarlinien —
+// der Wirkungs-Kopf der Success-Story-Uebersicht (Entwurf Ue-A) und die
+// Leiste oben auf jeder Story (Entwurf D-A). I30, 02.12.2026.
+//
+// Bewusst NICHT .nc-metric in einer Reihe: .nc-metric ist eine Kachel mit
+// eigener Flaeche (Dashboard). Die Leiste hat keine Flaeche, nur Linien, und
+// steht auf dem Grund ihres Bereichs — hell oder in einem dunklen Block
+// (.neo-dark-theme.neo-surface); die semantischen Farben kippen dort mit.
+//
+// SEMANTIK: <dl>, je Kennzahl ein <div> mit <dt> (Beschriftung) und <dd>
+// (Wert). Das HTML verlangt dt vor dd; --value-first dreht nur die
+// SICHTBARE Reihenfolge (Wert oben, Beschriftung darunter, Entwurf D-A).
+//
+// KLASSEN:
+//   .nc-metric-row                  Block (<dl>)
+//   .nc-metric-row__item            eine Kennzahl (<div>)
+//   .nc-metric-row__item--lead      Leitzahl mit Akzentbalken (Ue-A: Summe)
+//   .nc-metric-row__label           Beschriftung (<dt>)
+//   .nc-metric-row__value           Wert (<dd>)
+//   .nc-metric-row--value-first     Wert ueber der Beschriftung
+//   .nc-metric-row--compact         kleinere Werte (z. B. in der Leitgeschichte)
+// ==========================================================================
+
+@use '../01-tools' as *;
+
+.nc-metric-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--mod-metric-row-item-min, var(--nc-metric-row-item-min)), 1fr));
+  margin: 0;
+  border-block-start: var(--mod-metric-row-rule-width, var(--nc-metric-row-rule-width)) solid var(--mod-metric-row-rule-color, var(--nc-metric-row-rule-color));
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mod-metric-row-gap, var(--nc-metric-row-gap));
+    padding-block-start: var(--mod-metric-row-padding-block, var(--nc-metric-row-padding-block));
+    padding-inline: var(--mod-metric-row-padding-inline, var(--nc-metric-row-padding-inline));
+    border-inline-start: var(--nc-metric-row-divider-width) solid var(--mod-metric-row-divider-color, var(--nc-metric-row-divider-color));
+
+    // Die erste Kennzahl steht buendig am Rand, ohne Trennlinie.
+    &:first-child {
+      padding-inline-start: 0;
+      border-inline-start: 0;
+    }
+  }
+
+  &__label {
+    font-family: var(--mod-metric-row-label-family, var(--nc-metric-row-label-family));
+    font-size: var(--mod-metric-row-label-size, var(--nc-metric-row-label-size));
+    letter-spacing: var(--mod-metric-row-label-tracking, var(--nc-metric-row-label-tracking));
+    text-transform: var(--mod-metric-row-label-transform, var(--nc-metric-row-label-transform));
+    color: var(--mod-metric-row-label-color, var(--nc-metric-row-label-color));
+    line-height: var(--lh-snug);
+  }
+
+  &__value {
+    margin: 0;
+    font-family: var(--mod-metric-row-value-family, var(--nc-metric-row-value-family));
+    font-size: var(--mod-metric-row-value-size, var(--nc-metric-row-value-size));
+    font-weight: var(--mod-metric-row-value-weight, var(--nc-metric-row-value-weight));
+    letter-spacing: var(--mod-metric-row-value-tracking, var(--nc-metric-row-value-tracking));
+    line-height: var(--lh-none);
+    font-variant-numeric: tabular-nums;
+    color: var(--mod-metric-row-value-color, var(--nc-metric-row-value-color));
+  }
+
+  // Leitzahl: Akzentbalken unter dem Wert (Ue-A, Summe der Nutzerzahlen).
+  &__item--lead &__value::after {
+    content: '';
+    display: block;
+    inline-size: var(--nc-metric-row-accent-width);
+    block-size: var(--nc-metric-row-accent-height);
+    margin-block-start: var(--fnd-spacing-04);
+    background: var(--mod-metric-row-accent-color, var(--nc-metric-row-accent-color));
+  }
+
+  // Wert oben, Beschriftung darunter (D-A). Nur die Darstellung dreht sich,
+  // Vorlesereihenfolge bleibt dt → dd.
+  &--value-first &__item {
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+  }
+
+  &--compact {
+    --nc-metric-row-value-size: var(--nc-metric-row-compact-value-size);
+    --nc-metric-row-item-min: var(--nc-metric-row-compact-item-min);
+  }
+}

@@ -853,3 +853,60 @@ $_medien-an: ();
 .nc-card[data-medien-ton]:not(.nc-card--skeleton) .nc-card__media {
   @include medien-einfaerben;
 }
+
+// ---------------------------------------------------------------------------
+// Story (I30, 02.12.2026)
+// ---------------------------------------------------------------------------
+// Karte einer Success Story im Wirkungs-Raster (Entwurf Ue-A) und unter
+// „Weitere Stories“: Bild 16:10 (Screenshot, oben buendig), Branche als
+// Dachzeile, Kunde als Titel (mit .nc-card__title-link: ganze Karte
+// klickbar), Motto als Beschreibung, unten die Nutzerzahl gross mit
+// Beschriftung. Hover und Fokus kommen von der navigierenden Karte.
+//
+// KLASSEN (zusaetzlich zur Karte):
+//   .nc-card--story
+//   .nc-card__metric          Fusszeile mit Haarlinie (<p>)
+//   .nc-card__metric-value    Zahl
+//   .nc-card__metric-label    Beschriftung daneben
+
+.nc-card--story {
+  .nc-card__media {
+    aspect-ratio: var(--mod-card-story-media-ratio, var(--nc-card-story-media-ratio));
+    background: var(--nc-card-story-media-bg);
+
+    img {
+      object-position: top;
+    }
+  }
+
+  .nc-card__description {
+    color: var(--mod-card-story-motto-color, var(--nc-card-story-motto-color));
+  }
+
+  .nc-card__metric {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--fnd-spacing-02) var(--fnd-spacing-03);
+    margin: auto 0 0;
+    padding-block-start: var(--fnd-spacing-04);
+    border-block-start: var(--nc-card-story-metric-rule-width) solid var(--mod-card-story-metric-rule, var(--nc-card-story-metric-rule));
+  }
+
+  .nc-card__metric-value {
+    font-family: var(--mod-card-story-metric-value-family, var(--nc-card-story-metric-value-family));
+    font-size: var(--mod-card-story-metric-value-size, var(--nc-card-story-metric-value-size));
+    font-weight: var(--mod-card-story-metric-value-weight, var(--nc-card-story-metric-value-weight));
+    letter-spacing: var(--fnd-tracking-tight);
+    line-height: var(--lh-none);
+    font-variant-numeric: tabular-nums;
+    color: var(--mod-card-story-metric-value-color, var(--nc-card-story-metric-value-color));
+  }
+
+  .nc-card__metric-label {
+    flex: 1 1 12ch;
+    font-size: var(--mod-card-story-metric-label-size, var(--nc-card-story-metric-label-size));
+    line-height: var(--lh-snug);
+    color: var(--mod-card-story-metric-label-color, var(--nc-card-story-metric-label-color));
+  }
+}

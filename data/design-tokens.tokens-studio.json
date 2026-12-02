@@ -5511,6 +5511,61 @@
           "value": "0.26",
           "type": "number",
           "description": "Bilder einfärben — Schwarzpunkt"
+        },
+        "nc-card-story-media-ratio": {
+          "value": "16 / 10",
+          "type": "other",
+          "description": "Story Media Ratio"
+        },
+        "nc-card-story-media-bg": {
+          "value": "{semantic.background-secondary}",
+          "type": "color",
+          "description": "Story Media BG"
+        },
+        "nc-card-story-motto-color": {
+          "value": "{semantic.text-secondary}",
+          "type": "color",
+          "description": "Story Motto Color"
+        },
+        "nc-card-story-metric-rule": {
+          "value": "{semantic.border-secondary}",
+          "type": "color",
+          "description": "Story Metric Rule"
+        },
+        "nc-card-story-metric-rule-width": {
+          "value": "1px",
+          "type": "sizing",
+          "description": "Story Metric Rule Width"
+        },
+        "nc-card-story-metric-value-family": {
+          "value": "{foundation.typography.font-heading}",
+          "type": "fontFamilies",
+          "description": "Story Metric Value Family"
+        },
+        "nc-card-story-metric-value-size": {
+          "value": "var(--fs-3xl)",
+          "type": "other",
+          "description": "Story Metric Value Size"
+        },
+        "nc-card-story-metric-value-weight": {
+          "value": "{foundation.typography.weight-medium}",
+          "type": "fontWeights",
+          "description": "Story Metric Value Weight"
+        },
+        "nc-card-story-metric-value-color": {
+          "value": "{semantic.text-primary}",
+          "type": "color",
+          "description": "Story Metric Value Color"
+        },
+        "nc-card-story-metric-label-size": {
+          "value": "var(--fs-sm)",
+          "type": "other",
+          "description": "Story Metric Label Size"
+        },
+        "nc-card-story-metric-label-color": {
+          "value": "{semantic.text-secondary}",
+          "type": "color",
+          "description": "Story Metric Label Color"
         }
       },
       "card-grid": {
@@ -11294,6 +11349,309 @@
           "value": "var(--fs-base)",
           "type": "other",
           "description": "XL Label Font Size"
+        }
+      },
+      "metric-row": {
+        "nc-metric-row-item-min": {
+          "value": "12rem",
+          "type": "sizing",
+          "description": "Item Min"
+        },
+        "nc-metric-row-gap": {
+          "value": "{foundation.spacing.03}",
+          "type": "spacing",
+          "description": "Gap"
+        },
+        "nc-metric-row-padding-block": {
+          "value": "{foundation.spacing.06}",
+          "type": "spacing",
+          "description": "Padding Block"
+        },
+        "nc-metric-row-padding-inline": {
+          "value": "{foundation.spacing.06}",
+          "type": "spacing",
+          "description": "Padding Inline"
+        },
+        "nc-metric-row-rule-width": {
+          "value": "2px",
+          "type": "sizing",
+          "description": "Rule Width"
+        },
+        "nc-metric-row-rule-color": {
+          "value": "{semantic.text-primary}",
+          "type": "color",
+          "description": "Rule Color"
+        },
+        "nc-metric-row-divider-width": {
+          "value": "1px",
+          "type": "sizing",
+          "description": "Divider Width"
+        },
+        "nc-metric-row-divider-color": {
+          "value": "{semantic.border-secondary}",
+          "type": "color",
+          "description": "Divider Color"
+        },
+        "nc-metric-row-label-family": {
+          "value": "{foundation.typography.font-mono}",
+          "type": "fontFamilies",
+          "description": "Label Family"
+        },
+        "nc-metric-row-label-size": {
+          "value": "{components.mono.nc-mono-label-size-sm}",
+          "type": "sizing",
+          "description": "Label Size"
+        },
+        "nc-metric-row-label-tracking": {
+          "value": "{foundation.tracking.wide}",
+          "type": "letterSpacing",
+          "description": "Label Tracking"
+        },
+        "nc-metric-row-label-transform": {
+          "value": "uppercase",
+          "type": "other",
+          "description": "Label Transform"
+        },
+        "nc-metric-row-label-color": {
+          "value": "{semantic.text-secondary}",
+          "type": "color",
+          "description": "Label Color"
+        },
+        "nc-metric-row-value-family": {
+          "value": "{foundation.typography.font-heading}",
+          "type": "fontFamilies",
+          "description": "Value Family"
+        },
+        "nc-metric-row-value-size": {
+          "value": "var(--fs-6xl)",
+          "type": "other",
+          "description": "Value Size"
+        },
+        "nc-metric-row-value-weight": {
+          "value": "{foundation.typography.weight-medium}",
+          "type": "fontWeights",
+          "description": "Value Weight"
+        },
+        "nc-metric-row-value-tracking": {
+          "value": "{foundation.tracking.tighter}",
+          "type": "letterSpacing",
+          "description": "Value Tracking"
+        },
+        "nc-metric-row-value-color": {
+          "value": "{semantic.text-primary}",
+          "type": "color",
+          "description": "Value Color"
+        },
+        "nc-metric-row-accent-color": {
+          "value": "{semantic.background-accent}",
+          "type": "color",
+          "description": "Accent Color"
+        },
+        "nc-metric-row-accent-width": {
+          "value": "56px",
+          "type": "sizing",
+          "description": "Accent Width"
+        },
+        "nc-metric-row-accent-height": {
+          "value": "6px",
+          "type": "sizing",
+          "description": "Accent Height"
+        },
+        "nc-metric-row-compact-value-size": {
+          "value": "var(--fs-4xl)",
+          "type": "other",
+          "description": "Compact Value Size"
+        },
+        "nc-metric-row-compact-item-min": {
+          "value": "7rem",
+          "type": "sizing",
+          "description": "Compact Item Min"
+        }
+      },
+      "facts": {
+        "nc-facts-padding": {
+          "value": "{foundation.spacing.05}",
+          "type": "spacing",
+          "description": "Padding"
+        },
+        "nc-facts-bg": {
+          "value": "{semantic.background-base}",
+          "type": "color",
+          "description": "BG"
+        },
+        "nc-facts-radius": {
+          "value": "{foundation.radius.xl}",
+          "type": "borderRadius",
+          "description": "Radius"
+        },
+        "nc-facts-shadow": {
+          "value": "{foundation.elevation.raised}",
+          "type": "boxShadow",
+          "description": "Shadow"
+        },
+        "nc-facts-term-weight": {
+          "value": "{foundation.typography.weight-semibold}",
+          "type": "fontWeights",
+          "description": "Term Weight"
+        },
+        "nc-facts-desc-color": {
+          "value": "{semantic.text-secondary}",
+          "type": "color",
+          "description": "Desc Color"
+        },
+        "nc-facts-steckbrief-bg": {
+          "value": "transparent",
+          "type": "color",
+          "description": "Steckbrief BG"
+        },
+        "nc-facts-steckbrief-radius": {
+          "value": "{foundation.radius.xl}",
+          "type": "borderRadius",
+          "description": "Steckbrief Radius"
+        },
+        "nc-facts-steckbrief-padding": {
+          "value": "{foundation.spacing.06}",
+          "type": "spacing",
+          "description": "Steckbrief Padding"
+        },
+        "nc-facts-steckbrief-border": {
+          "value": "{semantic.text-primary}",
+          "type": "color",
+          "description": "Steckbrief Border"
+        },
+        "nc-facts-steckbrief-border-width": {
+          "value": "1px",
+          "type": "borderWidth",
+          "description": "Steckbrief Border Width"
+        },
+        "nc-facts-steckbrief-gap": {
+          "value": "{foundation.spacing.05}",
+          "type": "spacing",
+          "description": "Steckbrief Gap"
+        },
+        "nc-facts-steckbrief-term-color": {
+          "value": "{semantic.text-secondary}",
+          "type": "color",
+          "description": "Steckbrief Term Color"
+        },
+        "nc-facts-steckbrief-desc-color": {
+          "value": "{semantic.text-primary}",
+          "type": "color",
+          "description": "Steckbrief Desc Color"
+        },
+        "nc-facts-sticky-top": {
+          "value": "{foundation.spacing.06}",
+          "type": "spacing",
+          "description": "Sticky Top"
+        }
+      },
+      "story-feature": {
+        "nc-story-feature-bg": {
+          "value": "{semantic.background-base}",
+          "type": "color",
+          "description": "BG"
+        },
+        "nc-story-feature-color": {
+          "value": "{semantic.text-primary}",
+          "type": "color",
+          "description": "Color"
+        },
+        "nc-story-feature-muted": {
+          "value": "{semantic.text-secondary}",
+          "type": "color",
+          "description": "Muted"
+        },
+        "nc-story-feature-radius": {
+          "value": "{foundation.radius.xl}",
+          "type": "borderRadius",
+          "description": "Radius"
+        },
+        "nc-story-feature-padding": {
+          "value": "{foundation.spacing.09}",
+          "type": "spacing",
+          "description": "Padding"
+        },
+        "nc-story-feature-gap": {
+          "value": "{foundation.spacing.06}",
+          "type": "spacing",
+          "description": "Gap"
+        },
+        "nc-story-feature-kicker-family": {
+          "value": "{foundation.typography.font-mono}",
+          "type": "fontFamilies",
+          "description": "Kicker Family"
+        },
+        "nc-story-feature-kicker-size": {
+          "value": "{components.mono.nc-mono-label-size-sm}",
+          "type": "sizing",
+          "description": "Kicker Size"
+        },
+        "nc-story-feature-kicker-tracking": {
+          "value": "{foundation.tracking.wide}",
+          "type": "letterSpacing",
+          "description": "Kicker Tracking"
+        },
+        "nc-story-feature-title-size": {
+          "value": "var(--fs-5xl)",
+          "type": "other",
+          "description": "Title Size"
+        },
+        "nc-story-feature-title-weight": {
+          "value": "{foundation.typography.weight-medium}",
+          "type": "fontWeights",
+          "description": "Title Weight"
+        },
+        "nc-story-feature-media-bg": {
+          "value": "{semantic.background-secondary}",
+          "type": "color",
+          "description": "Media BG"
+        },
+        "nc-story-feature-media-inset": {
+          "value": "{foundation.spacing.09}",
+          "type": "spacing",
+          "description": "Media Inset"
+        },
+        "nc-story-feature-media-min-height": {
+          "value": "27.5rem",
+          "type": "sizing",
+          "description": "Media Min Height"
+        }
+      },
+      "story-raster": {
+        "nc-story-raster-gap": {
+          "value": "{foundation.spacing.06}",
+          "type": "spacing",
+          "description": "Gap"
+        },
+        "nc-story-raster-grid-gap": {
+          "value": "{foundation.spacing.06}",
+          "type": "spacing",
+          "description": "Grid Gap"
+        },
+        "nc-story-raster-label-family": {
+          "value": "{foundation.typography.font-mono}",
+          "type": "fontFamilies",
+          "description": "Label Family"
+        },
+        "nc-story-raster-label-size": {
+          "value": "{components.mono.nc-mono-label-size-sm}",
+          "type": "sizing",
+          "description": "Label Size"
+        },
+        "nc-story-raster-label-tracking": {
+          "value": "{foundation.tracking.wide}",
+          "type": "letterSpacing",
+          "description": "Label Tracking"
+        },
+        "nc-story-raster-label-color": {
+          "value": "{semantic.text-secondary}",
+          "type": "color",
+          "description": "Label Color"
+        },
+        "nc-story-raster-chip-min-height": {
+          "value": "44px",
+          "type": "sizing",
+          "description": "Chip Min Height"
         }
       },
       "mobile-drawer": {

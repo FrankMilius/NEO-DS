@@ -1,0 +1,221 @@
+{
+  "$schema": "./recipe-schema.json",
+  "meta": {
+    "schemaVersion": "3.1.0",
+    "component": "story-feature",
+    "version": "1.0.0",
+    "changelog": [
+      {
+        "version": "1.0.0",
+        "changes": [
+          "I30 Success Stories (02.12.2026): neu — Leitgeschichte: eine Success Story gross — links Dachzeile, Titel, Text, Kennzahl-Leiste (nc-metric-row--compact) und Aufruf, rechts das Bild, das oben und rechts an den Rand ragt (Entwurf Ue-B)."
+        ]
+      }
+    ],
+    "status": "draft",
+    "tags": [
+      "content",
+      "success-story",
+      "feature",
+      "hero",
+      "organisms"
+    ],
+    "links": {
+      "figma": "",
+      "storybook": "",
+      "docs": "/docs/story-feature-docs"
+    },
+    "layer": "organism",
+    "pipeline": {
+      "scss": [
+        "scss/scss/07-organisms/_story-feature.scss"
+      ],
+      "story": "stories/organisms/story-feature.stories.js",
+      "arena": null,
+      "drupal": [],
+      "docs": "docs/story-feature-docs.html"
+    }
+  },
+  "anatomy": {
+    "root": {
+      "element": ".nc-story-feature"
+    },
+    "slots": [
+      {
+        "name": "body",
+        "element": ".nc-story-feature__body",
+        "optional": false
+      },
+      {
+        "name": "kicker",
+        "element": ".nc-story-feature__kicker",
+        "optional": true
+      },
+      {
+        "name": "title",
+        "element": ".nc-story-feature__title",
+        "optional": false
+      },
+      {
+        "name": "text",
+        "element": ".nc-story-feature__text",
+        "optional": true
+      },
+      {
+        "name": "action",
+        "element": ".nc-story-feature__action",
+        "optional": false
+      },
+      {
+        "name": "media",
+        "element": ".nc-story-feature__media",
+        "optional": true
+      }
+    ],
+    "convenience": [],
+    "domNotes": [
+      "Leitgeschichte: eine Success Story gross — links Dachzeile, Titel, Text, Kennzahl-Leiste (nc-metric-row--compact) und Aufruf, rechts das Bild, das oben und rechts an den Rand ragt (Entwurf Ue-B).",
+      "Die dunkle Flaeche setzt das Markup mit .neo-dark-theme.neo-surface an der Wurzel; das Bauteil nutzt nur semantische Farben.",
+      "Ab Tablet zwei Spalten (1 : 1.25), darunter einspaltig mit dem Bild unter dem Text."
+    ]
+  },
+  "axes": {
+    "theme": {
+      "label": "Flaeche",
+      "description": "Dunkel (Entwurf) oder hell",
+      "values": {
+        "dark": {
+          "modifier": null,
+          "tokenGroups": [],
+          "renderHint": "theme-dark"
+        },
+        "light": {
+          "modifier": null,
+          "tokenGroups": [],
+          "renderHint": "theme-light"
+        }
+      }
+    }
+  },
+  "states": {
+    "supported": [
+      "default"
+    ],
+    "precedence": [
+      "default"
+    ],
+    "rules": [],
+    "interactive": false
+  },
+  "a11y": {
+    "base": {
+      "interactive": false,
+      "contrastTarget": "WCAG AA normal text (4.5:1)",
+      "assertions": [],
+      "note": "<article> mit h2. Bild mit beschreibendem alt (Screenshot der Plattform). Aufruf als Link mit sprechendem Text („Story lesen“) — der Titel steht im Kontext davor."
+    },
+    "overrides": []
+  },
+  "constraints": {
+    "rules": [],
+    "copy": {}
+  },
+  "styling": {
+    "baseClasses": [
+      "nc-story-feature"
+    ],
+    "baseTokenGroups": [
+      "geometry",
+      "typography",
+      "colors"
+    ],
+    "tokenGroups": {
+      "geometry": {
+        "label": "Geometrie",
+        "tokens": [
+          "nc-story-feature-radius",
+          "nc-story-feature-padding",
+          "nc-story-feature-gap",
+          "nc-story-feature-media-inset",
+          "nc-story-feature-media-min-height"
+        ]
+      },
+      "typography": {
+        "label": "Typografie",
+        "tokens": [
+          "nc-story-feature-kicker-family",
+          "nc-story-feature-kicker-size",
+          "nc-story-feature-kicker-tracking",
+          "nc-story-feature-title-size",
+          "nc-story-feature-title-weight"
+        ]
+      },
+      "colors": {
+        "label": "Farben",
+        "tokens": [
+          "nc-story-feature-bg",
+          "nc-story-feature-color",
+          "nc-story-feature-muted",
+          "nc-story-feature-media-bg"
+        ]
+      }
+    }
+  },
+  "recipes": {
+    "mode": "derived",
+    "derive": {
+      "from": [
+        "axes",
+        "states",
+        "styling.tokenGroups"
+      ],
+      "output": [
+        "classList",
+        "resolvedTokens",
+        "a11yAssertions"
+      ]
+    },
+    "resolution": {
+      "classList": [
+        "styling.baseClasses"
+      ],
+      "tokenGroups": [
+        "styling.baseTokenGroups"
+      ]
+    }
+  },
+  "specimens": [
+    {
+      "id": "default",
+      "label": "Standard",
+      "description": "Alle Fassungen",
+      "matrix": {
+        "axes": {
+          "theme": "*"
+        },
+        "states": [
+          "default"
+        ]
+      },
+      "layout": "grid",
+      "layoutConfig": {
+        "rowAxis": "theme"
+      },
+      "render": {
+        "label": "{theme}"
+      }
+    }
+  ],
+  "komposition": [
+    {
+      "art": "enthaelt",
+      "recipe": "metric-row",
+      "hinweis": "Kennzahl-Leiste (.nc-metric-row--compact) in der Textspalte, kippt in der dunklen Fassung mit"
+    },
+    {
+      "art": "enthaelt",
+      "recipe": "button",
+      "hinweis": "Aufruf „Story lesen“ (.nc-button.nc-story-feature__action) unten in der Textspalte"
+    }
+  ]
+}

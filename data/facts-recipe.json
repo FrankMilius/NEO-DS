@@ -3,8 +3,14 @@
   "meta": {
     "schemaVersion": "3.1.0",
     "component": "facts",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "changelog": [
+      {
+        "version": "1.3.0",
+        "changes": [
+          "I30 Success Stories (02.12.2026): Component-Tokens --nc-facts-* (Grundwerte wie bisher), Konfig-App-Gruppe facts, Variante --steckbrief und --sticky (Steckbrief der Story-Seite, Entwurf D-A)."
+        ]
+      },
       {
         "version": "1.2.0",
         "changes": [
@@ -69,7 +75,8 @@
     "convenience": [],
     "domNotes": [
       "Block: background-base, radius-xl, elevation-raised, padding spacing-05.",
-      "List: CSS Grid 2-Spalten (auto 1fr). Term: semibold. Desc: text-secondary."
+      "List: CSS Grid 2-Spalten (auto 1fr). Term: semibold. Desc: text-secondary.",
+      "Steckbrief (--steckbrief, I30): umrandet statt erhoben, ein Paar je Zeile, Begriff leise ueber dem Wert, Wert semibold; --sticky laeuft ab Tablet neben dem Text mit."
     ]
   },
   "axes": {
@@ -89,6 +96,27 @@
           "modifier": null,
           "tokenGroups": [],
           "renderHint": "facts-without-title"
+        }
+      }
+    },
+    "variant": {
+      "label": "Variante",
+      "description": "Standard (erhobene Flaeche) oder Steckbrief der Success Story",
+      "values": {
+        "default": {
+          "modifier": null,
+          "tokenGroups": [],
+          "renderHint": "facts-default"
+        },
+        "steckbrief": {
+          "modifier": "nc-facts-block--steckbrief",
+          "tokenGroups": [],
+          "renderHint": "facts-steckbrief"
+        },
+        "steckbrief-sticky": {
+          "modifier": "nc-facts-block--steckbrief nc-facts-block--sticky",
+          "tokenGroups": [],
+          "renderHint": "facts-steckbrief-sticky"
         }
       }
     }
@@ -120,11 +148,41 @@
     "baseClasses": [
       "nc-facts-block"
     ],
-    "baseTokenGroups": [],
+    "baseTokenGroups": [
+      "geometry",
+      "typography",
+      "colors"
+    ],
     "tokenGroups": {
-      "base": {
-        "label": "Base",
-        "tokens": []
+      "geometry": {
+        "label": "Geometrie",
+        "tokens": [
+          "nc-facts-padding",
+          "nc-facts-radius",
+          "nc-facts-shadow",
+          "nc-facts-steckbrief-radius",
+          "nc-facts-steckbrief-padding",
+          "nc-facts-steckbrief-border-width",
+          "nc-facts-steckbrief-gap",
+          "nc-facts-sticky-top"
+        ]
+      },
+      "typography": {
+        "label": "Typografie",
+        "tokens": [
+          "nc-facts-term-weight"
+        ]
+      },
+      "colors": {
+        "label": "Farben",
+        "tokens": [
+          "nc-facts-bg",
+          "nc-facts-desc-color",
+          "nc-facts-steckbrief-bg",
+          "nc-facts-steckbrief-border",
+          "nc-facts-steckbrief-term-color",
+          "nc-facts-steckbrief-desc-color"
+        ]
       }
     }
   },
@@ -158,7 +216,10 @@
       "description": "Fakten-Block mit Titel und Term/Desc Paaren",
       "matrix": {
         "axes": {
-          "content": "*"
+          "content": "*",
+          "variant": [
+            "default"
+          ]
         },
         "states": [
           "default"
@@ -184,6 +245,9 @@
         "axes": {
           "content": [
             "with-title"
+          ],
+          "variant": [
+            "default"
           ]
         },
         "states": [
@@ -205,6 +269,50 @@
           [
             "Barrierefreiheit",
             "WCAG-konform nach BITV 2.0"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "steckbrief",
+      "label": "Steckbrief",
+      "description": "Steckbrief einer Success Story",
+      "matrix": {
+        "axes": {
+          "content": [
+            "with-title"
+          ],
+          "variant": [
+            "steckbrief"
+          ]
+        },
+        "states": [
+          "default"
+        ]
+      },
+      "layout": "row",
+      "render": {
+        "label": "Steckbrief",
+        "fakten": [
+          [
+            "Branche",
+            "Informationsdienstleistungen für Kommunen"
+          ],
+          [
+            "Nutzer:innen",
+            "6.800"
+          ],
+          [
+            "Realisiert mit",
+            "PIIPE Workplace"
+          ],
+          [
+            "Betrieb",
+            "On-Premise, eigenes Rechenzentrum"
+          ],
+          [
+            "Go-Live",
+            "Mai 2022 · Relaunch September 2025"
           ]
         ]
       }

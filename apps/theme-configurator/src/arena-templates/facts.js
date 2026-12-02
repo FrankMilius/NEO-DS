@@ -1,6 +1,8 @@
 // Vorlage: facts — Markup aus der Doku (docs/facts-docs.html, Beispiel
-// „Produktdetails"; data/markup/facts.html gibt es nicht, die Story ist nur
-// ein Platzhalter). content=with-title schaltet per slotConfig den Titel ein.
+// „Produktdetails"; data/markup/facts.html zeigt seit I30 die Fassungen
+// Standard und Steckbrief). content=with-title schaltet per slotConfig den
+// Titel ein; die Achse variant (steckbrief, steckbrief-sticky) kommt als
+// Modifier ueber m.klasse.
 // render.fakten (Plan v3, Phase 4): eigene Paare, z. B. lange Begriffe und
 // Werte — die Begriffsspalte ist `auto` breit, der Wert bricht um.
 import { esc } from './_helfer.js'

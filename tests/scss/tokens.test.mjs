@@ -230,7 +230,11 @@ describe('CSS Output Quality', () => {
     // 22.11.2026: 147 → 152 KB (Entscheidung Frank, I15 Innovation Blog).
     // Stand 146,2 KB auf main; Byline, Teilen-Leiste und t-article--blog
     // (Phase 1) bringen +1,2 KB, die Magazin-Startseite (Phase 2) folgt.
-    expect(gz, `CSS gzip zu groß: ${gz.toFixed(0)}KB`).toBeLessThan(152);
+    //
+    // 02.12.2026: 152 → 154 KB (Entscheidung Frank, I30 Success Stories).
+    // Stand 151,7 KB auf main; Kennzahl-Leiste, Leitgeschichte,
+    // Wirkungs-Raster, Story-Karte und Steckbrief bringen +1,6 KB (153,3 KB).
+    expect(gz, `CSS gzip zu groß: ${gz.toFixed(0)}KB`).toBeLessThan(154);
   });
 
   it('Rohgröße bleibt im Rahmen', () => {
@@ -304,7 +308,11 @@ describe('CSS Output Quality', () => {
     // zusammen mit gzip oben). Stand 1225,6 KB auf main; Byline,
     // Teilen-Leiste und t-article--blog (Phase 1) bringen +7,1 KB, die
     // Magazin-Startseite (Phase 2) folgt.
-    expect(sizeKB, `CSS zu groß: ${sizeKB.toFixed(0)}KB`).toBeLessThan(1260);
+    //
+    // 02.12.2026: 1260 → 1272 KB (Entscheidung Frank, I30 Success Stories,
+    // zusammen mit gzip oben). Stand 1259,2 KB auf main; die fuenf
+    // Success-Story-Bausteine bringen +11,2 KB (1270,4 KB).
+    expect(sizeKB, `CSS zu groß: ${sizeKB.toFixed(0)}KB`).toBeLessThan(1272);
   });
 
   it('CSS Build hat keine Fehler', () => {

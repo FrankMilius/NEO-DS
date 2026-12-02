@@ -1,0 +1,220 @@
+{
+  "$schema": "./recipe-schema.json",
+  "meta": {
+    "schemaVersion": "3.1.0",
+    "component": "metric-row",
+    "version": "1.0.0",
+    "changelog": [
+      {
+        "version": "1.0.0",
+        "changes": [
+          "I30 Success Stories (02.12.2026): neu — Kennzahl-Leiste: zwei bis vier grosse Kennzahlen nebeneinander, getrennt durch Haarlinien, ohne eigene Flaeche (Entwuerfe Ue-A Kopf und D-A Story)."
+        ]
+      }
+    ],
+    "status": "draft",
+    "tags": [
+      "display",
+      "data",
+      "kpi",
+      "success-story",
+      "molecules"
+    ],
+    "links": {
+      "figma": "",
+      "storybook": "",
+      "docs": "/docs/metric-row-docs"
+    },
+    "layer": "molecule",
+    "pipeline": {
+      "scss": [
+        "scss/scss/06-molecules/_metric-row.scss"
+      ],
+      "story": "stories/molecules/metric-row.stories.js",
+      "arena": null,
+      "drupal": [],
+      "docs": "docs/metric-row-docs.html"
+    }
+  },
+  "anatomy": {
+    "root": {
+      "element": ".nc-metric-row"
+    },
+    "slots": [
+      {
+        "name": "item",
+        "element": ".nc-metric-row__item",
+        "optional": false
+      },
+      {
+        "name": "label",
+        "element": ".nc-metric-row__label",
+        "optional": false
+      },
+      {
+        "name": "value",
+        "element": ".nc-metric-row__value",
+        "optional": false
+      }
+    ],
+    "convenience": [],
+    "domNotes": [
+      "Kennzahl-Leiste: zwei bis vier grosse Kennzahlen nebeneinander, getrennt durch Haarlinien, ohne eigene Flaeche (Entwuerfe Ue-A Kopf und D-A Story).",
+      "<dl>, je Kennzahl <div class=nc-metric-row__item> mit <dt> (Beschriftung) vor <dd> (Wert). --value-first dreht nur die sichtbare Reihenfolge.",
+      "Spalten per auto-fit (min. --nc-metric-row-item-min), erste Kennzahl ohne Trennlinie. __item--lead: Akzentbalken (Lime) unter dem Wert.",
+      "Im dunklen Block (.neo-dark-theme.neo-surface) kippen die semantischen Farben mit; kein eigener Dunkel-Modifier."
+    ]
+  },
+  "axes": {
+    "order": {
+      "label": "Reihenfolge",
+      "description": "Beschriftung oben (Ue-A) oder Wert oben (D-A)",
+      "values": {
+        "label-first": {
+          "modifier": null,
+          "tokenGroups": [],
+          "renderHint": "order-label-first"
+        },
+        "value-first": {
+          "modifier": "nc-metric-row--value-first",
+          "tokenGroups": [],
+          "renderHint": "order-value-first"
+        }
+      }
+    },
+    "size": {
+      "label": "Groesse",
+      "description": "Standard oder kompakt (in der Leitgeschichte)",
+      "values": {
+        "default": {
+          "modifier": null,
+          "tokenGroups": [],
+          "renderHint": "size-default"
+        },
+        "compact": {
+          "modifier": "nc-metric-row--compact",
+          "tokenGroups": [],
+          "renderHint": "size-compact"
+        }
+      }
+    }
+  },
+  "states": {
+    "supported": [
+      "default"
+    ],
+    "precedence": [
+      "default"
+    ],
+    "rules": [],
+    "interactive": false
+  },
+  "a11y": {
+    "base": {
+      "interactive": false,
+      "contrastTarget": "WCAG AA normal text (4.5:1)",
+      "assertions": [],
+      "note": "Semantisch <dl> mit dt/dd. Wert text-primary, Beschriftung text-secondary — beide ≥ 4.5:1 auf background-base, hell und dunkel. Der Akzentbalken ist Schmuck, keine Information."
+    },
+    "overrides": []
+  },
+  "constraints": {
+    "rules": [],
+    "copy": {}
+  },
+  "styling": {
+    "baseClasses": [
+      "nc-metric-row"
+    ],
+    "baseTokenGroups": [
+      "geometry",
+      "typography",
+      "colors"
+    ],
+    "tokenGroups": {
+      "geometry": {
+        "label": "Geometrie",
+        "tokens": [
+          "nc-metric-row-item-min",
+          "nc-metric-row-gap",
+          "nc-metric-row-padding-block",
+          "nc-metric-row-padding-inline",
+          "nc-metric-row-rule-width",
+          "nc-metric-row-divider-width",
+          "nc-metric-row-accent-width",
+          "nc-metric-row-accent-height",
+          "nc-metric-row-compact-item-min"
+        ]
+      },
+      "typography": {
+        "label": "Typografie",
+        "tokens": [
+          "nc-metric-row-label-family",
+          "nc-metric-row-label-size",
+          "nc-metric-row-label-tracking",
+          "nc-metric-row-label-transform",
+          "nc-metric-row-value-family",
+          "nc-metric-row-value-size",
+          "nc-metric-row-value-weight",
+          "nc-metric-row-value-tracking",
+          "nc-metric-row-compact-value-size"
+        ]
+      },
+      "colors": {
+        "label": "Farben",
+        "tokens": [
+          "nc-metric-row-rule-color",
+          "nc-metric-row-divider-color",
+          "nc-metric-row-label-color",
+          "nc-metric-row-value-color",
+          "nc-metric-row-accent-color"
+        ]
+      }
+    }
+  },
+  "recipes": {
+    "mode": "derived",
+    "derive": {
+      "from": [
+        "axes",
+        "states",
+        "styling.tokenGroups"
+      ],
+      "output": [
+        "classList",
+        "resolvedTokens",
+        "a11yAssertions"
+      ]
+    },
+    "resolution": {
+      "classList": [
+        "styling.baseClasses"
+      ],
+      "tokenGroups": [
+        "styling.baseTokenGroups"
+      ]
+    }
+  },
+  "specimens": [
+    {
+      "id": "default",
+      "label": "Standard",
+      "description": "Alle Fassungen",
+      "matrix": {
+        "axes": {
+          "order": "*"
+        },
+        "states": [
+          "default"
+        ]
+      },
+      "layout": "grid",
+      "layoutConfig": {
+        "rowAxis": "order"
+      },
+      "render": {
+        "label": "{order}"
+      }
+    }
+  ]
+}

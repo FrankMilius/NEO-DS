@@ -1,4 +1,4 @@
-/*! neo-behaviors 0.25.0 — NEO Design System. Gebaut aus packages/neo-behaviors (scripts/baue-behaviors.mjs). Nicht von Hand aendern. */
+/*! neo-behaviors 0.26.0 — NEO Design System. Gebaut aus packages/neo-behaviors (scripts/baue-behaviors.mjs). Nicht von Hand aendern. */
 (() => {
   // packages/neo-behaviors/kern.js
   var GEBUNDEN = /* @__PURE__ */ new WeakMap();
@@ -5510,6 +5510,78 @@
     }
   };
 
+  // packages/neo-behaviors/story-filter.js
+  var TEXTS2 = {
+    de: (n, b) => `${n} ${n === 1 ? "Story" : "Stories"}${b ? ` in ${b}` : ""}`,
+    en: (n, b) => `${n} ${n === 1 ? "story" : "stories"}${b ? ` in ${b}` : ""}`
+  };
+  var storyFilter = {
+    id: "story-filter",
+    selektor: "[data-story-filter]",
+    recipes: ["story-raster"],
+    // Website component: in Drupal only via drupalSettings.neoBehaviors.nur
+    nurAusdruecklich: true,
+    /** @param {HTMLElement} wurzel @param {AbortSignal} signal */
+    binde(wurzel, signal) {
+      const buttons = (
+        /** @type {HTMLButtonElement[]} */
+        [...wurzel.querySelectorAll("button[data-branche]")]
+      );
+      const doc = wurzel.ownerDocument;
+      const gridId = buttons[0] && buttons[0].getAttribute("aria-controls");
+      const grid = gridId ? doc.getElementById(gridId) : null;
+      if (!buttons.length || !grid) return;
+      const cards = (
+        /** @type {HTMLElement[]} */
+        [...grid.querySelectorAll("[data-branche]")]
+      );
+      const pressedBefore = buttons.map((b) => b.getAttribute("aria-pressed"));
+      const wasHidden = wurzel.hidden;
+      const text = TEXTS2[
+        /** @type {'de'|'en'} */
+        spracheVon(wurzel)
+      ] || TEXTS2.de;
+      const status = doc.createElement("p");
+      status.className = "u-sr-only";
+      status.setAttribute("aria-live", "polite");
+      wurzel.after(status);
+      wurzel.hidden = false;
+      signal.addEventListener("abort", () => {
+        wurzel.hidden = wasHidden;
+        status.remove();
+        for (const c of cards) c.hidden = false;
+        buttons.forEach((b, i) => {
+          const v = pressedBefore[i];
+          if (v === null) b.removeAttribute("aria-pressed");
+          else b.setAttribute("aria-pressed", v);
+        });
+      });
+      const apply = (pressed) => {
+        const branche = pressed.dataset.branche || "";
+        for (const b of buttons) b.setAttribute("aria-pressed", String(b === pressed));
+        let count = 0;
+        for (const c of cards) {
+          c.hidden = branche !== "" && c.dataset.branche !== branche;
+          if (!c.hidden) count++;
+        }
+        status.textContent = text(count, branche);
+        sende(wurzel, "story-filter", { branche, count });
+      };
+      for (const b of buttons) b.addEventListener("click", () => apply(b), { signal });
+      wurzel.addEventListener("keydown", (e) => {
+        const aktuell = (
+          /** @type {HTMLElement} */
+          e.target.closest("button[data-branche]")
+        );
+        if (!aktuell) return;
+        const ziel = zielFuerTaste(e.key, buttons, aktuell);
+        if (!ziel) return;
+        e.preventDefault();
+        ziel.focus();
+      }, { signal });
+    }
+  };
+
   // packages/neo-behaviors/fade-gallery.js
   var zaehler4 = 0;
   var fadeGallery = {
@@ -7594,6 +7666,9 @@
     // Website component (22.11.2026): sector filter of the logo wall. In
     // Drupal only via nur
     "logo-filter": logoFilter,
+    // Website component (I30, 02.12.2026): industry filter of the
+    // success-story grid. In Drupal only via nur
+    "story-filter": storyFilter,
     // Website-Bauteile (Plan v4, Phase 6a, 12.10.2026): Ueberblend-Galerie
     // (Tabs-Muster) und Karussell (Punkte mit aria-current, Nachfuehren beim
     // Wischen) — die beiden Darstellungen des Blocks neo_fade_gallery. In
@@ -7664,7 +7739,7 @@
   // packages/neo-behaviors/package.json
   var package_default = {
     name: "neo-behaviors",
-    version: "0.25.0",
+    version: "0.26.0",
     private: true,
     description: "Verhalten der NEO-Bauteile (Tabs, Akkordeon, Select, Suche, Formular-Bauteile, Overlays, Navigation) — eine Quelle fuer Drupal, Doku und Theme-Konfigurator",
     type: "module",

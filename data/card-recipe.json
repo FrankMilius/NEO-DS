@@ -3,7 +3,7 @@
   "meta": {
     "schemaVersion": "3.1.0",
     "component": "card",
-    "version": "3.5.0",
+    "version": "3.6.0",
     "status": "stable",
     "tags": [
       "container",
@@ -17,6 +17,12 @@
       "docs": "/docs/card-docs"
     },
     "changelog": [
+      {
+        "version": "3.6.0",
+        "changes": [
+          "I30 Success Stories (02.12.2026): Muster story (.nc-card--story) — Bild 16:10 oben buendig, Branche als Dachzeile, Kunde als verlinkter Titel (ganze Karte klickbar), Motto als Beschreibung, Nutzerzahl gross mit Beschriftung in einer Fusszeile mit Haarlinie (.nc-card__metric). Tokens --nc-card-story-*."
+        ]
+      },
       {
         "version": "3.5.0",
         "changes": [
@@ -104,6 +110,24 @@
         "element": ".nc-card__date-badge",
         "optional": true,
         "description": "Tag und Monat eines Events als <time datetime>; in .nc-card__media oben links auf dem Bild, sonst als erstes Kind von .nc-card__content."
+      },
+      {
+        "name": "metric",
+        "element": ".nc-card__metric",
+        "optional": true,
+        "description": "Nur nc-card--story: Fusszeile mit Haarlinie, Zahl (.nc-card__metric-value) und Beschriftung (.nc-card__metric-label)."
+      },
+      {
+        "name": "metric-value",
+        "element": ".nc-card__metric-value",
+        "optional": true,
+        "description": "Nutzerzahl gross (font-heading)."
+      },
+      {
+        "name": "metric-label",
+        "element": ".nc-card__metric-label",
+        "optional": true,
+        "description": "Beschriftung der Nutzerzahl."
       }
     ],
     "convenience": [
@@ -274,6 +298,16 @@
             "media": true
           },
           "renderHint": "horizontal"
+        },
+        "story": {
+          "modifier": "nc-card--story",
+          "tokenGroups": [
+            "story"
+          ],
+          "slotConfig": {
+            "media": true
+          },
+          "renderHint": "story"
         }
       }
     },
@@ -895,6 +929,22 @@
           "nc-card-medien-ton-lime",
           "nc-card-medien-ton-forest",
           "nc-card-medien-schwarzpunkt"
+        ]
+      },
+      "story": {
+        "label": "Story (Success Stories)",
+        "tokens": [
+          "nc-card-story-media-ratio",
+          "nc-card-story-media-bg",
+          "nc-card-story-motto-color",
+          "nc-card-story-metric-rule",
+          "nc-card-story-metric-rule-width",
+          "nc-card-story-metric-value-family",
+          "nc-card-story-metric-value-size",
+          "nc-card-story-metric-value-weight",
+          "nc-card-story-metric-value-color",
+          "nc-card-story-metric-label-size",
+          "nc-card-story-metric-label-color"
         ]
       }
     }

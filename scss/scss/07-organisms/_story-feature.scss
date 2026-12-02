@@ -1,0 +1,91 @@
+// ==========================================================================
+// 07-Organisms: Story Feature (Leitgeschichte)  v1.0.0
+// ==========================================================================
+// Eine Success Story gross: links Dachzeile, Titel, Text, Kennzahl-Leiste und
+// Aufruf, rechts das Bild. Entwurf Ue-B; steht auf der Uebersicht statt des
+// Wirkungs-Kopfs oder darunter (Kopf-Schalter im Uebersichts-Block). I30,
+// 02.12.2026.
+//
+// Die dunkle Flaeche kommt aus dem Theme-Bereich: Das Markup setzt
+// .neo-dark-theme.neo-surface auf die Wurzel, die Bauteile darin (Leiste,
+// Knopf) kippen damit von selbst. Das Bauteil selbst kennt nur semantische
+// Farben.
+//
+// KLASSEN:
+//   .nc-story-feature            Block (<article>)
+//   .nc-story-feature__body      Textspalte
+//   .nc-story-feature__kicker    Dachzeile („Leitgeschichte · Branche“)
+//   .nc-story-feature__title     Titel (h2)
+//   .nc-story-feature__text      Einleitung
+//   .nc-story-feature__action    Aufruf (Knopf oder Link), unten
+//   .nc-story-feature__media     Bildspalte (Bild ragt rechts und unten an den Rand)
+// ==========================================================================
+
+@use '../01-tools' as *;
+
+.nc-story-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: var(--mod-story-feature-radius, var(--nc-story-feature-radius));
+  background: var(--mod-story-feature-bg, var(--nc-story-feature-bg));
+  color: var(--mod-story-feature-color, var(--nc-story-feature-color));
+
+  @include tablet-up {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mod-story-feature-gap, var(--nc-story-feature-gap));
+    padding: var(--mod-story-feature-padding, var(--nc-story-feature-padding));
+  }
+
+  &__kicker {
+    margin: 0;
+    font-family: var(--nc-story-feature-kicker-family);
+    font-size: var(--nc-story-feature-kicker-size);
+    letter-spacing: var(--nc-story-feature-kicker-tracking);
+    text-transform: uppercase;
+    color: var(--mod-story-feature-muted, var(--nc-story-feature-muted));
+  }
+
+  &__title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: var(--mod-story-feature-title-size, var(--nc-story-feature-title-size));
+    font-weight: var(--nc-story-feature-title-weight);
+    line-height: var(--lh-tight);
+    letter-spacing: var(--fnd-tracking-snug);
+    text-wrap: balance;
+  }
+
+  &__text {
+    margin: 0;
+    font-size: var(--fs-lg);
+    line-height: var(--lh-body);
+    color: var(--mod-story-feature-muted, var(--nc-story-feature-muted));
+  }
+
+  &__action {
+    margin-block-start: auto;
+    align-self: flex-start;
+  }
+
+  &__media {
+    min-block-size: var(--nc-story-feature-media-min-height);
+    padding-block-start: var(--nc-story-feature-media-inset);
+    padding-inline-start: var(--nc-story-feature-media-inset);
+    background: var(--mod-story-feature-media-bg, var(--nc-story-feature-media-bg));
+    overflow: hidden;
+
+    img {
+      display: block;
+      inline-size: 118%;
+      max-inline-size: none;
+      border-start-start-radius: var(--fnd-radius-md);
+      box-shadow: var(--fnd-elevation-floating);
+    }
+  }
+}

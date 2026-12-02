@@ -544,9 +544,13 @@ exports[`Arena-Vorlagen: Snapshots > facts / default 1`] = `
 <dd class="nc-facts-desc">5 Jahre Herstellergarantie</dd>
 </dl>
 </div>",
-    "id": "with-title",
+    "id": "with-title-default",
     "label": "with-title",
-    "tokenGroups": [],
+    "tokenGroups": [
+      "geometry",
+      "typography",
+      "colors",
+    ],
   },
   {
     "html": "<div class="nc-facts-block">
@@ -562,9 +566,13 @@ exports[`Arena-Vorlagen: Snapshots > facts / default 1`] = `
 <dd class="nc-facts-desc">5 Jahre Herstellergarantie</dd>
 </dl>
 </div>",
-    "id": "without-title",
+    "id": "without-title-default",
     "label": "without-title",
-    "tokenGroups": [],
+    "tokenGroups": [
+      "geometry",
+      "typography",
+      "colors",
+    ],
   },
 ]
 `;

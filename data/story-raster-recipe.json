@@ -1,0 +1,239 @@
+{
+  "$schema": "./recipe-schema.json",
+  "meta": {
+    "schemaVersion": "3.1.0",
+    "component": "story-raster",
+    "version": "1.0.0",
+    "changelog": [
+      {
+        "version": "1.0.0",
+        "changes": [
+          "I30 Success Stories (02.12.2026): neu — Wirkungs-Raster: alle Success Stories als Story-Karten (nc-card--story) in 1 / 2 / 3 Spalten, darueber der Branchen-Filter aus Chips mit Zahl (Entwurf Ue-A)."
+        ]
+      }
+    ],
+    "status": "draft",
+    "tags": [
+      "content",
+      "success-story",
+      "filter",
+      "grid",
+      "organisms"
+    ],
+    "links": {
+      "figma": "",
+      "storybook": "",
+      "docs": "/docs/story-raster-docs"
+    },
+    "layer": "organism",
+    "pipeline": {
+      "scss": [
+        "scss/scss/07-organisms/_story-raster.scss"
+      ],
+      "story": "stories/organisms/story-raster.stories.js",
+      "arena": null,
+      "drupal": [],
+      "docs": "docs/story-raster-docs.html"
+    }
+  },
+  "anatomy": {
+    "root": {
+      "element": ".nc-story-raster"
+    },
+    "slots": [
+      {
+        "name": "filter",
+        "element": ".nc-story-raster__filter",
+        "optional": true
+      },
+      {
+        "name": "label",
+        "element": ".nc-story-raster__label",
+        "optional": true
+      },
+      {
+        "name": "grid",
+        "element": ".nc-story-raster__grid",
+        "optional": false
+      }
+    ],
+    "convenience": [],
+    "domNotes": [
+      "Wirkungs-Raster: alle Success Stories als Story-Karten (nc-card--story) in 1 / 2 / 3 Spalten, darueber der Branchen-Filter aus Chips mit Zahl (Entwurf Ue-A).",
+      "Filter: .nc-story-raster__filter.nc-chip-group[role=group][data-story-filter][hidden]; je Chip button.nc-chip[aria-pressed][data-branche][aria-controls=<id des Rasters>] mit .nc-chip__count (Zahl vom Server). Karten tragen data-branche.",
+      "Verhalten story-filter (neo-behaviors): blendet Karten anderer Branchen aus ([hidden]), sagt das Ergebnis in einer hoeflichen Live-Region an. Ohne Skript bleibt die Gruppe verborgen und alle Karten sind sichtbar."
+    ]
+  },
+  "axes": {
+    "filter": {
+      "label": "Filter",
+      "description": "Mit Branchen-Filter oder nur Raster",
+      "values": {
+        "with-filter": {
+          "modifier": null,
+          "tokenGroups": [],
+          "renderHint": "filter-with-filter"
+        },
+        "without-filter": {
+          "modifier": null,
+          "tokenGroups": [],
+          "renderHint": "filter-without-filter"
+        }
+      }
+    }
+  },
+  "states": {
+    "supported": [
+      "default"
+    ],
+    "precedence": [
+      "default"
+    ],
+    "rules": [],
+    "interactive": true
+  },
+  "a11y": {
+    "base": {
+      "interactive": true,
+      "contrastTarget": "WCAG AA normal text (4.5:1)",
+      "assertions": [],
+      "note": "Filter-Chips sind native Knoepfe mit aria-pressed, mindestens 44 px hoch. Ergebnis wird angesagt („3 Stories in Industrie“). Gruppe mit aria-label („Nach Branche filtern“)."
+    },
+    "overrides": []
+  },
+  "constraints": {
+    "rules": [],
+    "copy": {}
+  },
+  "styling": {
+    "baseClasses": [
+      "nc-story-raster"
+    ],
+    "baseTokenGroups": [
+      "geometry",
+      "typography",
+      "colors"
+    ],
+    "tokenGroups": {
+      "geometry": {
+        "label": "Geometrie",
+        "tokens": [
+          "nc-story-raster-gap",
+          "nc-story-raster-grid-gap",
+          "nc-story-raster-chip-min-height"
+        ]
+      },
+      "typography": {
+        "label": "Typografie",
+        "tokens": [
+          "nc-story-raster-label-family",
+          "nc-story-raster-label-size",
+          "nc-story-raster-label-tracking"
+        ]
+      },
+      "colors": {
+        "label": "Farben",
+        "tokens": [
+          "nc-story-raster-label-color"
+        ]
+      }
+    }
+  },
+  "recipes": {
+    "mode": "derived",
+    "derive": {
+      "from": [
+        "axes",
+        "states",
+        "styling.tokenGroups"
+      ],
+      "output": [
+        "classList",
+        "resolvedTokens",
+        "a11yAssertions"
+      ]
+    },
+    "resolution": {
+      "classList": [
+        "styling.baseClasses"
+      ],
+      "tokenGroups": [
+        "styling.baseTokenGroups"
+      ]
+    }
+  },
+  "specimens": [
+    {
+      "id": "default",
+      "label": "Standard",
+      "description": "Alle Fassungen",
+      "matrix": {
+        "axes": {
+          "filter": "*"
+        },
+        "states": [
+          "default"
+        ]
+      },
+      "layout": "grid",
+      "layoutConfig": {
+        "rowAxis": "filter"
+      },
+      "render": {
+        "label": "{filter}"
+      }
+    }
+  ],
+  "komposition": [
+    {
+      "art": "enthaelt",
+      "recipe": "card",
+      "hinweis": "Story-Karten (.nc-card--story) im Raster"
+    },
+    {
+      "art": "enthaelt",
+      "recipe": "chip",
+      "hinweis": "Filter-Chips (.nc-chip mit aria-pressed und .nc-chip__count) in .nc-chip-group"
+    }
+  ],
+  "keyboard": {
+    "Tab": {
+      "action": "focus-next",
+      "note": "Erreicht jeden Filter-Chip (alle bleiben im Tab-Fluss), danach die Karten."
+    },
+    "ArrowRight": {
+      "action": "focus-next",
+      "note": "Naechster Chip (behavior story-filter); ArrowDown ebenso."
+    },
+    "ArrowLeft": {
+      "action": "focus-previous",
+      "note": "Vorheriger Chip; ArrowUp ebenso."
+    },
+    "Home": {
+      "action": "focus-first",
+      "note": "Erster Chip („Alle“)."
+    },
+    "End": {
+      "action": "focus-last",
+      "note": "Letzter Chip."
+    },
+    "Enter": {
+      "action": "activate",
+      "note": "Nativ (button): waehlt die Branche."
+    },
+    "Space": {
+      "action": "activate",
+      "note": "Nativ (button): waehlt die Branche."
+    }
+  },
+  "events": {
+    "story-filter": {
+      "bubbles": true,
+      "detail": {
+        "branche": "string",
+        "count": "number"
+      },
+      "note": "Fired at the filter group [data-story-filter] (behavior story-filter) after a click: chosen industry (\"\" = all) and number of stories shown."
+    }
+  }
+}
