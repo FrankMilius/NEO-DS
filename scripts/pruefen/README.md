@@ -208,6 +208,13 @@ Leuchten, Rahmen `border-control`, Fläche plus 4 % Textfarbe. Übergänge aus,
 Bewegung an (unter `reduce` wäre das Anheben ohnehin weg). Ausgang 0 alles
 wie verlangt; ein Lauf dauert etwa 15 s. `I27_ROH=1` gibt die Rohwerte aus.
 
+Since 02.12.2026 the navigational card follows variant 12 "ink edge +
+highlighter" instead: edge `border-strong` at 2px (border plus an outline
+ring with offset −2 × border width), no tinted surface, lime highlighter
+behind the kicker (or the title when there is no kicker) with `on-accent`
+text, and the marked text must not move. Bento cell and events card are
+still checked against "surface responds".
+
 Befund 29.11.2026: In Rastern mit Einblenden gewinnt `.is-revealed > .nc-card
 { transform: translateY(0) }` gegen das Anheben — dort hob sich auf der
 Website schon vorher nichts. Dort prüft der Befehl zusätzlich, dass
