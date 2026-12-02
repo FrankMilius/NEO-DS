@@ -1,0 +1,382 @@
+{
+  "$schema": "./recipe-schema.json",
+  "meta": {
+    "schemaVersion": "3.1.0",
+    "component": "story-page",
+    "version": "1.0.0",
+    "status": "draft",
+    "label": "Story-Seite",
+    "description": "Vorlage .t-story: Vollansicht einer Success Story nach Entwurf D-A „Fakten zuerst“. Brotkrumen, Kopf (Dachzeile, Titel, Einleitung, Bild), Kennzahl-Leiste, drei Kapitel mit Zitat neben dem mitlaufenden Steckbrief, frei gestaltete Bereiche, „Weitere Stories“ als Story-Karten und Abschluss-Aufruf.",
+    "whenToUse": "Vollansicht des Drupal-Inhaltstyps success_story (neo_fe node--success-story--full). Fuer Blog-Artikel t-article--blog, fuer Dokumente t-article.",
+    "tags": [
+      "templates",
+      "content",
+      "success-story",
+      "website"
+    ],
+    "links": {
+      "figma": "",
+      "storybook": "",
+      "docs": "/docs/story-page-docs"
+    },
+    "layer": "template",
+    "pipeline": {
+      "scss": [
+        "scss/scss/08-templates/_story-page.scss"
+      ],
+      "story": "stories/organisms/story-page.stories.js",
+      "arena": "apps/theme-configurator/src/components/laboratory/RecipeArena.vue",
+      "drupal": [],
+      "docs": "docs/content/story-page.html"
+    },
+    "changelog": [
+      {
+        "version": "1.0.0",
+        "changes": [
+          "I30 Phase 3 (02.12.2026, Freigabe ausstehend): neu. Eigene Vorlage 08-templates/_story-page.scss, setzt nc-breadcrumb, nc-metric-row, nc-facts-block--steckbrief, nc-card--story und nc-button zusammen."
+        ]
+      }
+    ]
+  },
+  "anatomy": {
+    "root": {
+      "element": ".t-story"
+    },
+    "slots": [
+      {
+        "name": "crumbs",
+        "element": ".t-story__crumbs",
+        "optional": true,
+        "description": "Zeile mit .nc-breadcrumb (Community / Success Stories / Kunde)."
+      },
+      {
+        "name": "header",
+        "element": ".t-story__header",
+        "optional": false,
+        "description": "Kopf: Text links, Bild rechts ab Tablet."
+      },
+      {
+        "name": "kicker",
+        "element": ".t-story__kicker",
+        "optional": true,
+        "description": "Dachzeile „Success Story · Branche“."
+      },
+      {
+        "name": "title",
+        "element": ".t-story__title",
+        "optional": false,
+        "description": "<h1> der Seite (Kunde und Motto)."
+      },
+      {
+        "name": "lead",
+        "element": ".t-story__lead",
+        "optional": true,
+        "description": "Einleitung (Teasertext)."
+      },
+      {
+        "name": "media",
+        "element": ".t-story__media",
+        "optional": true,
+        "description": "<figure> mit dem Teaserbild, enthaltend skaliert."
+      },
+      {
+        "name": "metrics",
+        "element": ".t-story__metrics",
+        "optional": true,
+        "description": "Zeile mit .nc-metric-row--value-first (2 bis 4 Kennzahlen)."
+      },
+      {
+        "name": "body",
+        "element": ".t-story__body",
+        "optional": false,
+        "description": "Kapitelspalte und Steckbrief-Spalte (ab Desktop nebeneinander)."
+      },
+      {
+        "name": "chapters",
+        "element": ".t-story__chapters",
+        "optional": false,
+        "description": "Kapitel in Lesebreite."
+      },
+      {
+        "name": "chapter",
+        "element": ".t-story__chapter",
+        "optional": false,
+        "description": "<section> je Kapitel: Ausgangslage, Loesung, Wirkung."
+      },
+      {
+        "name": "chapter-label",
+        "element": ".t-story__chapter-label",
+        "optional": true,
+        "description": "Nummer und Name des Kapitels."
+      },
+      {
+        "name": "chapter-title",
+        "element": ".t-story__chapter-title",
+        "optional": false,
+        "description": "<h2> des Kapitels."
+      },
+      {
+        "name": "quote",
+        "element": ".t-story__quote",
+        "optional": true,
+        "description": "<figure> mit <blockquote> und <figcaption> (Person, Funktion) auf inverser Flaeche."
+      },
+      {
+        "name": "aside",
+        "element": ".t-story__aside",
+        "optional": true,
+        "description": "Spalte fuer .nc-facts-block--steckbrief.nc-facts-block--sticky."
+      },
+      {
+        "name": "website",
+        "element": ".t-story__website",
+        "optional": true,
+        "description": "Absatz mit Link zur Website des Kunden, unter der Liste im Steckbrief."
+      },
+      {
+        "name": "sections",
+        "element": ".t-story__sections",
+        "optional": true,
+        "description": "Frei gestaltete Layout-Builder-Bereiche in voller Breite."
+      },
+      {
+        "name": "more",
+        "element": ".t-story__more",
+        "optional": true,
+        "description": "„Weitere Stories“ mit Ueberschrift, Raster und Abschluss-Aufruf."
+      },
+      {
+        "name": "more-title",
+        "element": ".t-story__more-title",
+        "optional": true,
+        "description": "<h2>."
+      },
+      {
+        "name": "more-grid",
+        "element": ".t-story__more-grid",
+        "optional": true,
+        "description": "Raster der .nc-card--story (1 / 2 / 3 Spalten)."
+      },
+      {
+        "name": "cta",
+        "element": ".t-story__cta",
+        "optional": true,
+        "description": "Abschluss-Aufruf auf Markenflaeche."
+      },
+      {
+        "name": "cta-title",
+        "element": ".t-story__cta-title",
+        "optional": true,
+        "description": "Frage."
+      },
+      {
+        "name": "cta-button",
+        "element": ".t-story__cta-button",
+        "optional": true,
+        "description": ".nc-button.nc-button--primary in den Farben der Markenflaeche."
+      }
+    ],
+    "convenience": [],
+    "domNotes": [
+      "Alle Zeilen ausser .t-story__sections sitzen im selben Container (--nc-story-page-max-width).",
+      "Der Steckbrief klebt selbst (.nc-facts-block--sticky); .t-story__aside streckt sich ueber die Hoehe der Kapitel.",
+      "Ohne Kennzahlen, Zitat oder Steckbrief-Zeilen entfallen die Elemente ganz — keine leeren Huellen."
+    ]
+  },
+  "axes": {
+    "aside": {
+      "label": "Steckbrief",
+      "description": "Mit Steckbrief-Spalte oder ohne.",
+      "values": {
+        "with": {
+          "modifier": null,
+          "tokenGroups": [
+            "geometry",
+            "typography",
+            "colors"
+          ],
+          "renderHint": "story-page"
+        },
+        "without": {
+          "modifier": null,
+          "tokenGroups": [
+            "geometry",
+            "typography",
+            "colors"
+          ],
+          "renderHint": "story-page-no-aside"
+        }
+      }
+    }
+  },
+  "states": {
+    "supported": [
+      "default"
+    ],
+    "precedence": [
+      "default"
+    ],
+    "rules": [],
+    "interactive": false
+  },
+  "a11y": {
+    "base": {
+      "interactive": false,
+      "contrastTarget": "WCAG AA normal text (4.5:1)",
+      "assertions": [
+        "Ein <h1> je Seite, Kapitel und „Weitere Stories“ als <h2>, Karten als <h3>",
+        "Brotkrumen als <nav aria-label> mit aria-current=\"page\"",
+        "Steckbrief als <aside aria-label=\"Steckbrief\"> mit <dl>",
+        "Kennzahlen als <dl> (dt vor dd)",
+        "Zitat in <figure> mit <blockquote> und <figcaption>",
+        "Bei 390 px kein seitliches Scrollen"
+      ]
+    }
+  },
+  "constraints": {
+    "rules": [],
+    "copy": {
+      "subtitle": {
+        "maxChars": 200,
+        "note": "Untertitel hoechstens 200 Zeichen (Drupal field_subtitle)."
+      }
+    }
+  },
+  "styling": {
+    "baseClasses": [
+      "t-story"
+    ],
+    "baseTokenGroups": [
+      "geometry",
+      "typography",
+      "colors"
+    ],
+    "tokenGroups": {
+      "geometry": {
+        "label": "Geometrie",
+        "tokens": [
+          "nc-story-page-max-width",
+          "nc-story-page-gap",
+          "nc-story-page-header-gap",
+          "nc-story-page-media-radius",
+          "nc-story-page-media-padding",
+          "nc-story-page-aside-width",
+          "nc-story-page-prose-measure",
+          "nc-story-page-chapter-gap",
+          "nc-story-page-quote-radius",
+          "nc-story-page-quote-padding",
+          "nc-story-page-more-gap",
+          "nc-story-page-cta-radius",
+          "nc-story-page-cta-padding"
+        ]
+      },
+      "typography": {
+        "label": "Typografie",
+        "tokens": [
+          "nc-story-page-kicker-family",
+          "nc-story-page-kicker-size",
+          "nc-story-page-kicker-tracking",
+          "nc-story-page-title-size",
+          "nc-story-page-title-weight",
+          "nc-story-page-lead-size",
+          "nc-story-page-chapter-title-size",
+          "nc-story-page-quote-size",
+          "nc-story-page-cta-title-size"
+        ]
+      },
+      "colors": {
+        "label": "Farben",
+        "tokens": [
+          "nc-story-page-kicker-color",
+          "nc-story-page-lead-color",
+          "nc-story-page-media-bg",
+          "nc-story-page-quote-bg",
+          "nc-story-page-quote-color",
+          "nc-story-page-cta-bg",
+          "nc-story-page-cta-color",
+          "nc-story-page-cta-button-bg",
+          "nc-story-page-cta-button-color"
+        ]
+      }
+    }
+  },
+  "recipes": {
+    "mode": "derived",
+    "derive": {
+      "from": [
+        "axes",
+        "states",
+        "styling.tokenGroups"
+      ],
+      "output": [
+        "classList",
+        "resolvedTokens"
+      ]
+    },
+    "resolution": {
+      "classList": [
+        "styling.baseClasses"
+      ],
+      "tokenGroups": [
+        "styling.baseTokenGroups"
+      ]
+    }
+  },
+  "komposition": [
+    {
+      "art": "enthaelt",
+      "recipe": "breadcrumb",
+      "hinweis": "Brotkrumen in .t-story__crumbs"
+    },
+    {
+      "art": "enthaelt",
+      "recipe": "metric-row",
+      "hinweis": "Kennzahl-Leiste (--value-first) in .t-story__metrics"
+    },
+    {
+      "art": "enthaelt",
+      "recipe": "facts",
+      "hinweis": "Steckbrief (.nc-facts-block--steckbrief.nc-facts-block--sticky) in .t-story__aside"
+    },
+    {
+      "art": "enthaelt",
+      "recipe": "card",
+      "hinweis": "Story-Karten (.nc-card--story) in .t-story__more-grid"
+    },
+    {
+      "art": "enthaelt",
+      "recipe": "button",
+      "hinweis": "Abschluss-Aufruf .t-story__cta-button"
+    }
+  ],
+  "specimens": [
+    {
+      "id": "fakten-zuerst",
+      "label": "Fakten zuerst (Dataport)",
+      "description": "Vollstaendige Story-Seite mit Kopf, Kennzahlen, Kapiteln, Zitat, Steckbrief, weiteren Stories und Abschluss-Aufruf.",
+      "matrix": {
+        "axes": {
+          "aside": [
+            "with"
+          ]
+        },
+        "states": [
+          "default"
+        ]
+      },
+      "focusTokenGroups": [
+        "geometry",
+        "typography",
+        "colors"
+      ],
+      "layout": "single",
+      "render": {
+        "label": "fakten-zuerst"
+      },
+      "a11y": {
+        "contrastTarget": "WCAG AA normal text (4.5:1)",
+        "note": "Kapitel in Lesebreite (68ch); Steckbrief klebt erst ab Desktop."
+      }
+    }
+  ]
+}

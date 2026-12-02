@@ -16,12 +16,13 @@
 // sind stillgelegt (Entscheidung Abschluss 2). Der Mechanismus bleibt —
 // ein neues Recipe im Status draft wird wieder hier eingetragen.
 //
-// 02.12.2026 (I30 Success Stories): metric-row, story-feature, story-raster
+// 02.12.2026 (I30 Success Stories): metric-row, story-feature, story-raster,
+// story-page (Phase 3)
 // als Entwurf, bis Uebersicht und Story-Seite auf der Website stehen.
 // ==========================================================================
 
 /** @type {ReadonlyArray<string>} */
-export const ENTWUERFE = Object.freeze(['metric-row', 'story-feature', 'story-raster'])
+export const ENTWUERFE = Object.freeze(['metric-row', 'story-feature', 'story-page', 'story-raster'])
 
 const MENGE = new Set(ENTWUERFE)
 

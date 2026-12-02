@@ -24404,6 +24404,306 @@
         }
       }
     },
+    "story-page": {
+      "$description": "Story-Seite",
+      "$extensions": {
+        "de.neocosmo": {
+          "label": "Story-Seite",
+          "icon": "file-text"
+        }
+      },
+      "nc-story-page-max-width": {
+        "$value": "{components.container.nc-container-max-width}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Max Width",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-story-page-gap": {
+        "$value": "{foundation._configurator.spacing.12}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Gap",
+            "cssType": "spacing"
+          }
+        }
+      },
+      "nc-story-page-header-gap": {
+        "$value": "{foundation._configurator.spacing.10}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Header Gap",
+            "cssType": "spacing"
+          }
+        }
+      },
+      "nc-story-page-kicker-family": {
+        "$value": "var(--font-mono)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Kicker Family",
+            "cssType": "fontFamily"
+          }
+        }
+      },
+      "nc-story-page-kicker-size": {
+        "$value": "{components.mono.nc-mono-label-size-sm}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Kicker Size",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-story-page-kicker-tracking": {
+        "$value": "{foundation._configurator.tracking.wide}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Kicker Tracking",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-story-page-kicker-color": {
+        "$value": "{semantic.text-secondary}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Kicker Color",
+            "cssType": "color",
+            "ref": "text-secondary"
+          }
+        }
+      },
+      "nc-story-page-title-size": {
+        "$value": "var(--fs-6xl)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Title Size",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-story-page-title-weight": {
+        "$value": "{foundation._configurator.typography.weight-medium}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Title Weight",
+            "cssType": "fontWeight"
+          }
+        }
+      },
+      "nc-story-page-lead-size": {
+        "$value": "var(--fs-xl)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Lead Size",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-story-page-lead-color": {
+        "$value": "{semantic.text-secondary}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Lead Color",
+            "cssType": "color",
+            "ref": "text-secondary"
+          }
+        }
+      },
+      "nc-story-page-media-bg": {
+        "$value": "{semantic.background-secondary}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Media Bg",
+            "cssType": "color",
+            "ref": "background-secondary"
+          }
+        }
+      },
+      "nc-story-page-media-radius": {
+        "$value": "{foundation._configurator.radius.xl}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Media Radius",
+            "cssType": "radius"
+          }
+        }
+      },
+      "nc-story-page-media-padding": {
+        "$value": "{foundation._configurator.spacing.09}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Media Padding",
+            "cssType": "spacing"
+          }
+        }
+      },
+      "nc-story-page-aside-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 21.25,
+          "unit": "rem"
+        },
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Aside Width",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-story-page-prose-measure": {
+        "$value": "68ch",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Prose Measure",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-story-page-chapter-gap": {
+        "$value": "{foundation._configurator.spacing.10}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Chapter Gap",
+            "cssType": "spacing"
+          }
+        }
+      },
+      "nc-story-page-chapter-title-size": {
+        "$value": "var(--fs-4xl)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Chapter Title Size",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-story-page-quote-bg": {
+        "$value": "{semantic.background-inverse}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Quote Bg",
+            "cssType": "color",
+            "ref": "background-inverse"
+          }
+        }
+      },
+      "nc-story-page-quote-color": {
+        "$value": "{semantic.text-inverse}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Quote Color",
+            "cssType": "color",
+            "ref": "text-inverse"
+          }
+        }
+      },
+      "nc-story-page-quote-radius": {
+        "$value": "{foundation._configurator.radius.xl}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Quote Radius",
+            "cssType": "radius"
+          }
+        }
+      },
+      "nc-story-page-quote-padding": {
+        "$value": "{foundation._configurator.spacing.09}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Quote Padding",
+            "cssType": "spacing"
+          }
+        }
+      },
+      "nc-story-page-quote-size": {
+        "$value": "var(--fs-3xl)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Quote Size",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-story-page-more-gap": {
+        "$value": "{foundation._configurator.spacing.06}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "More Gap",
+            "cssType": "spacing"
+          }
+        }
+      },
+      "nc-story-page-cta-bg": {
+        "$value": "{semantic.background-accent}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Cta Bg",
+            "cssType": "color",
+            "ref": "background-accent"
+          }
+        }
+      },
+      "nc-story-page-cta-color": {
+        "$value": "{semantic.on-accent}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Cta Color",
+            "cssType": "color",
+            "ref": "on-accent"
+          }
+        }
+      },
+      "nc-story-page-cta-radius": {
+        "$value": "{foundation._configurator.radius.xl}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Cta Radius",
+            "cssType": "radius"
+          }
+        }
+      },
+      "nc-story-page-cta-padding": {
+        "$value": "{foundation._configurator.spacing.09}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Cta Padding",
+            "cssType": "spacing"
+          }
+        }
+      },
+      "nc-story-page-cta-title-size": {
+        "$value": "var(--fs-3xl)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Cta Title Size",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-story-page-cta-button-bg": {
+        "$value": "{semantic.on-accent}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Cta Button Bg",
+            "cssType": "color",
+            "ref": "on-accent"
+          }
+        }
+      },
+      "nc-story-page-cta-button-color": {
+        "$value": "{primitives.foundation.white.shades.100}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Cta Button Color",
+            "cssType": "color"
+          }
+        }
+      }
+    },
     "mobile-drawer": {
       "$description": "Mobile Drawer",
       "$extensions": {

@@ -75,7 +75,7 @@ const COMPONENT_ICONS = {
   shell: 'layout', 'card-grid': 'grid-dots',
   'card-grid-cta': 'grid-dots', 'hero-tom': 'photo',
   'hero-tmob': 'photo', 'story-gallery': 'book',
-  'story-feature': 'star', 'story-raster': 'layout-grid',
+  'story-feature': 'star', 'story-raster': 'layout-grid', 'story-page': 'file-text',
   'fade-gallery': 'slideshow',
   'navigation-orchestration': 'navigation',
   'navigation-tab-mega': 'layout-navbar',
@@ -147,7 +147,7 @@ const SUBGROUP_MAP = {
   'feature-accordion': 'Content', 'card-grid': 'Content',
   'card-grid-cta': 'Content', 'hero-tom': 'Content', 'hero-tmob': 'Content',
   'story-gallery': 'Content', 'fade-gallery': 'Content',
-  'story-feature': 'Content', 'story-raster': 'Content',
+  'story-feature': 'Content', 'story-raster': 'Content', 'story-page': 'Content',
   'psychedelic-bg': 'Content', 'parallax-bg': 'Content',
 }
 

@@ -1,0 +1,492 @@
+<!-- BODY -->
+    <main class="docs">
+
+
+      <!-- Page Header -->
+            <div class="docs__hero">
+        <h1 class="docs__title">Story Page</h1>
+        <p class="docs__subtitle">
+        Vorlage der Success-Story-Seite nach Entwurf D-A &bdquo;Fakten zuerst&ldquo;: Brotkrumen, Kopf mit Bild, Kennzahl-Leiste, Kapitel mit Zitat neben dem mitlaufenden Steckbrief, weitere Stories und Abschluss-Aufruf. Setzt <code class="docs__token">.nc-metric-row</code>, <code class="docs__token">.nc-facts-block--steckbrief</code> und <code class="docs__token">.nc-card--story</code> zusammen. Kanonische Klasse: <code class="docs__token">.t-story</code>.
+      </p>
+      </div>
+
+      <div class="docs__tab-nav">
+        <div class="docs-tabs__list" role="tablist" aria-label="Story Page-Dokumentation">
+          <button class="docs-tabs__trigger" role="tab" aria-selected="true" aria-controls="tab-usage" id="trigger-usage">Benutzung</button>
+          <button class="docs-tabs__trigger" role="tab" aria-selected="false" aria-controls="tab-style" id="trigger-style">Style</button>
+          <button class="docs-tabs__trigger" role="tab" aria-selected="false" aria-controls="tab-api" id="trigger-api">API</button>
+          <button class="docs-tabs__trigger" role="tab" aria-selected="false" aria-controls="tab-a11y" id="trigger-a11y">Accessibility</button>
+        </div>
+      </div>
+
+      <div class="docs__body">
+        <div class="docs-tabs" id="story-page-tabs">
+<!-- ============================================================ -->
+        <!-- TAB 1: Benutzung (Live Demo / Showcase)                     -->
+        <!-- ============================================================ -->
+        <div class="docs-tabs__panel is-active" role="tabpanel" id="tab-usage" aria-labelledby="trigger-usage">
+
+          <h2 class="docs__section-title">Live Demo</h2>
+          <p class="docs__section-desc">
+            Story Page in verschiedenen Themes. Inhalte: Angaben der Success Stories auf website.piipe.de (I30).
+          </p>
+
+          <div class="docs-stage">
+                        <div class="docs-stage__toolbar">
+              <div class="docs-stage__controls">
+
+                <!-- Theme — Segmented Control mit farbigen Dots -->
+                <div class="nc-segmented-control nc-segmented-control--sm"
+                     role="radiogroup" aria-label="Theme"
+                     data-stage-control="segmented" data-stage-target="stage-theme" data-default="neo-light-theme">
+                  <button class="nc-segmented-control__item" role="radio" aria-checked="true" tabindex="0"
+                          data-value="neo-light-theme" aria-label="Neo Light">
+                    <span class="docs-stage__theme-dot docs-stage__theme-dot--neo-light"></span>
+                  </button>
+                  <button class="nc-segmented-control__item" role="radio" aria-checked="false" tabindex="-1"
+                          data-value="neo-dark-theme" aria-label="Neo Dark">
+                    <span class="docs-stage__theme-dot docs-stage__theme-dot--neo-dark"></span>
+                  </button>
+                  <button class="nc-segmented-control__item" role="radio" aria-checked="false" tabindex="-1"
+                          data-value="customer-light-theme" aria-label="Customer Light">
+                    <span class="docs-stage__theme-dot docs-stage__theme-dot--customer-light"></span>
+                  </button>
+                  <button class="nc-segmented-control__item" role="radio" aria-checked="false" tabindex="-1"
+                          data-value="customer-dark-theme" aria-label="Customer Dark">
+                    <span class="docs-stage__theme-dot docs-stage__theme-dot--customer-dark"></span>
+                  </button>
+                </div>
+
+              </div>
+
+              <!-- Action-Buttons -->
+              <div class="docs-stage__actions">
+                <button class="docs-stage__action-btn" data-stage-action="copy"
+                        aria-label="HTML kopieren" title="HTML kopieren">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+                    <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path>
+                  </svg>
+                </button>
+                <button class="docs-stage__action-btn" data-stage-action="reset"
+                        aria-label="Zurücksetzen" title="Zurücksetzen">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                    <path d="M3 3v5h5"></path>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Hidden Inputs — Backward-Kompatibilität -->
+              <select class="docs-stage__hidden" id="stage-theme">
+                <option value="neo-light-theme" selected>Neo Light</option>
+                <option value="neo-dark-theme">Neo Dark</option>
+                <option value="customer-light-theme">Customer Light</option>
+                <option value="customer-dark-theme">Customer Dark</option>
+              </select>
+            </div>
+
+            <div class="docs-stage__preview" id="stage-preview">
+<article class="t-story">
+<div class="t-story__crumbs">
+<nav class="nc-breadcrumb" aria-label="Brotkrumen">
+<ol class="nc-breadcrumb__list">
+<li class="nc-breadcrumb__item"><a class="nc-breadcrumb__link" href="#">Community</a><span class="nc-breadcrumb__separator" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></span></li>
+<li class="nc-breadcrumb__item"><a class="nc-breadcrumb__link" href="#">Success Stories</a><span class="nc-breadcrumb__separator" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></span></li>
+<li class="nc-breadcrumb__item"><span class="nc-breadcrumb__page" aria-current="page">Dataport</span></li>
+</ol>
+</nav>
+</div>
+<header class="t-story__header">
+<div>
+<p class="t-story__kicker">Success Story · Öffentliche Verwaltung</p>
+<h1 class="t-story__title">Dataport: Digitale Heimat gemeinsam gestalten</h1>
+<p class="t-story__lead">Seit Mai 2022 betreibt Dataport sein Intranet auf Basis von PIIPE. 2025 folgten Relaunch und fachliche Erweiterungen.</p>
+</div>
+<figure class="t-story__media"><img src="/assets/muster/app-screen.svg" alt="Das Dataportal auf Laptop und Smartphone"></figure>
+</header>
+<div class="t-story__metrics">
+<dl class="nc-metric-row nc-metric-row--value-first">
+<div class="nc-metric-row__item"><dt class="nc-metric-row__label">Nutzer:innen täglich</dt><dd class="nc-metric-row__value">6.800</dd></div>
+<div class="nc-metric-row__item"><dt class="nc-metric-row__label">Editor:innen, zentral und dezentral</dt><dd class="nc-metric-row__value">400+</dd></div>
+<div class="nc-metric-row__item"><dt class="nc-metric-row__label">Standorte in 6 Bundesländern</dt><dd class="nc-metric-row__value">20+</dd></div>
+<div class="nc-metric-row__item"><dt class="nc-metric-row__label">Go-Live, Relaunch 2025</dt><dd class="nc-metric-row__value">2022</dd></div>
+</dl>
+</div>
+<div class="t-story__body">
+<div class="t-story__chapters">
+<section class="t-story__chapter">
+<p class="t-story__chapter-label">01</p>
+<h2 class="t-story__chapter-title">Ausgangslage</h2>
+<p>Hierarchisch organisiert, teils unflexibel, mit zentral gesteuerten Redaktionsprozessen – das bisherige Intranet ließ die zentralen Motive der Mitarbeitenden außen vor.</p>
+</section>
+<figure class="t-story__quote">
+<blockquote><p>„[Zitat einer Ansprechperson bei Dataport]“</p></blockquote>
+<figcaption>[Name], [Funktion]</figcaption>
+</figure>
+<section class="t-story__chapter">
+<p class="t-story__chapter-label">02</p>
+<h2 class="t-story__chapter-title">Lösung</h2>
+<p>NEOCOSMO setzte das Projekt gemeinsam mit ORBIS Modern Work als Change-Management-Partner um. Dataport betreibt das Dataportal im eigenen Rechenzentrum.</p>
+</section>
+<section class="t-story__chapter">
+<p class="t-story__chapter-label">03</p>
+<h2 class="t-story__chapter-title">Wirkung</h2>
+<ul><li>Unternehmensnachrichten und dezentrale Newskanäle</li><li>Communities als Foren mit gruppenspezifischen Inhalten</li><li>Blogs für alle</li></ul>
+</section>
+</div>
+<div class="t-story__aside">
+<aside class="nc-facts-block nc-facts-block--steckbrief nc-facts-block--sticky" aria-label="Steckbrief">
+<p class="nc-facts-title">Steckbrief</p>
+<dl class="nc-facts-list">
+<dt class="nc-facts-term">Branche</dt><dd class="nc-facts-desc">Öffentliche Verwaltung</dd>
+<dt class="nc-facts-term">Nutzer:innen</dt><dd class="nc-facts-desc">6.800</dd>
+<dt class="nc-facts-term">Realisiert mit</dt><dd class="nc-facts-desc">PIIPE Workplace</dd>
+<dt class="nc-facts-term">Partner</dt><dd class="nc-facts-desc">ORBIS Modern Work (Change Management)</dd>
+<dt class="nc-facts-term">Betrieb</dt><dd class="nc-facts-desc">On-Premise, eigenes Rechenzentrum</dd>
+<dt class="nc-facts-term">Go-Live</dt><dd class="nc-facts-desc">Mai 2022 · Relaunch September 2025</dd>
+</dl>
+<p class="t-story__website"><a href="#">Zur Website von Dataport</a></p>
+</aside>
+</div>
+</div>
+<section class="t-story__more" aria-labelledby="mehr-stories">
+<h2 class="t-story__more-title" id="mehr-stories">Weitere Stories</h2>
+<div class="t-story__more-grid">
+<article class="nc-card nc-card--story"><div class="nc-card__media"><img src="/assets/muster/app-screen.svg" alt=""></div><div class="nc-card__content"><span class="nc-card__kicker">Öffentliche Verwaltung</span><h3 class="nc-card__title"><a class="nc-card__title-link" href="#story">Deutsche Rentenversicherung und NOW IT</a></h3><p class="nc-card__description">„Ein Mitarbeiterportal, acht Mandanten“</p><p class="nc-card__metric"><span class="nc-card__metric-value">19.000</span> <span class="nc-card__metric-label">Beschäftigte auf einer Plattform</span></p></div></article>
+<article class="nc-card nc-card--story"><div class="nc-card__media"><img src="/assets/muster/app-screen.svg" alt=""></div><div class="nc-card__content"><span class="nc-card__kicker">Soziales</span><h3 class="nc-card__title"><a class="nc-card__title-link" href="#story">AWO Saarland</a></h3><p class="nc-card__description">„Hilfsbereit und immer zur Stelle“</p><p class="nc-card__metric"><span class="nc-card__metric-value">5.200</span> <span class="nc-card__metric-label">Mitarbeitende und Ehrenamtliche</span></p></div></article>
+<article class="nc-card nc-card--story"><div class="nc-card__media"><img src="/assets/muster/app-screen.svg" alt=""></div><div class="nc-card__content"><span class="nc-card__kicker">Industrie</span><h3 class="nc-card__title"><a class="nc-card__title-link" href="#story">Festo SE &amp; Co. KG</a></h3><p class="nc-card__description">„Das preisgekrönte Social Intranet WeNet“</p><p class="nc-card__metric"><span class="nc-card__metric-value">20.000</span> <span class="nc-card__metric-label">Mitarbeitende weltweit</span></p></div></article>
+</div>
+<div class="t-story__cta">
+<p class="t-story__cta-title">Ein Social Intranet wie bei Dataport?</p>
+<a class="nc-button nc-button--primary t-story__cta-button" href="#kontakt">Gespräch vereinbaren</a>
+</div>
+</section>
+</article>
+            </div>
+          </div>
+
+          <h3 class="docs__section-title" style="font-size: var(--fnd-typography-heading-s-font-size);">Code</h3>
+          <div class="docs-snippet">
+            <pre>&lt;article class="t-story"&gt;
+&lt;div class="t-story__crumbs"&gt;
+&lt;nav class="nc-breadcrumb" aria-label="Brotkrumen"&gt;
+&lt;ol class="nc-breadcrumb__list"&gt;
+&lt;li class="nc-breadcrumb__item"&gt;&lt;a class="nc-breadcrumb__link" href="#"&gt;Community&lt;/a&gt;&lt;span class="nc-breadcrumb__separator" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;polyline points="9 18 15 12 9 6"&gt;&lt;/polyline&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/li&gt;
+&lt;li class="nc-breadcrumb__item"&gt;&lt;a class="nc-breadcrumb__link" href="#"&gt;Success Stories&lt;/a&gt;&lt;span class="nc-breadcrumb__separator" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;polyline points="9 18 15 12 9 6"&gt;&lt;/polyline&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/li&gt;
+&lt;li class="nc-breadcrumb__item"&gt;&lt;span class="nc-breadcrumb__page" aria-current="page"&gt;Dataport&lt;/span&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/nav&gt;
+&lt;/div&gt;
+&lt;header class="t-story__header"&gt;
+&lt;div&gt;
+&lt;p class="t-story__kicker"&gt;Success Story · Öffentliche Verwaltung&lt;/p&gt;
+&lt;h1 class="t-story__title"&gt;Dataport: Digitale Heimat gemeinsam gestalten&lt;/h1&gt;
+&lt;p class="t-story__lead"&gt;Seit Mai 2022 betreibt Dataport sein Intranet auf Basis von PIIPE. 2025 folgten Relaunch und fachliche Erweiterungen.&lt;/p&gt;
+&lt;/div&gt;
+&lt;figure class="t-story__media"&gt;&lt;img src="/assets/muster/app-screen.svg" alt="Das Dataportal auf Laptop und Smartphone"&gt;&lt;/figure&gt;
+&lt;/header&gt;
+&lt;div class="t-story__metrics"&gt;
+&lt;dl class="nc-metric-row nc-metric-row--value-first"&gt;
+&lt;div class="nc-metric-row__item"&gt;&lt;dt class="nc-metric-row__label"&gt;Nutzer:innen täglich&lt;/dt&gt;&lt;dd class="nc-metric-row__value"&gt;6.800&lt;/dd&gt;&lt;/div&gt;
+&lt;div class="nc-metric-row__item"&gt;&lt;dt class="nc-metric-row__label"&gt;Editor:innen, zentral und dezentral&lt;/dt&gt;&lt;dd class="nc-metric-row__value"&gt;400+&lt;/dd&gt;&lt;/div&gt;
+&lt;div class="nc-metric-row__item"&gt;&lt;dt class="nc-metric-row__label"&gt;Standorte in 6 Bundesländern&lt;/dt&gt;&lt;dd class="nc-metric-row__value"&gt;20+&lt;/dd&gt;&lt;/div&gt;
+&lt;div class="nc-metric-row__item"&gt;&lt;dt class="nc-metric-row__label"&gt;Go-Live, Relaunch 2025&lt;/dt&gt;&lt;dd class="nc-metric-row__value"&gt;2022&lt;/dd&gt;&lt;/div&gt;
+&lt;/dl&gt;
+&lt;/div&gt;
+&lt;div class="t-story__body"&gt;
+&lt;div class="t-story__chapters"&gt;
+&lt;section class="t-story__chapter"&gt;
+&lt;p class="t-story__chapter-label"&gt;01&lt;/p&gt;
+&lt;h2 class="t-story__chapter-title"&gt;Ausgangslage&lt;/h2&gt;
+&lt;p&gt;Hierarchisch organisiert, teils unflexibel, mit zentral gesteuerten Redaktionsprozessen – das bisherige Intranet ließ die zentralen Motive der Mitarbeitenden außen vor.&lt;/p&gt;
+&lt;/section&gt;
+&lt;figure class="t-story__quote"&gt;
+&lt;blockquote&gt;&lt;p&gt;„[Zitat einer Ansprechperson bei Dataport]“&lt;/p&gt;&lt;/blockquote&gt;
+&lt;figcaption&gt;[Name], [Funktion]&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;section class="t-story__chapter"&gt;
+&lt;p class="t-story__chapter-label"&gt;02&lt;/p&gt;
+&lt;h2 class="t-story__chapter-title"&gt;Lösung&lt;/h2&gt;
+&lt;p&gt;NEOCOSMO setzte das Projekt gemeinsam mit ORBIS Modern Work als Change-Management-Partner um. Dataport betreibt das Dataportal im eigenen Rechenzentrum.&lt;/p&gt;
+&lt;/section&gt;
+&lt;section class="t-story__chapter"&gt;
+&lt;p class="t-story__chapter-label"&gt;03&lt;/p&gt;
+&lt;h2 class="t-story__chapter-title"&gt;Wirkung&lt;/h2&gt;
+&lt;ul&gt;&lt;li&gt;Unternehmensnachrichten und dezentrale Newskanäle&lt;/li&gt;&lt;li&gt;Communities als Foren mit gruppenspezifischen Inhalten&lt;/li&gt;&lt;li&gt;Blogs für alle&lt;/li&gt;&lt;/ul&gt;
+&lt;/section&gt;
+&lt;/div&gt;
+&lt;div class="t-story__aside"&gt;
+&lt;aside class="nc-facts-block nc-facts-block--steckbrief nc-facts-block--sticky" aria-label="Steckbrief"&gt;
+&lt;p class="nc-facts-title"&gt;Steckbrief&lt;/p&gt;
+&lt;dl class="nc-facts-list"&gt;
+&lt;dt class="nc-facts-term"&gt;Branche&lt;/dt&gt;&lt;dd class="nc-facts-desc"&gt;Öffentliche Verwaltung&lt;/dd&gt;
+&lt;dt class="nc-facts-term"&gt;Nutzer:innen&lt;/dt&gt;&lt;dd class="nc-facts-desc"&gt;6.800&lt;/dd&gt;
+&lt;dt class="nc-facts-term"&gt;Realisiert mit&lt;/dt&gt;&lt;dd class="nc-facts-desc"&gt;PIIPE Workplace&lt;/dd&gt;
+&lt;dt class="nc-facts-term"&gt;Partner&lt;/dt&gt;&lt;dd class="nc-facts-desc"&gt;ORBIS Modern Work (Change Management)&lt;/dd&gt;
+&lt;dt class="nc-facts-term"&gt;Betrieb&lt;/dt&gt;&lt;dd class="nc-facts-desc"&gt;On-Premise, eigenes Rechenzentrum&lt;/dd&gt;
+&lt;dt class="nc-facts-term"&gt;Go-Live&lt;/dt&gt;&lt;dd class="nc-facts-desc"&gt;Mai 2022 · Relaunch September 2025&lt;/dd&gt;
+&lt;/dl&gt;
+&lt;p class="t-story__website"&gt;&lt;a href="#"&gt;Zur Website von Dataport&lt;/a&gt;&lt;/p&gt;
+&lt;/aside&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;section class="t-story__more" aria-labelledby="mehr-stories"&gt;
+&lt;h2 class="t-story__more-title" id="mehr-stories"&gt;Weitere Stories&lt;/h2&gt;
+&lt;div class="t-story__more-grid"&gt;
+&lt;article class="nc-card nc-card--story"&gt;&lt;div class="nc-card__media"&gt;&lt;img src="/assets/muster/app-screen.svg" alt=""&gt;&lt;/div&gt;&lt;div class="nc-card__content"&gt;&lt;span class="nc-card__kicker"&gt;Öffentliche Verwaltung&lt;/span&gt;&lt;h3 class="nc-card__title"&gt;&lt;a class="nc-card__title-link" href="#story"&gt;Deutsche Rentenversicherung und NOW IT&lt;/a&gt;&lt;/h3&gt;&lt;p class="nc-card__description"&gt;„Ein Mitarbeiterportal, acht Mandanten“&lt;/p&gt;&lt;p class="nc-card__metric"&gt;&lt;span class="nc-card__metric-value"&gt;19.000&lt;/span&gt; &lt;span class="nc-card__metric-label"&gt;Beschäftigte auf einer Plattform&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;/article&gt;
+&lt;article class="nc-card nc-card--story"&gt;&lt;div class="nc-card__media"&gt;&lt;img src="/assets/muster/app-screen.svg" alt=""&gt;&lt;/div&gt;&lt;div class="nc-card__content"&gt;&lt;span class="nc-card__kicker"&gt;Soziales&lt;/span&gt;&lt;h3 class="nc-card__title"&gt;&lt;a class="nc-card__title-link" href="#story"&gt;AWO Saarland&lt;/a&gt;&lt;/h3&gt;&lt;p class="nc-card__description"&gt;„Hilfsbereit und immer zur Stelle“&lt;/p&gt;&lt;p class="nc-card__metric"&gt;&lt;span class="nc-card__metric-value"&gt;5.200&lt;/span&gt; &lt;span class="nc-card__metric-label"&gt;Mitarbeitende und Ehrenamtliche&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;/article&gt;
+&lt;article class="nc-card nc-card--story"&gt;&lt;div class="nc-card__media"&gt;&lt;img src="/assets/muster/app-screen.svg" alt=""&gt;&lt;/div&gt;&lt;div class="nc-card__content"&gt;&lt;span class="nc-card__kicker"&gt;Industrie&lt;/span&gt;&lt;h3 class="nc-card__title"&gt;&lt;a class="nc-card__title-link" href="#story"&gt;Festo SE &amp;amp; Co. KG&lt;/a&gt;&lt;/h3&gt;&lt;p class="nc-card__description"&gt;„Das preisgekrönte Social Intranet WeNet“&lt;/p&gt;&lt;p class="nc-card__metric"&gt;&lt;span class="nc-card__metric-value"&gt;20.000&lt;/span&gt; &lt;span class="nc-card__metric-label"&gt;Mitarbeitende weltweit&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;/article&gt;
+&lt;/div&gt;
+&lt;div class="t-story__cta"&gt;
+&lt;p class="t-story__cta-title"&gt;Ein Social Intranet wie bei Dataport?&lt;/p&gt;
+&lt;a class="nc-button nc-button--primary t-story__cta-button" href="#kontakt"&gt;Gespräch vereinbaren&lt;/a&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+&lt;/article&gt;</pre>
+          </div>
+
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- TAB 2: Style (Token-Referenz)                               -->
+        <!-- ============================================================ -->
+        <div class="docs-tabs__panel" role="tabpanel" id="tab-style" aria-labelledby="trigger-style">
+
+          <!-- AUTO:STYLE:START -->
+<section class="docs__section" id="style-tokens">
+  <h2 class="docs__section-title">Component Tokens</h2>
+  <h3 class="docs__section-title" style="font-size: var(--fnd-typography-heading-s-font-size);">Geometrie</h3>
+  <div class="nc-data-table nc-data-table--static nc-data-table--striped">
+    <table class="nc-data-table__table">
+    <thead><tr><th>Token</th><th>Wert</th><th>Beschreibung</th></tr></thead>
+    <tbody>
+      <tr><td><code class="docs__token">--nc-story-page-max-width</code></td><td>80rem</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-gap</code></td><td>var(--fnd-spacing-12)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-header-gap</code></td><td>var(--fnd-spacing-10)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-media-radius</code></td><td>var(--fnd-radius-xl)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-media-padding</code></td><td>var(--fnd-spacing-09)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-aside-width</code></td><td>21.25rem</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-prose-measure</code></td><td>68ch</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-chapter-gap</code></td><td>var(--fnd-spacing-10)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-quote-radius</code></td><td>var(--fnd-radius-xl)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-quote-padding</code></td><td>var(--fnd-spacing-09)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-more-gap</code></td><td>var(--fnd-spacing-06)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-cta-radius</code></td><td>var(--fnd-radius-xl)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-cta-padding</code></td><td>var(--fnd-spacing-09)</td><td></td></tr>
+    </tbody>
+    </table>
+  </div>
+  <h3 class="docs__section-title" style="font-size: var(--fnd-typography-heading-s-font-size);">Typografie</h3>
+  <div class="nc-data-table nc-data-table--static nc-data-table--striped">
+    <table class="nc-data-table__table">
+    <thead><tr><th>Token</th><th>Wert</th><th>Beschreibung</th></tr></thead>
+    <tbody>
+      <tr><td><code class="docs__token">--nc-story-page-kicker-family</code></td><td>var(--font-mono)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-kicker-size</code></td><td>var(--nc-mono-label-size-sm)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-kicker-tracking</code></td><td>var(--fnd-tracking-wide)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-title-size</code></td><td>var(--fs-6xl)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-title-weight</code></td><td>var(--fnd-font-weight-medium)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-lead-size</code></td><td>var(--fs-xl)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-chapter-title-size</code></td><td>var(--fs-4xl)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-quote-size</code></td><td>var(--fs-3xl)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-cta-title-size</code></td><td>var(--fs-3xl)</td><td></td></tr>
+    </tbody>
+    </table>
+  </div>
+  <h3 class="docs__section-title" style="font-size: var(--fnd-typography-heading-s-font-size);">Farben</h3>
+  <div class="nc-data-table nc-data-table--static nc-data-table--striped">
+    <table class="nc-data-table__table">
+    <thead><tr><th>Token</th><th>Wert</th><th>Beschreibung</th></tr></thead>
+    <tbody>
+      <tr><td><code class="docs__token">--nc-story-page-kicker-color</code></td><td>var(--fnd-color-text-secondary)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-lead-color</code></td><td>var(--fnd-color-text-secondary)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-media-bg</code></td><td>var(--fnd-color-background-secondary)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-quote-bg</code></td><td>var(--fnd-color-background-inverse)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-quote-color</code></td><td>var(--fnd-color-text-inverse)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-cta-bg</code></td><td>var(--fnd-color-background-accent)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-cta-color</code></td><td>var(--fnd-color-on-accent)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-cta-button-bg</code></td><td>var(--fnd-color-on-accent)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-cta-button-color</code></td><td>var(--fnd-color-always-light)</td><td></td></tr>
+    </tbody>
+    </table>
+  </div>
+</section>
+<!-- AUTO:STYLE:END -->
+
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- TAB 3: API Reference                                        -->
+        <!-- ============================================================ -->
+        <div class="docs-tabs__panel" role="tabpanel" id="tab-api" aria-labelledby="trigger-api">
+
+          <!-- AUTO:API:START -->
+<section class="docs__section" id="api-overview">
+  <h2 class="docs__section-title">Component Overview</h2>
+  <div class="nc-data-table nc-data-table--static nc-data-table--striped">
+    <table class="nc-data-table__table">
+    <tbody>
+      <tr><td><strong>Kanonische Klasse</strong></td><td><code class="docs__token">.t-story</code></td></tr>
+      <tr><td><strong>BEM-Block</strong></td><td><code class="docs__token">t-story</code></td></tr>
+      <tr><td><strong>Token-Namespace</strong></td><td><code class="docs__token">--t-story-*</code></td></tr>
+      <tr><td><strong>Status</strong></td><td>draft</td></tr>
+      <tr><td><strong>Interaktiv</strong></td><td>Nein</td></tr>
+    </tbody>
+    </table>
+  </div>
+</section>
+<section class="docs__section" id="api-classes">
+  <h2 class="docs__section-title">CSS-Klassen (BEM)</h2>
+  <h3 class="docs__section-title" style="font-size: var(--fnd-typography-heading-s-font-size);">Block &amp; Elemente</h3>
+  <div class="nc-data-table nc-data-table--static nc-data-table--striped">
+    <table class="nc-data-table__table">
+    <thead><tr><th>Klasse</th><th>Typ</th><th>Beschreibung</th></tr></thead>
+    <tbody>
+      <tr><td><code class="docs__token">.t-story</code></td><td>Block</td><td>story-page-Container</td></tr>
+      <tr><td><code class="docs__token">.t-story__crumbs</code></td><td>Element (optional)</td><td>crumbs</td></tr>
+      <tr><td><code class="docs__token">.t-story__header</code></td><td>Element</td><td>header</td></tr>
+      <tr><td><code class="docs__token">.t-story__kicker</code></td><td>Element (optional)</td><td>kicker</td></tr>
+      <tr><td><code class="docs__token">.t-story__title</code></td><td>Element</td><td>title</td></tr>
+      <tr><td><code class="docs__token">.t-story__lead</code></td><td>Element (optional)</td><td>lead</td></tr>
+      <tr><td><code class="docs__token">.t-story__media</code></td><td>Element (optional)</td><td>media</td></tr>
+      <tr><td><code class="docs__token">.t-story__metrics</code></td><td>Element (optional)</td><td>metrics</td></tr>
+      <tr><td><code class="docs__token">.t-story__body</code></td><td>Element</td><td>body</td></tr>
+      <tr><td><code class="docs__token">.t-story__chapters</code></td><td>Element</td><td>chapters</td></tr>
+      <tr><td><code class="docs__token">.t-story__chapter</code></td><td>Element</td><td>chapter</td></tr>
+      <tr><td><code class="docs__token">.t-story__chapter-label</code></td><td>Element (optional)</td><td>chapter-label</td></tr>
+      <tr><td><code class="docs__token">.t-story__chapter-title</code></td><td>Element</td><td>chapter-title</td></tr>
+      <tr><td><code class="docs__token">.t-story__quote</code></td><td>Element (optional)</td><td>quote</td></tr>
+      <tr><td><code class="docs__token">.t-story__aside</code></td><td>Element (optional)</td><td>aside</td></tr>
+      <tr><td><code class="docs__token">.t-story__website</code></td><td>Element (optional)</td><td>website</td></tr>
+      <tr><td><code class="docs__token">.t-story__sections</code></td><td>Element (optional)</td><td>sections</td></tr>
+      <tr><td><code class="docs__token">.t-story__more</code></td><td>Element (optional)</td><td>more</td></tr>
+      <tr><td><code class="docs__token">.t-story__more-title</code></td><td>Element (optional)</td><td>more-title</td></tr>
+      <tr><td><code class="docs__token">.t-story__more-grid</code></td><td>Element (optional)</td><td>more-grid</td></tr>
+      <tr><td><code class="docs__token">.t-story__cta</code></td><td>Element (optional)</td><td>cta</td></tr>
+      <tr><td><code class="docs__token">.t-story__cta-title</code></td><td>Element (optional)</td><td>cta-title</td></tr>
+      <tr><td><code class="docs__token">.t-story__cta-button</code></td><td>Element (optional)</td><td>cta-button</td></tr>
+    </tbody>
+    </table>
+  </div>
+  <h3 class="docs__section-title" style="font-size: var(--fnd-typography-heading-s-font-size);">Steckbrief-Modifier</h3>
+  <div class="nc-data-table nc-data-table--static nc-data-table--striped">
+    <table class="nc-data-table__table">
+    <thead><tr><th>Klasse</th><th>Wert</th><th>Beschreibung</th></tr></thead>
+    <tbody>
+      <tr><td><em>(kein Modifier)</em></td><td>with</td><td>Mit Steckbrief-Spalte oder ohne.</td></tr>
+      <tr><td><em>(kein Modifier)</em></td><td>without</td><td>Mit Steckbrief-Spalte oder ohne.</td></tr>
+    </tbody>
+    </table>
+  </div>
+</section>
+<section class="docs__section" id="api-tokens">
+  <h2 class="docs__section-title">CSS Custom Properties</h2>
+  <p class="docs__section-desc">
+    Alle Tokens werden in <code class="docs__token">:root</code> registriert und k&ouml;nnen auf jedem Scope &uuml;berschrieben werden.
+  </p>
+  <div class="nc-data-table nc-data-table--static nc-data-table--compact nc-data-table--striped">
+    <table class="nc-data-table__table">
+    <thead><tr><th>Token</th><th>Default</th><th>Foundation</th></tr></thead>
+    <tbody>
+      <tr><td colspan="3" style="padding: var(--fnd-spacing-02); background: var(--fnd-color-background-secondary); font-weight: 600;">Geometrie</td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-max-width</code></td><td>80rem</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-gap</code></td><td>var(--fnd-spacing-12)</td><td>var(--fnd-spacing-12)</td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-header-gap</code></td><td>var(--fnd-spacing-10)</td><td>var(--fnd-spacing-10)</td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-media-radius</code></td><td>var(--fnd-radius-xl)</td><td>var(--fnd-radius-xl)</td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-media-padding</code></td><td>var(--fnd-spacing-09)</td><td>var(--fnd-spacing-09)</td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-aside-width</code></td><td>21.25rem</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-prose-measure</code></td><td>68ch</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-chapter-gap</code></td><td>var(--fnd-spacing-10)</td><td>var(--fnd-spacing-10)</td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-quote-radius</code></td><td>var(--fnd-radius-xl)</td><td>var(--fnd-radius-xl)</td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-quote-padding</code></td><td>var(--fnd-spacing-09)</td><td>var(--fnd-spacing-09)</td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-more-gap</code></td><td>var(--fnd-spacing-06)</td><td>var(--fnd-spacing-06)</td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-cta-radius</code></td><td>var(--fnd-radius-xl)</td><td>var(--fnd-radius-xl)</td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-cta-padding</code></td><td>var(--fnd-spacing-09)</td><td>var(--fnd-spacing-09)</td></tr>
+      <tr><td colspan="3" style="padding: var(--fnd-spacing-02); background: var(--fnd-color-background-secondary); font-weight: 600;">Typografie</td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-kicker-family</code></td><td>var(--font-mono)</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-kicker-size</code></td><td>var(--nc-mono-label-size-sm)</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-kicker-tracking</code></td><td>var(--fnd-tracking-wide)</td><td>var(--fnd-tracking-wide)</td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-title-size</code></td><td>var(--fs-6xl)</td><td>var(--fs-6xl)</td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-title-weight</code></td><td>var(--fnd-font-weight-medium)</td><td>var(--fnd-font-weight-medium)</td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-lead-size</code></td><td>var(--fs-xl)</td><td>var(--fs-xl)</td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-chapter-title-size</code></td><td>var(--fs-4xl)</td><td>var(--fs-4xl)</td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-quote-size</code></td><td>var(--fs-3xl)</td><td>var(--fs-3xl)</td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-cta-title-size</code></td><td>var(--fs-3xl)</td><td>var(--fs-3xl)</td></tr>
+      <tr><td colspan="3" style="padding: var(--fnd-spacing-02); background: var(--fnd-color-background-secondary); font-weight: 600;">Farben</td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-kicker-color</code></td><td>var(--fnd-color-text-secondary)</td><td>var(--fnd-color-text-secondary)</td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-lead-color</code></td><td>var(--fnd-color-text-secondary)</td><td>var(--fnd-color-text-secondary)</td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-media-bg</code></td><td>var(--fnd-color-background-secondary)</td><td>var(--fnd-color-background-secondary)</td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-quote-bg</code></td><td>var(--fnd-color-background-inverse)</td><td>var(--fnd-color-background-inverse)</td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-quote-color</code></td><td>var(--fnd-color-text-inverse)</td><td>var(--fnd-color-text-inverse)</td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-cta-bg</code></td><td>var(--fnd-color-background-accent)</td><td>var(--fnd-color-background-accent)</td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-cta-color</code></td><td>var(--fnd-color-on-accent)</td><td>var(--fnd-color-on-accent)</td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-cta-button-bg</code></td><td>var(--fnd-color-on-accent)</td><td>var(--fnd-color-on-accent)</td></tr>
+      <tr><td><code class="docs__token">--nc-story-page-cta-button-color</code></td><td>var(--fnd-color-always-light)</td><td>var(--fnd-color-always-light)</td></tr>
+    </tbody>
+    </table>
+  </div>
+</section>
+<section class="docs__section" id="api-dom-notes">
+  <h2 class="docs__section-title">DOM-Hinweise</h2>
+  <ul>
+    <li>Alle Zeilen ausser .t-story__sections sitzen im selben Container (--nc-story-page-max-width).</li>
+    <li>Der Steckbrief klebt selbst (.nc-facts-block--sticky); .t-story__aside streckt sich ueber die Hoehe der Kapitel.</li>
+    <li>Ohne Kennzahlen, Zitat oder Steckbrief-Zeilen entfallen die Elemente ganz — keine leeren Huellen.</li>
+  </ul>
+</section>
+<!-- AUTO:API:END -->
+
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- TAB 4: Accessibility                                         -->
+        <!-- ============================================================ -->
+        <div class="docs-tabs__panel" role="tabpanel" id="tab-a11y" aria-labelledby="trigger-a11y">
+
+          <!-- AUTO:A11Y:START -->
+<h2 class="docs__section-title">Accessibility Referenz</h2>
+<div class="docs-a11y-block">
+  <svg class="docs-a11y-block__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>
+  <div class="docs-a11y-block__content">
+    <h4>Nicht interaktiv</h4>
+    <ul>
+      <li>Diese Komponente ist nicht fokussierbar und nicht klickbar.</li>
+    </ul>
+  </div>
+</div>
+<div class="docs-a11y-block">
+  <svg class="docs-a11y-block__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 0 20z"/></svg>
+  <div class="docs-a11y-block__content">
+    <h4>Farbkontrast: WCAG AA normal text (4.5:1)</h4>
+    <ul>
+      <li>Alle Farbvarianten erfüllen dieses Kontrastziel im Default-Theme.</li>
+      <li>Bei Custom-Überschreibungen den Kontrast manuell prüfen.</li>
+    </ul>
+  </div>
+</div>
+<!-- AUTO:A11Y:END -->
+
+        </div>
+
+      </div>
+        </div><!-- /.docs-tabs -->
+      </div>
+
+
+    
+    </main>
+<!-- /BODY -->
+
+<!-- SCRIPTS -->
+  <script>
+    // Theme switcher for stage
+    const themeSelect = document.getElementById('stage-theme');
+    const stagePreview = document.getElementById('stage-preview');
+    if (themeSelect && stagePreview) {
+      themeSelect.addEventListener('change', () => {
+        stagePreview.className = 'docs-stage__preview ' + themeSelect.value;
+      });
+    }
+  </script>
+<!-- /SCRIPTS -->

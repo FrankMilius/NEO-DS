@@ -75,7 +75,10 @@
   }
 
   // Wert direkt unter seinem Begriff, dichter als der Abstand zum naechsten Paar.
+  // padding-inline-start: 0 — die Grundregel fuer dd (03-elements) rueckt ein;
+  // im Steckbrief steht der Wert buendig unter dem Begriff.
   .nc-facts-desc {
+    padding-inline-start: 0;
     margin-block-start: calc(var(--fnd-spacing-01) - var(--nc-facts-steckbrief-gap));
     font-weight: var(--fnd-font-weight-semibold);
     color: var(--mod-facts-steckbrief-desc-color, var(--nc-facts-steckbrief-desc-color));

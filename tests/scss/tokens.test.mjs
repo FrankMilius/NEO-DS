@@ -234,7 +234,10 @@ describe('CSS Output Quality', () => {
     // 02.12.2026: 152 → 154 KB (Entscheidung Frank, I30 Success Stories).
     // Stand 151,7 KB auf main; Kennzahl-Leiste, Leitgeschichte,
     // Wirkungs-Raster, Story-Karte und Steckbrief bringen +1,6 KB (153,3 KB).
-    expect(gz, `CSS gzip zu groß: ${gz.toFixed(0)}KB`).toBeLessThan(154);
+    //
+    // 02.12.2026: 154 → 155 KB (Entscheidung Frank, I30 Phase 3). Die
+    // Vorlage der Story-Seite t-story bringt den Stand auf 154,3 KB.
+    expect(gz, `CSS gzip zu groß: ${gz.toFixed(0)}KB`).toBeLessThan(155);
   });
 
   it('Rohgröße bleibt im Rahmen', () => {
@@ -312,7 +315,11 @@ describe('CSS Output Quality', () => {
     // 02.12.2026: 1260 → 1272 KB (Entscheidung Frank, I30 Success Stories,
     // zusammen mit gzip oben). Stand 1259,2 KB auf main; die fuenf
     // Success-Story-Bausteine bringen +11,2 KB (1270,4 KB).
-    expect(sizeKB, `CSS zu groß: ${sizeKB.toFixed(0)}KB`).toBeLessThan(1272);
+    //
+    // 02.12.2026: 1272 → 1285 KB (Entscheidung Frank, I30 Phase 3, zusammen
+    // mit gzip oben). Die Vorlage der Story-Seite t-story (Seitengeruest,
+    // Zitat, Abschluss-Aufruf, 31 Tokens) bringt +7,5 KB auf 1277,9 KB.
+    expect(sizeKB, `CSS zu groß: ${sizeKB.toFixed(0)}KB`).toBeLessThan(1285);
   });
 
   it('CSS Build hat keine Fehler', () => {

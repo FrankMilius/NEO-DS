@@ -3801,6 +3801,10 @@
         "drupal": [],
         "docs": "docs/story-feature-docs.html"
       },
+      "dependencies": [
+        "button",
+        "metric"
+      ],
       "coverage": {
         "recipe": true,
         "scss": true,
@@ -3842,6 +3846,34 @@
         "docs": false
       },
       "coverageScore": 5
+    },
+    "story-page": {
+      "name": "story-page",
+      "layer": "organism",
+      "paths": {
+        "recipe": "data/story-page-recipe.json",
+        "scss": [],
+        "story": "stories/organisms/story-page.stories.js",
+        "arena": null,
+        "drupal": [],
+        "docs": "docs/story-page-docs.html"
+      },
+      "dependencies": [
+        "breadcrumb",
+        "button",
+        "card",
+        "facts",
+        "metric"
+      ],
+      "coverage": {
+        "recipe": true,
+        "scss": false,
+        "story": true,
+        "arena": false,
+        "drupal": false,
+        "docs": true
+      },
+      "coverageScore": 3
     },
     "story-raster": {
       "name": "story-raster",
@@ -4549,6 +4581,25 @@
         "story": true,
         "docs": true
       }
+    },
+    "story-page": {
+      "name": "story-page",
+      "layer": "template",
+      "paths": {
+        "recipe": null,
+        "scss": [
+          "scss/scss/08-templates/_story-page.scss"
+        ],
+        "layoutPreset": null,
+        "story": "stories/organisms/story-page.stories.js",
+        "docs": "docs/story-page-docs.html"
+      },
+      "coverage": {
+        "scss": true,
+        "layoutPreset": false,
+        "story": true,
+        "docs": true
+      }
     }
   },
   "utilities": {
@@ -4712,13 +4763,13 @@
   },
   "stats": {
     "components": {
-      "total": 148,
-      "withRecipe": 141,
+      "total": 149,
+      "withRecipe": 142,
       "withScss": 139,
-      "withStory": 141,
+      "withStory": 142,
       "withArena": 139,
       "withDrupal": 38,
-      "withDocs": 99
+      "withDocs": 100
     },
     "foundations": {
       "total": 19,
@@ -4733,10 +4784,10 @@
       "withStory": 5
     },
     "templates": {
-      "total": 2,
+      "total": 3,
       "withRecipe": 0,
-      "withDocs": 1,
-      "withStory": 1,
+      "withDocs": 2,
+      "withStory": 2,
       "withLayoutPreset": 0
     },
     "utilities": {
@@ -4754,7 +4805,7 @@
       "6/6": 8,
       "5/6": 112,
       "4/6": 17,
-      "3/6": 5,
+      "3/6": 6,
       "1/6": 6
     }
   },
@@ -4778,6 +4829,7 @@
         "parallax-bg",
         "psychedelic-bg",
         "section",
+        "story-page",
         "video"
       ],
       "missingStory": [
@@ -4797,6 +4849,7 @@
         "form-hp",
         "metric-row",
         "story-feature",
+        "story-page",
         "story-raster",
         "tbl-icon"
       ],

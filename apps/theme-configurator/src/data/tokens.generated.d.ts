@@ -165,6 +165,7 @@ export type ComponentGroupId =
   | "facts"
   | "story-feature"
   | "story-raster"
+  | "story-page"
   | "mobile-drawer"
   | "multiselect"
   | "news"

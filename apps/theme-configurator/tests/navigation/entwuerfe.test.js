@@ -69,7 +69,7 @@ describe('Kennzeichen „Entwurf"', () => {
     expect([...ENTWUERFE].sort()).toEqual(ENTWURF_LAUT_RECIPE)
     // leer seit der Stilllegung von scroll-expand/scroll-reveal (08.10.2026);
     // seit 02.12.2026 die drei Success-Story-Bausteine (I30)
-    const I30 = ['metric-row', 'story-feature', 'story-raster']
+    const I30 = ['metric-row', 'story-feature', 'story-page', 'story-raster']
     expect(ENTWURF_LAUT_RECIPE).toEqual(I30)
     expect([...ENTWUERFE]).toEqual(I30)
     for (const id of RECIPE_IDS) expect(istEntwurf(id), id).toBe(ENTWURF_LAUT_RECIPE.includes(id))
@@ -102,7 +102,7 @@ describe('Kennzeichen „Entwurf"', () => {
     expect(beschriftungen).not.toContain('Mobile Drawer')
     expect(beschriftungen).not.toContain('Hero Tom')
     // stillgelegt (Entscheidung Abschluss 2, 08.10.2026): kein Eintrag mehr
-    expect(beschriftungen.sort()).toEqual(['Metric Row', 'Story Feature', 'Story Raster'])
+    expect(beschriftungen.sort()).toEqual(['Metric Row', 'Story Feature', 'Story Page', 'Story Raster'])
     expect(navEintraege().filter((e) => ['scroll-expand', 'scroll-reveal'].includes(e.id))).toEqual([])
   })
 

@@ -15751,6 +15751,251 @@ export const componentTokenGroups = [
     ]
   },
   {
+    "id": "story-page",
+    "label": "Story-Seite",
+    "icon": "file-text",
+    "tokens": [
+      {
+        "id": "nc-story-page-max-width",
+        "label": "Max Width",
+        "type": "size",
+        "default": "var(--nc-container-max-width)"
+      },
+      {
+        "id": "nc-story-page-gap",
+        "label": "Gap",
+        "type": "spacing",
+        "default": "var(--fnd-spacing-12)"
+      },
+      {
+        "id": "nc-story-page-header-gap",
+        "label": "Header Gap",
+        "type": "spacing",
+        "default": "var(--fnd-spacing-10)"
+      },
+      {
+        "id": "nc-story-page-kicker-family",
+        "label": "Kicker Family",
+        "type": "fontFamily",
+        "default": "var(--font-mono)"
+      },
+      {
+        "id": "nc-story-page-kicker-size",
+        "label": "Kicker Size",
+        "type": "size",
+        "default": "var(--nc-mono-label-size-sm)"
+      },
+      {
+        "id": "nc-story-page-kicker-tracking",
+        "label": "Kicker Tracking",
+        "type": "size",
+        "default": "var(--fnd-tracking-wide)"
+      },
+      {
+        "id": "nc-story-page-kicker-color",
+        "label": "Kicker Color",
+        "type": "color",
+        "ref": "text-secondary"
+      },
+      {
+        "id": "nc-story-page-title-size",
+        "label": "Title Size",
+        "type": "size",
+        "default": "var(--fs-6xl)"
+      },
+      {
+        "id": "nc-story-page-title-weight",
+        "label": "Title Weight",
+        "type": "fontWeight",
+        "default": "var(--fnd-font-weight-medium)"
+      },
+      {
+        "id": "nc-story-page-lead-size",
+        "label": "Lead Size",
+        "type": "size",
+        "default": "var(--fs-xl)"
+      },
+      {
+        "id": "nc-story-page-lead-color",
+        "label": "Lead Color",
+        "type": "color",
+        "ref": "text-secondary"
+      },
+      {
+        "id": "nc-story-page-media-bg",
+        "label": "Media Bg",
+        "type": "color",
+        "ref": "background-secondary"
+      },
+      {
+        "id": "nc-story-page-media-radius",
+        "label": "Media Radius",
+        "type": "radius",
+        "default": "var(--fnd-radius-xl)"
+      },
+      {
+        "id": "nc-story-page-media-padding",
+        "label": "Media Padding",
+        "type": "spacing",
+        "default": "var(--fnd-spacing-09)"
+      },
+      {
+        "id": "nc-story-page-aside-width",
+        "label": "Aside Width",
+        "type": "size",
+        "default": "21.25rem"
+      },
+      {
+        "id": "nc-story-page-prose-measure",
+        "label": "Prose Measure",
+        "type": "size",
+        "default": "68ch"
+      },
+      {
+        "id": "nc-story-page-chapter-gap",
+        "label": "Chapter Gap",
+        "type": "spacing",
+        "default": "var(--fnd-spacing-10)"
+      },
+      {
+        "id": "nc-story-page-chapter-title-size",
+        "label": "Chapter Title Size",
+        "type": "size",
+        "default": "var(--fs-4xl)"
+      },
+      {
+        "id": "nc-story-page-quote-bg",
+        "label": "Quote Bg",
+        "type": "color",
+        "ref": "background-inverse"
+      },
+      {
+        "id": "nc-story-page-quote-color",
+        "label": "Quote Color",
+        "type": "color",
+        "ref": "text-inverse"
+      },
+      {
+        "id": "nc-story-page-quote-radius",
+        "label": "Quote Radius",
+        "type": "radius",
+        "default": "var(--fnd-radius-xl)"
+      },
+      {
+        "id": "nc-story-page-quote-padding",
+        "label": "Quote Padding",
+        "type": "spacing",
+        "default": "var(--fnd-spacing-09)"
+      },
+      {
+        "id": "nc-story-page-quote-size",
+        "label": "Quote Size",
+        "type": "size",
+        "default": "var(--fs-3xl)"
+      },
+      {
+        "id": "nc-story-page-more-gap",
+        "label": "More Gap",
+        "type": "spacing",
+        "default": "var(--fnd-spacing-06)"
+      },
+      {
+        "id": "nc-story-page-cta-bg",
+        "label": "Cta Bg",
+        "type": "color",
+        "ref": "background-accent"
+      },
+      {
+        "id": "nc-story-page-cta-color",
+        "label": "Cta Color",
+        "type": "color",
+        "ref": "on-accent"
+      },
+      {
+        "id": "nc-story-page-cta-radius",
+        "label": "Cta Radius",
+        "type": "radius",
+        "default": "var(--fnd-radius-xl)"
+      },
+      {
+        "id": "nc-story-page-cta-padding",
+        "label": "Cta Padding",
+        "type": "spacing",
+        "default": "var(--fnd-spacing-09)"
+      },
+      {
+        "id": "nc-story-page-cta-title-size",
+        "label": "Cta Title Size",
+        "type": "size",
+        "default": "var(--fs-3xl)"
+      },
+      {
+        "id": "nc-story-page-cta-button-bg",
+        "label": "Cta Button Bg",
+        "type": "color",
+        "ref": "on-accent"
+      },
+      {
+        "id": "nc-story-page-cta-button-color",
+        "label": "Cta Button Color",
+        "type": "color",
+        "default": "var(--fnd-color-always-light)"
+      }
+    ],
+    "subgroups": [
+      {
+        "id": "geometry",
+        "label": "Geometrie",
+        "tokenIds": [
+          "nc-story-page-max-width",
+          "nc-story-page-gap",
+          "nc-story-page-header-gap",
+          "nc-story-page-media-radius",
+          "nc-story-page-media-padding",
+          "nc-story-page-aside-width",
+          "nc-story-page-prose-measure",
+          "nc-story-page-chapter-gap",
+          "nc-story-page-quote-radius",
+          "nc-story-page-quote-padding",
+          "nc-story-page-more-gap",
+          "nc-story-page-cta-radius",
+          "nc-story-page-cta-padding"
+        ]
+      },
+      {
+        "id": "typography",
+        "label": "Typografie",
+        "tokenIds": [
+          "nc-story-page-kicker-family",
+          "nc-story-page-kicker-size",
+          "nc-story-page-kicker-tracking",
+          "nc-story-page-title-size",
+          "nc-story-page-title-weight",
+          "nc-story-page-lead-size",
+          "nc-story-page-chapter-title-size",
+          "nc-story-page-quote-size",
+          "nc-story-page-cta-title-size"
+        ]
+      },
+      {
+        "id": "colors",
+        "label": "Farben",
+        "tokenIds": [
+          "nc-story-page-kicker-color",
+          "nc-story-page-lead-color",
+          "nc-story-page-media-bg",
+          "nc-story-page-quote-bg",
+          "nc-story-page-quote-color",
+          "nc-story-page-cta-bg",
+          "nc-story-page-cta-color",
+          "nc-story-page-cta-button-bg",
+          "nc-story-page-cta-button-color"
+        ],
+        "category": "main"
+      }
+    ]
+  },
+  {
     "id": "mobile-drawer",
     "label": "Mobile Drawer",
     "icon": "components",

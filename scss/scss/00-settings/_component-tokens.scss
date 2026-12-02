@@ -4473,6 +4473,41 @@
   --nc-story-raster-label-tracking:     var(--fnd-tracking-wide);
   --nc-story-raster-label-color:        var(--fnd-color-text-secondary);
   --nc-story-raster-chip-min-height:    44px;
+
+  // -- Story-Seite (Vorlage t-story, Entwurf D-A „Fakten zuerst“, I30 Phase 3) --
+  --nc-story-page-max-width:            var(--nc-container-max-width); // Seitenrahmen wie Navigation und Footer
+  --nc-story-page-gap:                  var(--fnd-spacing-12);
+  --nc-story-page-header-gap:           var(--fnd-spacing-10);
+  --nc-story-page-kicker-family:        var(--font-mono);
+  --nc-story-page-kicker-size:          var(--nc-mono-label-size-sm);
+  --nc-story-page-kicker-tracking:      var(--fnd-tracking-wide);
+  --nc-story-page-kicker-color:         var(--fnd-color-text-secondary);
+  --nc-story-page-title-size:           var(--fs-6xl);
+  --nc-story-page-title-weight:         var(--fnd-font-weight-medium);
+  --nc-story-page-lead-size:            var(--fs-xl);
+  --nc-story-page-lead-color:           var(--fnd-color-text-secondary);
+  --nc-story-page-media-bg:             var(--fnd-color-background-secondary);
+  --nc-story-page-media-radius:         var(--fnd-radius-xl);
+  --nc-story-page-media-padding:        var(--fnd-spacing-09);
+  --nc-story-page-aside-width:          21.25rem;
+  --nc-story-page-prose-measure:        68ch;
+  --nc-story-page-chapter-gap:          var(--fnd-spacing-10);
+  --nc-story-page-chapter-title-size:   var(--fs-4xl);
+  --nc-story-page-quote-bg:             var(--fnd-color-background-inverse);
+  --nc-story-page-quote-color:          var(--fnd-color-text-inverse);
+  --nc-story-page-quote-radius:         var(--fnd-radius-xl);
+  --nc-story-page-quote-padding:        var(--fnd-spacing-09);
+  --nc-story-page-quote-size:           var(--fs-3xl);
+  --nc-story-page-more-gap:             var(--fnd-spacing-06);
+  // Abschluss-Aufruf: Markenflaeche mit on-accent-Text (in hell und dunkel
+  // gleich), Knopf schwarz mit heller Schrift wie im Entwurf.
+  --nc-story-page-cta-bg:               var(--fnd-color-background-accent);
+  --nc-story-page-cta-color:            var(--fnd-color-on-accent);
+  --nc-story-page-cta-radius:           var(--fnd-radius-xl);
+  --nc-story-page-cta-padding:          var(--fnd-spacing-09);
+  --nc-story-page-cta-title-size:       var(--fs-3xl);
+  --nc-story-page-cta-button-bg:        var(--fnd-color-on-accent);
+  --nc-story-page-cta-button-color:     var(--fnd-color-always-light);
 }
 
 // ---------------------------------------------------------------------------

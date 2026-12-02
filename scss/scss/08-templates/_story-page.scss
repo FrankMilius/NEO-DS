@@ -1,0 +1,285 @@
+// ==========================================================================
+// 08-Templates: Story-Seite (t-story)  v1.0.0
+// ==========================================================================
+// Vollansicht einer Success Story nach Entwurf D-A „Fakten zuerst“
+// (I30 Phase 3, 02.12.2026). Seitengeruest, das die Bausteine aus Phase 2
+// zusammensetzt:
+//   Brotkrumen (.nc-breadcrumb) → Kopf (Dachzeile, Titel, Einleitung, Bild)
+//   → Kennzahl-Leiste (.nc-metric-row--value-first) → Kapitel mit Zitat
+//   neben dem mitlaufenden Steckbrief (.nc-facts-block--steckbrief--sticky)
+//   → frei gestaltete Bereiche (Layout Builder) → „Weitere Stories“
+//   (.nc-card--story) → Abschluss-Aufruf.
+//
+// Eigene Datei statt eines weiteren Abschnitts in _content-templates.scss:
+// Die Seite hat eigene Bereiche (Kopf, Kapitel, Abschluss), die t-article
+// nicht kennt — eine Variante haette dessen Klassen umgedeutet.
+//
+// KLASSEN:
+//   .t-story                  Wurzel (<article>)
+//   .t-story__crumbs          Zeile mit den Brotkrumen
+//   .t-story__header          Kopf: Text links, Bild rechts (ab Tablet)
+//   .t-story__kicker          Dachzeile „Success Story · Branche“
+//   .t-story__title           <h1>
+//   .t-story__lead            Einleitung (Teasertext)
+//   .t-story__media           Bildflaeche
+//   .t-story__metrics         Zeile mit der Kennzahl-Leiste
+//   .t-story__body            Kapitel links, Steckbrief rechts (ab Desktop)
+//   .t-story__chapters        Kapitelspalte (Fliesstext)
+//   .t-story__chapter         ein Kapitel (<section>)
+//   .t-story__chapter-label   Nummer und Name („01 · Ausgangslage“)
+//   .t-story__chapter-title   <h2> des Kapitels
+//   .t-story__quote           Zitat (<figure> mit <blockquote>, <figcaption>)
+//   .t-story__aside           Steckbrief-Spalte
+//   .t-story__website         Link zur Website des Kunden im Steckbrief
+//   .t-story__sections        Layout-Builder-Bereiche (volle Breite)
+//   .t-story__more            „Weitere Stories“
+//   .t-story__more-title      <h2>
+//   .t-story__more-grid       Raster der Story-Karten (1 / 2 / 3 Spalten)
+//   .t-story__cta             Abschluss-Aufruf (Markenflaeche)
+//   .t-story__cta-title       Frage
+//   .t-story__cta-button      Knopf (Link)
+// ==========================================================================
+
+@use '../01-tools' as *;
+
+.t-story {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mod-story-page-gap, var(--nc-story-page-gap));
+  padding-block-end: var(--nc-story-page-gap);
+  color: var(--fnd-color-text-primary);
+
+  // Alle Zeilen ausser den Layout-Bereichen sitzen im Seiten-Container der
+  // Website (container-padding): gleiche Kante wie Navigation, Hero und
+  // Footer. Die Breite kommt aus --nc-story-page-max-width.
+  &__crumbs,
+  &__header,
+  &__metrics,
+  &__body,
+  &__more {
+    --mod-container-max-width: var(--nc-story-page-max-width);
+    inline-size: 100%;
+    @include container-padding;
+  }
+
+  &__crumbs {
+    padding-block-start: var(--fnd-spacing-06);
+  }
+
+  // Der Kopf haelt zu den Brotkrumen weniger Abstand als die Zeilen unter
+  // sich: Brotkrumen und Kopf gehoeren zusammen.
+  &__crumbs + &__header {
+    margin-block-start: calc(var(--fnd-spacing-06) - var(--nc-story-page-gap));
+  }
+
+  // -- Kopf -----------------------------------------------------------------
+  &__header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--nc-story-page-header-gap);
+    align-items: center;
+
+    @include tablet-up {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+
+  &__kicker,
+  &__chapter-label {
+    margin: 0;
+    font-family: var(--nc-story-page-kicker-family);
+    font-size: var(--nc-story-page-kicker-size);
+    letter-spacing: var(--nc-story-page-kicker-tracking);
+    text-transform: uppercase;
+    color: var(--nc-story-page-kicker-color);
+  }
+
+  &__title {
+    margin: var(--fnd-spacing-05) 0 0;
+    font-family: var(--font-heading);
+    font-size: var(--mod-story-page-title-size, var(--nc-story-page-title-size));
+    font-weight: var(--nc-story-page-title-weight);
+    line-height: var(--lh-tight);
+    letter-spacing: var(--fnd-tracking-tighter);
+    text-wrap: balance;
+  }
+
+  &__lead {
+    max-inline-size: 44ch;
+    margin: var(--fnd-spacing-06) 0 0;
+    font-size: var(--nc-story-page-lead-size);
+    line-height: var(--lh-body);
+    color: var(--nc-story-page-lead-color);
+  }
+
+  &__media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 4 / 3;
+    margin: 0;
+    padding: var(--nc-story-page-media-padding);
+    border-radius: var(--nc-story-page-media-radius);
+    background: var(--mod-story-page-media-bg, var(--nc-story-page-media-bg));
+    box-sizing: border-box;
+
+    img {
+      display: block;
+      max-inline-size: 100%;
+      max-block-size: 100%;
+      block-size: auto;
+      object-fit: contain;
+    }
+  }
+
+  // -- Kapitel und Steckbrief ----------------------------------------------
+  &__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--nc-story-page-gap);
+    align-items: start;
+
+    @include desktop-up {
+      grid-template-columns: minmax(0, 1fr) var(--nc-story-page-aside-width);
+    }
+  }
+
+  &__chapters {
+    display: flex;
+    flex-direction: column;
+    gap: var(--nc-story-page-chapter-gap);
+    max-inline-size: var(--nc-story-page-prose-measure);
+  }
+
+  &__chapter {
+    // Fliesstext der Kapitel (formatierter Text aus Drupal)
+    p,
+    ul,
+    ol {
+      margin: 0 0 var(--fnd-spacing-05);
+      font-size: var(--fs-lg);
+      line-height: var(--lh-relaxed);
+    }
+
+    > :last-child,
+    > :last-child > :last-child {
+      margin-block-end: 0;
+    }
+  }
+
+  &__chapter-title {
+    margin: var(--fnd-spacing-03) 0 var(--fnd-spacing-05);
+    font-family: var(--font-heading);
+    font-size: var(--nc-story-page-chapter-title-size);
+    font-weight: var(--nc-story-page-title-weight);
+    line-height: var(--lh-tight);
+    letter-spacing: var(--fnd-tracking-snug);
+    text-wrap: balance;
+  }
+
+  &__quote {
+    margin: 0;
+    padding: var(--nc-story-page-quote-padding);
+    border-radius: var(--nc-story-page-quote-radius);
+    background: var(--mod-story-page-quote-bg, var(--nc-story-page-quote-bg));
+    color: var(--mod-story-page-quote-color, var(--nc-story-page-quote-color));
+
+    // Die Grundregeln fuer blockquote und figcaption (03-elements) setzen
+    // Grau, Randlinie und Innenabstand fuer helle Flaechen — auf der dunklen
+    // Zitatflaeche erben beide die Farbe der Flaeche.
+    blockquote {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      color: inherit;
+      font-family: var(--font-heading);
+      font-size: var(--nc-story-page-quote-size);
+      line-height: var(--lh-snug);
+      letter-spacing: var(--fnd-tracking-snug);
+
+      p {
+        margin: 0;
+        font: inherit;
+      }
+    }
+
+    figcaption {
+      margin-block-start: var(--fnd-spacing-05);
+      font-size: var(--fs-base);
+      color: inherit;
+    }
+  }
+
+  &__aside {
+    // Der Steckbrief klebt selbst (.nc-facts-block--sticky); die Spalte
+    // streckt sich dafuer ueber die Hoehe der Kapitel.
+    align-self: stretch;
+  }
+
+  &__website {
+    margin: var(--fnd-spacing-06) 0 0;
+    font-weight: var(--fnd-font-weight-semibold);
+  }
+
+  // -- Weitere Stories und Abschluss ----------------------------------------
+  &__more {
+    display: flex;
+    flex-direction: column;
+    gap: var(--nc-story-page-more-gap);
+  }
+
+  &__more-title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: var(--nc-story-page-chapter-title-size);
+    font-weight: var(--nc-story-page-title-weight);
+    line-height: var(--lh-tight);
+    letter-spacing: var(--fnd-tracking-snug);
+  }
+
+  &__more-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--nc-story-page-more-gap);
+
+    @include tablet-up {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include desktop-up {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  &__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--fnd-spacing-06);
+    align-items: center;
+    justify-content: space-between;
+    margin-block-start: var(--fnd-spacing-09);
+    padding: var(--nc-story-page-cta-padding);
+    border-radius: var(--nc-story-page-cta-radius);
+    background: var(--mod-story-page-cta-bg, var(--nc-story-page-cta-bg));
+    color: var(--mod-story-page-cta-color, var(--nc-story-page-cta-color));
+  }
+
+  &__cta-title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: var(--nc-story-page-cta-title-size);
+    font-weight: var(--nc-story-page-title-weight);
+    line-height: var(--lh-snug);
+    letter-spacing: var(--fnd-tracking-snug);
+  }
+
+  // Knopf in den Farben des Entwurfs: Die Markenflaeche bleibt in beiden
+  // Themen gleich, deshalb auch der Knopf (kein Theme-Knopf, der im Dunkel-
+  // Modus hell wuerde und auf Lime verschwaende).
+  &__cta-button.nc-button {
+    --nc-button-primary-bg: var(--nc-story-page-cta-button-bg);
+    --nc-button-primary-color: var(--nc-story-page-cta-button-color);
+    --nc-button-primary-bg-hover: var(--nc-story-page-cta-button-bg);
+    --nc-button-primary-bg-active: var(--nc-story-page-cta-button-bg);
+  }
+}
