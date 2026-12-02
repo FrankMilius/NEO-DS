@@ -71,12 +71,13 @@ function ausloeser (k, i, { id = 'lb', video = '', punkte = null } = {}) {
 
 function aufbau ({ id = 'lb', lang = '', anker = null, video = -1, punkte = {} } = {}) {
   const dialog = lightboxMarkup({ inline: false, attrs: ` id="${id}"${anker !== null ? ` data-lightbox-anker="${anker}"` : ''}` })
-  const b = buehne(`<div${lang ? ` lang="${lang}"` : ''}>${KARTEN.map((k, i) => ausloeser(k, i, { id, video: i === video ? '/film.mp4' : '', punkte: punkte[i] || null })).join('')}${dialog}</div>`)
+  const galerie = `<button type="button" class="galerie" aria-controls="${id}" aria-haspopup="dialog" data-lightbox-ansicht="theater">Galerie im Vollbild</button>`
+  const b = buehne(`<div${lang ? ` lang="${lang}"` : ''}>${KARTEN.map((k, i) => ausloeser(k, i, { id, video: i === video ? '/film.mp4' : '', punkte: punkte[i] || null })).join('')}${galerie}${dialog}</div>`)
   const d = /** @type {HTMLDialogElement} */ (b.querySelector('dialog.nc-lightbox'))
   const buehneEl = d.querySelector('.nc-lightbox__stage')
   buehneEl.getBoundingClientRect = () => /** @type {DOMRect} */ ({ left: 0, top: 0, width: 1000, height: 800, right: 1000, bottom: 800, x: 0, y: 0 })
   anbinden(b)
-  return { b, d, karten: [...b.querySelectorAll('.ausloeser')], ebene: d.querySelector('.nc-lightbox__layer'), buehneEl }
+  return { b, d, karten: [...b.querySelectorAll('.ausloeser')], galerie: b.querySelector('.galerie'), ebene: d.querySelector('.nc-lightbox__layer'), buehneEl }
 }
 
 const knopf = (d, aktion) => d.querySelector(`[data-lightbox-action="${aktion}"]`)
@@ -255,13 +256,20 @@ describe('Lightbox: Tastatur (keyboard im Recipe)', () => {
       expect(buehneEl.classList.contains('is-punkte')).toBe(an)
     },
     ' ': () => {
-      // Autoplay gibt es erst im Theater (Phase 4): in der Lightbox blaettert
-      // die Leertaste nicht und schliesst nicht
-      const { d } = offen(1)
+      // Lightbox: die Leertaste tut nichts; Theater: Autoplay an und aus
+      const { d, galerie } = offen(1)
       const e = taste(d.querySelector('.nc-lightbox__stage'), ' ')
       expect(d.open).toBe(true)
       expect(zaehler(d)).toBe('Bild 2 von 3')
       expect(e.defaultPrevented).toBe(false)
+      knopf(d, 'close').click()
+      galerie.click()
+      const play = knopf(d, 'play')
+      const an = taste(d.querySelector('.nc-lightbox__stage'), ' ')
+      expect(an.defaultPrevented).toBe(true)
+      expect(play.getAttribute('aria-pressed')).toBe('true')
+      taste(d.querySelector('.nc-lightbox__stage'), ' ')
+      expect(play.getAttribute('aria-pressed')).toBe('false')
     },
     Tab: () => {
       const { d } = offen()
@@ -620,5 +628,204 @@ describe('Lightbox: Detailpunkte (V3)', () => {
     knopf(d, 'fit').click()
     expect(d.querySelector('.nc-lightbox__hint').classList.contains('is-visible')).toBe(false)
     expect(punkte(d).some((p) => p.classList.contains('is-active'))).toBe(false)
+  })
+})
+
+// --------------------------------------------------------------------------
+// Phase 4: Theatermodus mit Filmstreifen (V6), Autoplay (V7)
+// --------------------------------------------------------------------------
+describe('Lightbox: Theatermodus (V6)', () => {
+  const daumen = (d) => [...d.querySelectorAll('.nc-lightbox__thumb')]
+  const aktuell = (d) => daumen(d).findIndex((t) => t.getAttribute('aria-current') === 'true')
+
+  it('„Galerie im Vollbild“ oeffnet das Theater beim ersten Bild; lightbox-open mit view theater', () => {
+    const { b, d, galerie } = aufbau()
+    const auf = sammle(b, 'lightbox-open')
+    galerie.click()
+    expect(d.open).toBe(true)
+    expect(d.classList.contains('nc-lightbox--theater')).toBe(true)
+    expect(zaehler(d)).toBe('Bild 1 von 3')
+    expect(auf[0].detail).toEqual({ index: 0, view: 'theater' })
+    expect(d.querySelector('.nc-lightbox__number').textContent).toBe('1 / 3')
+    expect(d.querySelector('.nc-lightbox__aside .nc-lightbox__heading').textContent).toBe('Erste Karte')
+    expect(d.querySelector('.nc-lightbox__aside .nc-lightbox__text').textContent).toBe('Text eins')
+    // Fokus auf Autoplay: die Leertaste loest dort den Knopf aus
+    expect(document.activeElement).toBe(knopf(d, 'play'))
+  })
+
+  it('Filmstreifen: ein Knopf je Bild mit aria-label, das gezeigte mit aria-current', () => {
+    const { d, galerie } = aufbau()
+    galerie.click()
+    const t = daumen(d)
+    expect(t).toHaveLength(3)
+    expect(t[1].tagName).toBe('BUTTON')
+    expect(t[1].getAttribute('aria-label')).toBe('Bild 2: Zweite Karte')
+    expect(t[1].querySelector('img').getAttribute('src')).toBe('/bild-2-800.webp')
+    expect(t[1].querySelector('img').getAttribute('alt')).toBe('')
+    expect(aktuell(d)).toBe(0)
+    knopf(d, 'next').click()
+    expect(aktuell(d)).toBe(1)
+    expect(t.filter((x) => x.getAttribute('aria-current') === 'true')).toHaveLength(1)
+  })
+
+  it('Klick auf ein Vorschaubild zeigt es; lightbox-change', () => {
+    const { b, d, galerie } = aufbau()
+    const wechsel = sammle(b, 'lightbox-change')
+    galerie.click()
+    daumen(d)[2].click()
+    expect(zaehler(d)).toBe('Bild 3 von 3')
+    expect(d.querySelector('.nc-lightbox__number').textContent).toBe('3 / 3')
+    expect(aktuell(d)).toBe(2)
+    expect(wechsel.at(-1).detail).toEqual({ index: 2 })
+  })
+
+  it('Knopf in der Lightbox wechselt ins Theater beim selben Bild', () => {
+    const { d, karten } = aufbau()
+    karten[1].click()
+    const t = knopf(d, 'theater')
+    expect(t.getAttribute('aria-label')).toBe('Ganze Galerie im Vollbild')
+    t.click()
+    expect(d.classList.contains('nc-lightbox--theater')).toBe(true)
+    expect(aktuell(d)).toBe(1)
+    expect(t.getAttribute('aria-label')).toBe('Browser-Vollbild')
+  })
+
+  it('eine Karte oeffnet danach wieder die Lightbox', () => {
+    const { d, karten, galerie } = aufbau()
+    galerie.click()
+    knopf(d, 'close').click()
+    karten[2].click()
+    expect(d.classList.contains('nc-lightbox--theater')).toBe(false)
+    expect(knopf(d, 'theater').getAttribute('aria-label')).toBe('Ganze Galerie im Vollbild')
+  })
+
+  it('Browser-Vollbild am Dialog auf Wunsch; ohne API ist der Knopf im Theater ausgeblendet', () => {
+    const { d, galerie } = aufbau()
+    const voll = vi.fn(() => Promise.resolve())
+    d.requestFullscreen = voll
+    galerie.click()
+    expect(knopf(d, 'theater').hidden).toBe(false)
+    knopf(d, 'theater').click()
+    expect(voll).toHaveBeenCalledTimes(1)
+    knopf(d, 'close').click()
+
+    const ohne = aufbau({ id: 'lb2' })
+    ohne.d.requestFullscreen = undefined
+    ohne.galerie.click()
+    expect(knopf(ohne.d, 'theater').hidden).toBe(true)
+  })
+})
+
+describe('Lightbox: Autoplay (V7)', () => {
+  beforeEach(() => { vi.useFakeTimers() })
+  afterEach(() => { vi.useRealTimers() })
+  const balken = (d) => Number(d.style.getPropertyValue('--_lightbox-progress') || 0)
+
+  it('Autoplay startet nie von selbst', () => {
+    const { d, galerie } = aufbau()
+    galerie.click()
+    vi.advanceTimersByTime(30000)
+    expect(zaehler(d)).toBe('Bild 1 von 3')
+    expect(knopf(d, 'play').getAttribute('aria-pressed')).toBe('false')
+  })
+
+  it('Knopf startet: alle 6 s weiter, Balken laeuft, Beschriftung wechselt; lightbox-play wie im Recipe', () => {
+    const { b, d, galerie } = aufbau()
+    const ev = sammle(b, 'lightbox-play')
+    galerie.click()
+    const play = knopf(d, 'play')
+    expect(play.getAttribute('aria-label')).toBe('Automatisch weiterblättern')
+    play.click()
+    expect(play.getAttribute('aria-pressed')).toBe('true')
+    expect(play.getAttribute('aria-label')).toBe('Anhalten')
+    passtZumRecipe('lightbox', ev[0])
+    expect(ev[0].detail).toEqual({ laeuft: true })
+    vi.advanceTimersByTime(3000)
+    expect(balken(d)).toBeGreaterThan(0.4)
+    expect(balken(d)).toBeLessThan(0.6)
+    vi.advanceTimersByTime(3000)
+    expect(zaehler(d)).toBe('Bild 2 von 3')
+    expect(balken(d)).toBeLessThan(0.1)
+    vi.advanceTimersByTime(12000)
+    expect(zaehler(d)).toBe('Bild 1 von 3')
+    play.click()
+    expect(play.getAttribute('aria-label')).toBe('Automatisch weiterblättern')
+    expect(ev.at(-1).detail).toEqual({ laeuft: false })
+    vi.advanceTimersByTime(12000)
+    expect(zaehler(d)).toBe('Bild 1 von 3')
+  })
+
+  it('Zeigerdruck haelt an', () => {
+    const { b, d, galerie, buehneEl } = aufbau()
+    const ev = sammle(b, 'lightbox-play')
+    galerie.click()
+    knopf(d, 'play').click()
+    zeiger(buehneEl, 'pointerdown', 500, 400)
+    expect(knopf(d, 'play').getAttribute('aria-pressed')).toBe('false')
+    expect(ev.at(-1).detail).toEqual({ laeuft: false })
+    vi.advanceTimersByTime(12000)
+    expect(zaehler(d)).toBe('Bild 1 von 3')
+  })
+
+  it('eine Taste haelt an; Escape schliesst und haelt an', () => {
+    const { d, galerie } = aufbau()
+    galerie.click()
+    knopf(d, 'play').click()
+    taste(knopf(d, 'close'), 'ArrowRight')
+    expect(zaehler(d)).toBe('Bild 2 von 3')
+    expect(knopf(d, 'play').getAttribute('aria-pressed')).toBe('false')
+    vi.advanceTimersByTime(12000)
+    expect(zaehler(d)).toBe('Bild 2 von 3')
+    knopf(d, 'play').click()
+    taste(knopf(d, 'close'), 'Escape')
+    expect(d.open).toBe(false)
+    expect(knopf(d, 'play').getAttribute('aria-pressed')).toBe('false')
+    vi.advanceTimersByTime(12000)
+    expect(zaehler(d)).toBe('Bild 2 von 3')
+  })
+
+  it('Enter auf „Anhalten“ haelt an und startet nicht neu', () => {
+    const { d, galerie } = aufbau()
+    galerie.click()
+    const play = knopf(d, 'play')
+    play.click()
+    // taste(): erst keydown, dann der Klick am Knopf wie im Browser
+    taste(play, 'Enter')
+    expect(play.getAttribute('aria-pressed')).toBe('false')
+    vi.advanceTimersByTime(12000)
+    expect(zaehler(d)).toBe('Bild 1 von 3')
+  })
+
+  it('abbinden haelt das laufende Autoplay an', () => {
+    const { b, d, galerie } = aufbau()
+    galerie.click()
+    knopf(d, 'play').click()
+    abbinden(b)
+    vi.advanceTimersByTime(12000)
+    expect(zaehler(d)).toBe('Bild 1 von 3')
+  })
+
+  it('ausserhalb des Theaters: Filmstreifen leer, Autoplay-Knopf versteckt; im Theater die Zoomknoepfe', () => {
+    const { d, karten, galerie } = aufbau()
+    galerie.click()
+    expect(knopf(d, 'play').hidden).toBe(false)
+    // im Theater sind die Zoomknoepfe ausgeblendet, also nicht im Tab-Weg
+    expect(['zoom-out', 'zoom-in', 'fit'].map((a) => knopf(d, a).hidden)).toEqual([true, true, true])
+    knopf(d, 'close').click()
+    karten[0].click()
+    expect(d.querySelectorAll('.nc-lightbox__thumb')).toHaveLength(0)
+    expect(knopf(d, 'play').hidden).toBe(true)
+    expect(['zoom-out', 'zoom-in', 'fit'].map((a) => knopf(d, a).hidden)).toEqual([false, false, false])
+  })
+
+  it('reduzierte Bewegung: kein Balkenlauf, Weiterblaettern bleibt', () => {
+    window.matchMedia = vi.fn((q) => ({ matches: q === '(prefers-reduced-motion: reduce)' }))
+    const { d, galerie } = aufbau()
+    galerie.click()
+    knopf(d, 'play').click()
+    vi.advanceTimersByTime(3000)
+    expect(balken(d)).toBe(0)
+    vi.advanceTimersByTime(3000)
+    expect(zaehler(d)).toBe('Bild 2 von 3')
   })
 })

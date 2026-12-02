@@ -7586,6 +7586,12 @@
   var TIPP_PX = 10;
   var MORPH_MS = 520;
   var PUNKT_ZOOM = 2.6;
+  var TAKT = 100;
+  var AUTOPLAY_MS = 6e3;
+  var SYMBOL4 = {
+    play: ["M7 4v16l13 -8l-13 -8"],
+    pause: ["M6 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -12", "M14 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -12"]
+  };
   var ZAEHLER = {
     de: (i, n) => `Bild ${i} von ${n}`,
     en: (i, n) => `Image ${i} of ${n}`
@@ -7655,6 +7661,10 @@
       let morphUhr = 0;
       const minikarte = d.querySelector(".nc-lightbox__minimap");
       const hinweis = d.querySelector(".nc-lightbox__hint");
+      const streifen = d.querySelector(".nc-lightbox__filmstrip");
+      const nummer = d.querySelector(".nc-lightbox__number");
+      let uhr = 0;
+      let seit = 0;
       const ausloeser = () => (
         /** @type {HTMLElement[]} */
         [...dok.querySelectorAll("[data-lightbox-src][aria-controls]")].filter((e) => d.id && e.getAttribute("aria-controls") === d.id && !d.contains(e))
@@ -7795,10 +7805,14 @@
         if (pk) pk.disabled = !punkte.length;
         verstecke();
         if (zaehler7) zaehler7.textContent = ZAEHLER[sprache](index + 1, n);
-        const titel = d.querySelector(".nc-lightbox__heading");
-        const text = d.querySelector(".nc-lightbox__text");
-        if (titel) titel.textContent = daten.lightboxTitel || "";
-        if (text) text.textContent = daten.lightboxText || "";
+        if (nummer) nummer.textContent = `${index + 1} / ${n}`;
+        d.querySelectorAll(".nc-lightbox__heading").forEach((t) => {
+          t.textContent = daten.lightboxTitel || "";
+        });
+        d.querySelectorAll(".nc-lightbox__text").forEach((t) => {
+          t.textContent = daten.lightboxText || "";
+        });
+        markiere();
         for (const j of new Set([index - 1, index + 1].map((k) => (k % n + n) % n))) {
           const nb = liste[j].dataset;
           if (j !== index && !nb.lightboxVideo && typeof ansicht.Image === "function") {
@@ -7806,6 +7820,9 @@
           }
         }
       };
+      function markiere() {
+        streifen == null ? void 0 : streifen.querySelectorAll(".nc-lightbox__thumb").forEach((t, i) => t.setAttribute("aria-current", String(i === index)));
+      }
       function verstecke() {
         aktiv = -1;
         hinweis == null ? void 0 : hinweis.classList.remove("is-visible");
@@ -7828,7 +7845,7 @@
       };
       const kartenRahmen = () => {
         const el = liste[index];
-        if (!el || reduziert()) return null;
+        if (!el || reduziert() || istTheater()) return null;
         for (const k of [el.querySelector("img"), el]) {
           const r = k == null ? void 0 : k.getBoundingClientRect();
           if (r && r.width > 0 && r.height > 0 && r.bottom > 0 && r.right > 0 && r.top < ansicht.innerHeight && r.left < ansicht.innerWidth) return r;
@@ -7860,6 +7877,79 @@
         setzeAnker();
         sende(d, "lightbox-change", { index });
       };
+      const istTheater = () => d.classList.contains("nc-lightbox--theater");
+      const setzeTheater = (an) => {
+        d.classList.toggle("nc-lightbox--theater", an);
+        const t = knopf("theater");
+        if (t) {
+          t.setAttribute("aria-label", an ? "Browser-Vollbild" : "Ganze Galerie im Vollbild");
+          t.hidden = an && typeof d.requestFullscreen !== "function";
+          if (an) t.setAttribute("aria-pressed", String(dok.fullscreenElement === d));
+          else t.removeAttribute("aria-pressed");
+        }
+        for (const a of ["play", "zoom-out", "zoom-in", "fit"]) {
+          const k = knopf(a);
+          if (k) k.hidden = a === "play" !== an;
+        }
+        if (streifen) {
+          streifen.replaceChildren(...(an ? liste : []).map((el, i) => {
+            const k = dok.createElement("button");
+            k.type = "button";
+            k.className = "nc-lightbox__thumb";
+            k.dataset.bild = String(i);
+            k.setAttribute("aria-label", `Bild ${i + 1}: ${el.dataset.lightboxTitel || ""}`);
+            const b = dok.createElement("img");
+            b.src = el.dataset.lightboxSrc || "";
+            b.alt = "";
+            b.loading = "lazy";
+            k.append(b);
+            return k;
+          }));
+          markiere();
+        }
+        if (!an) halte();
+      };
+      const vollbild = () => {
+        var _a2, _b, _c, _d;
+        if (dok.fullscreenElement === d) (_a2 = dok.exitFullscreen) == null ? void 0 : _a2.call(dok);
+        else (_d = (_c = (_b = d.requestFullscreen) == null ? void 0 : _b.call(d)) == null ? void 0 : _c.catch) == null ? void 0 : _d.call(_c, () => {
+        });
+      };
+      const balken = (v) => d.style.setProperty("--_lightbox-progress", String(v));
+      const spiele = (an) => {
+        const k = knopf("play");
+        if (k) {
+          k.setAttribute("aria-pressed", String(an));
+          k.setAttribute("aria-label", an ? "Anhalten" : "Automatisch weiterblättern");
+          const svg = k.querySelector("svg");
+          if (svg) svg.innerHTML = SYMBOL4[an ? "pause" : "play"].map((p) => `<path d="${p}"/>`).join("");
+        }
+        sende(d, "lightbox-play", { laeuft: an });
+      };
+      const starte = () => {
+        if (uhr) return;
+        seit = 0;
+        uhr = ansicht.setInterval(() => {
+          seit += TAKT;
+          if (seit >= AUTOPLAY_MS) {
+            seit = 0;
+            blaettere(1);
+          }
+          if (!reduziert()) balken(seit / AUTOPLAY_MS);
+        }, TAKT);
+        spiele(true);
+      };
+      signal.addEventListener("abort", () => {
+        ansicht.clearInterval(uhr);
+        uhr = 0;
+      });
+      function halte() {
+        if (!uhr) return;
+        ansicht.clearInterval(uhr);
+        uhr = 0;
+        balken(0);
+        spiele(false);
+      }
       const punkteUmschalten = () => {
         var _a2;
         const an = !buehne.classList.contains("is-punkte");
@@ -7872,11 +7962,13 @@
         praefix: "lightbox",
         schliessen: '[data-lightbox-action="close"]',
         hintergrundSchliesst: () => false,
-        fokusZiel: () => knopf("close"),
+        // Theater: Fokus auf Autoplay, damit die Leertaste dort startet
+        fokusZiel: () => knopf(istTheater() ? "play" : "close"),
         vorOeffnen: (_dialog, aus) => {
           liste = ausloeser();
           const i = aus ? liste.indexOf(aus) : -1;
           zeige(i < 0 ? 0 : i);
+          setzeTheater((aus == null ? void 0 : aus.dataset.lightboxAnsicht) === "theater");
         },
         oeffnenDetail: () => ({ index, view: d.classList.contains("nc-lightbox--theater") ? "theater" : "lightbox" }),
         verbinde: (_dialog, s) => {
@@ -7912,6 +8004,9 @@
         setzeAnker();
       }, { signal });
       d.addEventListener("close", () => {
+        var _a2;
+        halte();
+        if (dok.fullscreenElement === d) (_a2 = dok.exitFullscreen) == null ? void 0 : _a2.call(dok);
         filmPause();
         ebene.classList.remove("is-animated");
         loescheAnker();
@@ -7919,8 +8014,17 @@
       ansicht.addEventListener("resize", () => {
         if (d.open) einpasse({ still: true });
       }, { signal });
+      dok.addEventListener("fullscreenchange", () => {
+        var _a2;
+        if (istTheater()) (_a2 = knopf("theater")) == null ? void 0 : _a2.setAttribute("aria-pressed", String(dok.fullscreenElement === d));
+      }, { signal });
+      d.addEventListener("pointerdown", (e) => {
+        var _a2, _b;
+        if (!/** @type {Element} */
+        ((_b = (_a2 = e.target).closest) == null ? void 0 : _b.call(_a2, '[data-lightbox-action="play"]'))) halte();
+      }, { signal });
       d.addEventListener("click", (e) => {
-        var _a2, _b, _c, _d;
+        var _a2, _b, _c, _d, _e;
         const ziel = (
           /** @type {Element} */
           e.target
@@ -7933,11 +8037,20 @@
           zeigePunkt(Number(punkt.dataset.punkt));
           return;
         }
-        if ((_b = ziel.closest) == null ? void 0 : _b.call(ziel, ".nc-lightbox__hint-next")) {
+        const bildchen = (
+          /** @type {HTMLElement|null} */
+          (_b = ziel.closest) == null ? void 0 : _b.call(ziel, ".nc-lightbox__thumb")
+        );
+        if (bildchen) {
+          const i = Number(bildchen.dataset.bild);
+          if (i !== index) blaettere(i - index);
+          return;
+        }
+        if ((_c = ziel.closest) == null ? void 0 : _c.call(ziel, ".nc-lightbox__hint-next")) {
           zeigePunkt((aktiv + 1) % punkte.length);
           return;
         }
-        if (minikarte && ((_c = ziel.closest) == null ? void 0 : _c.call(ziel, ".nc-lightbox__minimap"))) {
+        if (minikarte && ((_d = ziel.closest) == null ? void 0 : _d.call(ziel, ".nc-lightbox__minimap"))) {
           const r = minikarte.getBoundingClientRect();
           const me = (
             /** @type {MouseEvent} */
@@ -7951,7 +8064,7 @@
         }
         const k = (
           /** @type {HTMLButtonElement|null} */
-          (_d = ziel.closest) == null ? void 0 : _d.call(ziel, "[data-lightbox-action]")
+          (_e = ziel.closest) == null ? void 0 : _e.call(ziel, "[data-lightbox-action]")
         );
         if (!k || !d.contains(k) || k.disabled) return;
         switch (k.dataset.lightboxAction) {
@@ -7973,12 +8086,35 @@
           case "previous":
             blaettere(-1);
             break;
+          case "theater":
+            if (istTheater()) vollbild();
+            else {
+              setzeTheater(true);
+              einpasse({ still: true });
+            }
+            break;
+          case "play":
+            if (uhr) halte();
+            else starte();
+            break;
         }
       }, { signal });
       d.addEventListener("keydown", (e) => {
+        var _a2, _b, _c, _d;
+        if (e.key !== " " && !/** @type {Element} */
+        ((_b = (_a2 = e.target).closest) == null ? void 0 : _b.call(_a2, '[data-lightbox-action="play"]'))) halte();
         if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
         const handle = () => e.preventDefault();
         switch (e.key) {
+          // Auf Knoepfen loest die Leertaste den Knopf aus (Fokus im Theater: Autoplay)
+          case " ":
+            if (istTheater() && !/** @type {Element} */
+            ((_d = (_c = e.target).closest) == null ? void 0 : _d.call(_c, "button"))) {
+              handle();
+              if (uhr) halte();
+              else starte();
+            }
+            break;
           case "ArrowRight":
             handle();
             blaettere(1);

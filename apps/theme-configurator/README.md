@@ -1552,6 +1552,11 @@ neo-behaviors 0.26.0): In „Ausprobieren“ fliegt das Bild vom Knopf in die
 Mitte und zurück, beim Zoomen erscheint die Minikarte. Detailpunkte zeigt die
 Arena erst mit der Story Gallery (Phase 5), weil die Knöpfe keine Punkte tragen.
 
+Lightbox (I29 Phase 4, 02.12.2026, ohne App-Version — Verhalten aus
+neo-behaviors 0.26.0): „Ausprobieren“ hat zusätzlich den Knopf „Ganze Galerie
+im Vollbild“; er öffnet das Theater mit Filmstreifen und Autoplay. Der Dialog
+startet dort immer eingepasst, die Ansicht wählt der Auslöser.
+
 ## Bekannte Grenzen
 
 - **Speichern in Drupal:** Vertrag, App und Server stehen — Drupal-Modul

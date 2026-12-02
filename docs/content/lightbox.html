@@ -260,8 +260,17 @@
                 &bdquo;Detailpunkte zeigen&ldquo; blendet sie ein und aus; ohne Punkte ist der Knopf gesperrt.</li>
               <li>Minikarte ab dem 1,05-Fachen der eingepassten Gr&ouml;&szlig;e: der Rahmen zeigt den sichtbaren Ausschnitt, ein
                 Klick zentriert ihn auf die angeklickte Stelle.</li>
+              <li>Theatermodus: ein Ausl&ouml;ser mit <code>data-lightbox-ansicht="theater"</code> (ohne
+                <code>-src</code>) &ouml;ffnet die ganze Strecke beim ersten Bild; der Knopf &bdquo;Ganze Galerie im
+                Vollbild&ldquo; wechselt aus der Lightbox dorthin und schaltet im Theater als &bdquo;Browser-Vollbild&ldquo;
+                den Dialog bildschirmf&uuml;llend (ohne Vollbild-Schnittstelle ausgeblendet). Text daneben, darunter der
+                Filmstreifen; das gezeigte Bild tr&auml;gt <code>aria-current="true"</code>.</li>
+              <li>Autoplay nur auf Knopfdruck oder mit der Leertaste: alle 6&nbsp;s das n&auml;chste Bild, der Balken oben
+                zeigt den Lauf (bei reduzierter Bewegung steht er, das Weiterbl&auml;ttern bleibt). Jeder Zeigerdruck, jede
+                andere Taste und das Schlie&szlig;en halten an. Im Theater liegt der Fokus beim &Ouml;ffnen auf dem
+                Autoplay-Knopf.</li>
               <li>Ereignisse <code>lightbox-open</code>, <code>-close</code>, <code>-change</code>, <code>-zoom</code>,
-                <code>-punkt</code>; der Theatermodus folgt mit I29 Phase&nbsp;4.</li>
+                <code>-punkt</code>, <code>-play</code>.</li>
             </ul>
           </section>
         </div>

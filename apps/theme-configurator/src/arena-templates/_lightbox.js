@@ -96,7 +96,7 @@ ${knopf('close', 'Schließen', LIGHTBOX_SYMBOL.schliessen)}
 </div>`
 
   const buehne = `<div class="nc-lightbox__stage${detail ? ' is-zoomed is-punkte' : ''}">
-${theater ? '<div class="nc-lightbox__progress" style="--_lightbox-progress: 0.4;"><span class="nc-lightbox__progress-bar"></span></div>' : ''}
+${theater ? '<div class="nc-lightbox__progress" style="--_lightbox-progress: 0.4;"><span class="nc-lightbox__progress-bar"></span></div>' : (inline ? '' : '<div class="nc-lightbox__progress"><span class="nc-lightbox__progress-bar"></span></div>')}
 <div class="nc-lightbox__layer" style="${ebene}"><img class="nc-lightbox__image" src="${LIGHTBOX_BILD}" alt="${karte.titel}" width="${BILD_W}" height="${BILD_H}" draggable="false">${punkte}</div>
 ${knopf('previous', 'Vorheriges Bild', LIGHTBOX_SYMBOL.zurueck, { klasse: 'nc-lightbox__nav nc-lightbox__nav--prev' })}
 ${knopf('next', 'Nächstes Bild', LIGHTBOX_SYMBOL.weiter, { klasse: 'nc-lightbox__nav nc-lightbox__nav--next' })}
@@ -104,13 +104,15 @@ ${knopf('next', 'Nächstes Bild', LIGHTBOX_SYMBOL.weiter, { klasse: 'nc-lightbox
 <div class="nc-lightbox__hint${detail ? ' is-visible' : ''}" aria-live="polite"><span class="nc-lightbox__hint-text">2/3 · ${LIGHTBOX_PUNKTE[1].text}</span><button type="button" class="nc-lightbox__hint-next">Nächster Punkt</button></div>
 </div>`
 
-  const text = theater
-    ? `<div class="nc-lightbox__aside"><span class="nc-lightbox__number">${nr} / ${anzahl}</span><h2 class="nc-lightbox__heading">${karte.titel}</h2><p class="nc-lightbox__text">${karte.text}</p></div>`
-    : `<div class="nc-lightbox__caption"><h2 class="nc-lightbox__heading">${karte.titel}</h2><p class="nc-lightbox__text">${karte.text}</p></div>`
+  // Der Dialog (inline: false) traegt Text und Filmstreifen beider Ansichten;
+  // das Verhalten schaltet um (I29 Phase 4) und fuellt den Filmstreifen
+  const seite = `<div class="nc-lightbox__aside"><span class="nc-lightbox__number">${nr} / ${anzahl}</span><h2 class="nc-lightbox__heading">${karte.titel}</h2><p class="nc-lightbox__text">${karte.text}</p></div>`
+  const unten = `<div class="nc-lightbox__caption"><h2 class="nc-lightbox__heading">${karte.titel}</h2><p class="nc-lightbox__text">${karte.text}</p></div>`
+  const text = theater ? seite : (inline ? unten : unten + '\n' + seite)
 
   const film = theater
     ? `<div class="nc-lightbox__filmstrip">${LIGHTBOX_KARTEN.map((kk, i) => `<button type="button" class="nc-lightbox__thumb" aria-label="Bild ${i + 1}: ${kk.titel}" aria-current="${i + 1 === nr}"><img src="${LIGHTBOX_BILD}" alt=""></button>`).join('')}</div>`
-    : ''
+    : (inline ? '' : '<div class="nc-lightbox__filmstrip"></div>')
 
   return `<${wurzel} class="${klassen}"${rolle} aria-label="Bildansicht"${attrs}><div class="nc-lightbox__inner">
 ${leiste}

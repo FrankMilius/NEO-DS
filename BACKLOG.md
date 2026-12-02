@@ -141,6 +141,7 @@ Stufe 1 (Entwürfe A und B) ist umgesetzt; diese Punkte gehören bewusst nicht d
 ## Lightbox (Nebenbefunde I29 Phase 1, 02.12.2026)
 
 - **`npm run generate:stories` ändert weiter 17 fremde Stories.** Die Story-Dateien hängen hinter ihren Recipe-Versionen (bekannt seit I14, in I24 wieder gesehen); in I29 Phase 1 nur `stories/organisms/lightbox.stories.js` übernommen, die 17 zurückgesetzt. Weg: einmal auf main `npm run generate:stories` laufen lassen und die Stories als eigenen Commit nachziehen.
+- **Fokus-Falle der Lightbox kennt nur `hidden`, nicht `display: none` (Widersacher I29 Phase 4, 02.12.2026).** `fokussierbare()` in `packages/neo-behaviors/kern.js` filtert `[hidden]`, `[inert]` und `aria-hidden`, aber keine per CSS verborgenen Knöpfe. In der Lightbox sind Minikarte und „Nächster Punkt“ ohne `.is-visible` unsichtbar, stehen aber im Tab-Weg; „Nächster Punkt“ kann das letzte Element der Falle sein, dann verlässt Tab den Dialog. Phase 4 setzt für Autoplay und Zoomknöpfe `hidden`; Minikarte und Hinweis (Phase 3) nicht. Weg: in Phase 5 im Browser mit Tab prüfen; dann `hidden` statt nur `.is-visible` setzen oder `fokussierbare()` um sichtbare Größe erweitern.
 - **CSS-Größengrenze wird zur Daueranfrage.** `tests/scss/tokens.test.mjs` wurde seit dem 22.11.2026 viermal angehoben (zuletzt 156 KB gezippt, 1285 KB roh für I29). Weg: prüfen, ob große, seltene Bauteile (Lightbox, Story Gallery, Magazin) als eigene CSS-Datei nur auf ihren Seiten geladen werden können.
 
 ## Theme neo_fe (Nebenbefund I08, 05.11.2026)
