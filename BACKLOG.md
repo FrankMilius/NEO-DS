@@ -138,6 +138,11 @@ Stufe 1 (Entwürfe A und B) ist umgesetzt; diese Punkte gehören bewusst nicht d
 
 - **Keine Doku-Seite für die Story Gallery** (I16 Phase 7, 23.11.2026): Das Recipe verlinkt `/docs/story-gallery-docs`, die Seite gibt es nicht (Komponenten-README: Docs missing). Weg: Seite aus dem Recipe anlegen (Anatomie, Achsen, Token-Gruppen stage, head, footer).
 
+## Lightbox (Nebenbefunde I29 Phase 1, 02.12.2026)
+
+- **`npm run generate:stories` ändert weiter 17 fremde Stories.** Die Story-Dateien hängen hinter ihren Recipe-Versionen (bekannt seit I14, in I24 wieder gesehen); in I29 Phase 1 nur `stories/organisms/lightbox.stories.js` übernommen, die 17 zurückgesetzt. Weg: einmal auf main `npm run generate:stories` laufen lassen und die Stories als eigenen Commit nachziehen.
+- **CSS-Größengrenze wird zur Daueranfrage.** `tests/scss/tokens.test.mjs` wurde seit dem 22.11.2026 viermal angehoben (zuletzt 156 KB gezippt, 1285 KB roh für I29). Weg: prüfen, ob große, seltene Bauteile (Lightbox, Story Gallery, Magazin) als eigene CSS-Datei nur auf ihren Seiten geladen werden können.
+
 ## Theme neo_fe (Nebenbefund I08, 05.11.2026)
 
 - **Abgleich-Prüfung der Schriften lückenhaft (I09, Widersacher 06.11.2026)**: `fehlendeSchriften` in `scripts/sync-drupal-css.js` übersieht falsche Großschreibung, weil die macOS-Platte nicht unterscheidet (ein Linux-Server antwortet 404). Geprüft wird nur `styles.css`, nicht `design-tokens.css` und `shot-vorschau.css`; `watch:drupal` schreibt ohne Prüfung direkt ins Theme. Heute ohne Wirkung.

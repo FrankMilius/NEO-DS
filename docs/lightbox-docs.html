@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lightbox | Component Docs</title>
+  <meta name="description" content="Lightbox: Bildansicht im Vollbild mit Detailzoom, Minikarte und Detailpunkten; Theatermodus mit Filmstreifen und Autoplay." />
+  <link rel="stylesheet" href="../styles.css" />
+
+</head>
+<body class="neo-light-theme">
+
+  <!-- Sidebar Overlay (mobile) -->
+  <div class="docs-sidebar-overlay" id="docs-sidebar-overlay"></div>
+
+  <div class="docs-layout">
+    <!-- Documentation Header -->
+    <header class="docs-header" id="docs-header">
+      <button class="docs-header__menu-btn" id="docs-sidebar-open" aria-label="Navigation öffnen">
+        <svg class="docs-header__icon-burger" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="5" x2="17" y2="5"/><line x1="3" y1="10" x2="17" y2="10"/><line x1="3" y1="15" x2="17" y2="15"/></svg>
+        <svg class="docs-header__icon-sidebar" viewBox="0 0 24 24" fill="none"><g transform="translate(12,12) scale(-1,1) translate(-12,-12)"><path d="M10,12 L16.5,12 L13.5,9 M13.5,15 L16.5,12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="9" y1="4" x2="9" y2="20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+      </button>
+      <a class="docs-header__title" href="./" style="text-decoration:none;color:inherit">NEO Design System</a>
+      <div class="docs-header__search" id="docs-header-search">
+        <button class="docs-header__search-btn" id="docs-search-toggle" aria-label="Suche öffnen" aria-expanded="false">
+          <svg class="docs-header__search-icon" viewBox="0 0 24 24" fill="none"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/><line x1="21" y1="21" x2="15" y2="15" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+        <div class="docs-header__search-field" id="docs-search-field" hidden>
+          <div class="nc-input-wrapper">
+            <span class="nc-input__icon"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5" fill="none"/><line x1="21" y1="21" x2="15" y2="15" stroke="currentColor" stroke-width="1.5"/></svg></span>
+            <input class="nc-input nc-input--sm nc-input--search" type="search" id="docs-search-input" placeholder="Suchen..." aria-label="Dokumentation durchsuchen" />
+          </div>
+          <button class="docs-header__search-close" id="docs-search-close" aria-label="Suche schließen"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="4" x2="16" y2="16"/><line x1="16" y1="4" x2="4" y2="16"/></svg></button>
+        </div>
+      </div>
+      <label class="docs-header__paper" title="Bereichspapier (data-bg-paper)">
+        <span class="u-sr-only">Papier</span>
+        <select class="docs-header__paper-select" id="docs-paper-select" aria-label="Bereichspapier wählen">
+          <option value="graphit">Graphit</option>
+          <option value="beige">Beige</option>
+          <option value="ivory">Ivory</option>
+          <option value="warm-taupe">Warm Taupe</option>
+          <option value="pearl-white">Pearl White</option>
+          <option value="mint">Mint</option>
+        </select>
+      </label>
+      <div class="docs-header__theme-toggle">
+        <span class="docs-header__theme-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></span>
+        <button class="docs-header__theme-track" id="docs-theme-toggle" role="switch" aria-checked="false" aria-label="Dark Mode">
+          <span class="docs-header__theme-thumb"></span>
+        </button>
+        <span class="docs-header__theme-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8C13.02 3.04 12.52 3 12 3z"/></svg></span>
+      </div>
+    </header>
+
+    <!-- Sidebar Navigation -->
+    <aside class="docs-sidebar" id="docs-sidebar" aria-label="Dokumentations-Navigation"></aside>
+
+    <!-- Content Area -->
+    <main class="docs">
+
+      <!-- Page Header -->
+      <div class="docs__hero">
+        <h1 class="docs__title">Lightbox</h1>
+        <p class="docs__subtitle">
+        Bildansicht im Vollbild auf dunkler Fl&auml;che: ein Bild gro&szlig; mit Detailzoom, Bl&auml;ttern, Minikarte und
+        Detailpunkten; als Theatermodus die ganze Strecke mit Text daneben, Filmstreifen und Pr&auml;sentation mit Autoplay.
+        Erster Tr&auml;ger ist die Story Gallery. Kanonische Klasse: <code class="docs__token">.nc-lightbox</code>, Wurzel ist ein natives
+        <code>&lt;dialog&gt;</code>.
+      </p>
+      </div>
+
+      <div class="docs__tab-nav">
+        <div class="docs-tabs__list" role="tablist" aria-label="Lightbox-Dokumentation">
+          <button class="docs-tabs__trigger" role="tab" aria-selected="true" aria-controls="tab-usage" id="trigger-usage">Benutzung</button>
+          <button class="docs-tabs__trigger" role="tab" aria-selected="false" aria-controls="tab-style" id="trigger-style">Style</button>
+          <button class="docs-tabs__trigger" role="tab" aria-selected="false" aria-controls="tab-api" id="trigger-api">API</button>
+          <button class="docs-tabs__trigger" role="tab" aria-selected="false" aria-controls="tab-a11y" id="trigger-a11y">Accessibility</button>
+        </div>
+      </div>
+
+      <div class="docs__body">
+        <div class="docs-tabs" id="lightbox-tabs">
+        <!-- ============================================================ -->
+        <!-- TAB 1: Benutzung                                             -->
+        <!-- ============================================================ -->
+        <div class="docs-tabs__panel is-active" role="tabpanel" id="tab-usage" aria-labelledby="trigger-usage">
+
+          <h2 class="docs__section-title">Live Demo</h2>
+          <p class="docs__section-desc">
+            Ein Bild eingepasst mit Z&auml;hler, Zoomkn&ouml;pfen, Detailpunkt-Schalter, Vollbild, Schlie&szlig;en,
+            Bl&auml;tterkn&ouml;pfen und Bildunterschrift. Hier als eingebettete Vorschau
+            (<code class="docs__token">.nc-lightbox--inline</code>) ohne Verhalten; die Fl&auml;che bleibt in jedem Farbmodus dunkel.
+          </p>
+
+          <div class="docs-stage">
+                        <div class="docs-stage__toolbar">
+              <div class="docs-stage__controls">
+
+                <!-- Theme — Segmented Control mit farbigen Dots -->
+                <div class="nc-segmented-control nc-segmented-control--sm"
+                     role="radiogroup" aria-label="Theme"
+                     data-stage-control="segmented" data-stage-target="stage-theme" data-default="neo-light-theme">
+                  <button class="nc-segmented-control__item" role="radio" aria-checked="true" tabindex="0"
+                          data-value="neo-light-theme" aria-label="Neo Light">
+                    <span class="docs-stage__theme-dot docs-stage__theme-dot--neo-light"></span>
+                  </button>
+                  <button class="nc-segmented-control__item" role="radio" aria-checked="false" tabindex="-1"
+                          data-value="neo-dark-theme" aria-label="Neo Dark">
+                    <span class="docs-stage__theme-dot docs-stage__theme-dot--neo-dark"></span>
+                  </button>
+                  <button class="nc-segmented-control__item" role="radio" aria-checked="false" tabindex="-1"
+                          data-value="customer-light-theme" aria-label="Customer Light">
+                    <span class="docs-stage__theme-dot docs-stage__theme-dot--customer-light"></span>
+                  </button>
+                  <button class="nc-segmented-control__item" role="radio" aria-checked="false" tabindex="-1"
+                          data-value="customer-dark-theme" aria-label="Customer Dark">
+                    <span class="docs-stage__theme-dot docs-stage__theme-dot--customer-dark"></span>
+                  </button>
+                </div>
+
+              </div>
+
+              <!-- Action-Buttons -->
+              <div class="docs-stage__actions">
+                <button class="docs-stage__action-btn" data-stage-action="copy"
+                        aria-label="HTML kopieren" title="HTML kopieren">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+                    <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path>
+                  </svg>
+                </button>
+                <button class="docs-stage__action-btn" data-stage-action="reset"
+                        aria-label="Zurücksetzen" title="Zurücksetzen">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                    <path d="M3 3v5h5"></path>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Hidden Inputs — Backward-Kompatibilität -->
+              <select class="docs-stage__hidden" id="stage-theme">
+                <option value="neo-light-theme" selected>Neo Light</option>
+                <option value="neo-dark-theme">Neo Dark</option>
+                <option value="customer-light-theme">Customer Light</option>
+                <option value="customer-dark-theme">Customer Dark</option>
+              </select>
+            </div>
+
+            <div class="docs-stage__preview" id="stage-preview">
+              <div class="nc-lightbox nc-lightbox--inline" role="group" aria-label="Bildansicht"><div class="nc-lightbox__inner"><div class="nc-lightbox__bar"><span class="nc-lightbox__count" aria-live="polite">Bild 1 von 6</span><span class="nc-lightbox__zoom"><button type="button" class="nc-lightbox__button" data-lightbox-action="zoom-out" aria-label="Verkleinern"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l14 0"/></svg></button><output class="nc-lightbox__zoom-level">100 %</output><button type="button" class="nc-lightbox__button" data-lightbox-action="zoom-in" aria-label="Vergrößern"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5l0 14"/><path d="M5 12l14 0"/></svg></button><button type="button" class="nc-lightbox__button" data-lightbox-action="fit" aria-label="Einpassen"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10"/><path d="M7 12v-3h3"/><path d="M17 12v3h-3"/></svg></button></span><button type="button" class="nc-lightbox__button" data-lightbox-action="punkte" aria-label="Detailpunkte zeigen" aria-pressed="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.5 12a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0"/><path d="M5 12a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M12 3l0 2"/><path d="M3 12l2 0"/><path d="M12 19l0 2"/><path d="M19 12l2 0"/></svg></button><button type="button" class="nc-lightbox__button nc-lightbox__button--play" data-lightbox-action="play" aria-label="Automatisch weiterblättern" aria-pressed="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 4v16l13 -8l-13 -8"/></svg></button><button type="button" class="nc-lightbox__button" data-lightbox-action="theater" aria-label="Ganze Galerie im Vollbild"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 4l4 0l0 4"/><path d="M14 10l6 -6"/><path d="M8 20l-4 0l0 -4"/><path d="M4 20l6 -6"/><path d="M16 20l4 0l0 -4"/><path d="M14 14l6 6"/><path d="M8 4l-4 0l0 4"/><path d="M4 4l6 6"/></svg></button><button type="button" class="nc-lightbox__button" data-lightbox-action="close" aria-label="Schließen"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></svg></button></div><div class="nc-lightbox__stage"><div class="nc-lightbox__layer" style="inline-size: 1400px; block-size: 1050px; inset-inline-start: 50%; inset-block-start: 50%; transform: scale(0.38) translate(-50%, -50%); --_lightbox-inv: 2.632;"><img class="nc-lightbox__image" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201400%201050%22%20width%3D%221400%22%20height%3D%221050%22%3E%3Crect%20width%3D%221400%22%20height%3D%221050%22%20fill%3D%22%23f2f4f7%22%2F%3E%3Crect%20width%3D%221400%22%20height%3D%2284%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2228%22%20width%3D%22160%22%20height%3D%2228%22%20rx%3D%226%22%20fill%3D%22%23c9ced6%22%2F%3E%3Crect%20x%3D%22520%22%20y%3D%2222%22%20width%3D%22360%22%20height%3D%2240%22%20rx%3D%2220%22%20fill%3D%22%23e3e7ec%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%2284%22%20width%3D%22260%22%20height%3D%22966%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22140%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22200%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22260%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22320%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22380%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22300%22%20y%3D%22124%22%20width%3D%221060%22%20height%3D%22260%22%20rx%3D%2214%22%20fill%3D%22%23c9ced6%22%2F%3E%3Crect%20x%3D%22300%22%20y%3D%22424%22%20width%3D%22340%22%20height%3D%22300%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%22324%22%20y%3D%22448%22%20width%3D%22292%22%20height%3D%22150%22%20rx%3D%228%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22324%22%20y%3D%22622%22%20width%3D%22220%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23aab1bc%22%2F%3E%3Crect%20x%3D%22324%22%20y%3D%22656%22%20width%3D%22260%22%20height%3D%2214%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22660%22%20y%3D%22424%22%20width%3D%22340%22%20height%3D%22300%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%22684%22%20y%3D%22448%22%20width%3D%22292%22%20height%3D%22150%22%20rx%3D%228%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22684%22%20y%3D%22622%22%20width%3D%22220%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23aab1bc%22%2F%3E%3Crect%20x%3D%22684%22%20y%3D%22656%22%20width%3D%22260%22%20height%3D%2214%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%221020%22%20y%3D%22424%22%20width%3D%22340%22%20height%3D%22300%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%221044%22%20y%3D%22448%22%20width%3D%22292%22%20height%3D%22150%22%20rx%3D%228%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%221044%22%20y%3D%22622%22%20width%3D%22220%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23aab1bc%22%2F%3E%3Crect%20x%3D%221044%22%20y%3D%22656%22%20width%3D%22260%22%20height%3D%2214%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22300%22%20y%3D%22764%22%20width%3D%221060%22%20height%3D%22240%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22800%22%20width%3D%22720%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22850%22%20width%3D%22560%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22900%22%20width%3D%22720%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22950%22%20width%3D%22560%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3C%2Fsvg%3E" alt="Jeder sieht, was relevant ist" width="1400" height="1050" draggable="false"><button type="button" class="nc-lightbox__punkt" style="left: 49%; top: 4%;" aria-label="Detail 1: Eine Suche über alle Inhalte"></button><button type="button" class="nc-lightbox__punkt" style="left: 48%; top: 24%;" aria-label="Detail 2: Aufmacher mit den wichtigsten Neuigkeiten"></button><button type="button" class="nc-lightbox__punkt" style="left: 33%; top: 52%;" aria-label="Detail 3: Jede Meldung mit Kategorie und Datum"></button></div><button type="button" class="nc-lightbox__button nc-lightbox__nav nc-lightbox__nav--prev" data-lightbox-action="previous" aria-label="Vorheriges Bild"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 6l-6 6l6 6"/></svg></button><button type="button" class="nc-lightbox__button nc-lightbox__nav nc-lightbox__nav--next" data-lightbox-action="next" aria-label="Nächstes Bild"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6l-6 6"/></svg></button><button type="button" class="nc-lightbox__minimap" aria-label="Minikarte: Ausschnitt wählen"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201400%201050%22%20width%3D%221400%22%20height%3D%221050%22%3E%3Crect%20width%3D%221400%22%20height%3D%221050%22%20fill%3D%22%23f2f4f7%22%2F%3E%3Crect%20width%3D%221400%22%20height%3D%2284%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2228%22%20width%3D%22160%22%20height%3D%2228%22%20rx%3D%226%22%20fill%3D%22%23c9ced6%22%2F%3E%3Crect%20x%3D%22520%22%20y%3D%2222%22%20width%3D%22360%22%20height%3D%2240%22%20rx%3D%2220%22%20fill%3D%22%23e3e7ec%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%2284%22%20width%3D%22260%22%20height%3D%22966%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22140%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22200%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22260%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22320%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22380%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22300%22%20y%3D%22124%22%20width%3D%221060%22%20height%3D%22260%22%20rx%3D%2214%22%20fill%3D%22%23c9ced6%22%2F%3E%3Crect%20x%3D%22300%22%20y%3D%22424%22%20width%3D%22340%22%20height%3D%22300%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%22324%22%20y%3D%22448%22%20width%3D%22292%22%20height%3D%22150%22%20rx%3D%228%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22324%22%20y%3D%22622%22%20width%3D%22220%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23aab1bc%22%2F%3E%3Crect%20x%3D%22324%22%20y%3D%22656%22%20width%3D%22260%22%20height%3D%2214%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22660%22%20y%3D%22424%22%20width%3D%22340%22%20height%3D%22300%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%22684%22%20y%3D%22448%22%20width%3D%22292%22%20height%3D%22150%22%20rx%3D%228%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22684%22%20y%3D%22622%22%20width%3D%22220%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23aab1bc%22%2F%3E%3Crect%20x%3D%22684%22%20y%3D%22656%22%20width%3D%22260%22%20height%3D%2214%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%221020%22%20y%3D%22424%22%20width%3D%22340%22%20height%3D%22300%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%221044%22%20y%3D%22448%22%20width%3D%22292%22%20height%3D%22150%22%20rx%3D%228%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%221044%22%20y%3D%22622%22%20width%3D%22220%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23aab1bc%22%2F%3E%3Crect%20x%3D%221044%22%20y%3D%22656%22%20width%3D%22260%22%20height%3D%2214%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22300%22%20y%3D%22764%22%20width%3D%221060%22%20height%3D%22240%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22800%22%20width%3D%22720%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22850%22%20width%3D%22560%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22900%22%20width%3D%22720%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22950%22%20width%3D%22560%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3C%2Fsvg%3E" alt=""><span class="nc-lightbox__minimap-frame" style="left: 30%; top: 8%; width: 38%; height: 32%;"></span></button><div class="nc-lightbox__hint" aria-live="polite"><span class="nc-lightbox__hint-text">2/3 · Aufmacher mit den wichtigsten Neuigkeiten</span><button type="button" class="nc-lightbox__hint-next">Nächster Punkt</button></div></div><div class="nc-lightbox__caption"><h2 class="nc-lightbox__heading">Jeder sieht, was relevant ist</h2><p class="nc-lightbox__text">Die personalisierte Startseite spielt News, Termine und Themen passend zu Abonnements, Standort und Interessen aus.</p></div></div></div>
+            </div>
+          </div>
+
+          <h3 class="docs__section-title" style="font-size: var(--fnd-typography-heading-s-font-size);">Code</h3>
+          <div class="docs-snippet">
+            <pre>&lt;dialog class=&quot;nc-lightbox&quot; aria-label=&quot;Bildansicht&quot;&gt;
+&lt;div class=&quot;nc-lightbox__inner&quot;&gt;
+&lt;div class=&quot;nc-lightbox__bar&quot;&gt;
+&lt;span class=&quot;nc-lightbox__count&quot; aria-live=&quot;polite&quot;&gt;Bild 1 von 6&lt;/span&gt;
+&lt;span class=&quot;nc-lightbox__zoom&quot;&gt;
+&lt;button type=&quot;button&quot; class=&quot;nc-lightbox__button&quot; data-lightbox-action=&quot;zoom-out&quot; aria-label=&quot;Verkleinern&quot;&gt;
+&lt;svg width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;
+&lt;path d=&quot;M5 12l14 0&quot;/&gt;
+&lt;/svg&gt;
+&lt;/button&gt;
+&lt;output class=&quot;nc-lightbox__zoom-level&quot;&gt;100 %&lt;/output&gt;
+&lt;button type=&quot;button&quot; class=&quot;nc-lightbox__button&quot; data-lightbox-action=&quot;zoom-in&quot; aria-label=&quot;Vergrößern&quot;&gt;
+&lt;svg width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;
+&lt;path d=&quot;M12 5l0 14&quot;/&gt;
+&lt;path d=&quot;M5 12l14 0&quot;/&gt;
+&lt;/svg&gt;
+&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;nc-lightbox__button&quot; data-lightbox-action=&quot;fit&quot; aria-label=&quot;Einpassen&quot;&gt;
+&lt;svg width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;
+&lt;path d=&quot;M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10&quot;/&gt;
+&lt;path d=&quot;M7 12v-3h3&quot;/&gt;
+&lt;path d=&quot;M17 12v3h-3&quot;/&gt;
+&lt;/svg&gt;
+&lt;/button&gt;
+&lt;/span&gt;
+&lt;button type=&quot;button&quot; class=&quot;nc-lightbox__button&quot; data-lightbox-action=&quot;punkte&quot; aria-label=&quot;Detailpunkte zeigen&quot; aria-pressed=&quot;false&quot;&gt;
+&lt;svg width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;
+&lt;path d=&quot;M11.5 12a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0&quot;/&gt;
+&lt;path d=&quot;M5 12a7 7 0 1 0 14 0a7 7 0 1 0 -14 0&quot;/&gt;
+&lt;path d=&quot;M12 3l0 2&quot;/&gt;
+&lt;path d=&quot;M3 12l2 0&quot;/&gt;
+&lt;path d=&quot;M12 19l0 2&quot;/&gt;
+&lt;path d=&quot;M19 12l2 0&quot;/&gt;
+&lt;/svg&gt;
+&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;nc-lightbox__button nc-lightbox__button--play&quot; data-lightbox-action=&quot;play&quot; aria-label=&quot;Automatisch weiterblättern&quot; aria-pressed=&quot;false&quot;&gt;
+&lt;svg width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;
+&lt;path d=&quot;M7 4v16l13 -8l-13 -8&quot;/&gt;
+&lt;/svg&gt;
+&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;nc-lightbox__button&quot; data-lightbox-action=&quot;theater&quot; aria-label=&quot;Ganze Galerie im Vollbild&quot;&gt;
+&lt;svg width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;
+&lt;path d=&quot;M16 4l4 0l0 4&quot;/&gt;
+&lt;path d=&quot;M14 10l6 -6&quot;/&gt;
+&lt;path d=&quot;M8 20l-4 0l0 -4&quot;/&gt;
+&lt;path d=&quot;M4 20l6 -6&quot;/&gt;
+&lt;path d=&quot;M16 20l4 0l0 -4&quot;/&gt;
+&lt;path d=&quot;M14 14l6 6&quot;/&gt;
+&lt;path d=&quot;M8 4l-4 0l0 4&quot;/&gt;
+&lt;path d=&quot;M4 4l6 6&quot;/&gt;
+&lt;/svg&gt;
+&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;nc-lightbox__button&quot; data-lightbox-action=&quot;close&quot; aria-label=&quot;Schließen&quot;&gt;
+&lt;svg width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;
+&lt;path d=&quot;M18 6l-12 12&quot;/&gt;
+&lt;path d=&quot;M6 6l12 12&quot;/&gt;
+&lt;/svg&gt;
+&lt;/button&gt;
+&lt;/div&gt;
+&lt;div class=&quot;nc-lightbox__stage&quot;&gt;
+&lt;div class=&quot;nc-lightbox__layer&quot; style=&quot;inline-size: 1400px; block-size: 1050px; inset-inline-start: 50%; inset-block-start: 50%; transform: scale(0.38) translate(-50%, -50%); --_lightbox-inv: 2.632;&quot;&gt;
+&lt;img class=&quot;nc-lightbox__image&quot; src=&quot;…&quot; alt=&quot;Jeder sieht, was relevant ist&quot; width=&quot;1400&quot; height=&quot;1050&quot; draggable=&quot;false&quot;&gt;
+&lt;button type=&quot;button&quot; class=&quot;nc-lightbox__punkt&quot; style=&quot;left: 49%; top: 4%;&quot; aria-label=&quot;Detail 1: Eine Suche über alle Inhalte&quot;&gt;
+&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;nc-lightbox__punkt&quot; style=&quot;left: 48%; top: 24%;&quot; aria-label=&quot;Detail 2: Aufmacher mit den wichtigsten Neuigkeiten&quot;&gt;
+&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;nc-lightbox__punkt&quot; style=&quot;left: 33%; top: 52%;&quot; aria-label=&quot;Detail 3: Jede Meldung mit Kategorie und Datum&quot;&gt;
+&lt;/button&gt;
+&lt;/div&gt;
+&lt;button type=&quot;button&quot; class=&quot;nc-lightbox__button nc-lightbox__nav nc-lightbox__nav--prev&quot; data-lightbox-action=&quot;previous&quot; aria-label=&quot;Vorheriges Bild&quot;&gt;
+&lt;svg width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;
+&lt;path d=&quot;M15 6l-6 6l6 6&quot;/&gt;
+&lt;/svg&gt;
+&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;nc-lightbox__button nc-lightbox__nav nc-lightbox__nav--next&quot; data-lightbox-action=&quot;next&quot; aria-label=&quot;Nächstes Bild&quot;&gt;
+&lt;svg width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;
+&lt;path d=&quot;M9 6l6 6l-6 6&quot;/&gt;
+&lt;/svg&gt;
+&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;nc-lightbox__minimap&quot; aria-label=&quot;Minikarte: Ausschnitt wählen&quot;&gt;
+&lt;img src=&quot;…&quot; alt=&quot;&quot;&gt;
+&lt;span class=&quot;nc-lightbox__minimap-frame&quot; style=&quot;left: 30%; top: 8%; width: 38%; height: 32%;&quot;&gt;
+&lt;/span&gt;
+&lt;/button&gt;
+&lt;div class=&quot;nc-lightbox__hint&quot; aria-live=&quot;polite&quot;&gt;
+&lt;span class=&quot;nc-lightbox__hint-text&quot;&gt;2/3 · Aufmacher mit den wichtigsten Neuigkeiten&lt;/span&gt;
+&lt;button type=&quot;button&quot; class=&quot;nc-lightbox__hint-next&quot;&gt;Nächster Punkt&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;nc-lightbox__caption&quot;&gt;
+&lt;h2 class=&quot;nc-lightbox__heading&quot;&gt;Jeder sieht, was relevant ist&lt;/h2&gt;
+&lt;p class=&quot;nc-lightbox__text&quot;&gt;Die personalisierte Startseite spielt News, Termine und Themen passend zu Abonnements, Standort und Interessen aus.&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/dialog&gt;</pre>
+          </div>
+
+          <section class="docs__section" id="lightbox-detailpunkt">
+            <h2 class="docs__section-title">Detailpunkte und Minikarte</h2>
+            <p class="docs__section-desc">
+              Ein Klick auf einen Detailpunkt zoomt auf das 2,6-Fache der eingepassten Gr&ouml;&szlig;e genau dorthin, der Punkt
+              tr&auml;gt <code class="docs__token">.is-active</code>, der Hinweis unten nennt &bdquo;2/3 &middot; Satz&ldquo; mit
+              &bdquo;N&auml;chster Punkt&ldquo;. Ab dem 1,05-Fachen zeigt die Minikarte unten rechts den sichtbaren Ausschnitt; ein Klick
+              springt dorthin. Die Punkte bleiben beim Zoomen gleich gro&szlig; (<code>--_lightbox-inv</code>) und pulsieren nicht bei
+              reduzierter Bewegung.
+            </p>
+            <div class="nc-lightbox nc-lightbox--inline" role="group" aria-label="Bildansicht"><div class="nc-lightbox__inner"><div class="nc-lightbox__bar"><span class="nc-lightbox__count" aria-live="polite">Bild 1 von 6</span><span class="nc-lightbox__zoom"><button type="button" class="nc-lightbox__button" data-lightbox-action="zoom-out" aria-label="Verkleinern"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l14 0"/></svg></button><output class="nc-lightbox__zoom-level">260 %</output><button type="button" class="nc-lightbox__button" data-lightbox-action="zoom-in" aria-label="Vergrößern"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5l0 14"/><path d="M5 12l14 0"/></svg></button><button type="button" class="nc-lightbox__button" data-lightbox-action="fit" aria-label="Einpassen"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10"/><path d="M7 12v-3h3"/><path d="M17 12v3h-3"/></svg></button></span><button type="button" class="nc-lightbox__button" data-lightbox-action="punkte" aria-label="Detailpunkte zeigen" aria-pressed="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.5 12a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0"/><path d="M5 12a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M12 3l0 2"/><path d="M3 12l2 0"/><path d="M12 19l0 2"/><path d="M19 12l2 0"/></svg></button><button type="button" class="nc-lightbox__button nc-lightbox__button--play" data-lightbox-action="play" aria-label="Automatisch weiterblättern" aria-pressed="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 4v16l13 -8l-13 -8"/></svg></button><button type="button" class="nc-lightbox__button" data-lightbox-action="theater" aria-label="Ganze Galerie im Vollbild"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 4l4 0l0 4"/><path d="M14 10l6 -6"/><path d="M8 20l-4 0l0 -4"/><path d="M4 20l6 -6"/><path d="M16 20l4 0l0 -4"/><path d="M14 14l6 6"/><path d="M8 4l-4 0l0 4"/><path d="M4 4l6 6"/></svg></button><button type="button" class="nc-lightbox__button" data-lightbox-action="close" aria-label="Schließen"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></svg></button></div><div class="nc-lightbox__stage is-zoomed is-punkte"><div class="nc-lightbox__layer" style="inline-size: 1400px; block-size: 1050px; inset-inline-start: 50%; inset-block-start: 50%; transform: scale(0.988) translate(-48%, -24%); --_lightbox-inv: 1.012;"><img class="nc-lightbox__image" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201400%201050%22%20width%3D%221400%22%20height%3D%221050%22%3E%3Crect%20width%3D%221400%22%20height%3D%221050%22%20fill%3D%22%23f2f4f7%22%2F%3E%3Crect%20width%3D%221400%22%20height%3D%2284%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2228%22%20width%3D%22160%22%20height%3D%2228%22%20rx%3D%226%22%20fill%3D%22%23c9ced6%22%2F%3E%3Crect%20x%3D%22520%22%20y%3D%2222%22%20width%3D%22360%22%20height%3D%2240%22%20rx%3D%2220%22%20fill%3D%22%23e3e7ec%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%2284%22%20width%3D%22260%22%20height%3D%22966%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22140%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22200%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22260%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22320%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22380%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22300%22%20y%3D%22124%22%20width%3D%221060%22%20height%3D%22260%22%20rx%3D%2214%22%20fill%3D%22%23c9ced6%22%2F%3E%3Crect%20x%3D%22300%22%20y%3D%22424%22%20width%3D%22340%22%20height%3D%22300%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%22324%22%20y%3D%22448%22%20width%3D%22292%22%20height%3D%22150%22%20rx%3D%228%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22324%22%20y%3D%22622%22%20width%3D%22220%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23aab1bc%22%2F%3E%3Crect%20x%3D%22324%22%20y%3D%22656%22%20width%3D%22260%22%20height%3D%2214%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22660%22%20y%3D%22424%22%20width%3D%22340%22%20height%3D%22300%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%22684%22%20y%3D%22448%22%20width%3D%22292%22%20height%3D%22150%22%20rx%3D%228%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22684%22%20y%3D%22622%22%20width%3D%22220%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23aab1bc%22%2F%3E%3Crect%20x%3D%22684%22%20y%3D%22656%22%20width%3D%22260%22%20height%3D%2214%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%221020%22%20y%3D%22424%22%20width%3D%22340%22%20height%3D%22300%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%221044%22%20y%3D%22448%22%20width%3D%22292%22%20height%3D%22150%22%20rx%3D%228%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%221044%22%20y%3D%22622%22%20width%3D%22220%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23aab1bc%22%2F%3E%3Crect%20x%3D%221044%22%20y%3D%22656%22%20width%3D%22260%22%20height%3D%2214%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22300%22%20y%3D%22764%22%20width%3D%221060%22%20height%3D%22240%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22800%22%20width%3D%22720%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22850%22%20width%3D%22560%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22900%22%20width%3D%22720%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22950%22%20width%3D%22560%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3C%2Fsvg%3E" alt="Jeder sieht, was relevant ist" width="1400" height="1050" draggable="false"><button type="button" class="nc-lightbox__punkt" style="left: 49%; top: 4%;" aria-label="Detail 1: Eine Suche über alle Inhalte"></button><button type="button" class="nc-lightbox__punkt is-active" style="left: 48%; top: 24%;" aria-label="Detail 2: Aufmacher mit den wichtigsten Neuigkeiten"></button><button type="button" class="nc-lightbox__punkt" style="left: 33%; top: 52%;" aria-label="Detail 3: Jede Meldung mit Kategorie und Datum"></button></div><button type="button" class="nc-lightbox__button nc-lightbox__nav nc-lightbox__nav--prev" data-lightbox-action="previous" aria-label="Vorheriges Bild"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 6l-6 6l6 6"/></svg></button><button type="button" class="nc-lightbox__button nc-lightbox__nav nc-lightbox__nav--next" data-lightbox-action="next" aria-label="Nächstes Bild"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6l-6 6"/></svg></button><button type="button" class="nc-lightbox__minimap is-visible" aria-label="Minikarte: Ausschnitt wählen"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201400%201050%22%20width%3D%221400%22%20height%3D%221050%22%3E%3Crect%20width%3D%221400%22%20height%3D%221050%22%20fill%3D%22%23f2f4f7%22%2F%3E%3Crect%20width%3D%221400%22%20height%3D%2284%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2228%22%20width%3D%22160%22%20height%3D%2228%22%20rx%3D%226%22%20fill%3D%22%23c9ced6%22%2F%3E%3Crect%20x%3D%22520%22%20y%3D%2222%22%20width%3D%22360%22%20height%3D%2240%22%20rx%3D%2220%22%20fill%3D%22%23e3e7ec%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%2284%22%20width%3D%22260%22%20height%3D%22966%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22140%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22200%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22260%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22320%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22380%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22300%22%20y%3D%22124%22%20width%3D%221060%22%20height%3D%22260%22%20rx%3D%2214%22%20fill%3D%22%23c9ced6%22%2F%3E%3Crect%20x%3D%22300%22%20y%3D%22424%22%20width%3D%22340%22%20height%3D%22300%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%22324%22%20y%3D%22448%22%20width%3D%22292%22%20height%3D%22150%22%20rx%3D%228%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22324%22%20y%3D%22622%22%20width%3D%22220%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23aab1bc%22%2F%3E%3Crect%20x%3D%22324%22%20y%3D%22656%22%20width%3D%22260%22%20height%3D%2214%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22660%22%20y%3D%22424%22%20width%3D%22340%22%20height%3D%22300%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%22684%22%20y%3D%22448%22%20width%3D%22292%22%20height%3D%22150%22%20rx%3D%228%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22684%22%20y%3D%22622%22%20width%3D%22220%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23aab1bc%22%2F%3E%3Crect%20x%3D%22684%22%20y%3D%22656%22%20width%3D%22260%22%20height%3D%2214%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%221020%22%20y%3D%22424%22%20width%3D%22340%22%20height%3D%22300%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%221044%22%20y%3D%22448%22%20width%3D%22292%22%20height%3D%22150%22%20rx%3D%228%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%221044%22%20y%3D%22622%22%20width%3D%22220%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23aab1bc%22%2F%3E%3Crect%20x%3D%221044%22%20y%3D%22656%22%20width%3D%22260%22%20height%3D%2214%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22300%22%20y%3D%22764%22%20width%3D%221060%22%20height%3D%22240%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22800%22%20width%3D%22720%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22850%22%20width%3D%22560%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22900%22%20width%3D%22720%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22950%22%20width%3D%22560%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3C%2Fsvg%3E" alt=""><span class="nc-lightbox__minimap-frame" style="left: 30%; top: 8%; width: 38%; height: 32%;"></span></button><div class="nc-lightbox__hint is-visible" aria-live="polite"><span class="nc-lightbox__hint-text">2/3 · Aufmacher mit den wichtigsten Neuigkeiten</span><button type="button" class="nc-lightbox__hint-next">Nächster Punkt</button></div></div><div class="nc-lightbox__caption"><h2 class="nc-lightbox__heading">Jeder sieht, was relevant ist</h2><p class="nc-lightbox__text">Die personalisierte Startseite spielt News, Termine und Themen passend zu Abonnements, Standort und Interessen aus.</p></div></div></div>
+          </section>
+
+          <section class="docs__section" id="lightbox-theater">
+            <h2 class="docs__section-title">Theatermodus mit Autoplay</h2>
+            <p class="docs__section-desc">
+              <code class="docs__token">.nc-lightbox--theater</code>: gro&szlig;es Bild, Nummer, Titel und Text daneben (unter 960&nbsp;px
+              Fensterbreite darunter), Filmstreifen zum Springen, Fortschrittsbalken des Autoplay oben. Autoplay startet nur
+              auf Knopfdruck (alle 6&nbsp;s) und h&auml;lt bei jeder Ber&uuml;hrung an. Die Zoomkn&ouml;pfe entfallen.
+            </p>
+            <div class="nc-lightbox nc-lightbox--theater nc-lightbox--inline" role="group" aria-label="Bildansicht"><div class="nc-lightbox__inner"><div class="nc-lightbox__bar"><span class="nc-lightbox__count" aria-live="polite">Bild 3 von 6</span><span class="nc-lightbox__zoom"><button type="button" class="nc-lightbox__button" data-lightbox-action="zoom-out" aria-label="Verkleinern"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l14 0"/></svg></button><output class="nc-lightbox__zoom-level">100 %</output><button type="button" class="nc-lightbox__button" data-lightbox-action="zoom-in" aria-label="Vergrößern"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5l0 14"/><path d="M5 12l14 0"/></svg></button><button type="button" class="nc-lightbox__button" data-lightbox-action="fit" aria-label="Einpassen"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10"/><path d="M7 12v-3h3"/><path d="M17 12v3h-3"/></svg></button></span><button type="button" class="nc-lightbox__button" data-lightbox-action="punkte" aria-label="Detailpunkte zeigen" aria-pressed="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.5 12a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0"/><path d="M5 12a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M12 3l0 2"/><path d="M3 12l2 0"/><path d="M12 19l0 2"/><path d="M19 12l2 0"/></svg></button><button type="button" class="nc-lightbox__button nc-lightbox__button--play" data-lightbox-action="play" aria-label="Anhalten" aria-pressed="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -12"/><path d="M14 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -12"/></svg></button><button type="button" class="nc-lightbox__button" data-lightbox-action="theater" aria-label="Browser-Vollbild"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 4l4 0l0 4"/><path d="M14 10l6 -6"/><path d="M8 20l-4 0l0 -4"/><path d="M4 20l6 -6"/><path d="M16 20l4 0l0 -4"/><path d="M14 14l6 6"/><path d="M8 4l-4 0l0 4"/><path d="M4 4l6 6"/></svg></button><button type="button" class="nc-lightbox__button" data-lightbox-action="close" aria-label="Schließen"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></svg></button></div><div class="nc-lightbox__stage"><div class="nc-lightbox__progress" style="--_lightbox-progress: 0.4;"><span class="nc-lightbox__progress-bar"></span></div><div class="nc-lightbox__layer" style="inline-size: 1400px; block-size: 1050px; inset-inline-start: 50%; inset-block-start: 50%; transform: scale(0.24) translate(-50%, -50%); --_lightbox-inv: 4.167;"><img class="nc-lightbox__image" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201400%201050%22%20width%3D%221400%22%20height%3D%221050%22%3E%3Crect%20width%3D%221400%22%20height%3D%221050%22%20fill%3D%22%23f2f4f7%22%2F%3E%3Crect%20width%3D%221400%22%20height%3D%2284%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2228%22%20width%3D%22160%22%20height%3D%2228%22%20rx%3D%226%22%20fill%3D%22%23c9ced6%22%2F%3E%3Crect%20x%3D%22520%22%20y%3D%2222%22%20width%3D%22360%22%20height%3D%2240%22%20rx%3D%2220%22%20fill%3D%22%23e3e7ec%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%2284%22%20width%3D%22260%22%20height%3D%22966%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22140%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22200%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22260%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22320%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22380%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22300%22%20y%3D%22124%22%20width%3D%221060%22%20height%3D%22260%22%20rx%3D%2214%22%20fill%3D%22%23c9ced6%22%2F%3E%3Crect%20x%3D%22300%22%20y%3D%22424%22%20width%3D%22340%22%20height%3D%22300%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%22324%22%20y%3D%22448%22%20width%3D%22292%22%20height%3D%22150%22%20rx%3D%228%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22324%22%20y%3D%22622%22%20width%3D%22220%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23aab1bc%22%2F%3E%3Crect%20x%3D%22324%22%20y%3D%22656%22%20width%3D%22260%22%20height%3D%2214%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22660%22%20y%3D%22424%22%20width%3D%22340%22%20height%3D%22300%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%22684%22%20y%3D%22448%22%20width%3D%22292%22%20height%3D%22150%22%20rx%3D%228%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22684%22%20y%3D%22622%22%20width%3D%22220%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23aab1bc%22%2F%3E%3Crect%20x%3D%22684%22%20y%3D%22656%22%20width%3D%22260%22%20height%3D%2214%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%221020%22%20y%3D%22424%22%20width%3D%22340%22%20height%3D%22300%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%221044%22%20y%3D%22448%22%20width%3D%22292%22%20height%3D%22150%22%20rx%3D%228%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%221044%22%20y%3D%22622%22%20width%3D%22220%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23aab1bc%22%2F%3E%3Crect%20x%3D%221044%22%20y%3D%22656%22%20width%3D%22260%22%20height%3D%2214%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22300%22%20y%3D%22764%22%20width%3D%221060%22%20height%3D%22240%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22800%22%20width%3D%22720%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22850%22%20width%3D%22560%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22900%22%20width%3D%22720%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22950%22%20width%3D%22560%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3C%2Fsvg%3E" alt="Gemeinsam an einem Ort" width="1400" height="1050" draggable="false"><button type="button" class="nc-lightbox__punkt" style="left: 49%; top: 4%;" aria-label="Detail 1: Eine Suche über alle Inhalte"></button><button type="button" class="nc-lightbox__punkt" style="left: 48%; top: 24%;" aria-label="Detail 2: Aufmacher mit den wichtigsten Neuigkeiten"></button><button type="button" class="nc-lightbox__punkt" style="left: 33%; top: 52%;" aria-label="Detail 3: Jede Meldung mit Kategorie und Datum"></button></div><button type="button" class="nc-lightbox__button nc-lightbox__nav nc-lightbox__nav--prev" data-lightbox-action="previous" aria-label="Vorheriges Bild"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 6l-6 6l6 6"/></svg></button><button type="button" class="nc-lightbox__button nc-lightbox__nav nc-lightbox__nav--next" data-lightbox-action="next" aria-label="Nächstes Bild"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6l-6 6"/></svg></button><button type="button" class="nc-lightbox__minimap" aria-label="Minikarte: Ausschnitt wählen"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201400%201050%22%20width%3D%221400%22%20height%3D%221050%22%3E%3Crect%20width%3D%221400%22%20height%3D%221050%22%20fill%3D%22%23f2f4f7%22%2F%3E%3Crect%20width%3D%221400%22%20height%3D%2284%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2228%22%20width%3D%22160%22%20height%3D%2228%22%20rx%3D%226%22%20fill%3D%22%23c9ced6%22%2F%3E%3Crect%20x%3D%22520%22%20y%3D%2222%22%20width%3D%22360%22%20height%3D%2240%22%20rx%3D%2220%22%20fill%3D%22%23e3e7ec%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%2284%22%20width%3D%22260%22%20height%3D%22966%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22140%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22200%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22260%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22320%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22380%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22300%22%20y%3D%22124%22%20width%3D%221060%22%20height%3D%22260%22%20rx%3D%2214%22%20fill%3D%22%23c9ced6%22%2F%3E%3Crect%20x%3D%22300%22%20y%3D%22424%22%20width%3D%22340%22%20height%3D%22300%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%22324%22%20y%3D%22448%22%20width%3D%22292%22%20height%3D%22150%22%20rx%3D%228%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22324%22%20y%3D%22622%22%20width%3D%22220%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23aab1bc%22%2F%3E%3Crect%20x%3D%22324%22%20y%3D%22656%22%20width%3D%22260%22%20height%3D%2214%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22660%22%20y%3D%22424%22%20width%3D%22340%22%20height%3D%22300%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%22684%22%20y%3D%22448%22%20width%3D%22292%22%20height%3D%22150%22%20rx%3D%228%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22684%22%20y%3D%22622%22%20width%3D%22220%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23aab1bc%22%2F%3E%3Crect%20x%3D%22684%22%20y%3D%22656%22%20width%3D%22260%22%20height%3D%2214%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%221020%22%20y%3D%22424%22%20width%3D%22340%22%20height%3D%22300%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%221044%22%20y%3D%22448%22%20width%3D%22292%22%20height%3D%22150%22%20rx%3D%228%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%221044%22%20y%3D%22622%22%20width%3D%22220%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23aab1bc%22%2F%3E%3Crect%20x%3D%221044%22%20y%3D%22656%22%20width%3D%22260%22%20height%3D%2214%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22300%22%20y%3D%22764%22%20width%3D%221060%22%20height%3D%22240%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22800%22%20width%3D%22720%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22850%22%20width%3D%22560%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22900%22%20width%3D%22720%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22950%22%20width%3D%22560%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3C%2Fsvg%3E" alt=""><span class="nc-lightbox__minimap-frame" style="left: 30%; top: 8%; width: 38%; height: 32%;"></span></button><div class="nc-lightbox__hint" aria-live="polite"><span class="nc-lightbox__hint-text">2/3 · Aufmacher mit den wichtigsten Neuigkeiten</span><button type="button" class="nc-lightbox__hint-next">Nächster Punkt</button></div></div><div class="nc-lightbox__aside"><span class="nc-lightbox__number">3 / 6</span><h2 class="nc-lightbox__heading">Gemeinsam an einem Ort</h2><p class="nc-lightbox__text">Gruppen bündeln Gespräche, Dateien und Termine.</p></div><div class="nc-lightbox__filmstrip"><button type="button" class="nc-lightbox__thumb" aria-label="Bild 1: Jeder sieht, was relevant ist" aria-current="false"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201400%201050%22%20width%3D%221400%22%20height%3D%221050%22%3E%3Crect%20width%3D%221400%22%20height%3D%221050%22%20fill%3D%22%23f2f4f7%22%2F%3E%3Crect%20width%3D%221400%22%20height%3D%2284%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2228%22%20width%3D%22160%22%20height%3D%2228%22%20rx%3D%226%22%20fill%3D%22%23c9ced6%22%2F%3E%3Crect%20x%3D%22520%22%20y%3D%2222%22%20width%3D%22360%22%20height%3D%2240%22%20rx%3D%2220%22%20fill%3D%22%23e3e7ec%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%2284%22%20width%3D%22260%22%20height%3D%22966%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22140%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22200%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22260%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22320%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22380%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22300%22%20y%3D%22124%22%20width%3D%221060%22%20height%3D%22260%22%20rx%3D%2214%22%20fill%3D%22%23c9ced6%22%2F%3E%3Crect%20x%3D%22300%22%20y%3D%22424%22%20width%3D%22340%22%20height%3D%22300%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%22324%22%20y%3D%22448%22%20width%3D%22292%22%20height%3D%22150%22%20rx%3D%228%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22324%22%20y%3D%22622%22%20width%3D%22220%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23aab1bc%22%2F%3E%3Crect%20x%3D%22324%22%20y%3D%22656%22%20width%3D%22260%22%20height%3D%2214%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22660%22%20y%3D%22424%22%20width%3D%22340%22%20height%3D%22300%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%22684%22%20y%3D%22448%22%20width%3D%22292%22%20height%3D%22150%22%20rx%3D%228%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22684%22%20y%3D%22622%22%20width%3D%22220%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23aab1bc%22%2F%3E%3Crect%20x%3D%22684%22%20y%3D%22656%22%20width%3D%22260%22%20height%3D%2214%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%221020%22%20y%3D%22424%22%20width%3D%22340%22%20height%3D%22300%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%221044%22%20y%3D%22448%22%20width%3D%22292%22%20height%3D%22150%22%20rx%3D%228%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%221044%22%20y%3D%22622%22%20width%3D%22220%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23aab1bc%22%2F%3E%3Crect%20x%3D%221044%22%20y%3D%22656%22%20width%3D%22260%22%20height%3D%2214%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22300%22%20y%3D%22764%22%20width%3D%221060%22%20height%3D%22240%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22800%22%20width%3D%22720%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22850%22%20width%3D%22560%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22900%22%20width%3D%22720%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22950%22%20width%3D%22560%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3C%2Fsvg%3E" alt=""></button><button type="button" class="nc-lightbox__thumb" aria-label="Bild 2: Wissen, das man sofort findet" aria-current="false"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201400%201050%22%20width%3D%221400%22%20height%3D%221050%22%3E%3Crect%20width%3D%221400%22%20height%3D%221050%22%20fill%3D%22%23f2f4f7%22%2F%3E%3Crect%20width%3D%221400%22%20height%3D%2284%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2228%22%20width%3D%22160%22%20height%3D%2228%22%20rx%3D%226%22%20fill%3D%22%23c9ced6%22%2F%3E%3Crect%20x%3D%22520%22%20y%3D%2222%22%20width%3D%22360%22%20height%3D%2240%22%20rx%3D%2220%22%20fill%3D%22%23e3e7ec%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%2284%22%20width%3D%22260%22%20height%3D%22966%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22140%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22200%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22260%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22320%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22380%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22300%22%20y%3D%22124%22%20width%3D%221060%22%20height%3D%22260%22%20rx%3D%2214%22%20fill%3D%22%23c9ced6%22%2F%3E%3Crect%20x%3D%22300%22%20y%3D%22424%22%20width%3D%22340%22%20height%3D%22300%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%22324%22%20y%3D%22448%22%20width%3D%22292%22%20height%3D%22150%22%20rx%3D%228%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22324%22%20y%3D%22622%22%20width%3D%22220%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23aab1bc%22%2F%3E%3Crect%20x%3D%22324%22%20y%3D%22656%22%20width%3D%22260%22%20height%3D%2214%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22660%22%20y%3D%22424%22%20width%3D%22340%22%20height%3D%22300%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%22684%22%20y%3D%22448%22%20width%3D%22292%22%20height%3D%22150%22%20rx%3D%228%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22684%22%20y%3D%22622%22%20width%3D%22220%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23aab1bc%22%2F%3E%3Crect%20x%3D%22684%22%20y%3D%22656%22%20width%3D%22260%22%20height%3D%2214%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%221020%22%20y%3D%22424%22%20width%3D%22340%22%20height%3D%22300%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%221044%22%20y%3D%22448%22%20width%3D%22292%22%20height%3D%22150%22%20rx%3D%228%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%221044%22%20y%3D%22622%22%20width%3D%22220%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23aab1bc%22%2F%3E%3Crect%20x%3D%221044%22%20y%3D%22656%22%20width%3D%22260%22%20height%3D%2214%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22300%22%20y%3D%22764%22%20width%3D%221060%22%20height%3D%22240%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22800%22%20width%3D%22720%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22850%22%20width%3D%22560%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22900%22%20width%3D%22720%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22950%22%20width%3D%22560%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3C%2Fsvg%3E" alt=""></button><button type="button" class="nc-lightbox__thumb" aria-label="Bild 3: Gemeinsam an einem Ort" aria-current="true"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201400%201050%22%20width%3D%221400%22%20height%3D%221050%22%3E%3Crect%20width%3D%221400%22%20height%3D%221050%22%20fill%3D%22%23f2f4f7%22%2F%3E%3Crect%20width%3D%221400%22%20height%3D%2284%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2228%22%20width%3D%22160%22%20height%3D%2228%22%20rx%3D%226%22%20fill%3D%22%23c9ced6%22%2F%3E%3Crect%20x%3D%22520%22%20y%3D%2222%22%20width%3D%22360%22%20height%3D%2240%22%20rx%3D%2220%22%20fill%3D%22%23e3e7ec%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%2284%22%20width%3D%22260%22%20height%3D%22966%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22140%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22200%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22260%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22320%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22380%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22300%22%20y%3D%22124%22%20width%3D%221060%22%20height%3D%22260%22%20rx%3D%2214%22%20fill%3D%22%23c9ced6%22%2F%3E%3Crect%20x%3D%22300%22%20y%3D%22424%22%20width%3D%22340%22%20height%3D%22300%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%22324%22%20y%3D%22448%22%20width%3D%22292%22%20height%3D%22150%22%20rx%3D%228%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22324%22%20y%3D%22622%22%20width%3D%22220%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23aab1bc%22%2F%3E%3Crect%20x%3D%22324%22%20y%3D%22656%22%20width%3D%22260%22%20height%3D%2214%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22660%22%20y%3D%22424%22%20width%3D%22340%22%20height%3D%22300%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%22684%22%20y%3D%22448%22%20width%3D%22292%22%20height%3D%22150%22%20rx%3D%228%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22684%22%20y%3D%22622%22%20width%3D%22220%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23aab1bc%22%2F%3E%3Crect%20x%3D%22684%22%20y%3D%22656%22%20width%3D%22260%22%20height%3D%2214%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%221020%22%20y%3D%22424%22%20width%3D%22340%22%20height%3D%22300%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%221044%22%20y%3D%22448%22%20width%3D%22292%22%20height%3D%22150%22%20rx%3D%228%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%221044%22%20y%3D%22622%22%20width%3D%22220%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23aab1bc%22%2F%3E%3Crect%20x%3D%221044%22%20y%3D%22656%22%20width%3D%22260%22%20height%3D%2214%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22300%22%20y%3D%22764%22%20width%3D%221060%22%20height%3D%22240%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22800%22%20width%3D%22720%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22850%22%20width%3D%22560%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22900%22%20width%3D%22720%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22950%22%20width%3D%22560%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3C%2Fsvg%3E" alt=""></button><button type="button" class="nc-lightbox__thumb" aria-label="Bild 4: Alles organisiert" aria-current="false"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201400%201050%22%20width%3D%221400%22%20height%3D%221050%22%3E%3Crect%20width%3D%221400%22%20height%3D%221050%22%20fill%3D%22%23f2f4f7%22%2F%3E%3Crect%20width%3D%221400%22%20height%3D%2284%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2228%22%20width%3D%22160%22%20height%3D%2228%22%20rx%3D%226%22%20fill%3D%22%23c9ced6%22%2F%3E%3Crect%20x%3D%22520%22%20y%3D%2222%22%20width%3D%22360%22%20height%3D%2240%22%20rx%3D%2220%22%20fill%3D%22%23e3e7ec%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%2284%22%20width%3D%22260%22%20height%3D%22966%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22140%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22200%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22260%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22320%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22380%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22300%22%20y%3D%22124%22%20width%3D%221060%22%20height%3D%22260%22%20rx%3D%2214%22%20fill%3D%22%23c9ced6%22%2F%3E%3Crect%20x%3D%22300%22%20y%3D%22424%22%20width%3D%22340%22%20height%3D%22300%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%22324%22%20y%3D%22448%22%20width%3D%22292%22%20height%3D%22150%22%20rx%3D%228%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22324%22%20y%3D%22622%22%20width%3D%22220%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23aab1bc%22%2F%3E%3Crect%20x%3D%22324%22%20y%3D%22656%22%20width%3D%22260%22%20height%3D%2214%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22660%22%20y%3D%22424%22%20width%3D%22340%22%20height%3D%22300%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%22684%22%20y%3D%22448%22%20width%3D%22292%22%20height%3D%22150%22%20rx%3D%228%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22684%22%20y%3D%22622%22%20width%3D%22220%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23aab1bc%22%2F%3E%3Crect%20x%3D%22684%22%20y%3D%22656%22%20width%3D%22260%22%20height%3D%2214%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%221020%22%20y%3D%22424%22%20width%3D%22340%22%20height%3D%22300%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%221044%22%20y%3D%22448%22%20width%3D%22292%22%20height%3D%22150%22%20rx%3D%228%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%221044%22%20y%3D%22622%22%20width%3D%22220%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23aab1bc%22%2F%3E%3Crect%20x%3D%221044%22%20y%3D%22656%22%20width%3D%22260%22%20height%3D%2214%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22300%22%20y%3D%22764%22%20width%3D%221060%22%20height%3D%22240%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22800%22%20width%3D%22720%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22850%22%20width%3D%22560%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22900%22%20width%3D%22720%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22950%22%20width%3D%22560%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3C%2Fsvg%3E" alt=""></button><button type="button" class="nc-lightbox__thumb" aria-label="Bild 5: Unterwegs im Gespräch" aria-current="false"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201400%201050%22%20width%3D%221400%22%20height%3D%221050%22%3E%3Crect%20width%3D%221400%22%20height%3D%221050%22%20fill%3D%22%23f2f4f7%22%2F%3E%3Crect%20width%3D%221400%22%20height%3D%2284%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2228%22%20width%3D%22160%22%20height%3D%2228%22%20rx%3D%226%22%20fill%3D%22%23c9ced6%22%2F%3E%3Crect%20x%3D%22520%22%20y%3D%2222%22%20width%3D%22360%22%20height%3D%2240%22%20rx%3D%2220%22%20fill%3D%22%23e3e7ec%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%2284%22%20width%3D%22260%22%20height%3D%22966%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22140%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22200%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22260%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22320%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22380%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22300%22%20y%3D%22124%22%20width%3D%221060%22%20height%3D%22260%22%20rx%3D%2214%22%20fill%3D%22%23c9ced6%22%2F%3E%3Crect%20x%3D%22300%22%20y%3D%22424%22%20width%3D%22340%22%20height%3D%22300%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%22324%22%20y%3D%22448%22%20width%3D%22292%22%20height%3D%22150%22%20rx%3D%228%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22324%22%20y%3D%22622%22%20width%3D%22220%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23aab1bc%22%2F%3E%3Crect%20x%3D%22324%22%20y%3D%22656%22%20width%3D%22260%22%20height%3D%2214%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22660%22%20y%3D%22424%22%20width%3D%22340%22%20height%3D%22300%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%22684%22%20y%3D%22448%22%20width%3D%22292%22%20height%3D%22150%22%20rx%3D%228%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22684%22%20y%3D%22622%22%20width%3D%22220%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23aab1bc%22%2F%3E%3Crect%20x%3D%22684%22%20y%3D%22656%22%20width%3D%22260%22%20height%3D%2214%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%221020%22%20y%3D%22424%22%20width%3D%22340%22%20height%3D%22300%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%221044%22%20y%3D%22448%22%20width%3D%22292%22%20height%3D%22150%22%20rx%3D%228%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%221044%22%20y%3D%22622%22%20width%3D%22220%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23aab1bc%22%2F%3E%3Crect%20x%3D%221044%22%20y%3D%22656%22%20width%3D%22260%22%20height%3D%2214%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22300%22%20y%3D%22764%22%20width%3D%221060%22%20height%3D%22240%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22800%22%20width%3D%22720%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22850%22%20width%3D%22560%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22900%22%20width%3D%22720%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22950%22%20width%3D%22560%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3C%2Fsvg%3E" alt=""></button><button type="button" class="nc-lightbox__thumb" aria-label="Bild 6: Kolleginnen und Kollegen finden" aria-current="false"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201400%201050%22%20width%3D%221400%22%20height%3D%221050%22%3E%3Crect%20width%3D%221400%22%20height%3D%221050%22%20fill%3D%22%23f2f4f7%22%2F%3E%3Crect%20width%3D%221400%22%20height%3D%2284%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2228%22%20width%3D%22160%22%20height%3D%2228%22%20rx%3D%226%22%20fill%3D%22%23c9ced6%22%2F%3E%3Crect%20x%3D%22520%22%20y%3D%2222%22%20width%3D%22360%22%20height%3D%2240%22%20rx%3D%2220%22%20fill%3D%22%23e3e7ec%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%2284%22%20width%3D%22260%22%20height%3D%22966%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22140%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22200%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22260%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22320%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22380%22%20width%3D%22180%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22300%22%20y%3D%22124%22%20width%3D%221060%22%20height%3D%22260%22%20rx%3D%2214%22%20fill%3D%22%23c9ced6%22%2F%3E%3Crect%20x%3D%22300%22%20y%3D%22424%22%20width%3D%22340%22%20height%3D%22300%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%22324%22%20y%3D%22448%22%20width%3D%22292%22%20height%3D%22150%22%20rx%3D%228%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22324%22%20y%3D%22622%22%20width%3D%22220%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23aab1bc%22%2F%3E%3Crect%20x%3D%22324%22%20y%3D%22656%22%20width%3D%22260%22%20height%3D%2214%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22660%22%20y%3D%22424%22%20width%3D%22340%22%20height%3D%22300%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%22684%22%20y%3D%22448%22%20width%3D%22292%22%20height%3D%22150%22%20rx%3D%228%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22684%22%20y%3D%22622%22%20width%3D%22220%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23aab1bc%22%2F%3E%3Crect%20x%3D%22684%22%20y%3D%22656%22%20width%3D%22260%22%20height%3D%2214%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%221020%22%20y%3D%22424%22%20width%3D%22340%22%20height%3D%22300%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%221044%22%20y%3D%22448%22%20width%3D%22292%22%20height%3D%22150%22%20rx%3D%228%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%221044%22%20y%3D%22622%22%20width%3D%22220%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23aab1bc%22%2F%3E%3Crect%20x%3D%221044%22%20y%3D%22656%22%20width%3D%22260%22%20height%3D%2214%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22300%22%20y%3D%22764%22%20width%3D%221060%22%20height%3D%22240%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22800%22%20width%3D%22720%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22850%22%20width%3D%22560%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22900%22%20width%3D%22720%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22950%22%20width%3D%22560%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23d5dae1%22%2F%3E%3C%2Fsvg%3E" alt=""></button></div></div></div>
+          </section>
+
+          <section class="docs__section" id="lightbox-regeln">
+            <h2 class="docs__section-title">Regeln</h2>
+            <ul>
+              <li>Auf der Website ist die Wurzel ein <code>&lt;dialog class=&quot;nc-lightbox&quot; aria-label=&quot;Bildansicht&quot;&gt;</code>,
+                ge&ouml;ffnet mit <code>showModal()</code>; <code class="docs__token">.nc-lightbox--inline</code> nur f&uuml;r Vorschauen.</li>
+              <li>Die Bildebene <code class="docs__token">.nc-lightbox__layer</code> hat die Originalma&szlig;e des Bildes und wird per
+                <code>transform</code> verschoben und skaliert (Ursprung oben links): eingepasst mit 48&nbsp;px Rand (unter 600&nbsp;px 16&nbsp;px),
+                h&ouml;chstens das 4-Fache der eingepassten Gr&ouml;&szlig;e.</li>
+              <li>Jeder Knopf hat ein <code>aria-label</code> und mindestens 44&nbsp;&times;&nbsp;44&nbsp;px; Umschalter tragen
+                <code>aria-pressed</code> und erscheinen gedr&uuml;ckt in der Akzentfarbe.</li>
+              <li>&Uuml;berg&auml;nge 0,5&nbsp;s mit <code>cubic-bezier(0.16, 1, 0.3, 1)</code>
+                (<code class="docs__token">--nc-lightbox-motion-*</code>); bei <code>prefers-reduced-motion</code> ohne Flug, Puls und Einblenden.</li>
+              <li>Konfig-App: Komponenten &rsaquo; Lightbox (Fl&auml;che, Kn&ouml;pfe, Bild und Bewegung, Detailpunkte, Minikarte, Theatermodus).</li>
+            </ul>
+          </section>
+        </div>
+        <!-- ============================================================ -->
+        <!-- TAB 2: Style                                                 -->
+        <!-- ============================================================ -->
+        <div class="docs-tabs__panel" role="tabpanel" id="tab-style" aria-labelledby="trigger-style">
+          <!-- AUTO:STYLE:START -->
+<section class="docs__section" id="style-tokens">
+  <h2 class="docs__section-title">Component Tokens</h2>
+  <h3 class="docs__section-title" style="font-size: var(--fnd-typography-heading-s-font-size);">Fläche</h3>
+  <div class="nc-data-table nc-data-table--static nc-data-table--striped">
+    <table class="nc-data-table__table">
+    <thead><tr><th>Token</th><th>Wert</th><th>Beschreibung</th></tr></thead>
+    <tbody>
+      <tr><td><code class="docs__token">--nc-lightbox-bg</code></td><td>var(--fnd-color-always-dark)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-lightbox-color</code></td><td>var(--fnd-color-always-light)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-lightbox-color-muted</code></td><td>color-mix(in srgb, var(--fnd-color-always-light) 72%, transparent)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-lightbox-accent</code></td><td>var(--fnd-color-background-accent)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-lightbox-on-accent</code></td><td>var(--fnd-color-on-accent)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-lightbox-divider</code></td><td>color-mix(in srgb, var(--fnd-color-always-light) 12%, transparent)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-lightbox-bar-padding</code></td><td>var(--fnd-spacing-03) var(--fnd-spacing-04)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-lightbox-caption-title-size</code></td><td>var(--fs-lg)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-lightbox-caption-text-size</code></td><td>var(--fs-sm)</td><td></td></tr>
+    </tbody>
+    </table>
+  </div>
+  <h3 class="docs__section-title" style="font-size: var(--fnd-typography-heading-s-font-size);">Knöpfe</h3>
+  <div class="nc-data-table nc-data-table--static nc-data-table--striped">
+    <table class="nc-data-table__table">
+    <thead><tr><th>Token</th><th>Wert</th><th>Beschreibung</th></tr></thead>
+    <tbody>
+      <tr><td><code class="docs__token">--nc-lightbox-button-size</code></td><td>2.75rem</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-lightbox-button-bg</code></td><td>color-mix(in srgb, var(--fnd-color-always-light) 10%, transparent)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-lightbox-button-bg-hover</code></td><td>color-mix(in srgb, var(--fnd-color-always-light) 20%, transparent)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-lightbox-button-gap</code></td><td>var(--fnd-spacing-02)</td><td></td></tr>
+    </tbody>
+    </table>
+  </div>
+  <h3 class="docs__section-title" style="font-size: var(--fnd-typography-heading-s-font-size);">Bild und Bewegung</h3>
+  <div class="nc-data-table nc-data-table--static nc-data-table--striped">
+    <table class="nc-data-table__table">
+    <thead><tr><th>Token</th><th>Wert</th><th>Beschreibung</th></tr></thead>
+    <tbody>
+      <tr><td><code class="docs__token">--nc-lightbox-image-radius</code></td><td>var(--fnd-radius-xs)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-lightbox-motion-duration</code></td><td>.5s</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-lightbox-motion-ease</code></td><td>cubic-bezier(0.16, 1, 0.3, 1)</td><td></td></tr>
+    </tbody>
+    </table>
+  </div>
+  <h3 class="docs__section-title" style="font-size: var(--fnd-typography-heading-s-font-size);">Detailpunkte</h3>
+  <div class="nc-data-table nc-data-table--static nc-data-table--striped">
+    <table class="nc-data-table__table">
+    <thead><tr><th>Token</th><th>Wert</th><th>Beschreibung</th></tr></thead>
+    <tbody>
+      <tr><td><code class="docs__token">--nc-lightbox-punkt-size</code></td><td>2.75rem</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-lightbox-punkt-ring</code></td><td>color-mix(in srgb, var(--fnd-color-always-light) 90%, transparent)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-lightbox-hint-bg</code></td><td>color-mix(in srgb, var(--fnd-color-always-dark) 86%, transparent)</td><td></td></tr>
+    </tbody>
+    </table>
+  </div>
+  <h3 class="docs__section-title" style="font-size: var(--fnd-typography-heading-s-font-size);">Minikarte</h3>
+  <div class="nc-data-table nc-data-table--static nc-data-table--striped">
+    <table class="nc-data-table__table">
+    <thead><tr><th>Token</th><th>Wert</th><th>Beschreibung</th></tr></thead>
+    <tbody>
+      <tr><td><code class="docs__token">--nc-lightbox-minimap-width</code></td><td>8rem</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-lightbox-minimap-border</code></td><td>color-mix(in srgb, var(--fnd-color-always-light) 30%, transparent)</td><td></td></tr>
+    </tbody>
+    </table>
+  </div>
+  <h3 class="docs__section-title" style="font-size: var(--fnd-typography-heading-s-font-size);">Theatermodus</h3>
+  <div class="nc-data-table nc-data-table--static nc-data-table--striped">
+    <table class="nc-data-table__table">
+    <thead><tr><th>Token</th><th>Wert</th><th>Beschreibung</th></tr></thead>
+    <tbody>
+      <tr><td><code class="docs__token">--nc-lightbox-aside-width</code></td><td>21.25rem</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-lightbox-aside-title-size</code></td><td>var(--fs-2xl)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-lightbox-thumb-height</code></td><td>4rem</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-lightbox-progress-height</code></td><td>3px</td><td></td></tr>
+    </tbody>
+    </table>
+  </div>
+</section>
+<!-- AUTO:STYLE:END -->
+        </div>
+        <!-- ============================================================ -->
+        <!-- TAB 3: API                                                   -->
+        <!-- ============================================================ -->
+        <div class="docs-tabs__panel" role="tabpanel" id="tab-api" aria-labelledby="trigger-api">
+          <!-- AUTO:API:START -->
+<section class="docs__section" id="api-overview">
+  <h2 class="docs__section-title">Component Overview</h2>
+  <div class="nc-data-table nc-data-table--static nc-data-table--striped">
+    <table class="nc-data-table__table">
+    <tbody>
+      <tr><td><strong>Kanonische Klasse</strong></td><td><code class="docs__token">.nc-lightbox</code></td></tr>
+      <tr><td><strong>BEM-Block</strong></td><td><code class="docs__token">nc-lightbox</code></td></tr>
+      <tr><td><strong>Token-Namespace</strong></td><td><code class="docs__token">--nc-lightbox-*</code></td></tr>
+      <tr><td><strong>Status</strong></td><td>stable</td></tr>
+      <tr><td><strong>Interaktiv</strong></td><td>Ja</td></tr>
+    </tbody>
+    </table>
+  </div>
+</section>
+<section class="docs__section" id="api-classes">
+  <h2 class="docs__section-title">CSS-Klassen (BEM)</h2>
+  <h3 class="docs__section-title" style="font-size: var(--fnd-typography-heading-s-font-size);">Block &amp; Elemente</h3>
+  <div class="nc-data-table nc-data-table--static nc-data-table--striped">
+    <table class="nc-data-table__table">
+    <thead><tr><th>Klasse</th><th>Typ</th><th>Beschreibung</th></tr></thead>
+    <tbody>
+      <tr><td><code class="docs__token">.nc-lightbox</code></td><td>Block</td><td>lightbox-Container</td></tr>
+      <tr><td><code class="docs__token">.nc-lightbox__inner</code></td><td>Element</td><td>inner</td></tr>
+      <tr><td><code class="docs__token">.nc-lightbox__bar</code></td><td>Element</td><td>bar</td></tr>
+      <tr><td><code class="docs__token">.nc-lightbox__button</code></td><td>Element</td><td>button</td></tr>
+      <tr><td><code class="docs__token">.nc-lightbox__zoom-level</code></td><td>Element (optional)</td><td>zoom-level</td></tr>
+      <tr><td><code class="docs__token">.nc-lightbox__stage</code></td><td>Element</td><td>stage</td></tr>
+      <tr><td><code class="docs__token">.nc-lightbox__layer</code></td><td>Element</td><td>layer</td></tr>
+      <tr><td><code class="docs__token">.nc-lightbox__punkt</code></td><td>Element (optional)</td><td>punkt</td></tr>
+      <tr><td><code class="docs__token">.nc-lightbox__nav</code></td><td>Element (optional)</td><td>nav</td></tr>
+      <tr><td><code class="docs__token">.nc-lightbox__minimap</code></td><td>Element (optional)</td><td>minimap</td></tr>
+      <tr><td><code class="docs__token">.nc-lightbox__hint</code></td><td>Element (optional)</td><td>hint</td></tr>
+      <tr><td><code class="docs__token">.nc-lightbox__progress</code></td><td>Element (optional)</td><td>progress</td></tr>
+      <tr><td><code class="docs__token">.nc-lightbox__caption</code></td><td>Element (optional)</td><td>caption</td></tr>
+      <tr><td><code class="docs__token">.nc-lightbox__aside</code></td><td>Element (optional)</td><td>aside</td></tr>
+      <tr><td><code class="docs__token">.nc-lightbox__filmstrip</code></td><td>Element (optional)</td><td>filmstrip</td></tr>
+    </tbody>
+    </table>
+  </div>
+  <h3 class="docs__section-title" style="font-size: var(--fnd-typography-heading-s-font-size);">Ansicht-Modifier</h3>
+  <div class="nc-data-table nc-data-table--static nc-data-table--striped">
+    <table class="nc-data-table__table">
+    <thead><tr><th>Klasse</th><th>Wert</th><th>Beschreibung</th></tr></thead>
+    <tbody>
+      <tr><td><em>(kein Modifier)</em></td><td>lightbox</td><td>Lightbox (ein Bild mit Zoom, Bildunterschrift darunter) oder Theater (ganze Galerie im Vollbild: Text daneben, Filmstreifen, Autoplay).</td></tr>
+      <tr><td><code class="docs__token">.nc-lightbox--theater</code></td><td>theater</td><td>Lightbox (ein Bild mit Zoom, Bildunterschrift darunter) oder Theater (ganze Galerie im Vollbild: Text daneben, Filmstreifen, Autoplay).</td></tr>
+    </tbody>
+    </table>
+  </div>
+</section>
+<section class="docs__section" id="api-tokens">
+  <h2 class="docs__section-title">CSS Custom Properties</h2>
+  <p class="docs__section-desc">
+    Alle Tokens werden in <code class="docs__token">:root</code> registriert und k&ouml;nnen auf jedem Scope &uuml;berschrieben werden.
+  </p>
+  <div class="nc-data-table nc-data-table--static nc-data-table--compact nc-data-table--striped">
+    <table class="nc-data-table__table">
+    <thead><tr><th>Token</th><th>Default</th><th>Foundation</th></tr></thead>
+    <tbody>
+      <tr><td colspan="3" style="padding: var(--fnd-spacing-02); background: var(--fnd-color-background-secondary); font-weight: 600;">Fläche</td></tr>
+      <tr><td><code class="docs__token">--nc-lightbox-bg</code></td><td>var(--fnd-color-always-dark)</td><td>var(--fnd-color-always-dark)</td></tr>
+      <tr><td><code class="docs__token">--nc-lightbox-color</code></td><td>var(--fnd-color-always-light)</td><td>var(--fnd-color-always-light)</td></tr>
+      <tr><td><code class="docs__token">--nc-lightbox-color-muted</code></td><td>color-mix(in srgb, var(--fnd-color-always-light) 72%, transparent)</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-lightbox-accent</code></td><td>var(--fnd-color-background-accent)</td><td>var(--fnd-color-background-accent)</td></tr>
+      <tr><td><code class="docs__token">--nc-lightbox-on-accent</code></td><td>var(--fnd-color-on-accent)</td><td>var(--fnd-color-on-accent)</td></tr>
+      <tr><td><code class="docs__token">--nc-lightbox-divider</code></td><td>color-mix(in srgb, var(--fnd-color-always-light) 12%, transparent)</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-lightbox-bar-padding</code></td><td>var(--fnd-spacing-03) var(--fnd-spacing-04)</td><td>var(--fnd-spacing-03) var(--fnd-spacing-04)</td></tr>
+      <tr><td><code class="docs__token">--nc-lightbox-caption-title-size</code></td><td>var(--fs-lg)</td><td>var(--fs-lg)</td></tr>
+      <tr><td><code class="docs__token">--nc-lightbox-caption-text-size</code></td><td>var(--fs-sm)</td><td>var(--fs-sm)</td></tr>
+      <tr><td colspan="3" style="padding: var(--fnd-spacing-02); background: var(--fnd-color-background-secondary); font-weight: 600;">Knöpfe</td></tr>
+      <tr><td><code class="docs__token">--nc-lightbox-button-size</code></td><td>2.75rem</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-lightbox-button-bg</code></td><td>color-mix(in srgb, var(--fnd-color-always-light) 10%, transparent)</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-lightbox-button-bg-hover</code></td><td>color-mix(in srgb, var(--fnd-color-always-light) 20%, transparent)</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-lightbox-button-gap</code></td><td>var(--fnd-spacing-02)</td><td>var(--fnd-spacing-02)</td></tr>
+      <tr><td colspan="3" style="padding: var(--fnd-spacing-02); background: var(--fnd-color-background-secondary); font-weight: 600;">Bild und Bewegung</td></tr>
+      <tr><td><code class="docs__token">--nc-lightbox-image-radius</code></td><td>var(--fnd-radius-xs)</td><td>var(--fnd-radius-xs)</td></tr>
+      <tr><td><code class="docs__token">--nc-lightbox-motion-duration</code></td><td>.5s</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-lightbox-motion-ease</code></td><td>cubic-bezier(0.16, 1, 0.3, 1)</td><td>&mdash;</td></tr>
+      <tr><td colspan="3" style="padding: var(--fnd-spacing-02); background: var(--fnd-color-background-secondary); font-weight: 600;">Detailpunkte</td></tr>
+      <tr><td><code class="docs__token">--nc-lightbox-punkt-size</code></td><td>2.75rem</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-lightbox-punkt-ring</code></td><td>color-mix(in srgb, var(--fnd-color-always-light) 90%, transparent)</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-lightbox-hint-bg</code></td><td>color-mix(in srgb, var(--fnd-color-always-dark) 86%, transparent)</td><td>&mdash;</td></tr>
+      <tr><td colspan="3" style="padding: var(--fnd-spacing-02); background: var(--fnd-color-background-secondary); font-weight: 600;">Minikarte</td></tr>
+      <tr><td><code class="docs__token">--nc-lightbox-minimap-width</code></td><td>8rem</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-lightbox-minimap-border</code></td><td>color-mix(in srgb, var(--fnd-color-always-light) 30%, transparent)</td><td>&mdash;</td></tr>
+      <tr><td colspan="3" style="padding: var(--fnd-spacing-02); background: var(--fnd-color-background-secondary); font-weight: 600;">Theatermodus</td></tr>
+      <tr><td><code class="docs__token">--nc-lightbox-aside-width</code></td><td>21.25rem</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-lightbox-aside-title-size</code></td><td>var(--fs-2xl)</td><td>var(--fs-2xl)</td></tr>
+      <tr><td><code class="docs__token">--nc-lightbox-thumb-height</code></td><td>4rem</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-lightbox-progress-height</code></td><td>3px</td><td>&mdash;</td></tr>
+    </tbody>
+    </table>
+  </div>
+</section>
+<section class="docs__section" id="api-dom-notes">
+  <h2 class="docs__section-title">DOM-Hinweise</h2>
+  <ul>
+    <li>Wurzel ist ein natives &lt;dialog class=&quot;nc-lightbox&quot; aria-label=&quot;Bildansicht&quot;&gt;, geöffnet mit showModal(). Fokus beim Öffnen auf „Schließen“, beim Schließen zurück auf den Auslöser.</li>
+    <li>Die Fläche ist in jedem Farbmodus dunkel (Fotobetrachter); Text, Knöpfe und Fokusring sind hell. Im Dialog gilt --fnd-focus-ring-color = --nc-lightbox-color.</li>
+    <li>Übergänge: .is-opening und .is-closing blenden Leiste, Text und Filmstreifen aus, während das Bild von der Karte fliegt (Morph); .is-animated an der Bildebene schaltet den Übergang von transform ein. Bei prefers-reduced-motion keine Übergänge und kein Puls.</li>
+    <li>Eingebettete Vorschau .nc-lightbox--inline (kein Dialog, feste Höhe im Fluss) für Doku-Seite, Konfig-App und Storybook; auf der Website nicht verwenden.</li>
+  </ul>
+</section>
+<!-- AUTO:API:END -->
+        </div>
+        <!-- ============================================================ -->
+        <!-- TAB 4: Accessibility                                         -->
+        <!-- ============================================================ -->
+        <div class="docs-tabs__panel" role="tabpanel" id="tab-a11y" aria-labelledby="trigger-a11y">
+          <!-- AUTO:A11Y:START -->
+<h2 class="docs__section-title">Accessibility Referenz</h2>
+<p class="docs__section-desc">Kontrast Text und Knöpfe hell auf immer dunkler Fläche.</p>
+<div class="docs-a11y-block">
+  <svg class="docs-a11y-block__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 0 20z"/></svg>
+  <div class="docs-a11y-block__content">
+    <h4>Farbkontrast: WCAG AA normal text (4.5:1)</h4>
+    <ul>
+      <li>Alle Farbvarianten erfüllen dieses Kontrastziel im Default-Theme.</li>
+      <li>Bei Custom-Überschreibungen den Kontrast manuell prüfen.</li>
+    </ul>
+  </div>
+</div>
+<!-- AUTO:A11Y:END -->
+        </div>
+        </div>
+      </div>
+    </main>
+
+  </div><!-- /.docs-layout -->
+
+  <!-- Shared Scripts -->
+  <script src="docs-sidebar-loader.js"></script>
+  <script src="docs-sidebar-toggle.js"></script>
+  <script src="docs-sidebar.js"></script>
+  <script src="docs-header-search.js"></script>
+  <script src="docs-search.js"></script>
+  <script src="docs-theme-toggle.js"></script>
+  <script src="docs-tabs.js"></script>
+  <script src="docs-toc.js"></script>
+  <script src="docs-stage-controls.js"></script>
+  <script src="docs-recipe-tab.js"></script>
+  <script>
+    // Theme switcher for stage
+    const themeSelect = document.getElementById('stage-theme');
+    const stagePreview = document.getElementById('stage-preview');
+    if (themeSelect && stagePreview) {
+      themeSelect.addEventListener('change', () => {
+        stagePreview.className = 'docs-stage__preview ' + themeSelect.value;
+      });
+    }
+  </script>
+
+</body>
+</html>

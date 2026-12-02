@@ -1,6 +1,6 @@
 {
   "$schema": "./component-registry-schema.json",
-  "generated": "2026-11-29",
+  "generated": "2026-12-02",
   "description": "Kanonisches Mapping ALLER NEO Design System Artefakte über alle 10 ITCSS-Schichten. AUTO-GENERIERT — nicht manuell bearbeiten. Neu generieren: node scripts/generate-component-registry.js",
   "foundations": {
     "typography": {
@@ -2577,6 +2577,29 @@
       },
       "coverageScore": 5
     },
+    "lightbox": {
+      "name": "lightbox",
+      "layer": "organism",
+      "paths": {
+        "recipe": "data/lightbox-recipe.json",
+        "scss": [
+          "scss/scss/07-organisms/_lightbox.scss"
+        ],
+        "story": "stories/organisms/lightbox.stories.js",
+        "arena": "apps/theme-configurator/src/components/laboratory/RecipeArena.vue",
+        "drupal": [],
+        "docs": "docs/lightbox-docs.html"
+      },
+      "coverage": {
+        "recipe": true,
+        "scss": true,
+        "story": true,
+        "arena": true,
+        "drupal": false,
+        "docs": true
+      },
+      "coverageScore": 5
+    },
     "link-with-arrow": {
       "name": "link-with-arrow",
       "layer": "atom",
@@ -4636,13 +4659,13 @@
   },
   "stats": {
     "components": {
-      "total": 145,
-      "withRecipe": 138,
-      "withScss": 136,
-      "withStory": 138,
-      "withArena": 139,
+      "total": 146,
+      "withRecipe": 139,
+      "withScss": 137,
+      "withStory": 139,
+      "withArena": 140,
       "withDrupal": 38,
-      "withDocs": 96
+      "withDocs": 97
     },
     "foundations": {
       "total": 19,
@@ -4676,7 +4699,7 @@
     "layoutPresets": 15,
     "coverageDistribution": {
       "6/6": 8,
-      "5/6": 112,
+      "5/6": 113,
       "4/6": 14,
       "3/6": 5,
       "1/6": 6

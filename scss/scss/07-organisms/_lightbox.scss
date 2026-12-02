@@ -1,0 +1,541 @@
+// ==========================================================================
+// organisms: lightbox
+// ==========================================================================
+// Bildansicht mit Detailzoom und Theatermodus (I29, 02.12.2026). Verhalten
+// nach dem Entwurf „Story Gallery: Bilder vergrößern und Vollbild“, Auswahl
+// Frank 02.12.2026 (V1–V4, V6, V7, G1–G7). Wurzel ist ein natives <dialog>;
+// die Fläche ist in jedem Farbmodus dunkel (Fotobetrachter).
+//
+// Zustandsklassen setzt das Verhalten (packages/neo-behaviors/lightbox.js):
+//   .is-opening / .is-closing   Wurzel, während das Bild von der Karte fliegt
+//   .is-pop                     Wurzel, Einblenden ohne Flug
+//   .is-zoomed                  Bühne, Bild größer als eingepasst
+//   .is-punkte                  Bühne, Detailpunkte sichtbar
+//   .is-animated                Bildebene, transform mit Übergang
+//   .is-active                  Detailpunkt, gerade angesteuert
+//   .is-visible                 Minikarte, Hinweis
+// Dazu die Variablen --_lightbox-inv (Kehrwert der Skalierung, hält die
+// Detailpunkte gleich groß) und --_lightbox-progress (0 bis 1, Autoplay).
+// ==========================================================================
+
+@use '../01-tools' as *;
+
+// Seite steht still, solange die Ansicht offen ist
+body:has(.nc-lightbox[open]) {
+  overflow: hidden;
+}
+
+.nc-lightbox {
+  // Fokusring hell auf der dunklen Fläche
+  --fnd-focus-ring-color: var(--nc-lightbox-color);
+  --_lightbox-inv: 1;
+  --_lightbox-progress: 0;
+  position: fixed;
+  inset: 0;
+  inline-size: 100vw;
+  block-size: 100dvh;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: var(--nc-lightbox-bg);
+  color: var(--nc-lightbox-color);
+  transition: background-color var(--nc-lightbox-motion-duration) var(--nc-lightbox-motion-ease);
+
+  &::backdrop {
+    background: var(--nc-lightbox-bg);
+  }
+
+  // Während des Flugs von der Karte ist die Seite noch zu sehen
+  &.is-opening,
+  &.is-opening::backdrop {
+    background: transparent;
+  }
+}
+
+// Eingebettete Vorschau für Doku, Konfig-App und Storybook (kein Dialog)
+.nc-lightbox--inline {
+  position: relative;
+  inset: auto;
+  inline-size: 100%;
+  block-size: min(36rem, 80vh);
+  border-radius: var(--fnd-radius-md);
+}
+
+// ---------------------------------------------------------------------------
+// Raster: Leiste, Bühne, Bildunterschrift (Lightbox) bzw. Text und
+// Filmstreifen (Theater)
+// ---------------------------------------------------------------------------
+.nc-lightbox__inner {
+  display: grid;
+  block-size: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding:
+    env(safe-area-inset-top, 0px)
+    env(safe-area-inset-right, 0px)
+    env(safe-area-inset-bottom, 0px)
+    env(safe-area-inset-left, 0px);
+}
+
+.nc-lightbox__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--nc-lightbox-button-gap);
+  padding: var(--nc-lightbox-bar-padding);
+  transition: opacity var(--nc-lightbox-motion-duration) var(--nc-lightbox-motion-ease);
+}
+
+.nc-lightbox__count {
+  margin-inline-end: auto;
+  padding-inline-start: var(--fnd-spacing-02);
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--nc-lightbox-color-muted);
+}
+
+// Zoomknöpfe mit Zoomstufe (nur Lightbox)
+.nc-lightbox__zoom {
+  display: contents;
+}
+
+.nc-lightbox__zoom-level {
+  min-inline-size: 3.25rem;
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--nc-lightbox-color-muted);
+}
+
+// ---------------------------------------------------------------------------
+// Knöpfe
+// ---------------------------------------------------------------------------
+.nc-lightbox__button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: var(--nc-lightbox-button-size);
+  block-size: var(--nc-lightbox-button-size);
+  padding: 0;
+  border: 0;
+  border-radius: var(--fnd-radius-full);
+  background: var(--nc-lightbox-button-bg);
+  color: var(--nc-lightbox-color);
+  cursor: pointer;
+  @include transition-quick((background-color, color));
+
+  svg {
+    inline-size: 1.375rem;
+    block-size: 1.375rem;
+  }
+
+  &:hover {
+    background: var(--nc-lightbox-button-bg-hover);
+  }
+
+  &[aria-pressed='true'] {
+    background: var(--nc-lightbox-accent);
+    color: var(--nc-lightbox-on-accent);
+  }
+
+  &:disabled {
+    opacity: var(--fnd-opacity-disabled);
+    cursor: default;
+  }
+
+  &[hidden] {
+    display: none;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+// Autoplay gibt es nur im Theater
+.nc-lightbox:not(.nc-lightbox--theater) .nc-lightbox__button--play {
+  display: none;
+}
+
+// ---------------------------------------------------------------------------
+// Bühne und Bildebene
+// ---------------------------------------------------------------------------
+.nc-lightbox__stage {
+  position: relative;
+  overflow: hidden;
+  touch-action: none;
+  cursor: zoom-in;
+
+  &.is-zoomed {
+    cursor: grab;
+  }
+}
+
+// In Originalmaßen des Bildes; verschoben und skaliert per transform
+.nc-lightbox__layer {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+
+  &.is-animated {
+    transition: transform var(--nc-lightbox-motion-duration) var(--nc-lightbox-motion-ease);
+  }
+}
+
+.nc-lightbox__image,
+.nc-lightbox__video {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: var(--nc-lightbox-image-radius);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+// Einblenden ohne Flug (Karte nicht sichtbar)
+.nc-lightbox.is-pop .nc-lightbox__layer {
+  animation: nc-lightbox-pop calc(var(--nc-lightbox-motion-duration) * 0.64) var(--nc-lightbox-motion-ease);
+}
+
+// Leiste, Text und Filmstreifen weichen, solange das Bild fliegt
+.nc-lightbox.is-opening,
+.nc-lightbox.is-closing {
+  .nc-lightbox__bar,
+  .nc-lightbox__caption,
+  .nc-lightbox__aside,
+  .nc-lightbox__filmstrip {
+    opacity: 0;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Detailpunkte (V3): Lage in Prozent des Bildes, Größe unabhängig vom Zoom
+// ---------------------------------------------------------------------------
+.nc-lightbox__punkt {
+  position: absolute;
+  display: none;
+  inline-size: var(--nc-lightbox-punkt-size);
+  block-size: var(--nc-lightbox-punkt-size);
+  margin: calc(var(--nc-lightbox-punkt-size) / -2) 0 0 calc(var(--nc-lightbox-punkt-size) / -2);
+  padding: 0;
+  border: 0;
+  border-radius: var(--fnd-radius-full);
+  background: none;
+  cursor: pointer;
+  transform: scale(var(--_lightbox-inv));
+
+  // Kern
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 25%;
+    border-radius: var(--fnd-radius-full);
+    background: var(--nc-lightbox-accent);
+    outline: 4px solid var(--nc-lightbox-punkt-ring);
+  }
+
+  // Puls
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--nc-lightbox-accent);
+    border-radius: var(--fnd-radius-full);
+    animation: nc-lightbox-ping 1.8s var(--nc-lightbox-motion-ease) infinite;
+  }
+
+  &.is-active::before {
+    background: var(--nc-lightbox-punkt-ring);
+    outline-color: var(--nc-lightbox-accent);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  .nc-lightbox__stage.is-punkte & {
+    display: block;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Blätterknöpfe, Minikarte (V4), Hinweis zum Detailpunkt
+// ---------------------------------------------------------------------------
+// Blätterknöpfe liegen auf dem Bild: dunkle Fläche wie der Hinweis, damit
+// sie auch auf hellen Bildschirmfotos zu sehen sind
+.nc-lightbox__nav {
+  position: absolute;
+  inset-block-start: 50%;
+  translate: 0 -50%;
+  background: var(--nc-lightbox-hint-bg);
+
+  &--prev { inset-inline-start: var(--fnd-spacing-03); }
+  &--next { inset-inline-end: var(--fnd-spacing-03); }
+}
+
+.nc-lightbox__minimap {
+  position: absolute;
+  inset-block-end: var(--fnd-spacing-04);
+  inset-inline-end: var(--fnd-spacing-04);
+  display: none;
+  inline-size: var(--nc-lightbox-minimap-width);
+  padding: 0;
+  border: 1px solid var(--nc-lightbox-minimap-border);
+  border-radius: var(--fnd-radius-sm);
+  overflow: hidden;
+  background: var(--nc-lightbox-bg);
+  cursor: pointer;
+
+  img {
+    display: block;
+    inline-size: 100%;
+    filter: brightness(0.6);
+  }
+
+  &.is-visible {
+    display: block;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+// Sichtbarer Ausschnitt; Lage und Größe in Prozent setzt das Verhalten
+.nc-lightbox__minimap-frame {
+  position: absolute;
+  border: 2px solid var(--nc-lightbox-accent);
+  background: color-mix(in srgb, var(--nc-lightbox-accent) 15%, transparent);
+}
+
+.nc-lightbox__hint {
+  position: absolute;
+  inset-block-end: var(--fnd-spacing-04);
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  display: none;
+  align-items: center;
+  gap: var(--fnd-spacing-03);
+  max-inline-size: calc(100% - var(--fnd-spacing-06));
+  padding: var(--fnd-spacing-02) var(--fnd-spacing-02) var(--fnd-spacing-02) var(--fnd-spacing-04);
+  border: 1px solid var(--nc-lightbox-divider);
+  border-radius: var(--fnd-radius-full);
+  background: var(--nc-lightbox-hint-bg);
+  font-size: var(--fs-sm);
+
+  &.is-visible {
+    display: flex;
+  }
+}
+
+// Satz zum Punkt darf umbrechen, der Knopf daneben nicht
+.nc-lightbox__hint-text {
+  min-inline-size: 0;
+}
+
+.nc-lightbox__hint-next {
+  flex: none;
+  padding: var(--fnd-spacing-02) var(--fnd-spacing-04);
+  border: 0;
+  border-radius: var(--fnd-radius-full);
+  background: var(--nc-lightbox-accent);
+  color: var(--nc-lightbox-on-accent);
+  font-size: var(--fs-xs);
+  font-weight: var(--fnd-font-weight-bold);
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Bildunterschrift (Lightbox) und Text daneben (Theater)
+// ---------------------------------------------------------------------------
+.nc-lightbox__caption {
+  inline-size: 100%;
+  max-inline-size: 48.75rem;
+  margin-inline: auto;
+  padding: var(--fnd-spacing-03) var(--fnd-spacing-05) var(--fnd-spacing-05);
+  text-align: center;
+  transition: opacity var(--nc-lightbox-motion-duration) var(--nc-lightbox-motion-ease);
+}
+
+.nc-lightbox__heading {
+  margin: 0;
+  font-size: var(--nc-lightbox-caption-title-size);
+  line-height: 1.25;
+  font-weight: var(--fnd-font-weight-semibold);
+  color: var(--nc-lightbox-color);
+}
+
+.nc-lightbox__text {
+  margin: var(--fnd-spacing-01) 0 0;
+  font-size: var(--nc-lightbox-caption-text-size);
+  color: var(--nc-lightbox-color-muted);
+}
+
+.nc-lightbox__number {
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--nc-lightbox-accent);
+}
+
+.nc-lightbox__aside,
+.nc-lightbox__filmstrip,
+.nc-lightbox__progress {
+  display: none;
+}
+
+// ---------------------------------------------------------------------------
+// Theatermodus (V6) mit Filmstreifen und Autoplay (V7)
+// ---------------------------------------------------------------------------
+.nc-lightbox--theater {
+  .nc-lightbox__inner {
+    grid-template-columns: minmax(0, 1fr) var(--nc-lightbox-aside-width);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+
+  .nc-lightbox__bar,
+  .nc-lightbox__filmstrip {
+    grid-column: 1 / -1;
+  }
+
+  .nc-lightbox__zoom,
+  .nc-lightbox__caption {
+    display: none;
+  }
+
+  .nc-lightbox__aside {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: var(--fnd-spacing-03);
+    padding: 0 var(--fnd-spacing-06) var(--fnd-spacing-06);
+    border-inline-start: 1px solid var(--nc-lightbox-divider);
+    transition: opacity var(--nc-lightbox-motion-duration) var(--nc-lightbox-motion-ease);
+
+    .nc-lightbox__heading {
+      font-size: var(--nc-lightbox-aside-title-size);
+    }
+
+    .nc-lightbox__text {
+      font-size: var(--fs-base);
+    }
+  }
+
+  .nc-lightbox__filmstrip {
+    display: flex;
+    gap: var(--fnd-spacing-03);
+    padding: var(--fnd-spacing-03) var(--fnd-spacing-04) var(--fnd-spacing-04);
+    overflow-x: auto;
+    @include hide-scrollbar;
+  }
+
+  .nc-lightbox__progress {
+    display: block;
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    block-size: var(--nc-lightbox-progress-height);
+    background: var(--nc-lightbox-divider);
+  }
+
+  // Schmale Fenster: Text unter dem Bild
+  @include respond-to-max('md') {
+    .nc-lightbox__inner {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto minmax(0, 1fr) auto auto;
+    }
+
+    .nc-lightbox__aside {
+      padding: var(--fnd-spacing-03) var(--fnd-spacing-05) var(--fnd-spacing-01);
+      border-inline-start: 0;
+
+      .nc-lightbox__heading {
+        font-size: var(--nc-lightbox-caption-title-size);
+      }
+    }
+  }
+}
+
+.nc-lightbox__progress-bar {
+  display: block;
+  block-size: 100%;
+  background: var(--nc-lightbox-accent);
+  transform: scaleX(var(--_lightbox-progress));
+  transform-origin: left center;
+}
+
+.nc-lightbox__thumb {
+  flex: none;
+  block-size: var(--nc-lightbox-thumb-height);
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: var(--fnd-radius-sm);
+  overflow: hidden;
+  background: var(--nc-lightbox-bg);
+  cursor: pointer;
+  filter: brightness(0.55);
+  @include transition-quick((filter, border-color));
+
+  img {
+    display: block;
+    block-size: 100%;
+  }
+
+  &:hover,
+  &[aria-current='true'] {
+    filter: none;
+  }
+
+  &[aria-current='true'] {
+    border-color: var(--nc-lightbox-accent);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Weniger Bewegung (G3): kein Flug, kein Puls, kein Einblenden
+// ---------------------------------------------------------------------------
+@media (prefers-reduced-motion: reduce) {
+  .nc-lightbox,
+  .nc-lightbox__layer.is-animated,
+  .nc-lightbox__bar,
+  .nc-lightbox__caption,
+  .nc-lightbox__aside {
+    transition: none;
+  }
+
+  .nc-lightbox.is-pop .nc-lightbox__layer,
+  .nc-lightbox__punkt::after {
+    animation: none;
+  }
+}
+
+@keyframes nc-lightbox-pop {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+@keyframes nc-lightbox-ping {
+  from {
+    transform: scale(0.5);
+    opacity: 1;
+  }
+
+  to {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}

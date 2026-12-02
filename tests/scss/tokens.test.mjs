@@ -230,7 +230,11 @@ describe('CSS Output Quality', () => {
     // 22.11.2026: 147 → 152 KB (Entscheidung Frank, I15 Innovation Blog).
     // Stand 146,2 KB auf main; Byline, Teilen-Leiste und t-article--blog
     // (Phase 1) bringen +1,2 KB, die Magazin-Startseite (Phase 2) folgt.
-    expect(gz, `CSS gzip zu groß: ${gz.toFixed(0)}KB`).toBeLessThan(152);
+    //
+    // 02.12.2026: 152 → 156 KB (Entscheidung Frank, I29 Lightbox). Stand
+    // 151,9 KB auf main nach I27; die Lightbox (Phase 1) bringt +1,5 KB, Morph,
+    // Minikarte, Theatermodus und die Anbindung an die Story Gallery folgen.
+    expect(gz, `CSS gzip zu groß: ${gz.toFixed(0)}KB`).toBeLessThan(156);
   });
 
   it('Rohgröße bleibt im Rahmen', () => {
@@ -304,7 +308,12 @@ describe('CSS Output Quality', () => {
     // zusammen mit gzip oben). Stand 1225,6 KB auf main; Byline,
     // Teilen-Leiste und t-article--blog (Phase 1) bringen +7,1 KB, die
     // Magazin-Startseite (Phase 2) folgt.
-    expect(sizeKB, `CSS zu groß: ${sizeKB.toFixed(0)}KB`).toBeLessThan(1260);
+    //
+    // 02.12.2026: 1260 → 1285 KB (Entscheidung Frank, I29 Lightbox,
+    // zusammen mit gzip oben). Stand 1260,7 KB auf main nach I27 (dort
+    // schon über der alten Grenze); die Lightbox (Phase 1) bringt +10,4 KB,
+    // die Phasen 3 bis 5 folgen.
+    expect(sizeKB, `CSS zu groß: ${sizeKB.toFixed(0)}KB`).toBeLessThan(1285);
   });
 
   it('CSS Build hat keine Fehler', () => {

@@ -1517,6 +1517,26 @@ Story Gallery: volle Breite ab 1920 px und Text über die ganze Karte (I22, 26.1
   breit. Prüfung: `npm run pruefen:sg-rand -- --voll` und
   `npm run pruefen:sg-kante -- --voll`.
 
+Lightbox (I29 Phase 1, 02.12.2026, ohne App-Version — Daten und Arena-Vorlage, wie I11 Phase 1):
+
+- Neue Gruppe „Lightbox“ (`lightbox`, Bildansicht der Story Gallery) mit den
+  Untergruppen „Fläche“ (`nc-lightbox-bg`, `-color`, `-color-muted`,
+  `-accent`, `-on-accent`, `-divider`, `-bar-padding`,
+  `-caption-title-size`, `-caption-text-size`), „Knöpfe“ (`-button-size`,
+  `-button-bg`, `-button-bg-hover`, `-button-gap`), „Bild und Bewegung“
+  (`-image-radius`, `-motion-duration`, `-motion-ease`), „Detailpunkte“
+  (`-punkt-size`, `-punkt-ring`, `-hint-bg`), „Minikarte“ (`-minimap-width`,
+  `-minimap-border`) und „Theatermodus“ (`-aside-width`, `-aside-title-size`,
+  `-thumb-height`, `-progress-height`). Die Fläche ist in jedem Farbmodus dunkel.
+- Arena aus `data/lightbox-recipe.json` (Specimens eingepasst, Detailpunkt
+  gezoomt, Theatermodus) über `src/arena-templates/lightbox.js`; das Markup
+  kommt aus `_lightbox.js`, derselben Quelle wie `data/markup/lightbox.html`
+  und die Doku-Seite. Die Vorschau ist eingebettet (`--inline`), ohne Verhalten.
+- „Übergang — Dauer“ und „Übergang — Kurve“ wirken erst mit dem Verhalten
+  (Phase 2 bis 4); in der statischen Vorschau zeigen sie keine Wirkung.
+- Auf der Website noch ohne Träger; die Story Gallery bindet die Lightbox in
+  Phase 5 an.
+
 ## Bekannte Grenzen
 
 - **Speichern in Drupal:** Vertrag, App und Server stehen — Drupal-Modul
