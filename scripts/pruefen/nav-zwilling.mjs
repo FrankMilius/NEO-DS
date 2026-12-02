@@ -5,7 +5,7 @@
 //
 //   npm run pruefen:nav-zwilling -- [--seite index,ai] [--groesse 1920x1080]
 //        [--zustand geschlossen,plattform] [--css <styles.css>] [--js <neo-behaviors.js>]
-//        [--selbsttest] [--parallel 3] [--ausgabe <ordner>]
+//        [--selbsttest] [--parallel 3] [--ausgabe <ordner>] [--website <basis>]
 //
 // Der Zwilling liegt git-ignoriert in DRUPAL11 unter
 // web/sites/default/files/navi-zwilling/ und läuft nur über DDEV (nicht
@@ -29,6 +29,9 @@
 // Skript ohne echte Abweichung 0 meldet (Bildrauschen unter der Schwelle).
 // --css/--js ersetzen auf der Website-Seite styles.css bzw. neo-behaviors.js
 // per Route (wie pruefen:sg-klick) — der Zwilling bleibt, wie er ist.
+// --website misst eine andere Website-Kopie, z. B. das DDEV-Projekt eines
+// Worktrees (https://piipe-workplace-i28.ddev.site); der Zwilling kommt
+// weiter aus dem Hauptprojekt.
 //
 // Ausgang 0 keine Abweichung · 1 Abweichung · 2 Aufruf- oder Seitenfehler.
 // Bericht: .pruefen/nav-zwilling-<zeit>/bericht.json und bericht.md, Bilder
@@ -74,8 +77,10 @@ const { values: a } = parseArgs({
     selbsttest: { type: 'boolean', default: false },
     parallel: { type: 'string', default: '3' },
     ausgabe: { type: 'string' },
+    website: { type: 'string' },
   },
 })
+const WEBSITE = (a.website || BASIS).replace(/\/+$/, '')
 
 const liste = (s, alle) => (s ? s.split(',').map((x) => x.trim()).filter(Boolean) : alle)
 
@@ -364,7 +369,7 @@ async function arbeiter () {
       // Eine Zeitüberschreitung unter Last (DDEV, parallele Läufe) wird einmal wiederholt
       const nochmal = async (...x) => { try { return await miss(...x) } catch (e) { if (!/Timeout/.test(String(e))) throw e; return miss(...x) } }
       const zw = await nochmal(ZWILLING_URL + s.datei, g, z, false)
-      const we = await nochmal(a.selbsttest ? ZWILLING_URL + s.datei : BASIS + s.pfad, g, z, !a.selbsttest)
+      const we = await nochmal(a.selbsttest ? ZWILLING_URL + s.datei : WEBSITE + s.pfad, g, z, !a.selbsttest)
       if (!zw.erreichbar && !we.erreichbar) zeile.uebersprungen = 'auf beiden Seiten nicht herstellbar'
       else if (!zw.erreichbar || !we.erreichbar) zeile.abweichungen.push(`Zustand nur ${zw.erreichbar ? 'im Zwilling' : 'auf der Website'} herstellbar`)
       else {
@@ -407,7 +412,7 @@ const fehler = ergebnisse.filter((e) => e.fehler)
 const abweichend = ergebnisse.filter((e) => !e.fehler && e.abweichungen.length)
 const bildanteile = ergebnisse.flatMap((e) => Object.values(e.bild || {}).map((b) => b.anteil))
 const zusammenfassung = {
-  lauf: a.selbsttest ? 'Selbsttest Zwilling gegen Zwilling' : 'Zwilling gegen Website',
+  lauf: a.selbsttest ? 'Selbsttest Zwilling gegen Zwilling' : `Zwilling gegen Website ${WEBSITE}`,
   zeit: new Date().toISOString(),
   dauerSekunden: Math.round((Date.now() - start) / 1000),
   ersatz: { css: a.css ?? null, js: a.js ?? null },

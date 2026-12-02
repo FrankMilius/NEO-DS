@@ -348,7 +348,8 @@ describe('navigation-tab-mega: Markup je Specimen', () => {
     const html = readFileSync(resolve(WURZEL, 'data/markup/navigation-tab-mega.html'), 'utf8')
     const fassungen = [...html.matchAll(/<!--\s*@fassung:\s*(.+?)\s*-->/g)].map((m) => m[1])
     expect(fassungen).toEqual(['Desktop — geschlossen', 'Desktop — Mega-Panel offen (Lösungen)', 'Desktop — Dropdown offen (Produkte)', 'Desktop — Suche offen', 'Mobil — Drawer offen',
-      'Zentriert — geschlossen', 'Zentriert — Mega-Panel offen (Lösungen)', 'Zentriert — Dropdown offen (Produkte)', 'Zentriert — Mobil, Drawer offen (Lösungen)'])
+      'Zentriert — geschlossen', 'Zentriert — Mega-Panel offen (Lösungen)', 'Zentriert — Dropdown offen (Produkte)', 'Zentriert — Mobil, Drawer offen (Lösungen)',
+      'Auswahl — geschlossen', 'Auswahl — Mega-Panel offen (Plattform)', 'Auswahl — Karte offen (Community)', 'Auswahl — Such-Palette offen'])
     const d = dom(html.split(/<!--\s*@fassung:[^>]*-->/)[2])
     for (const id of ['siteHeader', 'navList', 'panelHost', 'searchBand', 'searchInput', 'burger', 'mDrawer', 'mViewport', 'trigger-nav-loesungen', 'panel-nav-loesungen', 'tab-nav-loesungen-tab-branchen', 'tabpanel-nav-loesungen-tab-branchen']) {
       expect(d.querySelector(`#${id}`), id).not.toBeNull()
@@ -512,5 +513,53 @@ describe('navigation-tab-mega in der RecipeArena', () => {
     expect(kopf.find('.nav-btn').attributes('aria-expanded')).toBe('true')
     expect(kopf.find('.panel.is-open').exists()).toBe(true)
     w.unmount()
+  })
+})
+
+// Variante „auswahl“ (I28, 02.12.2026): Fassungen 10–13 in data/markup,
+// geerntet von der Website (Vorlage neo-nav--auswahl.html.twig in neo_fe).
+// Das Behavior navigation-tab-mega haengt an denselben Klassen und ids wie
+// bei standard; die Such-Palette ist ein Dialog ausserhalb des Headers.
+describe('navigation-tab-mega, Variante auswahl', () => {
+  const teile = () => readFileSync(resolve(WURZEL, 'data/markup/navigation-tab-mega.html'), 'utf8').split(/<!--\s*@fassung:[^>]*-->/)
+  const fassung = (n) => dom(teile()[n])
+
+  it('Header, Drawer und Palette tragen data-nav-variante="auswahl"', () => {
+    for (const n of [10, 11, 12, 13]) {
+      const d = fassung(n)
+      expect(d.querySelector('header.site-header[data-neo-nav]').dataset.navVariante, `Fassung ${n}`).toBe('auswahl')
+      expect(d.querySelector('.m-drawer').dataset.navVariante, `Fassung ${n}`).toBe('auswahl')
+      expect(d.querySelector('#suchPalette').dataset.navVariante, `Fassung ${n}`).toBe('auswahl')
+      expect(d.querySelector('header #suchPalette'), `Fassung ${n}`).toBeNull()
+    }
+  })
+
+  it('Teile, an denen das Behavior haengt, sind da', () => {
+    const d = fassung(10)
+    for (const sel of ['#siteHeader', '#navList.nav-list', '#panelHost', '#burger.burger', '#mDrawer', '#langToggle.hdr-btn', '#themeToggle.hdr-btn', '.panel-overview', 'a[rel="home"]']) {
+      expect(d.querySelector(sel), sel).not.toBeNull()
+    }
+    for (const b of d.querySelectorAll('.nav-btn[aria-controls]')) expect(d.querySelector(`#${b.getAttribute('aria-controls')}`), b.id).not.toBeNull()
+    expect(d.querySelector('.search-toggle, #searchBand'), 'kein Such-Band').toBeNull()
+  })
+
+  it('Offene Fassungen: genau ein Panel offen bzw. die Palette', () => {
+    expect(fassung(10).querySelectorAll('.panel:not([hidden])').length).toBe(0)
+    expect(fassung(10).querySelector('#suchPalette').hidden).toBe(true)
+    expect(fassung(11).querySelectorAll('.panel.is-open:not([hidden]) .nav-auswahl__spalten').length).toBe(1)
+    expect(fassung(12).querySelectorAll('.panel.nav-auswahl__panel--karte.is-open:not([hidden])').length).toBe(1)
+    const p = fassung(13).querySelector('#suchPalette')
+    expect(p.hidden).toBe(false)
+    expect(p.querySelector('[role="dialog"][aria-modal="true"]')).not.toBeNull()
+    expect(p.querySelectorAll('.nav-auswahl-palette__spalte').length).toBe(3)
+  })
+
+  it('Neue sichtbare Texte tragen beide Sprachen (data-neo-i18n)', () => {
+    const p = fassung(13).querySelector('#suchPalette')
+    for (const el of p.querySelectorAll('.nav-auswahl__eyebrow, .nav-auswahl-palette__treffer-label, .nav-auswahl-palette__chip')) {
+      const wert = el.dataset.neoI18n || el.querySelector('[data-neo-i18n]')?.dataset.neoI18n
+      expect(wert, el.textContent).toBeTruthy()
+      expect(Object.keys(JSON.parse(wert)).sort()).toEqual(['de', 'en'])
+    }
   })
 })
