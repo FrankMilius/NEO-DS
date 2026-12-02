@@ -191,6 +191,33 @@ Schwarzpunkte von 0,20 bis 0,40. `--css` misst das gebaute Stylesheet
 selben Grid pixelgleich zum Original bleibt. Ausgang 0, wenn jeder Kanal ≤ Grenze; ein
 Lauf dauert wenige Sekunden.
 
+## `pruefen:nav-zwilling` — liegt die Hauptnavigation wie im Zwilling? (I28)
+
+```bash
+npm run pruefen:nav-zwilling -- --selbsttest          # Zwilling gegen sich selbst
+npm run pruefen:nav-zwilling                          # Zwilling gegen Website
+#   [--seite index,workplace] [--groesse 1336x728] [--zustand geschlossen,plattform]
+#   [--css <styles.css>] [--js <neo-behaviors.js>] [--parallel 4] [--ausgabe <ordner>]
+```
+
+Vergleicht den digitalen Zwilling der Hauptnavigation (git-ignoriert in
+DRUPAL11 unter `web/sites/default/files/navi-zwilling/`, nur über DDEV) mit
+der Website: 9 Seiten (Pfad aus dem `canonical` der Zwillingsdatei) × 6
+Größen × 10 Zustände (geschlossen, gescrollt, Hover, Fokus, Panels
+„Plattform“ und „Im Einsatz“, Karte „Community“, Palette leer, mit Treffern,
+ohne Treffer). Gemessen werden Lage von Logo, Menüpunkten, Symbolen und CTA
+(±1 px), Kopfhöhe, Ton, aktuelle Rubrik samt Kontrast (≥ 3:1) und die
+Bilddifferenz von Kopfzone und Such-Dialog (Schwelle 0,2 % der Fläche; der
+Seiteninhalt dahinter zählt nicht). axe-Verstöße stehen als Befund im Bericht.
+Die Fühler suchen über Landmarke, Beschriftung und Rolle, nicht über Klassen.
+Der Zwilling wird nach dem Schriftladen einmal neu ausgerichtet (er misst
+sonst teils vor der Webschrift); die Website nicht. Seine Inhaltskante misst
+er an einem eingefügten Normcontainer — auf der Startseite ist der erste
+Bereich vollbreit, und der Kopf gehört laut Entscheidung 02.12.2026 auch dort
+an die Inhaltskante. Voller Lauf rund 15
+Minuten. Ausgang 0 gleich, 1 Abweichung, 2 Fehler; Bericht unter
+`.pruefen/nav-zwilling-<zeit>/`.
+
 ## Parallel prüfen: was nicht geht (E10, 22.10.2026)
 
 Mehrere Worktrees dürfen gleichzeitig **bauen und reparieren**, aber nicht
