@@ -25,7 +25,8 @@ steht in der letzten Ausgabe.
 npm run pruefen:alles -- --nur-zeigen   # Auswahl ansehen
 npm run pruefen:alles                   # laufen lassen
 #   [--alle] [--ohne modul --ohne bilder] [--basis main] [--ausgabe <ordner>]
-#   [--gleichzeitig] [--pixel-erzwingen]
+#   [--gleichzeitig] [--pixel-erzwingen] [--ohne-cache] [--nur ci]
+npm run pruefen:alles -- --ohne-cache   # vor dem Merge: alles frisch
 ```
 
 Wählt nach den Änderungen gegen `main` (Zweig + nicht Committetes, ohne
@@ -44,7 +45,9 @@ der Auswahl** vergleicht das Gate nach dem Bau die `styles.css` mit der
 ausgelieferten: weicht sie ab, kommt der Pixelvergleich dazu.
 
 Nacheinander (Standard): `build:css` → `npm test` → `ci:lokal --e2e` →
-`pruefen:bilder --bauen` → `pruefen:pixel` → `pruefen:modul`. Nach einer
+`pruefen:bilder --bauen` → `pruefen:modul` → `pruefen:pixel` (seit I32:
+`pruefen:modul` leert den Drupal-Cache; der Pixelvergleich misst danach,
+sonst passt sein gemerkter HTML-Fingerabdruck im nächsten Lauf nicht). Nach einer
 roten Prüfung unter test/ci/bilder entfallen die folgenden davon;
 `pruefen:modul` entfällt, wenn `npm test` oder CI rot sind.
 
@@ -68,6 +71,37 @@ zeigen. Kennzahlen nennen fehlgeschlagene und wackelnde Tests mit.
 Bericht `.pruefen/fertig-<zeit>/bericht.md` mit Kennzahlen „für den
 Commit-Rumpf“, `bericht.json`, je Prüfung ein Protokoll. Der Skill
 `/fertig-pruefen` ruft das Gate und danach den Widersacher.
+
+### Ergebnis-Cache (I32, 03.12.2026)
+
+Hat eine Prüfung mit **genau denselben Eingaben** in den letzten 24 h grün
+gemeldet, läuft sie nicht neu: Der Bericht zeigt „grün (aus Cache)“ mit der
+alten Kennzahl und dem Bericht, aus dem sie stammt. Rote Ergebnisse werden
+nie gemerkt. Speicher: `.pruefen/cache.json` im Worktree (`lib/cache.mjs`).
+
+| Prüfung | Schlüssel (sha256 über) |
+|---|---|
+| `test`, `ci` | Inhalt des Worktrees: alle versionierten und neuen, nicht ignorierten Dateien samt Pfad, wie sie auf der Platte liegen (ohne die Datumszeile von `tokens.generated.js`, die das Gate selbst schreibt); Node-Version; `node_modules/.package-lock.json` der Wurzel und der App |
+| `bilder` | dazu Name und Kennung des Docker-Abbilds, Docker-Volumes |
+| `modul` | dazu Inhalt von DRUPAL11 (ohne die Kopien, die `pruefen:modul` selbst ins Modul schreibt) und von neo_fe, Einstellungen |
+| `pixel` | statt des Worktrees: ausgelieferte und frisch gebaute `styles.css`, Seitenliste, Breiten, Einstellungen, HTML-Fingerabdruck aller Seiten (ohne `form_build_id`, `form_token`, View-Kennungen, `nonce` und ohne die Kennung hinter CSS- und JS-Adressen, die `drush cr` neu setzt), Inhalt von neo_fe, `scripts/pruefen/`, Node-Version, Paketstände |
+
+- **Vor dem Merge immer `--ohne-cache`** (Entscheidung Frank 03.12.2026):
+  Was der Schlüssel nicht kennt, etwa Bilddateien in DDEV oder ein
+  zeitabhängiger Test, kann sonst falsch grün bleiben.
+- `--nur ci` prüft `ci` frisch und nimmt die übrigen nur aus dem Cache; was
+  dort nicht passt, entfällt (und zählt als rot).
+- Nur Text geändert (`specs/`, `*.md`): `test` und `ci` laufen neu (soweit gewählt), `pixel`
+  kommt aus dem Cache. Eine Änderung, die die `styles.css` ändert, lässt
+  alle neu laufen.
+- Der Schlüssel wird vor **und** nach der Prüfung berechnet; gemerkt wird
+  nur, wenn beide gleich sind (sonst: „Eingaben haben sich während der
+  Prüfung geändert — Ergebnis nicht gemerkt“).
+- Grenzen — der Schlüssel kennt nicht: den Datenbankstand von DRUPAL11
+  (`modul`), Bilddateien in DDEV (`pixel`), Umgebungsvariablen wie
+  `NODE_OPTIONS` oder `TZ`, die installierten Playwright-Browser und den
+  Inhalt hinter einem Verweis auf ein Verzeichnis. Darum vor dem Merge
+  `--ohne-cache`.
 
 ### Umgebungsfehler: einmal wiederholen (I32, 03.12.2026)
 
@@ -320,4 +354,4 @@ feldweise überschreibend, `~` wird aufgelöst.
 `browser` (Playwright aus `apps/theme-configurator`, keine zweite Fassung in
 der Wurzel) · `aufnahme` · `vergleich` (Canvas, in Streifen) · `messung` ·
 `pixel-bericht` · `gegenprobe` · `bilder` · `modul` · `medien-ton` · `ports` · `sperre` ·
-`umgebung` · `wiederholung`.
+`umgebung` · `wiederholung` · `cache`.
