@@ -27,7 +27,8 @@
 // nach unten ziehen ab 100 px schliesst (reason swipe).
 // Knopf-Zoom gleitet (.is-animated), bei reduzierter Bewegung nie (G3).
 //
-// Morph (Phase 3): ist die Karte des Bildes sichtbar, fliegt das Bild von
+// Morph (Phase 3): ist die Karte des Bildes sichtbar (Bild im Ausloeser,
+// sonst das neben ihm: Lupe der Story Gallery, Phase 6), fliegt das Bild von
 // ihr in die Mitte und beim Schliessen zurueck (0,52 s, Kartenbild solange
 // versteckt); sonst blendet es ein (.is-pop). Reduzierte Bewegung: beides nicht.
 // Minikarte ab 1,05-fach: Rahmen = Ausschnitt, Klick zentriert dorthin.
@@ -322,11 +323,14 @@ export const lightbox = {
     }
 
     // --- Morph (V2) ---------------------------------------------------------
+    // Kartenbild: das Bild im Ausloeser, sonst das neben ihm (Lupe der Story
+    // Gallery steht im Medium neben dem Bild, I29 Phase 6)
+    const kartenbild = (/** @type {HTMLElement|undefined} */ el) => /** @type {HTMLElement|null} */ (el?.querySelector('img') ?? el?.parentElement?.querySelector('img') ?? null)
     // Rahmen der Karte des gezeigten Bildes, wenn sie im Fenster sichtbar ist
     const kartenRahmen = () => {
       const el = liste[index]
       if (!el || reduziert() || istTheater()) return null
-      for (const k of [el.querySelector('img'), el]) {
+      for (const k of [kartenbild(el), el]) {
         const r = k?.getBoundingClientRect()
         if (r && r.width > 0 && r.height > 0 && r.bottom > 0 && r.right > 0 && r.top < ansicht.innerHeight && r.left < ansicht.innerWidth) return r
       }
@@ -339,7 +343,7 @@ export const lightbox = {
     }
     /** @param {string} klasse */
     const fliege = (klasse) => {
-      const kb = /** @type {HTMLElement|null} */ (liste[index]?.querySelector('img'))
+      const kb = kartenbild(liste[index])
       if (kb) kb.style.visibility = 'hidden'
       d.classList.add(klasse)
       ansicht.clearTimeout(morphUhr)

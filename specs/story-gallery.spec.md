@@ -74,7 +74,7 @@ Endlose Spur aus Kopien; Fussleiste mit Fortschritt je Runde und zusaetzlich Cur
 | on | `.nc-story-gallery--loop` |  |
 
 ### Vergrößern (`vergroessern`)
-Bildansicht je Galerie (Vorgabe on; Drupal-Feld field_sg_vergroessern geplant, I29 Phase 6/7). Ausgeschaltet keine Lupe und keine Lightbox.
+Bildansicht je Galerie (Vorgabe on; Drupal-Feld field_sg_vergroessern, vom Theme seit I29 Phase 6 gelesen, Feld ab Phase 7). Ausgeschaltet keine Lupe und keine Lightbox.
 
 | Value | CSS Modifier | Default |
 | --- | --- | --- |
@@ -82,7 +82,7 @@ Bildansicht je Galerie (Vorgabe on; Drupal-Feld field_sg_vergroessern geplant, I
 | off | — |  |
 
 ### Vollbild (`vollbild`)
-Knopf „Galerie im Vollbild“ je Galerie (Vorgabe on; Drupal-Feld field_sg_vollbild geplant, I29 Phase 6/7). Braucht vergroessern on: der Theatermodus liest die Bilder aus den Lupen.
+Knopf „Galerie im Vollbild“ je Galerie (Vorgabe on; Drupal-Feld field_sg_vollbild, vom Theme seit I29 Phase 6 gelesen, Feld ab Phase 7). Braucht vergroessern on: der Theatermodus liest die Bilder aus den Lupen.
 
 | Value | CSS Modifier | Default |
 | --- | --- | --- |

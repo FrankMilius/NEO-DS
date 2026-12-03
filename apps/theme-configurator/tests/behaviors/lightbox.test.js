@@ -485,6 +485,24 @@ describe('Lightbox: Morph (V2)', () => {
     expect(kartenbild.style.visibility).toBe('')
   })
 
+  it('Lupe ohne eigenes Bild (Story Gallery): Bild fliegt vom Bild daneben, nicht vom Knopf (I29 Phase 6)', () => {
+    const dialog = lightboxMarkup({ inline: false, attrs: ' id="lb"' })
+    const b = buehne(`<div><div class="medium"><img src="/karte.jpg" alt=""><button type="button" class="lupe" aria-controls="lb" aria-haspopup="dialog" data-lightbox-src="/gross.jpg" data-lightbox-breite="2000" data-lightbox-hoehe="1000" data-lightbox-titel="Karte">Lupe</button></div>${dialog}</div>`)
+    const d = /** @type {HTMLDialogElement} */ (b.querySelector('dialog.nc-lightbox'))
+    d.querySelector('.nc-lightbox__stage').getBoundingClientRect = () => /** @type {DOMRect} */ ({ left: 0, top: 0, width: 1000, height: 800, right: 1000, bottom: 800, x: 0, y: 0 })
+    anbinden(b)
+    const lupe = /** @type {HTMLElement} */ (b.querySelector('.lupe'))
+    const kartenbild = /** @type {HTMLImageElement} */ (b.querySelector('.medium img'))
+    sichtbar(lupe, { left: 460, top: 110, width: 36, height: 36 })
+    sichtbar(kartenbild)
+    lupe.click()
+    expect(d.classList.contains('is-opening')).toBe(true)
+    expect(kartenbild.style.visibility).toBe('hidden')
+    expect(/** @type {HTMLElement} */ (d.querySelector('.nc-lightbox__layer')).style.transform).toBe('translate(48px, 174px) scale(0.452)')
+    vi.advanceTimersByTime(520)
+    expect(kartenbild.style.visibility).toBe('')
+  })
+
   it('Schliessen fliegt zurueck zur Karte und schliesst danach', () => {
     const { b, d, karten, ebene } = aufbau()
     sichtbar(karten[0])

@@ -135,8 +135,8 @@
               <table class="nc-data-table__table">
               <thead><tr><th>Schalter</th><th>Vorgabe</th><th>Drupal-Feld</th><th>Wirkung ausgeschaltet</th></tr></thead>
               <tbody>
-                <tr><td>Vergr&ouml;&szlig;ern</td><td>an</td><td><code>field_sg_vergroessern</code> (geplant, Phase&nbsp;6/7)</td><td>keine Lupe, keine Lightbox, kein <code>data-lightbox-flaeche</code>; damit auch kein Vollbild-Knopf</td></tr>
-                <tr><td>Vollbild</td><td>an</td><td><code>field_sg_vollbild</code> (geplant, Phase&nbsp;6/7)</td><td>kein Knopf &bdquo;Galerie im Vollbild&ldquo;</td></tr>
+                <tr><td>Vergr&ouml;&szlig;ern</td><td>an</td><td><code>field_sg_vergroessern</code> (Theme liest es seit Phase&nbsp;6, Feld ab Phase&nbsp;7)</td><td>keine Lupe, keine Lightbox, kein <code>data-lightbox-flaeche</code>; damit auch kein Vollbild-Knopf</td></tr>
+                <tr><td>Vollbild</td><td>an</td><td><code>field_sg_vollbild</code> (Theme liest es seit Phase&nbsp;6, Feld ab Phase&nbsp;7)</td><td>kein Knopf &bdquo;Galerie im Vollbild&ldquo;</td></tr>
               </tbody>
               </table>
             </div>
@@ -432,8 +432,8 @@
     <table class="nc-data-table__table">
     <thead><tr><th>Klasse</th><th>Wert</th><th>Beschreibung</th></tr></thead>
     <tbody>
-      <tr><td><em>(kein Modifier)</em></td><td>on</td><td>Bildansicht je Galerie (Vorgabe on; Drupal-Feld field_sg_vergroessern geplant, I29 Phase 6/7). Ausgeschaltet keine Lupe und keine Lightbox.</td></tr>
-      <tr><td><em>(kein Modifier)</em></td><td>off</td><td>Bildansicht je Galerie (Vorgabe on; Drupal-Feld field_sg_vergroessern geplant, I29 Phase 6/7). Ausgeschaltet keine Lupe und keine Lightbox.</td></tr>
+      <tr><td><em>(kein Modifier)</em></td><td>on</td><td>Bildansicht je Galerie (Vorgabe on; Drupal-Feld field_sg_vergroessern, vom Theme seit I29 Phase 6 gelesen, Feld ab Phase 7). Ausgeschaltet keine Lupe und keine Lightbox.</td></tr>
+      <tr><td><em>(kein Modifier)</em></td><td>off</td><td>Bildansicht je Galerie (Vorgabe on; Drupal-Feld field_sg_vergroessern, vom Theme seit I29 Phase 6 gelesen, Feld ab Phase 7). Ausgeschaltet keine Lupe und keine Lightbox.</td></tr>
     </tbody>
     </table>
   </div>
@@ -442,8 +442,8 @@
     <table class="nc-data-table__table">
     <thead><tr><th>Klasse</th><th>Wert</th><th>Beschreibung</th></tr></thead>
     <tbody>
-      <tr><td><em>(kein Modifier)</em></td><td>on</td><td>Knopf „Galerie im Vollbild“ je Galerie (Vorgabe on; Drupal-Feld field_sg_vollbild geplant, I29 Phase 6/7). Braucht vergroessern on: der Theatermodus liest die Bilder aus den Lupen.</td></tr>
-      <tr><td><em>(kein Modifier)</em></td><td>off</td><td>Knopf „Galerie im Vollbild“ je Galerie (Vorgabe on; Drupal-Feld field_sg_vollbild geplant, I29 Phase 6/7). Braucht vergroessern on: der Theatermodus liest die Bilder aus den Lupen.</td></tr>
+      <tr><td><em>(kein Modifier)</em></td><td>on</td><td>Knopf „Galerie im Vollbild“ je Galerie (Vorgabe on; Drupal-Feld field_sg_vollbild, vom Theme seit I29 Phase 6 gelesen, Feld ab Phase 7). Braucht vergroessern on: der Theatermodus liest die Bilder aus den Lupen.</td></tr>
+      <tr><td><em>(kein Modifier)</em></td><td>off</td><td>Knopf „Galerie im Vollbild“ je Galerie (Vorgabe on; Drupal-Feld field_sg_vollbild, vom Theme seit I29 Phase 6 gelesen, Feld ab Phase 7). Braucht vergroessern on: der Theatermodus liest die Bilder aus den Lupen.</td></tr>
     </tbody>
     </table>
   </div>
@@ -561,7 +561,7 @@
                 <code>aria-haspopup="dialog"</code> und <code>aria-controls</code>.</li>
               <li>Die Lightbox bringt Fokus-Falle und <kbd>Esc</kbd>; beim Schlie&szlig;en kehrt der Fokus zum Ausl&ouml;ser
                 zur&uuml;ck, also zur Lupe (Recipe <code>lightbox</code>).</li>
-              <li>Kopien im Endlos-Modus tragen <code>aria-hidden</code>; ihr Video-Pause-Knopf und ihre Lupe haben <code>tabindex="-1"</code> (die Lupe ab I29 Phase 6 im Theme-Skript).</li>
+              <li>Kopien im Endlos-Modus tragen <code>aria-hidden</code>; ihr Video-Pause-Knopf und ihre Lupe haben <code>tabindex="-1"</code> (die Lupe seit I29 Phase 6 im Theme-Skript).</li>
               <li>Pfeile mit <code>aria-label</code> &bdquo;Zur&uuml;ck&ldquo; und &bdquo;Weiter&ldquo;; Fortschritt und
                 Cursor-Paddle sind <code>aria-hidden</code>.</li>
               <li>WCAG 2.2.2: Karten-Videos haben einen eigenen Pause-Knopf (<code class="docs__token">.nc-video-pause</code>,

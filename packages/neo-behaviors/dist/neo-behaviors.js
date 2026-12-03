@@ -7852,10 +7852,17 @@
         if (hinweis) hinweis.hidden = false;
         sende(d, "lightbox-punkt", { index: i });
       };
+      const kartenbild = (el) => {
+        var _a2, _b, _c;
+        return (
+          /** @type {HTMLElement|null} */
+          (_c = (_b = el == null ? void 0 : el.querySelector("img")) != null ? _b : (_a2 = el == null ? void 0 : el.parentElement) == null ? void 0 : _a2.querySelector("img")) != null ? _c : null
+        );
+      };
       const kartenRahmen = () => {
         const el = liste[index];
         if (!el || reduziert() || istTheater()) return null;
-        for (const k of [el.querySelector("img"), el]) {
+        for (const k of [kartenbild(el), el]) {
           const r = k == null ? void 0 : k.getBoundingClientRect();
           if (r && r.width > 0 && r.height > 0 && r.bottom > 0 && r.right > 0 && r.top < ansicht.innerHeight && r.left < ansicht.innerWidth) return r;
         }
@@ -7866,11 +7873,7 @@
         ebene.style.transform = `translate(${r.left - f.links}px, ${r.top - f.oben}px) scale(${r.width / masse.breite})`;
       };
       const fliege = (klasse) => {
-        var _a2;
-        const kb = (
-          /** @type {HTMLElement|null} */
-          (_a2 = liste[index]) == null ? void 0 : _a2.querySelector("img")
-        );
+        const kb = kartenbild(liste[index]);
         if (kb) kb.style.visibility = "hidden";
         d.classList.add(klasse);
         ansicht.clearTimeout(morphUhr);

@@ -4,6 +4,16 @@
 //
 //   npm run pruefen:sg-ansicht -- [--css styles.css]
 //        [--js packages/neo-behaviors/dist/neo-behaviors.js] [--breiten 1280,390]
+//   npm run pruefen:sg-ansicht -- --seiten /,/musterseite-bauteile
+//        [--basis https://piipe-workplace.ddev.site] [--breiten 1280,390]
+//
+// Mit --seiten (I29 Phase 6, 03.12.2026) laufen die Fälle gegen die echte
+// Website (Vorgabe DDEV) ohne Ersatz-CSS/JS, an jeder Story Gallery der
+// Seite: markup (je Karte mit Bild/Video eine Lupe, ein Dialog, Lupen der
+// Kopien tabindex=-1), lupe, bild (größte Stufe geladen), flug (Bild fliegt
+// vom Kartenbild, nicht vom Knopf), zoom, blaettern, falle, axe,
+// schliessen-esc, endlos bzw. karte, punkte (wenn eine Karte welche hat),
+// theater, filmstreifen, autoplay, theater-esc, keine Skriptfehler.
 //
 // Läuft gegen lokale Dateien: eine Testseite aus der Arena-Vorlage der Story
 // Gallery (apps/theme-configurator/src/arena-templates/story-gallery.js),
@@ -53,6 +63,8 @@ const { values: a } = parseArgs({
     css: { type: 'string', default: path.join(WURZEL, 'styles.css') },
     js: { type: 'string', default: path.join(WURZEL, 'packages/neo-behaviors/dist/neo-behaviors.js') },
     breiten: { type: 'string', default: '1280,390' },
+    seiten: { type: 'string' },
+    basis: { type: 'string', default: 'https://piipe-workplace.ddev.site' },
   },
 })
 
@@ -110,6 +122,15 @@ const browser = await chromium().launch()
 const warte = (p, ms) => p.waitForTimeout(ms)
 // Morph 0,52 s, Zoom gleitet: etwas Luft
 const RUHE = 750
+
+if (a.seiten) {
+  await pruefeSeiten()
+  await browser.close()
+  for (const z of zeilen) console.log(z)
+  console.log(`\n${zeilen.length} Fälle · ${fehler.length} Abweichung(en)`)
+  for (const f of fehler) console.log('  - ' + f)
+  process.exit(fehler.length ? 1 : 0)
+}
 
 for (const breite of a.breiten.split(',').map(Number).filter(Boolean)) {
   const handy = breite < 768
@@ -343,3 +364,226 @@ for (const z of zeilen) console.log(z)
 console.log(`\n${zeilen.length} Fälle · ${fehler.length} Abweichung(en)`)
 for (const f of fehler) console.log('  - ' + f)
 process.exit(fehler.length ? 1 : 0)
+
+// ==========================================================================
+// Modus --seiten: echte Website (DDEV), jede Story Gallery der Seite
+// ==========================================================================
+async function pruefeSeiten () {
+  for (const breite of a.breiten.split(',').map(Number).filter(Boolean)) {
+    const handy = breite < 768
+    for (const pfad of a.seiten.split(',').map((x) => x.trim()).filter(Boolean)) {
+      const kontext = await browser.newContext({ viewport: { width: breite, height: handy ? 844 : 900 }, hasTouch: handy, isMobile: handy, deviceScaleFactor: 1, ignoreHTTPSErrors: true })
+      const p = await kontext.newPage()
+      const skriptFehler = []
+      p.on('pageerror', (e) => skriptFehler.push(e.message.split('\n')[0]))
+      const wo = `${breite} ${pfad}`
+      try {
+        await p.goto(new URL(pfad, a.basis).href, { waitUntil: 'networkidle' })
+        await warte(p, 500)
+        const anzahl = await p.locator('[data-neo-story-gallery]').count()
+        if (!anzahl) { melde(wo, 'galerie', false, 'keine Story Gallery auf der Seite'); await kontext.close(); continue }
+        for (let g = 0; g < anzahl; g++) await pruefeGalerie(p, kontext, `${wo} #${g + 1}`, g, handy)
+        melde(wo, 'skriptfehler', skriptFehler.length === 0, skriptFehler.length ? skriptFehler.join(' | ') : '0')
+      } catch (e) {
+        melde(wo, 'ablauf', false, e.message.split('\n')[0])
+      }
+      await kontext.close()
+    }
+  }
+}
+
+async function pruefeGalerie (p, kontext, wo, g, handy) {
+  const gal = p.locator('[data-neo-story-gallery]').nth(g)
+  const sektion = gal.locator('xpath=ancestor::section[1]')
+  // Endlos-Modus: Kopien entstehen erst nahe dem Ende der Spur — hinblättern,
+  // bis welche da sind, dort prüfen (zurück am Anfang räumt das Theme-Skript
+  // entfernte Kopien wieder ab), dann an den Anfang
+  let kopie = { anzahl: 0, ausTab: 0, zaehler: '', erwartet: 0 }
+  if (await gal.evaluate((el) => el.dataset.loop === 'on')) {
+    const weiter = sektion.locator('[data-sg-next]').first()
+    await weiter.scrollIntoViewIfNeeded()
+    for (let i = 0; i < 14 && !(await gal.locator('.nc-story-gallery__card--clone').count()); i++) {
+      if (i < 4) await weiter.click()
+      else await gal.evaluate((el) => { const sc = el.querySelector('.nc-story-gallery__scroll'); sc.scrollTo({ left: sc.scrollWidth, behavior: 'instant' }) })
+      await warte(p, 450)
+    }
+    kopie = await gal.evaluate((el) => {
+      const ls = [...el.querySelectorAll('.nc-story-gallery__card--clone .nc-story-gallery__zoom')]
+      return { anzahl: ls.length, ausTab: ls.filter((k) => k.tabIndex === -1).length, zaehler: '', erwartet: 0 }
+    })
+    if (kopie.anzahl) {
+      const k = gal.locator('.nc-story-gallery__card--clone .nc-story-gallery__zoom').last()
+      const quelle = await k.getAttribute('data-lightbox-src')
+      kopie.erwartet = (await gal.locator('.nc-story-gallery__card:not(.nc-story-gallery__card--clone) .nc-story-gallery__zoom').evaluateAll((ls, q) => ls.findIndex((l) => l.dataset.lightboxSrc === q), quelle)) + 1
+      kopie.zaehler = await k.evaluate((x) => {
+        x.click()
+        const d = document.getElementById(x.getAttribute('aria-controls'))
+        return d.open ? d.querySelector('.nc-lightbox__count').textContent.trim() : 'nicht offen'
+      })
+      await warte(p, RUHE); await p.keyboard.press('Escape'); await warte(p, RUHE)
+    }
+    await gal.evaluate((el) => { el.querySelector('.nc-story-gallery__scroll').scrollTo({ left: 0, behavior: 'instant' }) })
+    await warte(p, 500)
+  }
+  const daten = await gal.evaluate((el) => {
+    const sek = el.closest('section') || el.parentElement
+    const orig = [...el.querySelectorAll('.nc-story-gallery__card:not(.nc-story-gallery__card--clone)')]
+    const mitMedium = orig.filter((k) => k.querySelector('.nc-story-gallery__media img, .nc-story-gallery__media video, .nc-story-gallery__media .nc-shot'))
+    const lupen = orig.map((k) => k.querySelector('.nc-story-gallery__zoom')).filter(Boolean)
+    const id = lupen[0]?.getAttribute('aria-controls') || ''
+    return {
+      karten: orig.length, mitMedium: mitMedium.length, lupen: lupen.length, id,
+      dialog: id ? sek.querySelectorAll(`dialog.nc-lightbox#${CSS.escape(id)}`).length : 0,
+      vollbild: sek.querySelectorAll('.nc-story-gallery__fullscreen').length,
+      loop: el.dataset.loop === 'on',
+      flaeche: el.querySelectorAll('[data-lightbox-flaeche]').length,
+      punkte: lupen.findIndex((l) => l.dataset.lightboxPunkte),
+      titel: lupen.map((l) => l.getAttribute('aria-label')),
+    }
+  })
+  const n = daten.lupen
+  melde(wo, 'markup', n > 0 && n === daten.mitMedium && daten.dialog === 1 && (!daten.loop || (kopie.anzahl > 0 && kopie.anzahl === kopie.ausTab)) && (daten.loop ? daten.flaeche === 0 : daten.flaeche === n),
+    `Karten ${daten.karten}, mit Bild/Video ${daten.mitMedium}, Lupen ${n}, Dialog ${daten.dialog}, Vollbild ${daten.vollbild}, Endlos ${daten.loop}, Fläche ${daten.flaeche}, Kopien ${kopie.ausTab}/${kopie.anzahl} aus der Tab-Folge`)
+  if (!n || daten.dialog !== 1) return
+  const dSel = `dialog.nc-lightbox#${daten.id}`
+  const zustand = () => p.evaluate((sel) => {
+    const d = document.querySelector(sel)
+    const bild = d.querySelector('.nc-lightbox__image')
+    return {
+      offen: d.open, zaehler: d.querySelector('.nc-lightbox__count')?.textContent.trim(),
+      stufe: d.querySelector('.nc-lightbox__zoom-level')?.textContent.trim(), theater: d.classList.contains('nc-lightbox--theater'),
+      fokusLabel: document.activeElement?.getAttribute('aria-label') || '',
+      bildSrc: bild?.currentSrc || bild?.getAttribute('src') || '', bildBreite: bild?.naturalWidth || 0,
+    }
+  }, dSel)
+  const stufeZahl = (x) => parseFloat(String(x).replace(/[^\d,.]/g, '').replace(',', '.'))
+  const lupe = (i) => gal.locator('.nc-story-gallery__card:not(.nc-story-gallery__card--clone) .nc-story-gallery__zoom').nth(i)
+  const zu = async () => { if ((await zustand()).offen) { await p.keyboard.press('Escape'); await warte(p, RUHE) } }
+  const falle = async (fall) => {
+    const tabs = []
+    for (let i = 0; i < 24; i++) {
+      await p.keyboard.press('Tab')
+      tabs.push(await p.evaluate((sel) => {
+        const e = document.activeElement
+        const d = document.querySelector(sel)
+        const r = e.getBoundingClientRect()
+        return { drin: d.contains(e), sichtbar: !!(r.width && r.height) && getComputedStyle(e).visibility !== 'hidden' && !e.closest('[hidden]'), name: e.getAttribute('aria-label') || e.className }
+      }, dSel))
+    }
+    const raus = tabs.filter((t) => !t.drin || !t.sichtbar)
+    melde(wo, fall, raus.length === 0, raus.length ? raus.map((t) => `${t.name}${t.drin ? ' unsichtbar' : ' außerhalb'}`).join(', ') : `${new Set(tabs.map((t) => t.name)).size} Ziele, alle sichtbar im Dialog`)
+  }
+  const axePruefung = async (fall) => {
+    if (!(await p.evaluate(() => 'axe' in window))) await p.addScriptTag({ content: axe })
+    await p.evaluate(async (sel) => {
+      const d = document.querySelector(sel)
+      await Promise.all(d.getAnimations({ subtree: true }).filter((x) => x.effect?.getTiming().iterations !== Infinity).map((x) => x.finished.catch(() => {})))
+    }, dSel)
+    const v = await p.evaluate(async (sel) => (await window.axe.run(document.querySelector(sel))).violations.map((x) => `${x.id} (${x.nodes.length}: ${x.nodes.map((nn) => nn.target.join(' ') + ' ' + (nn.any[0]?.message || '')).join(' | ')})`), dSel)
+    melde(wo, fall, v.length === 0, v.length ? v.join(', ') : '0 Befunde')
+  }
+  const mitte = async () => { const b = await p.locator(`${dSel} .nc-lightbox__stage`).boundingBox(); return { x: b.x + b.width / 2, y: b.y + b.height / 2 } }
+
+  // --- lupe, flug, bild --------------------------------------------------
+  await lupe(0).scrollIntoViewIfNeeded()
+  await warte(p, 400)
+  const flug = await lupe(0).evaluate((l, sel) => {
+    const d = document.querySelector(sel)
+    const kb = l.parentElement.querySelector('img')
+    l.click()
+    return { fliegt: d.classList.contains('is-opening'), kartenbildVersteckt: kb ? kb.style.visibility === 'hidden' : null }
+  }, dSel)
+  await warte(p, RUHE + 400)
+  let s = await zustand()
+  const soll = await lupe(0).getAttribute('data-lightbox-src') || await lupe(0).getAttribute('data-lightbox-video')
+  melde(wo, 'lupe', s.offen && s.zaehler === `Bild 1 von ${n}`, `offen ${s.offen}, „${s.zaehler}“`)
+  melde(wo, 'flug', flug.fliegt && flug.kartenbildVersteckt === true, `is-opening ${flug.fliegt}, Kartenbild versteckt ${flug.kartenbildVersteckt}`)
+  if (await lupe(0).getAttribute('data-lightbox-src')) {
+    const breiteSoll = Number(await lupe(0).getAttribute('data-lightbox-breite')) || 0
+    melde(wo, 'bild', s.bildSrc.endsWith(soll.replace(/^https?:\/\/[^/]+/, '')) && s.bildBreite > 0 && (!breiteSoll || s.bildBreite === breiteSoll),
+      `geladen ${s.bildBreite} px${breiteSoll ? ` (Original ${breiteSoll})` : ''}, Quelle ${s.bildSrc === soll || s.bildSrc.endsWith(soll.replace(/^https?:\/\/[^/]+/, '')) ? '= größte Stufe' : s.bildSrc}`)
+  }
+  await falle('falle')
+  await axePruefung('axe-lightbox')
+
+  // --- zoom und blaettern ------------------------------------------------
+  const m0 = await mitte()
+  if (handy) { await p.touchscreen.tap(m0.x, m0.y); await warte(p, 120); await p.touchscreen.tap(m0.x, m0.y) } else await p.mouse.dblclick(m0.x, m0.y)
+  await warte(p, RUHE)
+  const nachDoppel = stufeZahl((await zustand()).stufe)
+  await p.locator(`${dSel} [data-lightbox-action="fit"]`).click(); await warte(p, RUHE)
+  await p.locator(`${dSel} [data-lightbox-action="zoom-in"]`).click(); await warte(p, RUHE)
+  const plus = stufeZahl((await zustand()).stufe)
+  await p.locator(`${dSel} [data-lightbox-action="fit"]`).click(); await warte(p, RUHE)
+  melde(wo, 'zoom', nachDoppel > 100 && plus > 100, `${handy ? 'Doppeltipp' : 'Doppelklick'} ${nachDoppel} %, Plus ${plus} %`)
+  if (n > 1) {
+    await p.locator(`${dSel} [data-lightbox-action="next"]`).click(); await warte(p, RUHE)
+    const nachPfeil = (await zustand()).zaehler
+    await p.keyboard.press('ArrowLeft'); await warte(p, RUHE)
+    const nachTaste = (await zustand()).zaehler
+    melde(wo, 'blaettern', nachPfeil === `Bild 2 von ${n}` && nachTaste === `Bild 1 von ${n}`, `Pfeil „${nachPfeil}“, Taste „${nachTaste}“`)
+  }
+  await p.keyboard.press('Escape'); await warte(p, RUHE)
+  s = await zustand()
+  melde(wo, 'schliessen-esc', !s.offen && s.fokusLabel === daten.titel[0], `offen ${s.offen}, Fokus „${s.fokusLabel}“`)
+
+  // --- endlos bzw. ganze Karte -------------------------------------------
+  if (n > 1) {
+    const medium = gal.locator('.nc-story-gallery__card:not(.nc-story-gallery__card--clone)').nth(1).locator('.nc-story-gallery__media')
+    await medium.scrollIntoViewIfNeeded(); await warte(p, 400)
+    const mb = await medium.boundingBox()
+    if (handy) await p.touchscreen.tap(mb.x + mb.width * 0.3, mb.y + mb.height * 0.7)
+    else await p.mouse.click(mb.x + mb.width * 0.3, mb.y + mb.height * 0.7)
+    await warte(p, RUHE)
+    s = await zustand()
+    const karteOeffnet = s.offen
+    const karteZaehler = s.zaehler
+    await zu()
+    if (daten.loop) {
+      const ok = !karteOeffnet && kopie.anzahl > 0 && kopie.zaehler === `Bild ${kopie.erwartet} von ${n}`
+      const kopieOk = `letzte Kopie öffnet „${kopie.zaehler}“ (Original mit derselben Quelle: ${kopie.erwartet})`
+      melde(wo, 'endlos', ok, `Klick auf Karte öffnet ${karteOeffnet}, ${kopieOk}`)
+    } else {
+      melde(wo, 'karte', karteOeffnet && karteZaehler === `Bild 2 von ${n}`, `offen ${karteOeffnet}, „${karteZaehler}“`)
+    }
+  }
+
+  // --- punkte (nur wenn eine Karte welche hat) -----------------------------
+  if (daten.punkte >= 0) {
+    const l = lupe(daten.punkte)
+    const soll = JSON.parse(await l.getAttribute('data-lightbox-punkte'))
+    await l.scrollIntoViewIfNeeded(); await l.evaluate((x) => x.click()); await warte(p, RUHE)
+    await p.locator(`${dSel} [data-lightbox-action="punkte"]`).click(); await warte(p, 300)
+    const ist = await p.evaluate((sel) => [...document.querySelectorAll(`${sel} .nc-lightbox__punkt`)].map((x) => ({ x: parseFloat(x.style.left), y: parseFloat(x.style.top), label: x.getAttribute('aria-label') })), dSel)
+    const gleich = ist.length === soll.length && ist.every((q, i) => Math.abs(q.x - soll[i].x) < 0.01 && Math.abs(q.y - soll[i].y) < 0.01)
+    await p.locator(`${dSel} .nc-lightbox__punkt`).first().click(); await warte(p, RUHE)
+    const st = stufeZahl((await zustand()).stufe)
+    melde(wo, 'punkte', gleich && st > 100, `${ist.map((q) => `${q.x}/${q.y}`).join(', ')} (Soll ${soll.map((q) => `${q.x}/${q.y}`).join(', ')}), Zoom auf Punkt 1: ${st} %`)
+    await zu()
+  }
+
+  // --- theater ---------------------------------------------------------------
+  if (daten.vollbild) {
+    const knopf = sektion.locator('.nc-story-gallery__fullscreen').first()
+    await knopf.scrollIntoViewIfNeeded()
+    await knopf.click(); await warte(p, RUHE)
+    s = await zustand()
+    const film = await p.locator(`${dSel} .nc-lightbox__thumb`).count()
+    melde(wo, 'theater', s.offen && s.theater && film === n, `Theater ${s.theater}, Filmstreifen ${film}, „${s.zaehler}“`)
+    await axePruefung('axe-theater')
+    if (n > 2) {
+      await p.locator(`${dSel} .nc-lightbox__thumb`).nth(2).click(); await warte(p, RUHE)
+      const nach = (await zustand()).zaehler
+      melde(wo, 'filmstreifen', nach === `Bild 3 von ${n}`, `„${nach}“`)
+    }
+    const vorher = (await zustand()).zaehler
+    await p.locator(`${dSel} [data-lightbox-action="play"]`).click()
+    await warte(p, 6600)
+    const nachher = (await zustand()).zaehler
+    melde(wo, 'autoplay', nachher !== vorher, `„${vorher}“ → nach 6,6 s „${nachher}“`)
+    await falle('falle-theater')
+    await p.keyboard.press('Escape'); await warte(p, RUHE)
+    s = await zustand()
+    melde(wo, 'theater-esc', !s.offen && s.fokusLabel === 'Galerie im Vollbild', `offen ${s.offen}, Fokus „${s.fokusLabel}“`)
+  }
+}
