@@ -26,7 +26,18 @@
 // Karte um Karte — die Bewegung ist scroll-behavior: smooth aus dem DS
 // (bei prefers-reduced-motion: auto); „Zurueck"/„Weiter" sperren sich am
 // Anfang bzw. Ende wie auf der Website.
+//
+// Bildansicht (I29 Phase 5, 02.12.2026): Achse vergroessern (Vorgabe on) =
+// Lupe .nc-story-gallery__zoom im Medium jeder Karte, Ausloeser der Lightbox
+// (nc-lightbox, Verhalten lightbox); ohne Endlos-Modus traegt die Karte
+// data-lightbox-flaeche, dann oeffnet die ganze Karte. Achse vollbild
+// (Vorgabe on) = Knopf .nc-story-gallery__fullscreen in der Fussleiste vor
+// den Pfeilen (Theatermodus). Die Lightbox steht einmal je Galerie hinter
+// der Fussleiste, ohne Direktlink (data-lightbox-anker=""), weil die
+// Navigation der App am Anker haengt. Die erste Karte zeigt drei
+// Detailpunkte.
 import { BILD_SRC, PFEIL_LINKS, PFEIL_RECHTS } from './_helfer.js'
+import { lightbox, LIGHTBOX_BILD, LIGHTBOX_PUNKTE, LIGHTBOX_SYMBOL } from './_lightbox.js'
 import { wurzelKlassen } from './_overlay.js'
 import { blaettere, alle } from './_bewegung.js'
 
@@ -42,6 +53,11 @@ const KARTEN = [
 // statisch bei einem Viertel; die Lage setzt auf der Website das Skript.
 const FORTSCHRITT = '<div class="nc-story-gallery__progress" aria-hidden="true"><span class="nc-story-gallery__progress-bar" style="--sg-fortschritt-breite: 0.25; --sg-fortschritt-lage: 0;"></span></div>'
 
+// Tabler zoom-in, Strichstaerke 1.5
+const LUPE = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M7 10l6 0"/><path d="M10 7l0 6"/><path d="M21 21l-6 -6"/></svg>'
+
+const attr = (t) => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;')
+
 const paddles = (art) => `<div class="nc-story-gallery__paddles nc-story-gallery__paddles--${art}">
 <button type="button" class="nc-story-gallery__paddle nc-story-gallery__paddle--prev" aria-label="Zurück" disabled>${PFEIL_LINKS}</button>
 <button type="button" class="nc-story-gallery__paddle nc-story-gallery__paddle--next" aria-label="Weiter">${PFEIL_RECHTS}</button>
@@ -53,14 +69,26 @@ export default (zelle, m) => {
   // Achse anordnung (I18 Phase 9): Klasse an jeder Karte, unten = keine
   const anordnung = m.wert('anordnung')
   const kartenKlasse = anordnung && anordnung !== 'unten' ? ` nc-story-gallery__card--anordnung-${anordnung}` : ''
-  const karten = KARTEN.map(([titel, text, w, h]) => `<li class="nc-story-gallery__card${kartenKlasse}" style="--sg-card-ratio-w: ${w}; --sg-card-ratio-h: ${h};">
-<div class="nc-story-gallery__media"><img src="${BILD_SRC}" alt="${titel}" decoding="async"></div>
+  // Achsen vergroessern und vollbild (I29 Phase 5): Vorgabe an
+  const gross = m.wert('vergroessern') !== 'off'
+  const vollbild = m.wert('vollbild') !== 'off'
+  const lbId = `${m.uid}-lightbox`
+  const lupe = (titel, text, i) => gross
+    ? `<button type="button" class="nc-story-gallery__zoom" aria-haspopup="dialog" aria-controls="${lbId}" aria-label="Bild vergrößern: ${attr(titel)}" data-lightbox-src="${LIGHTBOX_BILD}" data-lightbox-breite="1400" data-lightbox-hoehe="1050" data-lightbox-titel="${attr(titel)}" data-lightbox-text="${attr(text)}"${i === 0 ? ` data-lightbox-punkte="${attr(JSON.stringify(LIGHTBOX_PUNKTE))}"` : ''}>${LUPE}</button>`
+    : ''
+  const flaeche = gross && !schleife ? ' data-lightbox-flaeche' : ''
+  const karten = KARTEN.map(([titel, text, w, h], i) => `<li class="nc-story-gallery__card${kartenKlasse}"${flaeche} style="--sg-card-ratio-w: ${w}; --sg-card-ratio-h: ${h};">
+<div class="nc-story-gallery__media"><img src="${BILD_SRC}" alt="${titel}" decoding="async">${lupe(titel, text, i)}</div>
 <div class="nc-story-gallery__caption"><h3 class="nc-story-gallery__title">${titel}</h3><p class="nc-story-gallery__desc">${text}</p></div>
 </li>`).join('\n')
   const kopf = `<div class="nc-section-header">
 <span class="nc-section-header__label">NEO Workplace</span>
 <h2 class="nc-section-header__title">Unsere Highlights</h2>
 </div>`
+  const knopfVollbild = vollbild && gross
+    ? `<button type="button" class="nc-story-gallery__fullscreen" aria-haspopup="dialog" aria-controls="${lbId}" data-lightbox-ansicht="theater" aria-label="Galerie im Vollbild">${LIGHTBOX_SYMBOL.vollbild}</button>\n`
+    : ''
+  const dialog = gross ? '\n' + lightbox({ attrs: ` id="${lbId}" data-lightbox-anker=""`, inline: false }) : ''
   const galerie = `${kopf}
 <div class="${wurzelKlassen(m)}" style="--sg-card-height-block: 280px;" role="group" aria-roledescription="Galerie" aria-label="Screenshot-System"${m.attrs}>
 <div class="nc-story-gallery__scroll" tabindex="0">
@@ -69,7 +97,10 @@ ${karten}
 </ul>
 </div>
 ${oben && !schleife ? paddles('overlay') + '\n' : ''}</div>
-${oben && !schleife ? '' : `<div class="nc-story-gallery__footer">\n${FORTSCHRITT}\n${paddles('below')}\n</div>`}`
+${oben && !schleife
+  // Overlay: Fussleiste nur fuer den Vollbild-Knopf (I29 Phase 5)
+  ? (knopfVollbild ? `<div class="nc-story-gallery__footer">\n${knopfVollbild}</div>` : '')
+  : `<div class="nc-story-gallery__footer">\n${FORTSCHRITT}\n${knopfVollbild}${paddles('below')}\n</div>`}${dialog}`
   if (!schleife) return galerie
   return `<div class="ra-bildschirm ra-bildschirm--voll">
 ${galerie}

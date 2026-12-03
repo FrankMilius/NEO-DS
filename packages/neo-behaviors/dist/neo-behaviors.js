@@ -7659,15 +7659,21 @@
       let punkte = [];
       let aktiv = -1;
       let morphUhr = 0;
-      const minikarte = d.querySelector(".nc-lightbox__minimap");
-      const hinweis = d.querySelector(".nc-lightbox__hint");
+      const minikarte = (
+        /** @type {HTMLElement|null} */
+        d.querySelector(".nc-lightbox__minimap")
+      );
+      const hinweis = (
+        /** @type {HTMLElement|null} */
+        d.querySelector(".nc-lightbox__hint")
+      );
       const streifen = d.querySelector(".nc-lightbox__filmstrip");
       const nummer = d.querySelector(".nc-lightbox__number");
       let uhr = 0;
       let seit = 0;
       const ausloeser = () => (
         /** @type {HTMLElement[]} */
-        [...dok.querySelectorAll("[data-lightbox-src][aria-controls]")].filter((e) => d.id && e.getAttribute("aria-controls") === d.id && !d.contains(e))
+        [...dok.querySelectorAll("[data-lightbox-src][aria-controls]")].filter((e) => d.id && e.getAttribute("aria-controls") === d.id && !d.contains(e) && !e.closest('[aria-hidden="true"]'))
       );
       const reduziert = () => {
         var _a2, _b;
@@ -7700,6 +7706,7 @@
           minikarte == null ? void 0 : minikarte.querySelector(".nc-lightbox__minimap-frame")
         );
         minikarte == null ? void 0 : minikarte.classList.toggle("is-visible", s >= 1.05);
+        if (minikarte) minikarte.hidden = s < 1.05;
         if (rahmen) {
           const f = flaeche();
           const bw = masse.breite * z.k;
@@ -7826,6 +7833,7 @@
       function verstecke() {
         aktiv = -1;
         hinweis == null ? void 0 : hinweis.classList.remove("is-visible");
+        if (hinweis) hinweis.hidden = true;
         ebene.querySelectorAll(".nc-lightbox__punkt.is-active").forEach((p) => p.classList.remove("is-active"));
       }
       const zeigePunkt = (i) => {
@@ -7841,6 +7849,7 @@
         const t = hinweis == null ? void 0 : hinweis.querySelector(".nc-lightbox__hint-text");
         if (t) t.textContent = `${i + 1}/${punkte.length} · ${p.text}`;
         hinweis == null ? void 0 : hinweis.classList.add("is-visible");
+        if (hinweis) hinweis.hidden = false;
         sende(d, "lightbox-punkt", { index: i });
       };
       const kartenRahmen = () => {
@@ -7966,7 +7975,8 @@
         fokusZiel: () => knopf(istTheater() ? "play" : "close"),
         vorOeffnen: (_dialog, aus) => {
           liste = ausloeser();
-          const i = aus ? liste.indexOf(aus) : -1;
+          let i = aus ? liste.indexOf(aus) : -1;
+          if (i < 0 && (aus == null ? void 0 : aus.dataset.lightboxSrc)) i = liste.findIndex((e) => e.dataset.lightboxSrc === aus.dataset.lightboxSrc);
           zeige(i < 0 ? 0 : i);
           setzeTheater((aus == null ? void 0 : aus.dataset.lightboxAnsicht) === "theater");
         },
@@ -8143,6 +8153,21 @@
             break;
         }
       }, { signal });
+      dok.addEventListener("click", (e) => {
+        var _a2;
+        const ziel = (
+          /** @type {Element} */
+          e.target
+        );
+        const f = (_a2 = ziel.closest) == null ? void 0 : _a2.call(ziel, "[data-lightbox-flaeche]");
+        const bedien = ziel.closest("a, button, input, select, textarea, label, video, [tabindex]");
+        if (!f || d.open || bedien && f.contains(bedien)) return;
+        const aus = (
+          /** @type {HTMLElement|undefined} */
+          [...f.querySelectorAll("[data-lightbox-src][aria-controls]")].find((x) => x.getAttribute("aria-controls") === d.id)
+        );
+        if (aus) steuer == null ? void 0 : steuer.oeffne(aus);
+      }, { signal });
       const punktIn = (e) => {
         const f = flaeche();
         return { x: e.clientX - f.links, y: e.clientY - f.oben };
@@ -8157,8 +8182,9 @@
         const p = punktIn(e);
         zoomeAuf(z.k * Math.exp(-e.deltaY * RAD), p.x, p.y);
       }, { signal, passive: false });
+      let zeigerArt = "mouse";
       buehne.addEventListener("dblclick", (e) => {
-        if (aufKnopf(e.target)) return;
+        if (aufKnopf(e.target) || zeigerArt !== "mouse") return;
         const p = punktIn(e);
         doppel(p.x, p.y);
       }, { signal });
@@ -8177,6 +8203,7 @@
       };
       buehne.addEventListener("pointerdown", (e) => {
         var _a2;
+        zeigerArt = e.pointerType || "mouse";
         if (aufKnopf(e.target) || e.pointerType === "mouse" && e.button !== 0) return;
         zeiger.set(e.pointerId, punktIn(e));
         try {

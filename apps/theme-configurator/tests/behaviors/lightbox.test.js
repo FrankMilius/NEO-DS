@@ -307,6 +307,16 @@ describe('Lightbox: Zeiger und Gesten', () => {
     expect(stufe(d)).toBe('250 %')
   })
 
+  it('Doppeltipp mit nachfolgendem dblclick des Browsers zoomt nur einmal (I29 Phase 5)', () => {
+    const { d, karten, buehneEl } = aufbau()
+    karten[0].click()
+    zeiger(buehneEl, 'pointerdown', 500, 400); zeiger(buehneEl, 'pointerup', 500, 400)
+    zeiger(buehneEl, 'pointerdown', 502, 401); zeiger(buehneEl, 'pointerup', 502, 401)
+    // Chromium feuert nach einem Doppeltipp zusaetzlich dblclick
+    buehneEl.dispatchEvent(new MouseEvent('dblclick', { bubbles: true, clientX: 502, clientY: 401 }))
+    expect(stufe(d)).toBe('250 %')
+  })
+
   it('Mausrad zoomt am Zeiger, nie ueber die Obergrenze', () => {
     const { d, karten, buehneEl } = aufbau()
     karten[0].click()
@@ -827,5 +837,75 @@ describe('Lightbox: Autoplay (V7)', () => {
     expect(balken(d)).toBe(0)
     vi.advanceTimersByTime(3000)
     expect(zaehler(d)).toBe('Bild 2 von 3')
+  })
+})
+
+// --------------------------------------------------------------------------
+// Phase 5: Story Gallery — ganze Karte als Flaeche (Einstieg A), Kopien im
+// Endlos-Modus, Fokus-Falle ohne unsichtbare Knoepfe
+// --------------------------------------------------------------------------
+describe('Lightbox: Karte als Flaeche, Kopien (I29 Phase 5)', () => {
+  const karte = (n, { flaeche = true, kopie = false } = {}) => `<li class="karte"${flaeche ? ' data-lightbox-flaeche' : ''}${kopie ? ' aria-hidden="true"' : ''}>
+    <img src="/bild-${n}-800.webp" alt=""><input type="range" aria-label="Regler"><span class="text">Karte ${n}</span>
+    <button type="button" class="lupe" aria-controls="lb" aria-label="Bild ${n} vergrößern" data-lightbox-src="/bild-${n}-800.webp" data-lightbox-breite="2000" data-lightbox-hoehe="1000" data-lightbox-titel="Titel ${n}"></button></li>`
+  const bau = (html) => {
+    const b = buehne(`<ul>${html}</ul>${lightboxMarkup({ inline: false, attrs: ' id="lb"' })}`)
+    const d = b.querySelector('dialog.nc-lightbox')
+    d.querySelector('.nc-lightbox__stage').getBoundingClientRect = () => /** @type {DOMRect} */ ({ left: 0, top: 0, width: 1000, height: 800, right: 1000, bottom: 800, x: 0, y: 0 })
+    anbinden(b)
+    return { b, d, karten: [...b.querySelectorAll('.karte')] }
+  }
+
+  it('Klick auf die Karte (nicht auf Bedienbares) oeffnet ihr Bild', () => {
+    const { d, karten } = bau(karte(1) + karte(2))
+    karten[1].querySelector('.text').click()
+    expect(d.open).toBe(true)
+    expect(zaehler(d)).toBe('Bild 2 von 2')
+    knopf(d, 'close').click()
+    // Fokus kehrt zum Ausloeser (Lupe) zurueck
+    expect(document.activeElement).toBe(karten[1].querySelector('.lupe'))
+  })
+
+  it('Bedienbares in der Karte und Karten ohne Flaeche oeffnen nicht', () => {
+    const { d, karten } = bau(karte(1) + karte(2, { flaeche: false }))
+    karten[0].querySelector('input').click()
+    expect(d.open).toBe(false)
+    karten[1].querySelector('.text').click()
+    expect(d.open).toBe(false)
+    karten[1].querySelector('.lupe').click()
+    expect(d.open).toBe(true)
+  })
+
+  it('Spur mit tabindex (Story Gallery) um die Karten hindert das Oeffnen nicht', () => {
+    const b = buehne(`<div class="spur" tabindex="0"><ul>${karte(1)}</ul></div>${lightboxMarkup({ inline: false, attrs: ' id="lb"' })}`)
+    const d = b.querySelector('dialog.nc-lightbox')
+    anbinden(b)
+    b.querySelector('.text').click()
+    expect(d.open).toBe(true)
+  })
+
+  it('Kopien (aria-hidden) zaehlen nicht mit; ihre Lupe oeffnet das Original', () => {
+    const { d, b } = bau(karte(1) + karte(2) + karte(3) + karte(1, { kopie: true }) + karte(2, { kopie: true }))
+    const kopien = [...b.querySelectorAll('.karte[aria-hidden] .lupe')]
+    kopien[1].click()
+    expect(d.open).toBe(true)
+    expect(zaehler(d)).toBe('Bild 2 von 3')
+  })
+})
+
+describe('Lightbox: Fokus-Falle ohne unsichtbare Knoepfe (I29 Phase 5)', () => {
+  it('Minikarte und Hinweis tragen hidden, solange sie nicht zu sehen sind', () => {
+    const { d, karten } = aufbau({ punkte: { 0: [{ x: 20, y: 30, text: 'Suche' }] } })
+    karten[0].click()
+    const minikarte = d.querySelector('.nc-lightbox__minimap')
+    const hinweis = d.querySelector('.nc-lightbox__hint')
+    expect(minikarte.hidden).toBe(true)
+    expect(hinweis.hidden).toBe(true)
+    d.querySelector('.nc-lightbox__punkt').click()
+    expect(minikarte.hidden).toBe(false)
+    expect(hinweis.hidden).toBe(false)
+    knopf(d, 'fit').click()
+    expect(minikarte.hidden).toBe(true)
+    expect(hinweis.hidden).toBe(true)
   })
 })

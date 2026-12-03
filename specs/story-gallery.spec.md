@@ -1,5 +1,5 @@
 # story-gallery Component Spec
-> Version 1.13.0 | Status: stable | Layer: organism
+> Version 1.14.0 | Status: stable | Layer: organism
 
 Tags: `display`, `gallery`, `scroll`, `cards`
 
@@ -22,6 +22,8 @@ Root element: `.nc-story-gallery`
 | paddle | `.nc-story-gallery__paddle` | No | — |
 | cursor-paddle | `.nc-story-gallery__cursor-paddle` | No | — |
 | cursor-icon | `.nc-story-gallery__cursor-icon` | No | — |
+| zoom | `.nc-story-gallery__zoom` | No | — |
+| fullscreen | `.nc-story-gallery__fullscreen` | No | — |
 
 ### DOM Notes
 - Horizontale Scroll-Gallery mit Caption-Cards (Apple-Style).
@@ -35,6 +37,7 @@ Root element: `.nc-story-gallery`
 - Anordnung (I18 Phase 9, 24.11.2026): includes/neo_story_gallery.inc liest den Kartenschlüssel „anordnung“ (unten|rechts|links|ganz), Vorgabe ohne Wahl: Hochformat (Breite < Höhe) „ganz“, sonst keine Klasse; bei „ganz“ setzt sie Zoom 1 und Fokus Mitte im data-sg-shot. Der Editor (neo_fe/js/neo-shot-editor.js) bietet vier Knöpfe mit Bildchen und rückt bei „rechts“/„links“ einen mittigen Fokus an die sichtbare Kante.
 - Kartenfläche (I18 Phase 11, 24.11.2026): neo_fe includes/neo_story_gallery.inc (_neo_fe_sg_flaeche) prüft Block-Feld und Kartenschlüssel und gibt nur var(--nc-story-gallery-stage-bg-*), var(--fnd-primitive-<palette>-<stufe>), transparent oder #hex aus; die Vorlage setzt den Wert als --nc-story-gallery-stage-bg im style der Galerie bzw. Karte. Farbfelder im Karten-Editor (js/neo-shot-editor.js) lesen die Paletten aus css/neo-shot-vorschau.css (scripts/baue-shot-vorschau.mjs, kartenflaechenTokens).
 - Bildgrößen (I18 Phase 12, 24.11.2026): Für Bilder unter /sites/default/files/ ergänzt _neo_fe_sg_bildgroessen() srcset (nur Stufen kleiner als das Original, größte Stufe neo_sg_original) und _neo_fe_sg_sizes() sizes; eine Karte mit eigenem srcset behält es. Ohne Drupal (lokales PHP) bleibt nur src.
+- Bildansicht (I29 Phase 5): Lupe .nc-story-gallery__zoom als letztes Kind von __media; die Lightbox (dialog.nc-lightbox, Recipe lightbox) steht einmal je Galerie hinter dem Footer, ihre id nennen Lupen und __fullscreen in aria-controls. Kartenschlüssel punkte → data-lightbox-punkte (JSON).
 
 ## Variants
 ### Variant (`variant`)
@@ -69,6 +72,22 @@ Endlose Spur aus Kopien; Fussleiste mit Fortschritt je Runde und zusaetzlich Cur
 | --- | --- | --- |
 | off | — |  |
 | on | `.nc-story-gallery--loop` |  |
+
+### Vergrößern (`vergroessern`)
+Bildansicht je Galerie (Vorgabe on; Drupal-Feld field_sg_vergroessern geplant, I29 Phase 6/7). Ausgeschaltet keine Lupe und keine Lightbox.
+
+| Value | CSS Modifier | Default |
+| --- | --- | --- |
+| on | — |  |
+| off | — |  |
+
+### Vollbild (`vollbild`)
+Knopf „Galerie im Vollbild“ je Galerie (Vorgabe on; Drupal-Feld field_sg_vollbild geplant, I29 Phase 6/7). Braucht vergroessern on: der Theatermodus liest die Bilder aus den Lupen.
+
+| Value | CSS Modifier | Default |
+| --- | --- | --- |
+| on | — |  |
+| off | — |  |
 
 ## States
 Supported: `default`
@@ -158,17 +177,27 @@ Base classes: `nc-story-gallery`
 | `--nc-story-gallery-progress-bar` | — | — |
 | `--nc-story-gallery-footer-spacing-min` | — | — |
 
+### Lupe
+| Token | CSS Property | Override |
+| --- | --- | --- |
+| `--nc-story-gallery-zoom-size` | — | — |
+| `--nc-story-gallery-zoom-offset` | — | — |
+| `--nc-story-gallery-zoom-bg` | — | — |
+| `--nc-story-gallery-zoom-color` | — | — |
+| `--nc-story-gallery-zoom-shadow` | — | — |
+
 ## Accessibility
 Contrast Target: WCAG AA normal text (4.5:1)
 
 - 2.2.2: Karten-Videos mit eigenem Pause-Knopf (.nc-video-pause, Recipe video); ausser Sicht (auch seitlich aus der Spur) pausiert.
+- Lupe als Knopf mit aria-label „Bild vergrößern: Titel“ und aria-haspopup="dialog", per Tab erreichbar und bei Fokus sichtbar; die Lightbox bringt Fokus-Falle, Esc und Fokus zurück (Recipe lightbox).
 
 ## Web Components Mapping
 Derived from anatomy for potential `<nc-story-gallery>` custom element:
 
 ```js
 class NcStoryGallery extends HTMLElement {
-  static observedAttributes = ['variant', 'navigation', 'anordnung', 'loop'];
+  static observedAttributes = ['variant', 'navigation', 'anordnung', 'loop', 'vergroessern', 'vollbild'];
   // Slots: <slot name="scroll">, <slot name="track">, <slot name="card">, <slot name="media">, <slot name="caption">, <slot name="title">
 }
 ```

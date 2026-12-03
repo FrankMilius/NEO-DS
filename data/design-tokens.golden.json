@@ -19577,6 +19577,17 @@
               "nc-story-gallery-progress-track",
               "nc-story-gallery-progress-bar"
             ]
+          },
+          {
+            "id": "zoom",
+            "label": "Lupe",
+            "tokenIds": [
+              "nc-story-gallery-zoom-size",
+              "nc-story-gallery-zoom-offset",
+              "nc-story-gallery-zoom-bg",
+              "nc-story-gallery-zoom-color",
+              "nc-story-gallery-zoom-shadow"
+            ]
           }
         ],
         "tokens": [
@@ -19903,6 +19914,36 @@
             "label": "Fortschritt – Balken",
             "type": "color",
             "default": "var(--fnd-color-text-primary)"
+          },
+          {
+            "id": "nc-story-gallery-zoom-size",
+            "label": "Lupe Größe",
+            "type": "size",
+            "default": "var(--nc-story-gallery-paddle-size)"
+          },
+          {
+            "id": "nc-story-gallery-zoom-offset",
+            "label": "Lupe Abstand zur Kante",
+            "type": "spacing",
+            "default": "var(--fnd-spacing-03)"
+          },
+          {
+            "id": "nc-story-gallery-zoom-bg",
+            "label": "Lupe Fläche",
+            "type": "color",
+            "default": "var(--nc-story-gallery-paddle-bg)"
+          },
+          {
+            "id": "nc-story-gallery-zoom-color",
+            "label": "Lupe Symbolfarbe",
+            "type": "color",
+            "default": "var(--nc-story-gallery-paddle-color)"
+          },
+          {
+            "id": "nc-story-gallery-zoom-shadow",
+            "label": "Lupe Schatten",
+            "type": "color",
+            "default": "var(--nc-story-gallery-paddle-shadow)"
           }
         ]
       },

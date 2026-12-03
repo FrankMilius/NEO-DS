@@ -1557,6 +1557,15 @@ neo-behaviors 0.26.0): „Ausprobieren“ hat zusätzlich den Knopf „Ganze Gal
 im Vollbild“; er öffnet das Theater mit Filmstreifen und Autoplay. Der Dialog
 startet dort immer eingepasst, die Ansicht wählt der Auslöser.
 
+Story Gallery (I29 Phase 5, 02.12.2026, ohne App-Version — Daten, Arena-
+Vorlage und Verhalten aus neo-behaviors 0.26.0): zwei neue Schalter
+„Vergrößern“ und „Vollbild“ (Vorgabe an) und die Untergruppe „Lupe“ mit fünf
+Tokens `--nc-story-gallery-zoom-*`. Jede Karte trägt oben rechts im Medium die
+Lupe „Bild vergrößern: Titel“; ohne Endlos-Modus öffnet auch ein Klick auf die
+ganze Karte. „Galerie im Vollbild“ steht in der Fußleiste vor den Pfeilen (bei
+Pfeilen über den Karten in einer eigenen Fußleiste) und öffnet den
+Theatermodus. Neues Beispiel „Bildansicht“ (Vergrößern an gegen aus).
+
 ## Bekannte Grenzen
 
 - **Speichern in Drupal:** Vertrag, App und Server stehen — Drupal-Modul

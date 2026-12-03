@@ -5065,6 +5065,13 @@
   --nc-story-gallery-paddle-color:   var(--fnd-color-text-primary);
   --nc-story-gallery-paddle-bg:      var(--fnd-color-surface-elevated);
   --nc-story-gallery-paddle-shadow:  var(--fnd-shadow-md);
+  // Lupe auf der Medienfläche (I29 Phase 5, 02.12.2026): wie die Pfeile,
+  // Abstand zur Innenkante der Bühne
+  --nc-story-gallery-zoom-size:      var(--nc-story-gallery-paddle-size);
+  --nc-story-gallery-zoom-offset:    var(--fnd-spacing-03);
+  --nc-story-gallery-zoom-bg:        var(--nc-story-gallery-paddle-bg);
+  --nc-story-gallery-zoom-color:     var(--nc-story-gallery-paddle-color);
+  --nc-story-gallery-zoom-shadow:    var(--nc-story-gallery-paddle-shadow);
 }
 
 // ---------------------------------------------------------------------------

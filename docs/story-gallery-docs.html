@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Story Gallery | Component Docs</title>
+  <meta name="description" content="Story Gallery: horizontale Scroll-Galerie mit Bildkarten, Fußleiste mit Fortschritt und Pfeilen; Lupe öffnet die Lightbox, „Galerie im Vollbild“ den Theatermodus." />
+  <link rel="stylesheet" href="../styles.css" />
+
+</head>
+<body class="neo-light-theme">
+
+  <!-- Sidebar Overlay (mobile) -->
+  <div class="docs-sidebar-overlay" id="docs-sidebar-overlay"></div>
+
+  <div class="docs-layout">
+    <!-- Documentation Header -->
+    <header class="docs-header" id="docs-header">
+      <button class="docs-header__menu-btn" id="docs-sidebar-open" aria-label="Navigation öffnen">
+        <svg class="docs-header__icon-burger" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="5" x2="17" y2="5"/><line x1="3" y1="10" x2="17" y2="10"/><line x1="3" y1="15" x2="17" y2="15"/></svg>
+        <svg class="docs-header__icon-sidebar" viewBox="0 0 24 24" fill="none"><g transform="translate(12,12) scale(-1,1) translate(-12,-12)"><path d="M10,12 L16.5,12 L13.5,9 M13.5,15 L16.5,12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="9" y1="4" x2="9" y2="20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+      </button>
+      <a class="docs-header__title" href="./" style="text-decoration:none;color:inherit">NEO Design System</a>
+      <div class="docs-header__search" id="docs-header-search">
+        <button class="docs-header__search-btn" id="docs-search-toggle" aria-label="Suche öffnen" aria-expanded="false">
+          <svg class="docs-header__search-icon" viewBox="0 0 24 24" fill="none"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/><line x1="21" y1="21" x2="15" y2="15" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+        <div class="docs-header__search-field" id="docs-search-field" hidden>
+          <div class="nc-input-wrapper">
+            <span class="nc-input__icon"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5" fill="none"/><line x1="21" y1="21" x2="15" y2="15" stroke="currentColor" stroke-width="1.5"/></svg></span>
+            <input class="nc-input nc-input--sm nc-input--search" type="search" id="docs-search-input" placeholder="Suchen..." aria-label="Dokumentation durchsuchen" />
+          </div>
+          <button class="docs-header__search-close" id="docs-search-close" aria-label="Suche schließen"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="4" x2="16" y2="16"/><line x1="16" y1="4" x2="4" y2="16"/></svg></button>
+        </div>
+      </div>
+      <label class="docs-header__paper" title="Bereichspapier (data-bg-paper)">
+        <span class="u-sr-only">Papier</span>
+        <select class="docs-header__paper-select" id="docs-paper-select" aria-label="Bereichspapier wählen">
+          <option value="graphit">Graphit</option>
+          <option value="beige">Beige</option>
+          <option value="ivory">Ivory</option>
+          <option value="warm-taupe">Warm Taupe</option>
+          <option value="pearl-white">Pearl White</option>
+          <option value="mint">Mint</option>
+        </select>
+      </label>
+      <div class="docs-header__theme-toggle">
+        <span class="docs-header__theme-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></span>
+        <button class="docs-header__theme-track" id="docs-theme-toggle" role="switch" aria-checked="false" aria-label="Dark Mode">
+          <span class="docs-header__theme-thumb"></span>
+        </button>
+        <span class="docs-header__theme-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8C13.02 3.04 12.52 3 12 3z"/></svg></span>
+      </div>
+    </header>
+
+    <!-- Sidebar Navigation -->
+    <aside class="docs-sidebar" id="docs-sidebar" aria-label="Dokumentations-Navigation"></aside>
+
+    <!-- Content Area -->
+    <main class="docs">
+
+      <!-- Page Header -->
+      <div class="docs__hero">
+        <h1 class="docs__title">Story Gallery</h1>
+        <p class="docs__subtitle">
+        Horizontale Scroll-Galerie mit Bildkarten: jedes Medium steht auf einer get&ouml;nten Medienfl&auml;che, darunter Titel
+        und Text; davor ein linksb&uuml;ndiger Kopf, darunter eine Fu&szlig;leiste mit Fortschritt und Pfeilen. Seit Version
+        1.14.0 &ouml;ffnet eine Lupe das Bild der Karte in der <a href="./lightbox-docs.html">Lightbox</a>, der Knopf
+        &bdquo;Galerie im Vollbild&ldquo; den Theatermodus. Kanonische Klasse: <code class="docs__token">.nc-story-gallery</code>.
+      </p>
+      </div>
+
+      <div class="docs__tab-nav">
+        <div class="docs-tabs__list" role="tablist" aria-label="Story-Gallery-Dokumentation">
+          <button class="docs-tabs__trigger" role="tab" aria-selected="true" aria-controls="tab-usage" id="trigger-usage">Benutzung</button>
+          <button class="docs-tabs__trigger" role="tab" aria-selected="false" aria-controls="tab-style" id="trigger-style">Style</button>
+          <button class="docs-tabs__trigger" role="tab" aria-selected="false" aria-controls="tab-api" id="trigger-api">API</button>
+          <button class="docs-tabs__trigger" role="tab" aria-selected="false" aria-controls="tab-a11y" id="trigger-a11y">Accessibility</button>
+        </div>
+      </div>
+
+      <div class="docs__body">
+        <div class="docs-tabs" id="story-gallery-tabs">
+        <!-- ============================================================ -->
+        <!-- TAB 1: Benutzung                                             -->
+        <!-- ============================================================ -->
+        <div class="docs-tabs__panel is-active" role="tabpanel" id="tab-usage" aria-labelledby="trigger-usage">
+
+          <section class="docs__section" id="sg-ueberblick">
+            <h2 class="docs__section-title">&Uuml;berblick</h2>
+            <p class="docs__section-desc">
+              Die Story Gallery ist ein Organismus: eine Spur aus Karten, die sich waagerecht bl&auml;ttern l&auml;sst. Das Medium
+              jeder Karte baut auf der Website das Bauteil <code>shot</code> aus (Fokuspunkt, Zoom, Hotspots), ein Karten-Video
+              hat einen eigenen Pause-Knopf (Bauteil <code>video</code>). Die Bildansicht kommt aus der
+              <a href="./lightbox-docs.html">Lightbox</a>; diese Seite beschreibt nur, wie die Galerie sie einbindet.
+              Diese Seite zeigt keine Live-Vorschau, weil sie das Verhalten der Galerie nicht l&auml;dt; das Specimen
+              &bdquo;Bildansicht&ldquo; der Konfig-App zeigt die Lupe und &ouml;ffnet die Lightbox.
+            </p>
+            <div class="nc-data-table nc-data-table--static nc-data-table--striped">
+              <table class="nc-data-table__table">
+              <thead><tr><th>Achse</th><th>Werte</th><th>Wirkung</th></tr></thead>
+              <tbody>
+                <tr><td>Paddles (<code>navigation</code>)</td><td><code>below</code>, <code>overlay</code></td><td>
+                  <code>below</code>: <code class="docs__token">__footer</code> mit <code class="docs__token">__progress</code> und
+                  <code class="docs__token">__paddles--below</code> unter der Galerie, auch unter 768&nbsp;px.
+                  <code>overlay</code>: <code class="docs__token">__paddles--overlay</code> &uuml;ber den Karten (unter 768&nbsp;px
+                  ausgeblendet); mit Endlos-Modus gilt die Fu&szlig;leiste wie bei <code>below</code>.</td></tr>
+                <tr><td>Anordnung (<code>anordnung</code>)</td><td><code>unten</code>, <code>rechts</code>, <code>links</code>, <code>ganz</code></td><td>
+                  Wo der Bildschirm die Medienfl&auml;che verl&auml;sst, je Karte als Klasse
+                  <code class="docs__token">.nc-story-gallery__card--anordnung-*</code> (<code>unten</code> ohne Klasse). Bei
+                  <code>ganz</code> Abstand rundum, ganzer Bildschirm ohne Beschnitt und Zoom. Ohne Wahl: Hochformat
+                  <code>ganz</code>, sonst <code>unten</code>.</td></tr>
+                <tr><td>Endlos (<code>loop</code>)</td><td><code>off</code>, <code>on</code></td><td>
+                  <code class="docs__token">.nc-story-gallery--loop</code>: endlose Spur aus Kopien, Fu&szlig;leiste mit Fortschritt
+                  je Runde und zus&auml;tzlich das Cursor-Paddle, das der Maus folgt; ein Linksklick bl&auml;ttert, au&szlig;er auf
+                  bedienbaren Teilen.</td></tr>
+                <tr><td>Vergr&ouml;&szlig;ern (<code>vergroessern</code>)</td><td><code>on</code> (Vorgabe), <code>off</code></td><td>
+                  Lupe je Originalkarte und eine Lightbox je Galerie. Ausgeschaltet keine Lupe und keine Lightbox.</td></tr>
+                <tr><td>Vollbild (<code>vollbild</code>)</td><td><code>on</code> (Vorgabe), <code>off</code></td><td>
+                  Knopf &bdquo;Galerie im Vollbild&ldquo; in der Fu&szlig;leiste. Braucht Vergr&ouml;&szlig;ern an.</td></tr>
+              </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="docs__section" id="sg-anatomie">
+            <h2 class="docs__section-title">Anatomie</h2>
+            <div class="nc-data-table nc-data-table--static nc-data-table--striped">
+              <table class="nc-data-table__table">
+              <thead><tr><th>Slot</th><th>Klasse</th><th>Pflicht</th><th>Aufgabe</th></tr></thead>
+              <tbody>
+                <tr><td>Wurzel</td><td><code class="docs__token">.nc-story-gallery</code></td><td>ja</td><td>Galerie mit <code>role="group"</code> und <code>aria-roledescription="Galerie"</code></td></tr>
+                <tr><td>scroll</td><td><code class="docs__token">.nc-story-gallery__scroll</code></td><td>ja</td><td>Scrollbereich, per Tab erreichbar</td></tr>
+                <tr><td>track</td><td><code class="docs__token">.nc-story-gallery__track</code></td><td>ja</td><td>Spur der Karten (Liste)</td></tr>
+                <tr><td>card</td><td><code class="docs__token">.nc-story-gallery__card</code></td><td>ja</td><td>Karte; Seitenverh&auml;ltnis aus <code>--sg-card-ratio-w</code>/<code>-h</code></td></tr>
+                <tr><td>media</td><td><code class="docs__token">.nc-story-gallery__media</code></td><td>ja</td><td>Medienfl&auml;che mit Innenabstand oben und seitlich; Bild, Video oder <code>shot</code></td></tr>
+                <tr><td>caption</td><td><code class="docs__token">.nc-story-gallery__caption</code></td><td>ja</td><td>Bildunterschrift</td></tr>
+                <tr><td>title</td><td><code class="docs__token">.nc-story-gallery__title</code></td><td>ja</td><td>Kartentitel</td></tr>
+                <tr><td>desc</td><td><code class="docs__token">.nc-story-gallery__desc</code></td><td>nein</td><td>Kartentext</td></tr>
+                <tr><td>footer</td><td><code class="docs__token">.nc-story-gallery__footer</code></td><td>nein</td><td>Fu&szlig;leiste, Geschwister der Galerie (nicht Kind)</td></tr>
+                <tr><td>progress</td><td><code class="docs__token">.nc-story-gallery__progress</code></td><td>nein</td><td>Fortschritt (<code>aria-hidden</code>)</td></tr>
+                <tr><td>progress-bar</td><td><code class="docs__token">.nc-story-gallery__progress-bar</code></td><td>nein</td><td>Balken; Breite und Lage aus <code>--sg-fortschritt-breite</code>/<code>-lage</code></td></tr>
+                <tr><td>paddles</td><td><code class="docs__token">.nc-story-gallery__paddles</code></td><td>nein</td><td>Pfeile, <code>--below</code> in der Fu&szlig;leiste oder <code>--overlay</code> in der Galerie</td></tr>
+                <tr><td>paddle</td><td><code class="docs__token">.nc-story-gallery__paddle</code></td><td>nein</td><td>Pfeil &bdquo;Zur&uuml;ck&ldquo; bzw. &bdquo;Weiter&ldquo;</td></tr>
+                <tr><td>cursor-paddle</td><td><code class="docs__token">.nc-story-gallery__cursor-paddle</code></td><td>nein</td><td>Cursor-Paddle im Endlos-Modus (<code>aria-hidden</code>)</td></tr>
+                <tr><td>cursor-icon</td><td><code class="docs__token">.nc-story-gallery__cursor-icon</code></td><td>nein</td><td>Pfeil im Cursor-Paddle je Richtung</td></tr>
+                <tr><td>zoom</td><td><code class="docs__token">.nc-story-gallery__zoom</code></td><td>nein</td><td>Lupe, letztes Kind von <code class="docs__token">__media</code>; Ausl&ouml;ser der Lightbox</td></tr>
+                <tr><td>fullscreen</td><td><code class="docs__token">.nc-story-gallery__fullscreen</code></td><td>nein</td><td>Knopf &bdquo;Galerie im Vollbild&ldquo; in der Fu&szlig;leiste</td></tr>
+              </tbody>
+              </table>
+            </div>
+            <p>Die Lightbox (<code>dialog.nc-lightbox</code>) steht einmal je Galerie hinter der Fu&szlig;leiste; ihre
+              <code>id</code> nennen Lupen und Vollbild-Knopf in <code>aria-controls</code>.</p>
+          </section>
+
+          <section class="docs__section" id="sg-bildansicht">
+            <h2 class="docs__section-title">Einstieg in die Bildansicht</h2>
+            <ul>
+              <li>Die Lupe <code class="docs__token">.nc-story-gallery__zoom</code> sitzt oben rechts auf der Medienfl&auml;che
+                (Innenabstand der B&uuml;hne plus <code class="docs__token">--nc-story-gallery-zoom-offset</code>) und &ouml;ffnet
+                die Lightbox mit dem Bild der Karte.</li>
+              <li>Mit der Maus erscheint sie beim &Uuml;berfahren der Karte und bei Tastaturfokus in der Karte; auf
+                Touch-Ger&auml;ten (<code>@media (hover: none)</code>) ist sie immer sichtbar.</li>
+              <li>Ohne Endlos-Modus tr&auml;gt die Karte <code>data-lightbox-flaeche</code>: ein Klick auf die ganze Karte
+                &ouml;ffnet &uuml;ber die Lupe darin, au&szlig;er auf Bedienbarem (Hotspot, Regler, Video, Lupe selbst). Das Medium
+                zeigt dann den Zeiger <code>zoom-in</code>.</li>
+              <li>Im Endlos-Modus bl&auml;ttert der Klick auf die Karte; dort &ouml;ffnet nur die Lupe.</li>
+              <li>Kopien im Endlos-Modus tragen <code>aria-hidden</code> und z&auml;hlen nicht als eigene Bilder; ihre Lupe
+                &ouml;ffnet das Original mit derselben Quelle.</li>
+              <li>Die Lupe tr&auml;gt die Angaben f&uuml;r die Lightbox: <code>data-lightbox-src</code>, <code>-srcset</code>,
+                <code>-breite</code>, <code>-hoehe</code>, <code>-titel</code>, <code>-text</code>, <code>-alt</code> und
+                <code>-punkte</code>. Der Kartenschl&uuml;ssel <code>punkte</code> (bis drei <code>{ x, y, text }</code>, x/y in
+                Prozent) wird zu <code>data-lightbox-punkte</code> (JSON) und erscheint als Detailpunkte der Lightbox.</li>
+            </ul>
+          </section>
+
+          <section class="docs__section" id="sg-vollbild">
+            <h2 class="docs__section-title">Galerie im Vollbild</h2>
+            <ul>
+              <li>Der Knopf <code class="docs__token">.nc-story-gallery__fullscreen</code> &bdquo;Galerie im Vollbild&ldquo; tr&auml;gt
+                <code>data-lightbox-ansicht="theater"</code> und <code>aria-controls</code> der Lightbox und &ouml;ffnet den
+                Theatermodus mit Filmstreifen und Autoplay.</li>
+              <li>Er steht in der Fu&szlig;leiste vor den Pfeilen und hat dieselbe Form wie sie
+                (<code class="docs__token">--nc-story-gallery-paddle-*</code>). Bei <code>navigation overlay</code> ohne Endlos-Modus
+                bekommt er eine eigene Fu&szlig;leiste nur mit diesem Knopf.</li>
+              <li>Er braucht Vergr&ouml;&szlig;ern an: der Theatermodus liest die Bilder aus den Lupen.</li>
+            </ul>
+          </section>
+
+          <section class="docs__section" id="sg-schalter">
+            <h2 class="docs__section-title">Schalter Vergr&ouml;&szlig;ern und Vollbild</h2>
+            <div class="nc-data-table nc-data-table--static nc-data-table--striped">
+              <table class="nc-data-table__table">
+              <thead><tr><th>Schalter</th><th>Vorgabe</th><th>Drupal-Feld</th><th>Wirkung ausgeschaltet</th></tr></thead>
+              <tbody>
+                <tr><td>Vergr&ouml;&szlig;ern</td><td>an</td><td><code>field_sg_vergroessern</code> (geplant, Phase&nbsp;6/7)</td><td>keine Lupe, keine Lightbox, kein <code>data-lightbox-flaeche</code>; damit auch kein Vollbild-Knopf</td></tr>
+                <tr><td>Vollbild</td><td>an</td><td><code>field_sg_vollbild</code> (geplant, Phase&nbsp;6/7)</td><td>kein Knopf &bdquo;Galerie im Vollbild&ldquo;</td></tr>
+              </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="docs__section" id="sg-code">
+            <h2 class="docs__section-title">Markup</h2>
+            <p class="docs__section-desc">
+              Navigation unten, ohne Endlos-Modus, Vergr&ouml;&szlig;ern und Vollbild an (wie die Vorlage der Konfig-App). Eine
+              Karte gezeigt, Symbole gek&uuml;rzt. Den Inhalt des Dialogs beschreibt die <a href="./lightbox-docs.html">Lightbox</a>.
+            </p>
+            <div class="docs-snippet">
+              <pre>&lt;div class=&quot;nc-section-header&quot;&gt;
+  &lt;span class=&quot;nc-section-header__label&quot;&gt;NEO Workplace&lt;/span&gt;
+  &lt;h2 class=&quot;nc-section-header__title&quot;&gt;Unsere Highlights&lt;/h2&gt;
+&lt;/div&gt;
+&lt;div class=&quot;nc-story-gallery&quot; style=&quot;--sg-card-height-block: 280px;&quot; role=&quot;group&quot; aria-roledescription=&quot;Galerie&quot; aria-label=&quot;Screenshot-System&quot;&gt;
+  &lt;div class=&quot;nc-story-gallery__scroll&quot; tabindex=&quot;0&quot;&gt;
+    &lt;ul class=&quot;nc-story-gallery__track&quot; role=&quot;list&quot;&gt;
+      &lt;li class=&quot;nc-story-gallery__card&quot; data-lightbox-flaeche style=&quot;--sg-card-ratio-w: 4; --sg-card-ratio-h: 3;&quot;&gt;
+        &lt;div class=&quot;nc-story-gallery__media&quot;&gt;
+          &lt;img src=&quot;…&quot; alt=&quot;Fokus-Crop&quot; decoding=&quot;async&quot;&gt;
+          &lt;button type=&quot;button&quot; class=&quot;nc-story-gallery__zoom&quot; aria-haspopup=&quot;dialog&quot; aria-controls=&quot;sg-1-lightbox&quot;
+            aria-label=&quot;Bild vergrößern: Fokus-Crop&quot; data-lightbox-src=&quot;…&quot; data-lightbox-breite=&quot;1400&quot; data-lightbox-hoehe=&quot;1050&quot;
+            data-lightbox-titel=&quot;Fokus-Crop&quot; data-lightbox-text=&quot;Ein Master-Bild, Ausschnitt per Fokuspunkt + Zoom.&quot;
+            data-lightbox-punkte=&quot;[{&amp;quot;x&amp;quot;: 30, &amp;quot;y&amp;quot;: 40, &amp;quot;text&amp;quot;: &amp;quot;…&amp;quot;}]&quot;&gt;
+            &lt;svg … aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;…&lt;/svg&gt;
+          &lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;nc-story-gallery__caption&quot;&gt;
+          &lt;h3 class=&quot;nc-story-gallery__title&quot;&gt;Fokus-Crop&lt;/h3&gt;
+          &lt;p class=&quot;nc-story-gallery__desc&quot;&gt;Ein Master-Bild, Ausschnitt per Fokuspunkt + Zoom.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/li&gt;
+      &lt;!-- weitere Karten --&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;nc-story-gallery__footer&quot;&gt;
+  &lt;div class=&quot;nc-story-gallery__progress&quot; aria-hidden=&quot;true&quot;&gt;
+    &lt;span class=&quot;nc-story-gallery__progress-bar&quot; style=&quot;--sg-fortschritt-breite: 0.25; --sg-fortschritt-lage: 0;&quot;&gt;&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;nc-story-gallery__fullscreen&quot; aria-haspopup=&quot;dialog&quot; aria-controls=&quot;sg-1-lightbox&quot;
+    data-lightbox-ansicht=&quot;theater&quot; aria-label=&quot;Galerie im Vollbild&quot;&gt;
+    &lt;svg … aria-hidden=&quot;true&quot;&gt;…&lt;/svg&gt;
+  &lt;/button&gt;
+  &lt;div class=&quot;nc-story-gallery__paddles nc-story-gallery__paddles--below&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;nc-story-gallery__paddle nc-story-gallery__paddle--prev&quot; aria-label=&quot;Zurück&quot; disabled&gt;…&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;nc-story-gallery__paddle nc-story-gallery__paddle--next&quot; aria-label=&quot;Weiter&quot;&gt;…&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;dialog class=&quot;nc-lightbox&quot; id=&quot;sg-1-lightbox&quot; aria-label=&quot;Bildansicht&quot;&gt;…&lt;/dialog&gt;</pre>
+            </div>
+            <ul>
+              <li><code>sg-1-lightbox</code> steht hier f&uuml;r die <code>id</code> der Lightbox dieser Galerie.</li>
+              <li>Die Gr&ouml;&szlig;en <code>--sg-card-height-block</code> und <code>--sg-card-ratio-w</code>/<code>-h</code> sind
+                Werte der Instanz, die Drupal je Block und Karte im Inline-Stil setzt.</li>
+              <li>Am Dialog schaltet <code>data-lightbox-anker=""</code> den Direktlink ab (so in der Konfig-App, deren
+                Navigation am Anker h&auml;ngt).</li>
+            </ul>
+          </section>
+
+          <section class="docs__section" id="sg-verhalten">
+            <h2 class="docs__section-title">Verhalten</h2>
+            <p>Bl&auml;ttern, Zoom, Detailpunkte, Theatermodus und Autoplay geh&ouml;ren zum Verhalten <code>lightbox</code> und sind
+              auf der Seite <a href="./lightbox-docs.html">Lightbox</a> beschrieben. Die Bewegung der Spur ist
+              <code>scroll-behavior: smooth</code> aus dem Design System (bei <code>prefers-reduced-motion</code>:
+              <code>auto</code>).</p>
+          </section>
+        </div>
+        <!-- ============================================================ -->
+        <!-- TAB 2: Style                                                 -->
+        <!-- ============================================================ -->
+        <div class="docs-tabs__panel" role="tabpanel" id="tab-style" aria-labelledby="trigger-style">
+          <!-- AUTO:STYLE:START -->
+<section class="docs__section" id="style-tokens">
+  <h2 class="docs__section-title">Component Tokens</h2>
+  <h3 class="docs__section-title" style="font-size: var(--fnd-typography-heading-s-font-size);">Layout</h3>
+  <div class="nc-data-table nc-data-table--static nc-data-table--striped">
+    <table class="nc-data-table__table">
+    <thead><tr><th>Token</th><th>Wert</th><th>Beschreibung</th></tr></thead>
+    <tbody>
+      <tr><td><code class="docs__token">--nc-story-gallery-card-height</code></td><td>420px</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-card-height-mobile</code></td><td>280px</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-peek-mobile</code></td><td>var(--fnd-size-xs)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-gap</code></td><td>var(--fnd-spacing-06)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-gap-mobile</code></td><td>var(--fnd-spacing-03)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-radius</code></td><td>var(--fnd-radius-lg)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-ratio-min</code></td><td>0.75</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-ratio-min-mobile</code></td><td>1</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-ratio-max</code></td><td>1.5</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-caption-gap</code></td><td>var(--fnd-spacing-05)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-caption-max-width</code></td><td>100%</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-fade-width</code></td><td>clamp(24px, 4vw, 64px)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-card-height-min</code></td><td>300px</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-card-height-sm</code></td><td>340px</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-card-height-md</code></td><td>400px</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-card-height-lg</code></td><td>460px</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-card-height-xl</code></td><td>520px</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-text-reserve</code></td><td>400px</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-card-min-width</code></td><td>20rem</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-caption-gap-min</code></td><td>10px</td><td></td></tr>
+    </tbody>
+    </table>
+  </div>
+  <h3 class="docs__section-title" style="font-size: var(--fnd-typography-heading-s-font-size);">Title</h3>
+  <div class="nc-data-table nc-data-table--static nc-data-table--striped">
+    <table class="nc-data-table__table">
+    <thead><tr><th>Token</th><th>Wert</th><th>Beschreibung</th></tr></thead>
+    <tbody>
+      <tr><td><code class="docs__token">--nc-story-gallery-title-size</code></td><td>var(--fs-xl)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-title-weight</code></td><td>var(--fnd-font-weight-semibold)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-title-line-height</code></td><td>var(--lh-snug)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-title-gap</code></td><td>var(--fnd-spacing-02)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-title-color</code></td><td>var(--fnd-color-text-primary)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-title-size-min</code></td><td>1.125rem</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-title-gap-min</code></td><td>6px</td><td></td></tr>
+    </tbody>
+    </table>
+  </div>
+  <h3 class="docs__section-title" style="font-size: var(--fnd-typography-heading-s-font-size);">Description</h3>
+  <div class="nc-data-table nc-data-table--static nc-data-table--striped">
+    <table class="nc-data-table__table">
+    <thead><tr><th>Token</th><th>Wert</th><th>Beschreibung</th></tr></thead>
+    <tbody>
+      <tr><td><code class="docs__token">--nc-story-gallery-desc-size</code></td><td>var(--fs-base)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-desc-line-height</code></td><td>var(--lh-relaxed)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-desc-color</code></td><td>color-mix(in oklab, var(--fnd-color-text-primary) 45%, var(--fnd-color-text-secondary))</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-desc-size-min</code></td><td>0.9375rem</td><td></td></tr>
+    </tbody>
+    </table>
+  </div>
+  <h3 class="docs__section-title" style="font-size: var(--fnd-typography-heading-s-font-size);">Paddles</h3>
+  <div class="nc-data-table nc-data-table--static nc-data-table--striped">
+    <table class="nc-data-table__table">
+    <thead><tr><th>Token</th><th>Wert</th><th>Beschreibung</th></tr></thead>
+    <tbody>
+      <tr><td><code class="docs__token">--nc-story-gallery-paddle-size</code></td><td>44px</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-paddle-color</code></td><td>var(--fnd-color-text-primary)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-paddle-bg</code></td><td>var(--fnd-color-surface-elevated)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-paddle-shadow</code></td><td>var(--fnd-shadow-md)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-paddle-disabled-opacity</code></td><td>—</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-cursor-paddle-is-visible-opacity</code></td><td>—</td><td></td></tr>
+    </tbody>
+    </table>
+  </div>
+  <h3 class="docs__section-title" style="font-size: var(--fnd-typography-heading-s-font-size);">Medienflaeche</h3>
+  <div class="nc-data-table nc-data-table--static nc-data-table--striped">
+    <table class="nc-data-table__table">
+    <thead><tr><th>Token</th><th>Wert</th><th>Beschreibung</th></tr></thead>
+    <tbody>
+      <tr><td><code class="docs__token">--nc-story-gallery-stage-bg</code></td><td>var(--nc-story-gallery-stage-bg-akzent)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-stage-bg-akzent</code></td><td>color-mix(in oklab, var(--fnd-color-background-accent) 12%, var(--fnd-color-background-tertiary))</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-stage-bg-neutral</code></td><td>var(--fnd-color-background-tertiary)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-stage-bg-hell</code></td><td>var(--fnd-color-background-secondary)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-stage-bg-dunkel</code></td><td>var(--fnd-neutral-800)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-stage-padding</code></td><td>var(--fnd-spacing-07)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-stage-radius</code></td><td>var(--fnd-radius-md)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-stage-shadow</code></td><td>var(--fnd-shadow-md)</td><td></td></tr>
+    </tbody>
+    </table>
+  </div>
+  <h3 class="docs__section-title" style="font-size: var(--fnd-typography-heading-s-font-size);">Kopf</h3>
+  <div class="nc-data-table nc-data-table--static nc-data-table--striped">
+    <table class="nc-data-table__table">
+    <thead><tr><th>Token</th><th>Wert</th><th>Beschreibung</th></tr></thead>
+    <tbody>
+      <tr><td><code class="docs__token">--nc-story-gallery-head-title-size</code></td><td>var(--fs-3xl)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-head-gap</code></td><td>var(--fnd-spacing-10)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-content-max-width</code></td><td>var(--container-xwide, 1536px)</td><td></td></tr>
+    </tbody>
+    </table>
+  </div>
+  <h3 class="docs__section-title" style="font-size: var(--fnd-typography-heading-s-font-size);">Fussleiste</h3>
+  <div class="nc-data-table nc-data-table--static nc-data-table--striped">
+    <table class="nc-data-table__table">
+    <thead><tr><th>Token</th><th>Wert</th><th>Beschreibung</th></tr></thead>
+    <tbody>
+      <tr><td><code class="docs__token">--nc-story-gallery-footer-spacing</code></td><td>var(--fnd-spacing-07)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-footer-gap</code></td><td>var(--fnd-spacing-05)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-progress-height</code></td><td>var(--fnd-border-width-md)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-progress-track</code></td><td>color-mix(in oklab, var(--fnd-color-text-primary) 15%, transparent)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-progress-bar</code></td><td>var(--fnd-color-text-primary)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-footer-spacing-min</code></td><td>12px</td><td></td></tr>
+    </tbody>
+    </table>
+  </div>
+  <h3 class="docs__section-title" style="font-size: var(--fnd-typography-heading-s-font-size);">Lupe</h3>
+  <div class="nc-data-table nc-data-table--static nc-data-table--striped">
+    <table class="nc-data-table__table">
+    <thead><tr><th>Token</th><th>Wert</th><th>Beschreibung</th></tr></thead>
+    <tbody>
+      <tr><td><code class="docs__token">--nc-story-gallery-zoom-size</code></td><td>var(--nc-story-gallery-paddle-size)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-zoom-offset</code></td><td>var(--fnd-spacing-03)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-zoom-bg</code></td><td>var(--nc-story-gallery-paddle-bg)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-zoom-color</code></td><td>var(--nc-story-gallery-paddle-color)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-zoom-shadow</code></td><td>var(--nc-story-gallery-paddle-shadow)</td><td></td></tr>
+    </tbody>
+    </table>
+  </div>
+</section>
+<!-- AUTO:STYLE:END -->
+        </div>
+        <!-- ============================================================ -->
+        <!-- TAB 3: API                                                   -->
+        <!-- ============================================================ -->
+        <div class="docs-tabs__panel" role="tabpanel" id="tab-api" aria-labelledby="trigger-api">
+          <!-- AUTO:API:START -->
+<section class="docs__section" id="api-overview">
+  <h2 class="docs__section-title">Component Overview</h2>
+  <div class="nc-data-table nc-data-table--static nc-data-table--striped">
+    <table class="nc-data-table__table">
+    <tbody>
+      <tr><td><strong>Kanonische Klasse</strong></td><td><code class="docs__token">.nc-story-gallery</code></td></tr>
+      <tr><td><strong>BEM-Block</strong></td><td><code class="docs__token">nc-story-gallery</code></td></tr>
+      <tr><td><strong>Token-Namespace</strong></td><td><code class="docs__token">--nc-story-gallery-*</code></td></tr>
+      <tr><td><strong>Status</strong></td><td>stable</td></tr>
+      <tr><td><strong>Interaktiv</strong></td><td>Nein</td></tr>
+    </tbody>
+    </table>
+  </div>
+</section>
+<section class="docs__section" id="api-classes">
+  <h2 class="docs__section-title">CSS-Klassen (BEM)</h2>
+  <h3 class="docs__section-title" style="font-size: var(--fnd-typography-heading-s-font-size);">Block &amp; Elemente</h3>
+  <div class="nc-data-table nc-data-table--static nc-data-table--striped">
+    <table class="nc-data-table__table">
+    <thead><tr><th>Klasse</th><th>Typ</th><th>Beschreibung</th></tr></thead>
+    <tbody>
+      <tr><td><code class="docs__token">.nc-story-gallery</code></td><td>Block</td><td>story-gallery-Container</td></tr>
+      <tr><td><code class="docs__token">.nc-story-gallery__scroll</code></td><td>Element</td><td>scroll</td></tr>
+      <tr><td><code class="docs__token">.nc-story-gallery__track</code></td><td>Element</td><td>track</td></tr>
+      <tr><td><code class="docs__token">.nc-story-gallery__card</code></td><td>Element</td><td>card</td></tr>
+      <tr><td><code class="docs__token">.nc-story-gallery__media</code></td><td>Element</td><td>media</td></tr>
+      <tr><td><code class="docs__token">.nc-story-gallery__caption</code></td><td>Element</td><td>caption</td></tr>
+      <tr><td><code class="docs__token">.nc-story-gallery__title</code></td><td>Element</td><td>title</td></tr>
+      <tr><td><code class="docs__token">.nc-story-gallery__desc</code></td><td>Element (optional)</td><td>desc</td></tr>
+      <tr><td><code class="docs__token">.nc-story-gallery__footer</code></td><td>Element (optional)</td><td>footer</td></tr>
+      <tr><td><code class="docs__token">.nc-story-gallery__progress</code></td><td>Element (optional)</td><td>progress</td></tr>
+      <tr><td><code class="docs__token">.nc-story-gallery__progress-bar</code></td><td>Element (optional)</td><td>progress-bar</td></tr>
+      <tr><td><code class="docs__token">.nc-story-gallery__paddles</code></td><td>Element (optional)</td><td>paddles</td></tr>
+      <tr><td><code class="docs__token">.nc-story-gallery__paddle</code></td><td>Element (optional)</td><td>paddle</td></tr>
+      <tr><td><code class="docs__token">.nc-story-gallery__cursor-paddle</code></td><td>Element (optional)</td><td>cursor-paddle</td></tr>
+      <tr><td><code class="docs__token">.nc-story-gallery__cursor-icon</code></td><td>Element (optional)</td><td>cursor-icon</td></tr>
+      <tr><td><code class="docs__token">.nc-story-gallery__zoom</code></td><td>Element (optional)</td><td>zoom</td></tr>
+      <tr><td><code class="docs__token">.nc-story-gallery__fullscreen</code></td><td>Element (optional)</td><td>fullscreen</td></tr>
+    </tbody>
+    </table>
+  </div>
+  <h3 class="docs__section-title" style="font-size: var(--fnd-typography-heading-s-font-size);">Variant-Modifier</h3>
+  <div class="nc-data-table nc-data-table--static nc-data-table--striped">
+    <table class="nc-data-table__table">
+    <thead><tr><th>Klasse</th><th>Wert</th><th>Beschreibung</th></tr></thead>
+    <tbody>
+      <tr><td><em>(kein Modifier)</em></td><td>default</td><td>Standard</td></tr>
+    </tbody>
+    </table>
+  </div>
+  <h3 class="docs__section-title" style="font-size: var(--fnd-typography-heading-s-font-size);">Paddles-Modifier</h3>
+  <div class="nc-data-table nc-data-table--static nc-data-table--striped">
+    <table class="nc-data-table__table">
+    <thead><tr><th>Klasse</th><th>Wert</th><th>Beschreibung</th></tr></thead>
+    <tbody>
+      <tr><td><em>(kein Modifier)</em></td><td>below</td><td>Lage der Blaetter-Knoepfe.</td></tr>
+      <tr><td><em>(kein Modifier)</em></td><td>overlay</td><td>Lage der Blaetter-Knoepfe.</td></tr>
+    </tbody>
+    </table>
+  </div>
+  <h3 class="docs__section-title" style="font-size: var(--fnd-typography-heading-s-font-size);">Anordnung-Modifier</h3>
+  <div class="nc-data-table nc-data-table--static nc-data-table--striped">
+    <table class="nc-data-table__table">
+    <thead><tr><th>Klasse</th><th>Wert</th><th>Beschreibung</th></tr></thead>
+    <tbody>
+      <tr><td><em>(kein Modifier)</em></td><td>unten</td><td>Wo der Screen die Medienfläche verlässt — je Karte (Karten-JSON „anordnung“), Klasse an der Karte .nc-story-gallery__card--anordnung-*. Ohne Wahl: Hochformat „ganz“, sonst „unten“ (I18 Phase 9, E3 Frank).</td></tr>
+      <tr><td><em>(kein Modifier)</em></td><td>rechts</td><td>Wo der Screen die Medienfläche verlässt — je Karte (Karten-JSON „anordnung“), Klasse an der Karte .nc-story-gallery__card--anordnung-*. Ohne Wahl: Hochformat „ganz“, sonst „unten“ (I18 Phase 9, E3 Frank).</td></tr>
+      <tr><td><em>(kein Modifier)</em></td><td>links</td><td>Wo der Screen die Medienfläche verlässt — je Karte (Karten-JSON „anordnung“), Klasse an der Karte .nc-story-gallery__card--anordnung-*. Ohne Wahl: Hochformat „ganz“, sonst „unten“ (I18 Phase 9, E3 Frank).</td></tr>
+      <tr><td><em>(kein Modifier)</em></td><td>ganz</td><td>Wo der Screen die Medienfläche verlässt — je Karte (Karten-JSON „anordnung“), Klasse an der Karte .nc-story-gallery__card--anordnung-*. Ohne Wahl: Hochformat „ganz“, sonst „unten“ (I18 Phase 9, E3 Frank).</td></tr>
+    </tbody>
+    </table>
+  </div>
+  <h3 class="docs__section-title" style="font-size: var(--fnd-typography-heading-s-font-size);">Endlos-Modifier</h3>
+  <div class="nc-data-table nc-data-table--static nc-data-table--striped">
+    <table class="nc-data-table__table">
+    <thead><tr><th>Klasse</th><th>Wert</th><th>Beschreibung</th></tr></thead>
+    <tbody>
+      <tr><td><em>(kein Modifier)</em></td><td>off</td><td>Endlose Spur aus Kopien; Fussleiste mit Fortschritt je Runde und zusaetzlich Cursor-Paddle.</td></tr>
+      <tr><td><code class="docs__token">.nc-story-gallery--loop</code></td><td>on</td><td>Endlose Spur aus Kopien; Fussleiste mit Fortschritt je Runde und zusaetzlich Cursor-Paddle.</td></tr>
+    </tbody>
+    </table>
+  </div>
+  <h3 class="docs__section-title" style="font-size: var(--fnd-typography-heading-s-font-size);">Vergrößern-Modifier</h3>
+  <div class="nc-data-table nc-data-table--static nc-data-table--striped">
+    <table class="nc-data-table__table">
+    <thead><tr><th>Klasse</th><th>Wert</th><th>Beschreibung</th></tr></thead>
+    <tbody>
+      <tr><td><em>(kein Modifier)</em></td><td>on</td><td>Bildansicht je Galerie (Vorgabe on; Drupal-Feld field_sg_vergroessern geplant, I29 Phase 6/7). Ausgeschaltet keine Lupe und keine Lightbox.</td></tr>
+      <tr><td><em>(kein Modifier)</em></td><td>off</td><td>Bildansicht je Galerie (Vorgabe on; Drupal-Feld field_sg_vergroessern geplant, I29 Phase 6/7). Ausgeschaltet keine Lupe und keine Lightbox.</td></tr>
+    </tbody>
+    </table>
+  </div>
+  <h3 class="docs__section-title" style="font-size: var(--fnd-typography-heading-s-font-size);">Vollbild-Modifier</h3>
+  <div class="nc-data-table nc-data-table--static nc-data-table--striped">
+    <table class="nc-data-table__table">
+    <thead><tr><th>Klasse</th><th>Wert</th><th>Beschreibung</th></tr></thead>
+    <tbody>
+      <tr><td><em>(kein Modifier)</em></td><td>on</td><td>Knopf „Galerie im Vollbild“ je Galerie (Vorgabe on; Drupal-Feld field_sg_vollbild geplant, I29 Phase 6/7). Braucht vergroessern on: der Theatermodus liest die Bilder aus den Lupen.</td></tr>
+      <tr><td><em>(kein Modifier)</em></td><td>off</td><td>Knopf „Galerie im Vollbild“ je Galerie (Vorgabe on; Drupal-Feld field_sg_vollbild geplant, I29 Phase 6/7). Braucht vergroessern on: der Theatermodus liest die Bilder aus den Lupen.</td></tr>
+    </tbody>
+    </table>
+  </div>
+</section>
+<section class="docs__section" id="api-tokens">
+  <h2 class="docs__section-title">CSS Custom Properties</h2>
+  <p class="docs__section-desc">
+    Alle Tokens werden in <code class="docs__token">:root</code> registriert und k&ouml;nnen auf jedem Scope &uuml;berschrieben werden.
+  </p>
+  <div class="nc-data-table nc-data-table--static nc-data-table--compact nc-data-table--striped">
+    <table class="nc-data-table__table">
+    <thead><tr><th>Token</th><th>Default</th><th>Foundation</th></tr></thead>
+    <tbody>
+      <tr><td colspan="3" style="padding: var(--fnd-spacing-02); background: var(--fnd-color-background-secondary); font-weight: 600;">Layout</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-card-height</code></td><td>420px</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-card-height-mobile</code></td><td>280px</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-peek-mobile</code></td><td>var(--fnd-size-xs)</td><td>var(--fnd-size-xs)</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-gap</code></td><td>var(--fnd-spacing-06)</td><td>var(--fnd-spacing-06)</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-gap-mobile</code></td><td>var(--fnd-spacing-03)</td><td>var(--fnd-spacing-03)</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-radius</code></td><td>var(--fnd-radius-lg)</td><td>var(--fnd-radius-lg)</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-ratio-min</code></td><td>0.75</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-ratio-min-mobile</code></td><td>1</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-ratio-max</code></td><td>1.5</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-caption-gap</code></td><td>var(--fnd-spacing-05)</td><td>var(--fnd-spacing-05)</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-caption-max-width</code></td><td>100%</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-fade-width</code></td><td>clamp(24px, 4vw, 64px)</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-card-height-min</code></td><td>300px</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-card-height-sm</code></td><td>340px</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-card-height-md</code></td><td>400px</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-card-height-lg</code></td><td>460px</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-card-height-xl</code></td><td>520px</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-text-reserve</code></td><td>400px</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-card-min-width</code></td><td>20rem</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-caption-gap-min</code></td><td>10px</td><td>&mdash;</td></tr>
+      <tr><td colspan="3" style="padding: var(--fnd-spacing-02); background: var(--fnd-color-background-secondary); font-weight: 600;">Title</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-title-size</code></td><td>var(--fs-xl)</td><td>var(--fs-xl)</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-title-weight</code></td><td>var(--fnd-font-weight-semibold)</td><td>var(--fnd-font-weight-semibold)</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-title-line-height</code></td><td>var(--lh-snug)</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-title-gap</code></td><td>var(--fnd-spacing-02)</td><td>var(--fnd-spacing-02)</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-title-color</code></td><td>var(--fnd-color-text-primary)</td><td>var(--fnd-color-text-primary)</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-title-size-min</code></td><td>1.125rem</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-title-gap-min</code></td><td>6px</td><td>&mdash;</td></tr>
+      <tr><td colspan="3" style="padding: var(--fnd-spacing-02); background: var(--fnd-color-background-secondary); font-weight: 600;">Description</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-desc-size</code></td><td>var(--fs-base)</td><td>var(--fs-base)</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-desc-line-height</code></td><td>var(--lh-relaxed)</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-desc-color</code></td><td>color-mix(in oklab, var(--fnd-color-text-primary) 45%, var(--fnd-color-text-secondary))</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-desc-size-min</code></td><td>0.9375rem</td><td>&mdash;</td></tr>
+      <tr><td colspan="3" style="padding: var(--fnd-spacing-02); background: var(--fnd-color-background-secondary); font-weight: 600;">Paddles</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-paddle-size</code></td><td>44px</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-paddle-color</code></td><td>var(--fnd-color-text-primary)</td><td>var(--fnd-color-text-primary)</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-paddle-bg</code></td><td>var(--fnd-color-surface-elevated)</td><td>var(--fnd-color-surface-elevated)</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-paddle-shadow</code></td><td>var(--fnd-shadow-md)</td><td>var(--fnd-shadow-md)</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-paddle-disabled-opacity</code></td><td>—</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-cursor-paddle-is-visible-opacity</code></td><td>—</td><td>&mdash;</td></tr>
+      <tr><td colspan="3" style="padding: var(--fnd-spacing-02); background: var(--fnd-color-background-secondary); font-weight: 600;">Medienflaeche</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-stage-bg</code></td><td>var(--nc-story-gallery-stage-bg-akzent)</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-stage-bg-akzent</code></td><td>color-mix(in oklab, var(--fnd-color-background-accent) 12%, var(--fnd-color-background-tertiary))</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-stage-bg-neutral</code></td><td>var(--fnd-color-background-tertiary)</td><td>var(--fnd-color-background-tertiary)</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-stage-bg-hell</code></td><td>var(--fnd-color-background-secondary)</td><td>var(--fnd-color-background-secondary)</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-stage-bg-dunkel</code></td><td>var(--fnd-neutral-800)</td><td>var(--fnd-neutral-800)</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-stage-padding</code></td><td>var(--fnd-spacing-07)</td><td>var(--fnd-spacing-07)</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-stage-radius</code></td><td>var(--fnd-radius-md)</td><td>var(--fnd-radius-md)</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-stage-shadow</code></td><td>var(--fnd-shadow-md)</td><td>var(--fnd-shadow-md)</td></tr>
+      <tr><td colspan="3" style="padding: var(--fnd-spacing-02); background: var(--fnd-color-background-secondary); font-weight: 600;">Kopf</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-head-title-size</code></td><td>var(--fs-3xl)</td><td>var(--fs-3xl)</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-head-gap</code></td><td>var(--fnd-spacing-10)</td><td>var(--fnd-spacing-10)</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-content-max-width</code></td><td>var(--container-xwide, 1536px)</td><td>&mdash;</td></tr>
+      <tr><td colspan="3" style="padding: var(--fnd-spacing-02); background: var(--fnd-color-background-secondary); font-weight: 600;">Fussleiste</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-footer-spacing</code></td><td>var(--fnd-spacing-07)</td><td>var(--fnd-spacing-07)</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-footer-gap</code></td><td>var(--fnd-spacing-05)</td><td>var(--fnd-spacing-05)</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-progress-height</code></td><td>var(--fnd-border-width-md)</td><td>var(--fnd-border-width-md)</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-progress-track</code></td><td>color-mix(in oklab, var(--fnd-color-text-primary) 15%, transparent)</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-progress-bar</code></td><td>var(--fnd-color-text-primary)</td><td>var(--fnd-color-text-primary)</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-footer-spacing-min</code></td><td>12px</td><td>&mdash;</td></tr>
+      <tr><td colspan="3" style="padding: var(--fnd-spacing-02); background: var(--fnd-color-background-secondary); font-weight: 600;">Lupe</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-zoom-size</code></td><td>var(--nc-story-gallery-paddle-size)</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-zoom-offset</code></td><td>var(--fnd-spacing-03)</td><td>var(--fnd-spacing-03)</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-zoom-bg</code></td><td>var(--nc-story-gallery-paddle-bg)</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-zoom-color</code></td><td>var(--nc-story-gallery-paddle-color)</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-zoom-shadow</code></td><td>var(--nc-story-gallery-paddle-shadow)</td><td>&mdash;</td></tr>
+    </tbody>
+    </table>
+  </div>
+</section>
+<section class="docs__section" id="api-dom-notes">
+  <h2 class="docs__section-title">DOM-Hinweise</h2>
+  <ul>
+    <li>Horizontale Scroll-Gallery mit Caption-Cards (Apple-Style).</li>
+    <li>Markup wie block--block-content--neo-story-gallery.html.twig: __footer (Fortschritt __progress links, Pfeile __paddles--below rechts) ist Geschwister der Galerie — bei navigation below und im Endlos-Modus; __paddles--overlay liegt in der Galerie (nur overlay ohne Endlos-Modus). Ein .nc-section-header direkt davor wird zum Kopf der Galerie (linksbuendig, Token-Gruppe head).</li>
+    <li>Website-only (kein CSS im DS, die Arena laesst sie weg): .nc-story-gallery--nav-below — setzt das Twig (block--…--neo-story-gallery.html.twig), wenn die Paddles unter der Galerie stehen.</li>
+    <li>Medienflaeche: .nc-story-gallery__media hat Innenabstand (stage-padding) oben und seitlich; ::after zeichnet Ecken und Schatten des Bildschirms ueber dem Bild. nc-shot rechnet Fokus und Zoom im eingerueckten Bildkasten (I16 Phase 6 gemessen: Fokuspunkt auf 2 px).</li>
+    <li>Blaettern: Pfeile, Cursor-Paddle und Fortschritt steuert neo_fe/js/neo-story-gallery.js (setzt --sg-fortschritt-breite und --sg-fortschritt-lage am Balken); die Bewegung der Spur ist scroll-behavior: smooth aus dem DS (bei prefers-reduced-motion: auto).</li>
+    <li>Blaettern: Paddles und Cursor-Paddle steuert neo-theme.js; die Bewegung der Spur ist scroll-behavior: smooth aus dem DS (bei prefers-reduced-motion: auto).</li>
+    <li>Karten-Video (Plan v4, Phase 3): .nc-story-gallery__media mit [data-neo-video]; Knopf .nc-video-pause (Recipe video) unten am Ende des Mediums; in Kopien (aria-hidden) tabindex=-1.</li>
+    <li>Kartenhöhe (I18, 24.11.2026): Die Vorlage setzt den Blockwert als --sg-card-height-block im Inline-Stil der Galerie; das DS leitet daraus --sg-card-height ab und ersetzt ihn bis 768 px durch --nc-story-gallery-card-height-mobile. Karten sind dort höchstens 100cqi des Scrollers minus --nc-story-gallery-peek-mobile breit.</li>
+    <li>Anordnung (I18 Phase 9, 24.11.2026): includes/neo_story_gallery.inc liest den Kartenschlüssel „anordnung“ (unten|rechts|links|ganz), Vorgabe ohne Wahl: Hochformat (Breite &lt; Höhe) „ganz“, sonst keine Klasse; bei „ganz“ setzt sie Zoom 1 und Fokus Mitte im data-sg-shot. Der Editor (neo_fe/js/neo-shot-editor.js) bietet vier Knöpfe mit Bildchen und rückt bei „rechts“/„links“ einen mittigen Fokus an die sichtbare Kante.</li>
+    <li>Kartenfläche (I18 Phase 11, 24.11.2026): neo_fe includes/neo_story_gallery.inc (_neo_fe_sg_flaeche) prüft Block-Feld und Kartenschlüssel und gibt nur var(--nc-story-gallery-stage-bg-*), var(--fnd-primitive-&lt;palette&gt;-&lt;stufe&gt;), transparent oder #hex aus; die Vorlage setzt den Wert als --nc-story-gallery-stage-bg im style der Galerie bzw. Karte. Farbfelder im Karten-Editor (js/neo-shot-editor.js) lesen die Paletten aus css/neo-shot-vorschau.css (scripts/baue-shot-vorschau.mjs, kartenflaechenTokens).</li>
+    <li>Bildgrößen (I18 Phase 12, 24.11.2026): Für Bilder unter /sites/default/files/ ergänzt _neo_fe_sg_bildgroessen() srcset (nur Stufen kleiner als das Original, größte Stufe neo_sg_original) und _neo_fe_sg_sizes() sizes; eine Karte mit eigenem srcset behält es. Ohne Drupal (lokales PHP) bleibt nur src.</li>
+    <li>Bildansicht (I29 Phase 5): Lupe .nc-story-gallery__zoom als letztes Kind von __media; die Lightbox (dialog.nc-lightbox, Recipe lightbox) steht einmal je Galerie hinter dem Footer, ihre id nennen Lupen und __fullscreen in aria-controls. Kartenschlüssel punkte → data-lightbox-punkte (JSON).</li>
+  </ul>
+</section>
+<!-- AUTO:API:END -->
+        </div>
+        <!-- ============================================================ -->
+        <!-- TAB 4: Accessibility                                         -->
+        <!-- ============================================================ -->
+        <div class="docs-tabs__panel" role="tabpanel" id="tab-a11y" aria-labelledby="trigger-a11y">
+          <section class="docs__section" id="a11y-bildansicht">
+            <h2 class="docs__section-title">Barrierefreiheit</h2>
+            <ul>
+              <li>Die Lupe ist ein Knopf mit <code>aria-label</code> &bdquo;Bild vergr&ouml;&szlig;ern: Titel&ldquo;,
+                <code>aria-haspopup="dialog"</code> und <code>aria-controls</code> (<code>id</code> der Lightbox); per Tab
+                erreichbar und bei Fokus sichtbar.</li>
+              <li>Der Vollbild-Knopf hat das <code>aria-label</code> &bdquo;Galerie im Vollbild&ldquo;, ebenfalls
+                <code>aria-haspopup="dialog"</code> und <code>aria-controls</code>.</li>
+              <li>Die Lightbox bringt Fokus-Falle und <kbd>Esc</kbd>; beim Schlie&szlig;en kehrt der Fokus zum Ausl&ouml;ser
+                zur&uuml;ck, also zur Lupe (Recipe <code>lightbox</code>).</li>
+              <li>Kopien im Endlos-Modus tragen <code>aria-hidden</code>; ihr Video-Pause-Knopf und ihre Lupe haben <code>tabindex="-1"</code> (die Lupe ab I29 Phase 6 im Theme-Skript).</li>
+              <li>Pfeile mit <code>aria-label</code> &bdquo;Zur&uuml;ck&ldquo; und &bdquo;Weiter&ldquo;; Fortschritt und
+                Cursor-Paddle sind <code>aria-hidden</code>.</li>
+              <li>WCAG 2.2.2: Karten-Videos haben einen eigenen Pause-Knopf (<code class="docs__token">.nc-video-pause</code>,
+                Recipe <code>video</code>); au&szlig;er Sicht, auch seitlich aus der Spur, pausieren sie.</li>
+            </ul>
+          </section>
+          <!-- AUTO:A11Y:START -->
+<h2 class="docs__section-title">Accessibility Referenz</h2>
+<div class="docs-a11y-block">
+  <svg class="docs-a11y-block__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>
+  <div class="docs-a11y-block__content">
+    <h4>Nicht interaktiv</h4>
+    <ul>
+      <li>Diese Komponente ist nicht fokussierbar und nicht klickbar.</li>
+    </ul>
+  </div>
+</div>
+<div class="docs-a11y-block">
+  <svg class="docs-a11y-block__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 0 20z"/></svg>
+  <div class="docs-a11y-block__content">
+    <h4>Farbkontrast: WCAG AA normal text (4.5:1)</h4>
+    <ul>
+      <li>Alle Farbvarianten erfüllen dieses Kontrastziel im Default-Theme.</li>
+      <li>Bei Custom-Überschreibungen den Kontrast manuell prüfen.</li>
+    </ul>
+  </div>
+</div>
+<!-- AUTO:A11Y:END -->
+        </div>
+        </div>
+      </div>
+    </main>
+
+  </div><!-- /.docs-layout -->
+
+  <!-- Shared Scripts -->
+  <script src="docs-sidebar-loader.js"></script>
+  <script src="docs-sidebar-toggle.js"></script>
+  <script src="docs-sidebar.js"></script>
+  <script src="docs-header-search.js"></script>
+  <script src="docs-search.js"></script>
+  <script src="docs-theme-toggle.js"></script>
+  <script src="docs-tabs.js"></script>
+  <script src="docs-toc.js"></script>
+  <script src="docs-stage-controls.js"></script>
+  <script src="docs-recipe-tab.js"></script>
+
+
+</body>
+</html>

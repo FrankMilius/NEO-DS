@@ -508,3 +508,92 @@
   }
 }
 /* <<< aufgenommen: story-gallery */
+
+// ---------------------------------------------------------------------------
+// Bildansicht (I29 Phase 5, 02.12.2026, Entscheidung Frank: Einstieg A)
+// ---------------------------------------------------------------------------
+// Lupe oben rechts auf der Medienfläche: öffnet die Lightbox (nc-lightbox)
+// mit dem Bild der Karte. Auf Touch-Geräten immer sichtbar, mit der Maus
+// beim Überfahren der Karte und bei Tastaturfokus. Ohne Endlos-Modus öffnet
+// zusätzlich ein Klick auf die ganze Karte ([data-lightbox-flaeche], Verhalten
+// lightbox); im Endlos-Modus blättert der Klick, dort öffnet nur die Lupe.
+.nc-story-gallery__zoom {
+  position: absolute;
+  inset-block-start: calc(var(--nc-story-gallery-stage-padding) + var(--nc-story-gallery-zoom-offset));
+  inset-inline-end: calc(var(--nc-story-gallery-stage-padding) + var(--nc-story-gallery-zoom-offset));
+  z-index: var(--fnd-z-base);
+  display: grid;
+  place-items: center;
+  inline-size: var(--nc-story-gallery-zoom-size);
+  block-size: var(--nc-story-gallery-zoom-size);
+  padding: 0;
+  border: 0;
+  border-radius: var(--fnd-radius-full);
+  background: var(--nc-story-gallery-zoom-bg);
+  color: var(--nc-story-gallery-zoom-color);
+  box-shadow: var(--nc-story-gallery-zoom-shadow);
+  cursor: zoom-in;
+  opacity: 0;
+  @include transition-quick((opacity, box-shadow));
+
+  svg {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+  }
+
+  &:hover {
+    box-shadow: var(--fnd-shadow-lg);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.nc-story-gallery__card:hover .nc-story-gallery__zoom,
+.nc-story-gallery__card:focus-within .nc-story-gallery__zoom {
+  opacity: 1;
+}
+
+// Touch: kein Überfahren, die Lupe bleibt stehen
+@media (hover: none) {
+  .nc-story-gallery__zoom {
+    opacity: 1;
+  }
+}
+
+// Ohne Endlos-Modus ist die ganze Karte Auslöser
+.nc-story-gallery__card[data-lightbox-flaeche] .nc-story-gallery__media {
+  cursor: zoom-in;
+}
+
+// Knopf „Galerie im Vollbild“ in der Fußleiste vor den Pfeilen; gleiche Form
+// wie die Pfeile, öffnet den Theatermodus der Lightbox
+.nc-story-gallery__fullscreen {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  inline-size: var(--nc-story-gallery-paddle-size);
+  block-size: var(--nc-story-gallery-paddle-size);
+  padding: 0;
+  border: 0;
+  border-radius: var(--fnd-radius-full);
+  background: var(--nc-story-gallery-paddle-bg);
+  color: var(--nc-story-gallery-paddle-color);
+  box-shadow: var(--nc-story-gallery-paddle-shadow);
+  cursor: pointer;
+  @include transition-quick((box-shadow));
+
+  svg {
+    inline-size: 20px;
+    block-size: 20px;
+  }
+
+  &:hover {
+    box-shadow: var(--fnd-shadow-lg);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}

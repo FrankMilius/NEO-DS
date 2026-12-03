@@ -44,6 +44,11 @@
 // --_lightbox-progress (bei reduzierter Bewegung steht er); jeder Zeiger-
 // druck, jede andere Taste und das Schliessen halten an.
 //
+// Story Gallery (Phase 5): Ausloeser in [aria-hidden="true"] (Kopien im
+// Endlos-Modus) zaehlen nicht, oeffnen aber das Original mit derselben
+// Quelle. Ein Klick in [data-lightbox-flaeche] (ganze Karte) oeffnet ueber
+// den Ausloeser darin, nicht auf Bedienbarem.
+//
 // Ereignisse: lightbox-open { index, view }, lightbox-close { reason },
 // lightbox-change { index }, lightbox-zoom { stufe }, lightbox-punkt
 // { index }, lightbox-play { laeuft }.
@@ -128,15 +133,15 @@ export const lightbox = {
     let punkte = []
     let aktiv = -1
     let morphUhr = 0
-    const minikarte = d.querySelector('.nc-lightbox__minimap')
-    const hinweis = d.querySelector('.nc-lightbox__hint')
+    const minikarte = /** @type {HTMLElement|null} */ (d.querySelector('.nc-lightbox__minimap'))
+    const hinweis = /** @type {HTMLElement|null} */ (d.querySelector('.nc-lightbox__hint'))
     const streifen = d.querySelector('.nc-lightbox__filmstrip')
     const nummer = d.querySelector('.nc-lightbox__number')
     let uhr = 0
     let seit = 0
 
     const ausloeser = () => /** @type {HTMLElement[]} */ ([...dok.querySelectorAll('[data-lightbox-src][aria-controls]')])
-      .filter((e) => d.id && e.getAttribute('aria-controls') === d.id && !d.contains(e))
+      .filter((e) => d.id && e.getAttribute('aria-controls') === d.id && !d.contains(e) && !e.closest('[aria-hidden="true"]'))
     const reduziert = () => ansicht.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches === true
     const flaeche = () => {
       const r = buehne.getBoundingClientRect()
@@ -166,6 +171,7 @@ export const lightbox = {
       // Minikarte: sichtbarer Ausschnitt in Prozent des Bildes
       const rahmen = /** @type {HTMLElement|null} */ (minikarte?.querySelector('.nc-lightbox__minimap-frame'))
       minikarte?.classList.toggle('is-visible', s >= 1.05)
+      if (minikarte) minikarte.hidden = s < 1.05
       if (rahmen) {
         const f = flaeche()
         const bw = masse.breite * z.k
@@ -295,6 +301,7 @@ export const lightbox = {
     function verstecke () {
       aktiv = -1
       hinweis?.classList.remove('is-visible')
+      if (hinweis) hinweis.hidden = true
       ebene.querySelectorAll('.nc-lightbox__punkt.is-active').forEach((p) => p.classList.remove('is-active'))
     }
     /** @param {number} i */
@@ -310,6 +317,7 @@ export const lightbox = {
       const t = hinweis?.querySelector('.nc-lightbox__hint-text')
       if (t) t.textContent = `${i + 1}/${punkte.length} · ${p.text}`
       hinweis?.classList.add('is-visible')
+      if (hinweis) hinweis.hidden = false
       sende(d, 'lightbox-punkt', { index: i })
     }
 
@@ -439,7 +447,9 @@ export const lightbox = {
       fokusZiel: () => knopf(istTheater() ? 'play' : 'close'),
       vorOeffnen: (_dialog, aus) => {
         liste = ausloeser()
-        const i = aus ? liste.indexOf(aus) : -1
+        let i = aus ? liste.indexOf(aus) : -1
+        // Kopie im Endlos-Modus: das Original mit derselben Quelle
+        if (i < 0 && aus?.dataset.lightboxSrc) i = liste.findIndex((e) => e.dataset.lightboxSrc === aus.dataset.lightboxSrc)
         zeige(i < 0 ? 0 : i)
         setzeTheater(aus?.dataset.lightboxAnsicht === 'theater')
       },
@@ -544,6 +554,19 @@ export const lightbox = {
       }
     }, { signal })
 
+    // --- Karte als Flaeche (Story Gallery, Einstieg A) ------------------------
+    // Klick in [data-lightbox-flaeche] oeffnet ueber den Ausloeser darin,
+    // ausser auf Bedienbarem (Hotspot, Regler, Video, Lupe selbst)
+    dok.addEventListener('click', (e) => {
+      const ziel = /** @type {Element} */ (e.target)
+      const f = ziel.closest?.('[data-lightbox-flaeche]')
+      // Bedienbares nur innerhalb der Karte: die Spur selbst traegt tabindex
+      const bedien = ziel.closest('a, button, input, select, textarea, label, video, [tabindex]')
+      if (!f || d.open || (bedien && f.contains(bedien))) return
+      const aus = /** @type {HTMLElement|undefined} */ ([...f.querySelectorAll('[data-lightbox-src][aria-controls]')].find((x) => x.getAttribute('aria-controls') === d.id))
+      if (aus) steuer?.oeffne(aus)
+    }, { signal })
+
     // --- Zeiger und Gesten ------------------------------------------------
     /** @param {MouseEvent} e */
     const punktIn = (e) => { const f = flaeche(); return { x: e.clientX - f.links, y: e.clientY - f.oben } }
@@ -556,8 +579,11 @@ export const lightbox = {
       zoomeAuf(z.k * Math.exp(-e.deltaY * RAD), p.x, p.y)
     }, { signal, passive: false })
 
+    // Touch zoomt ueber den Doppeltipp (unten); den dblclick, den Chromium
+    // danach feuert, nicht noch einmal (sonst wieder eingepasst)
+    let zeigerArt = 'mouse'
     buehne.addEventListener('dblclick', (e) => {
-      if (aufKnopf(e.target)) return
+      if (aufKnopf(e.target) || zeigerArt !== 'mouse') return
       const p = punktIn(e)
       doppel(p.x, p.y)
     }, { signal })
@@ -574,6 +600,7 @@ export const lightbox = {
     const mitte = () => { const [a, b] = [...zeiger.values()]; return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 } }
 
     buehne.addEventListener('pointerdown', (e) => {
+      zeigerArt = e.pointerType || 'mouse'
       if (aufKnopf(e.target) || (e.pointerType === 'mouse' && e.button !== 0)) return
       zeiger.set(e.pointerId, punktIn(e))
       try { buehne.setPointerCapture?.(e.pointerId) } catch { /* nicht jeder Zeiger laesst sich fangen */ }
