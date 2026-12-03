@@ -14,10 +14,11 @@
 // .site-header + Attribut (0,3,0) — kein !important.
 //
 // Hier: der geschlossene Kopf (Phase 2), Panels und kleine Menüs (Phase 3),
-// die Such-Palette (Phase 4). Der Drawer folgt in einer eigenen Phase. Das Behavior navigation-tab-mega setzt am Kopf
-// data-nav-ton (hell | dunkel), .is-solid, .is-offen, .is-ohne-cta,
-// .is-mobil, --nav-auswahl-kante und --nav-auswahl-txt-dy und führt den
-// Gleiter. Ohne Skript gilt: Ton hell, Kante wie der Container ab 1200 px.
+// die Such-Palette (Phase 4) und der Drawer (Phase 5). Das Behavior
+// navigation-tab-mega setzt am Kopf data-nav-ton (hell | dunkel), .is-solid,
+// .is-offen, .is-drawer, .is-ohne-cta, .is-mobil, --nav-auswahl-kante und
+// --nav-auswahl-txt-dy und führt den Gleiter; am Drawer data-nav-ton und
+// .is-mobil. Ohne Skript gilt: Ton hell, Kante wie der Container ab 1200 px.
 // Tokens: --nc-nav-auswahl-* in _component-tokens.scss.
 // ==========================================================================
 
@@ -29,6 +30,8 @@ $_st: '.nav-auswahl__logo, .nav-auswahl__punkt, .nav-auswahl__symbol, .nav-auswa
 // Such-Palette: eigene Überlagerung neben dem Kopf, trägt dessen Ton
 // (data-nav-ton setzt das Behavior beim Öffnen)
 $_p: '.nav-auswahl-palette#{$_a}';
+// Drawer: Geschwister des Kopfes, trägt dessen Ton und Platzregel (Behavior)
+$_d: '.m-drawer#{$_a}';
 
 // Masse und heller Ton, am Kopf und an der Palette
 @mixin _ton-hell {
@@ -67,8 +70,10 @@ $_p: '.nav-auswahl-palette#{$_a}';
   line-height: 1.4;
   -webkit-font-smoothing: antialiased;
 }
+#{$_d} { @include _ton-hell; }
 #{$_k}[data-nav-ton="dunkel"],
-#{$_p}[data-nav-ton="dunkel"] {
+#{$_p}[data-nav-ton="dunkel"],
+#{$_d}[data-nav-ton="dunkel"] {
   --a-fg: var(--nc-nav-auswahl-dunkel-fg);
   --a-grund: color-mix(in srgb, var(--nc-nav-auswahl-dunkel-grund) 78%, transparent);
   --a-panel: var(--nc-nav-auswahl-dunkel-panel);
@@ -80,7 +85,7 @@ $_p: '.nav-auswahl-palette#{$_a}';
 }
 // Niedriger Bildschirm: Kopf 56 statt 72 px
 @media (max-height: 759.98px) {
-  #{$_k} { --a-hh: var(--nc-nav-auswahl-hoehe-niedrig); }
+  #{$_k}, #{$_d} { --a-hh: var(--nc-nav-auswahl-hoehe-niedrig); }
 }
 
 /* Leiste: Logo | Menü | Aktionen, Logo und Aktionen an der Inhaltskante */
@@ -101,7 +106,7 @@ $_p: '.nav-auswahl-palette#{$_a}';
   border-block-end-color: var(--a-linie);
   backdrop-filter: blur(16px) saturate(1.4);
 }
-#{$_k}.is-offen .nav-auswahl__leiste { background: var(--a-panel); backdrop-filter: none; }
+#{$_k}:is(.is-offen, .is-drawer) .nav-auswahl__leiste { background: var(--a-panel); backdrop-filter: none; }
 
 /* Zustandsebene: eine Fläche in der Zustandsfarbe. Menüpunkte und Symbole
    zeigt der Gleiter, Logo und CTA ihre eigene. */
@@ -712,4 +717,64 @@ html.nav-auswahl-gesperrt { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   #{$_p}, #{$_p} .nav-auswahl-palette__box { animation: none; }
+}
+
+/* ==========================================================================
+   Drawer (Phase 5)
+   ========================================================================== */
+// Die heutige mobile Navigation bleibt (Antwort Frank A): Bildschirme,
+// Zurück, Suche, Sprache und CTA wie im Standard. Sie schaltet mit der
+// Platzregel des Kopfes um (.is-mobil, unter 1200 px oder zu eng), liegt
+// direkt unter ihm und trägt seinen Ton. Zustände in Medien-Grün (Zustand
+// des Tons), CTA in Akzentgrün wie im Kopf. Der Zwilling zeigt mobil nur
+// einen Platzhalter; Maß für den Drawer sind Ton und Farben, nicht Bild.
+#{$_d} {
+  // Variablen des Standards, die in die Variante greifen
+  --nn-header-h: var(--a-hh);
+  --nn-surface: var(--a-panel);
+  --nn-surface-2: color-mix(in srgb, var(--a-st) calc(var(--nc-nav-auswahl-hover) * 100%), transparent);
+  --nn-text: var(--a-fg);
+  --nn-muted: var(--a-fg2);
+  --nn-line: var(--a-linie);
+  --nn-accent: var(--nc-nav-auswahl-cta-bg);
+  --nn-on-accent: var(--nc-nav-auswahl-cta-fg);
+  --nn-radius-sm: var(--a-r);
+  --nav-search-bg: var(--a-karte);
+  --nav-search-bg-focus: var(--a-karte);
+  --nav-search-border: var(--a-linie);
+  --nav-search-radius: var(--a-r);
+  --nav-focus-width: 2px;
+  --nav-focus-ring: var(--a-st);
+  --nav-focus-offset: 2px;
+  // Die Linie darunter trägt der Kopf (.is-solid)
+  display: none;
+  -webkit-font-smoothing: antialiased;
+}
+#{$_d}.is-mobil { display: block; }
+
+// Zeilen, Links und Zurück: Fläche in Medien-Grün beim Zeigen
+// Links tragen die Schrift des Tons (sonst greift die Linkfarbe der Seite)
+#{$_d} .m-link { color: var(--a-fg); }
+#{$_d} :is(.m-row, .m-back) { cursor: pointer; transition: background-color .18s; }
+#{$_d} :is(.m-row, .m-link, .m-back):hover { background: var(--nn-surface-2); }
+#{$_d} :is(.m-row, .m-link, .m-back, .lang-switch button, .m-cta):focus-visible {
+  outline: var(--nav-focus-width) solid var(--nav-focus-ring);
+  outline-offset: calc(var(--nav-focus-offset) * -1);
+}
+#{$_d} .m-back { border-radius: var(--a-r); }
+
+// Sprache: gewählte in Medien-Grün (Fläche wie ein offener Punkt) und kräftiger
+#{$_d} .lang-switch { border-color: var(--a-linie); border-radius: var(--a-r); }
+#{$_d} .lang-switch button { border-radius: calc(var(--a-r) - 2px); color: var(--a-fg2); }
+#{$_d} .lang-switch button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--a-st) calc(var(--nc-nav-auswahl-offen) * 100%), transparent);
+  color: var(--a-fg);
+}
+
+// CTA: Akzentgrün wie im Kopf, beim Zeigen leicht abgedunkelt
+#{$_d} .m-cta { font-weight: var(--fnd-font-weight-semibold); transition: background-color .18s; }
+#{$_d} .m-cta:hover { background: color-mix(in srgb, var(--nc-nav-auswahl-cta-bg), var(--fnd-primitive-black-100) calc(var(--nc-nav-auswahl-hover) * 100%)); }
+
+@media (prefers-reduced-motion: reduce) {
+  #{$_d} :is(.m-row, .m-back, .m-cta) { transition: none; }
 }

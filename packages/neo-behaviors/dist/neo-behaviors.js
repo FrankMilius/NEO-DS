@@ -1,4 +1,4 @@
-/*! neo-behaviors 0.28.0 — NEO Design System. Gebaut aus packages/neo-behaviors (scripts/baue-behaviors.mjs). Nicht von Hand aendern. */
+/*! neo-behaviors 0.29.0 — NEO Design System. Gebaut aus packages/neo-behaviors (scripts/baue-behaviors.mjs). Nicht von Hand aendern. */
 (() => {
   // packages/neo-behaviors/kern.js
   var GEBUNDEN = /* @__PURE__ */ new WeakMap();
@@ -2906,7 +2906,7 @@
         burger.setAttribute("aria-expanded", String(an));
         burger.setAttribute("aria-label", an ? burger.dataset.labelOffen || "Menü schließen" : burger.dataset.labelZu || "Menü öffnen");
         const svg = burger.querySelector("svg");
-        if (svg) svg.innerHTML = an ? BURGER_OFFEN : BURGER_ZU;
+        if (svg && !burger.querySelector(".nav-auswahl__offen")) svg.innerHTML = an ? BURGER_OFFEN : BURGER_ZU;
         if (!an) {
           const start = startBild();
           stapel = start ? [start] : [];
@@ -3139,7 +3139,7 @@
         wurzel.addEventListener("click", () => naechsterFrame(pruefe), { signal });
         pruefe();
       }
-      if (wurzel.dataset.navVariante === "auswahl") bindeAuswahl({ wurzel, dok, fenster, signal, drawerOffen });
+      if (wurzel.dataset.navVariante === "auswahl") bindeAuswahl({ wurzel, dok, fenster, signal, drawer: drawer2, drawerOffen, schliesseDrawer: () => setzeDrawer(false, "resize") });
       signal.addEventListener("abort", () => {
         for (const u of uhren) fenster.clearTimeout(u);
         uhren.clear();
@@ -3150,7 +3150,7 @@
   };
   var MOBIL_UNTER = 1200;
   var KOPF_LUFT = 2 * 24 + 2 * 32;
-  function bindeAuswahl({ wurzel, dok, fenster, signal, drawerOffen }) {
+  function bindeAuswahl({ wurzel, dok, fenster, signal, drawer: drawer2, drawerOffen, schliesseDrawer }) {
     var _a, _b, _c;
     const $ = (s) => (
       /** @type {HTMLElement|null} */
@@ -3184,6 +3184,12 @@
       wurzel.style.setProperty("--nav-auswahl-kante", `${Math.round(kante * 100) / 100}px`);
     };
     const platz = () => {
+      platzRegel();
+      const mobil = wurzel.classList.contains("is-mobil");
+      drawer2 == null ? void 0 : drawer2.classList.toggle("is-mobil", mobil);
+      if (!mobil && drawerOffen()) schliesseDrawer();
+    };
+    const platzRegel = () => {
       wurzel.classList.remove("is-ohne-cta", "is-mobil");
       if (fenster.innerWidth < MOBIL_UNTER) {
         wurzel.classList.add("is-mobil");
@@ -3202,6 +3208,8 @@
       const halb = (rect(leiste).height || 72) / 2;
       const dunkel = !!hero && hero.classList.contains("nc-hero--surface-dark") && rect(hero).bottom > halb;
       wurzel.dataset.navTon = dunkel ? "dunkel" : "hell";
+      if (drawer2) drawer2.dataset.navTon = wurzel.dataset.navTon;
+      wurzel.classList.toggle("is-drawer", drawerOffen());
       const offen = !!$('.nav-auswahl__punkt[aria-expanded="true"]');
       wurzel.classList.toggle("is-offen", offen);
       const suche2 = !!$('[data-such-palette-oeffnen][aria-expanded="true"]');
@@ -8031,7 +8039,7 @@
   // packages/neo-behaviors/package.json
   var package_default = {
     name: "neo-behaviors",
-    version: "0.28.0",
+    version: "0.29.0",
     private: true,
     description: "Verhalten der NEO-Bauteile (Tabs, Akkordeon, Select, Suche, Formular-Bauteile, Overlays, Navigation) — eine Quelle fuer Drupal, Doku und Theme-Konfigurator",
     type: "module",

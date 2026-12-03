@@ -930,6 +930,60 @@ describe('navigation-tab-mega: Variante auswahl, geschlossener Kopf', () => {
     })
   })
 
+  // I28 Phase 5: Der heutige Drawer bleibt (Antwort Frank A), schaltet mit
+  // der Platzregel des Kopfes um und trägt dessen Ton.
+  describe('Drawer', () => {
+    const striche = (burger) => [...burger.querySelectorAll('svg')].map((s) => s.innerHTML)
+
+    it('Burger behält seine zwei Symbole: Öffnen und Schließen schreiben die Striche nicht um', () => {
+      const d = aufbauA({ w: 1000 })
+      const vorher = striche(d.burger)
+      expect(vorher).toHaveLength(2)
+      d.burger.click()
+      expect(d.drawer.classList.contains('is-open')).toBe(true)
+      expect(striche(d.burger)).toEqual(vorher)
+      d.burger.click()
+      expect(d.drawer.classList.contains('is-open')).toBe(false)
+      expect(striche(d.burger)).toEqual(vorher)
+    })
+
+    it('Drawer trägt Ton und Platzregel des Kopfes (data-nav-ton, is-mobil)', () => {
+      const d = aufbauA({ w: 1000 })
+      expect(d.drawer.dataset.navTon).toBe('dunkel')
+      expect(d.drawer.classList.contains('is-mobil')).toBe(true)
+      rechteck(d.b.querySelector('.nc-hero'), { left: 0, top: -680, width: 1000, height: 700 })
+      scrolle(680)
+      expect(d.drawer.dataset.navTon).toBe('hell')
+      abbinden(document.body)
+      document.body.innerHTML = ''
+      const breit = aufbauA({ w: 1920 })
+      expect(breit.drawer.classList.contains('is-mobil')).toBe(false)
+    })
+
+    it('offener Drawer macht den Kopf deckend (is-solid, is-drawer)', () => {
+      const d = aufbauA({ w: 1000 })
+      d.burger.click()
+      expect(d.kopf.classList.contains('is-solid')).toBe(true)
+      expect(d.kopf.classList.contains('is-drawer')).toBe(true)
+      d.burger.click()
+      expect(d.kopf.classList.contains('is-drawer')).toBe(false)
+      expect(d.kopf.classList.contains('is-solid')).toBe(false)
+    })
+
+    it('verlässt der Kopf den mobilen Zustand, schließt der Drawer (Ereignis drawer, reason resize)', () => {
+      const d = aufbauA({ w: 1000 })
+      d.burger.click()
+      const ev = sammle(d.kopf, 'navigation-tab-mega-drawer')
+      fenster(1920)
+      window.dispatchEvent(new Event('resize'))
+      expect(d.drawer.classList.contains('is-open')).toBe(false)
+      expect(d.burger.getAttribute('aria-expanded')).toBe('false')
+      expect(d.kopf.classList.contains('is-drawer')).toBe(false)
+      expect(ev.map((e) => e.detail)).toEqual([{ open: false, reason: 'resize' }])
+      passtZumRecipe(ID, ev[0])
+    })
+  })
+
   it('Klick auf die Abdunklung (den Kopf selbst) schließt das Mega-Panel', () => {
     const d = aufbauA()
     d.mega.click()

@@ -305,8 +305,10 @@ export const navigationTabMega = {
       drawer.classList.toggle('is-open', an)
       burger.setAttribute('aria-expanded', String(an))
       burger.setAttribute('aria-label', an ? (burger.dataset.labelOffen || 'Menü schließen') : (burger.dataset.labelZu || 'Menü öffnen'))
+      // Ein Burger mit eigenem Schließen-Symbol (Variante auswahl:
+      // .nav-auswahl__offen) schaltet per CSS um; seine Striche bleiben.
       const svg = burger.querySelector('svg')
-      if (svg) svg.innerHTML = an ? BURGER_OFFEN : BURGER_ZU
+      if (svg && !burger.querySelector('.nav-auswahl__offen')) svg.innerHTML = an ? BURGER_OFFEN : BURGER_ZU
       if (!an) {
         const start = startBild()
         stapel = start ? [start] : []
@@ -451,7 +453,7 @@ export const navigationTabMega = {
     }
 
     // --- Variante auswahl: Kopf wie der digitale Zwilling R7 --------------
-    if (wurzel.dataset.navVariante === 'auswahl') bindeAuswahl({ wurzel, dok, fenster, signal, drawerOffen })
+    if (wurzel.dataset.navVariante === 'auswahl') bindeAuswahl({ wurzel, dok, fenster, signal, drawer, drawerOffen, schliesseDrawer: () => setzeDrawer(false, 'resize') })
 
     signal.addEventListener('abort', () => {
       for (const u of uhren) fenster.clearTimeout(u)
@@ -464,8 +466,10 @@ export const navigationTabMega = {
 
 // ==========================================================================
 // Variante „auswahl“ (I28, Entwurf R7 „Deine Auswahl“ des digitalen
-// Zwillings, navi-zwilling/build/logic.js). Hier nur die Leiste; Panels,
-// Such-Palette und Drawer folgen in eigenen Phasen. Setzt am Kopf:
+// Zwillings, navi-zwilling/build/logic.js): Leiste, Panels, Such-Palette und
+// Drawer. Der Drawer (.m-drawer, Geschwister des Kopfes) bekommt Ton
+// (data-nav-ton) und Platzregel (.is-mobil) des Kopfes; verlaesst der Kopf den
+// mobilen Zustand, schliesst er (reason 'resize'). Setzt am Kopf:
 //   data-nav-ton  'dunkel', solange ein dunkler Hero (.nc-hero--surface-dark)
 //                 unter die halbe Kopfhoehe reicht, sonst 'hell'. Der Zwilling
 //                 fragt nur nach einem Hero; alle seine Seiten haben einen
@@ -473,6 +477,7 @@ export const navigationTabMega = {
 //   .is-solid     ab 5 px Scroll, bei offenem Panel, offener Suche oder Drawer (Flaeche,
 //                 Linie, Unschaerfe)
 //   .is-offen     ein Panel ist offen (Flaeche wie das Panel)
+//   .is-drawer    der Drawer ist offen (Flaeche wie das Panel, Phase 5)
 //   .is-ohne-cta, .is-mobil  Platzregel: unter 1200 px mobil (wie
 //                 --nc-nav-orch-mobile-breakpoint); passt die Leiste nicht
 //                 (Logo + Menue + Aktionen + 2 × 24 Raster + 2 × 32 Luft),
@@ -489,8 +494,8 @@ export const navigationTabMega = {
 const MOBIL_UNTER = 1200 // px
 const KOPF_LUFT = 2 * 24 + 2 * 32 // px
 
-/** @param {{ wurzel: HTMLElement, dok: Document, fenster: any, signal: AbortSignal, drawerOffen: () => boolean }} o */
-function bindeAuswahl ({ wurzel, dok, fenster, signal, drawerOffen }) {
+/** @param {{ wurzel: HTMLElement, dok: Document, fenster: any, signal: AbortSignal, drawer: HTMLElement|null, drawerOffen: () => boolean, schliesseDrawer: () => void }} o */
+function bindeAuswahl ({ wurzel, dok, fenster, signal, drawer, drawerOffen, schliesseDrawer }) {
   const $ = (s) => /** @type {HTMLElement|null} */ (wurzel.querySelector(s))
   const leiste = $('.nav-auswahl__leiste')
   if (!leiste) return
@@ -516,6 +521,12 @@ function bindeAuswahl ({ wurzel, dok, fenster, signal, drawerOffen }) {
   }
 
   const platz = () => {
+    platzRegel()
+    const mobil = wurzel.classList.contains('is-mobil')
+    drawer?.classList.toggle('is-mobil', mobil)
+    if (!mobil && drawerOffen()) schliesseDrawer()
+  }
+  const platzRegel = () => {
     wurzel.classList.remove('is-ohne-cta', 'is-mobil')
     if (fenster.innerWidth < MOBIL_UNTER) { wurzel.classList.add('is-mobil'); return }
     const zuEng = () => (logo ? rect(logo).width : 0) + (liste ? liste.scrollWidth : 0) + (aktionen ? rect(aktionen).width : 0) + KOPF_LUFT > leiste.clientWidth - 2 * kante
@@ -532,6 +543,8 @@ function bindeAuswahl ({ wurzel, dok, fenster, signal, drawerOffen }) {
     const halb = (rect(leiste).height || 72) / 2
     const dunkel = !!hero && hero.classList.contains('nc-hero--surface-dark') && rect(hero).bottom > halb
     wurzel.dataset.navTon = dunkel ? 'dunkel' : 'hell'
+    if (drawer) drawer.dataset.navTon = wurzel.dataset.navTon
+    wurzel.classList.toggle('is-drawer', drawerOffen())
     const offen = !!$('.nav-auswahl__punkt[aria-expanded="true"]')
     wurzel.classList.toggle('is-offen', offen)
     // Offene Such-Palette: Kopf deckend wie im Zwilling (is-search → is-solid)
