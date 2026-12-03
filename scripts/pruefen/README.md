@@ -25,11 +25,14 @@ steht in der letzten Ausgabe.
 npm run pruefen:alles -- --nur-zeigen   # Auswahl ansehen
 npm run pruefen:alles                   # laufen lassen
 #   [--alle] [--ohne modul --ohne bilder] [--basis main] [--ausgabe <ordner>]
-#   [--gleichzeitig] [--pixel-erzwingen]
+#   [--gleichzeitig] [--pixel-erzwingen] [--ohne-cache] [--nur ci]
+npm run pruefen:alles -- --ohne-cache   # vor dem Merge: alles frisch
 ```
 
 Wählt nach den Änderungen gegen `main` (Zweig + nicht Committetes, ohne
-`STAND.md`):
+`STAND.md`). Ist das lokale `main` älter als `origin/main`, mit
+`--basis origin/main` laufen lassen, sonst zählt das Gate fremde Änderungen
+mit und wählt mehr Prüfungen als nötig:
 
 | Geändert | npm test | ci:lokal --e2e | bilder | pixel | modul |
 |---|---|---|---|---|---|
@@ -44,7 +47,9 @@ der Auswahl** vergleicht das Gate nach dem Bau die `styles.css` mit der
 ausgelieferten: weicht sie ab, kommt der Pixelvergleich dazu.
 
 Nacheinander (Standard): `build:css` → `npm test` → `ci:lokal --e2e` →
-`pruefen:bilder --bauen` → `pruefen:pixel` → `pruefen:modul`. Nach einer
+`pruefen:bilder --bauen` → `pruefen:modul` → `pruefen:pixel` (seit I32:
+`pruefen:modul` leert den Drupal-Cache; der Pixelvergleich misst danach,
+sonst passt sein gemerkter HTML-Fingerabdruck im nächsten Lauf nicht). Nach einer
 roten Prüfung unter test/ci/bilder entfallen die folgenden davon;
 `pruefen:modul` entfällt, wenn `npm test` oder CI rot sind.
 
@@ -60,6 +65,11 @@ roten Prüfung unter test/ci/bilder entfallen die folgenden davon;
   modul 58 s — gesamt 910 s. Schläft der Rechner während des Laufs (Akku,
   Deckel zu), melden Tests Zeitüberschreitungen nach Minuten: vorher
   `pmset -g log` ansehen, nicht die Zeitgrenze anheben.
+- **Dauer (I32, 03.12.2026, `--alle`):** frisch rund 16 min (ci 525 s,
+  pixel 300–330 s, modul 65 s, bilder 24 s, test 18 s); derselbe Stand
+  noch einmal aus dem Ergebnis-Speicher 3 s; nach einer Textänderung nur
+  `test` und `ci` neu. In I29 kosteten 15 Gates 4 h 11 min, 9 davon nur
+  wegen der Umgebung rot.
 
 Ausgang **0** alles grün, **1** sonst. Zeigt der Pixelvergleich geänderte
 oder unklare Seiten, steht im Bericht **HALTEPUNKT** (E6) — auch wenn er
@@ -68,6 +78,63 @@ zeigen. Kennzahlen nennen fehlgeschlagene und wackelnde Tests mit.
 Bericht `.pruefen/fertig-<zeit>/bericht.md` mit Kennzahlen „für den
 Commit-Rumpf“, `bericht.json`, je Prüfung ein Protokoll. Der Skill
 `/fertig-pruefen` ruft das Gate und danach den Widersacher.
+
+### Ergebnis-Cache (I32, 03.12.2026)
+
+Hat eine Prüfung mit **genau denselben Eingaben** in den letzten 24 h grün
+gemeldet, läuft sie nicht neu: Der Bericht zeigt „grün (aus Cache)“ mit der
+alten Kennzahl und dem Bericht, aus dem sie stammt. Rote Ergebnisse werden
+nie gemerkt. Speicher: `.pruefen/cache.json` im Worktree (`lib/cache.mjs`).
+
+| Prüfung | Schlüssel (sha256 über) |
+|---|---|
+| `test`, `ci` | Inhalt des Worktrees: alle versionierten und neuen, nicht ignorierten Dateien samt Pfad, wie sie auf der Platte liegen (ohne die Datumszeile von `tokens.generated.js`, die das Gate selbst schreibt); Node-Version; `node_modules/.package-lock.json` der Wurzel und der App |
+| `bilder` | dazu Name und Kennung des Docker-Abbilds, Docker-Volumes |
+| `modul` | dazu Inhalt von DRUPAL11 (ohne die Kopien, die `pruefen:modul` selbst ins Modul schreibt) und von neo_fe, Einstellungen |
+| `pixel` | statt des Worktrees: ausgelieferte und frisch gebaute `styles.css`, Seitenliste, Breiten, Einstellungen, HTML-Fingerabdruck aller Seiten (ohne `form_build_id`, `form_token`, View-Kennungen, `nonce` und ohne die Kennung hinter CSS- und JS-Adressen, die `drush cr` neu setzt), Inhalt von neo_fe, `scripts/pruefen/`, Node-Version, Paketstände |
+
+- **Vor dem Merge immer `--ohne-cache`** (Entscheidung Frank 03.12.2026):
+  Was der Schlüssel nicht kennt, etwa Bilddateien in DDEV oder ein
+  zeitabhängiger Test, kann sonst falsch grün bleiben.
+- `--nur ci` prüft `ci` frisch und nimmt die übrigen nur aus dem Cache; was
+  dort nicht passt, entfällt (und zählt als rot).
+- Nur Text geändert (`specs/`, `*.md`): `test` und `ci` laufen neu (soweit gewählt), `pixel`
+  kommt aus dem Cache. Eine Änderung, die die `styles.css` ändert, lässt
+  alle neu laufen.
+- Der Schlüssel wird vor **und** nach der Prüfung berechnet; gemerkt wird
+  nur, wenn beide gleich sind (sonst: „Eingaben haben sich während der
+  Prüfung geändert — Ergebnis nicht gemerkt“).
+- Grenzen — der Schlüssel kennt nicht: den Datenbankstand von DRUPAL11
+  (`modul`), Bilddateien in DDEV (`pixel`), Umgebungsvariablen wie
+  `NODE_OPTIONS` oder `TZ`, die installierten Playwright-Browser und den
+  Inhalt hinter einem Verweis auf ein Verzeichnis. Darum vor dem Merge
+  `--ohne-cache`.
+
+### Umgebungsfehler: einmal wiederholen (I32, 03.12.2026)
+
+Scheitert eine Stufe eindeutig an der Umgebung, wiederholt das Gate nur diese
+Stufe, **höchstens einmal** (`lib/umgebung.mjs`, `lib/wiederholung.mjs`).
+Erkannt wird nur, was in den I29-Protokollen vorkam:
+
+| Ursache | Erkennung | Wiederholung |
+|---|---|---|
+| Port belegt | im gescheiterten CI-Schritt `is already used` oder `EADDRINUSE` | `ci` mit neuen freien Ports |
+| Rechnerlast | Last über 30 (Anfang oder Ende der Stufe) **und** der Fehlerteil von Vitest („Failed Tests“) oder Playwright („1) [projekt] ›“) enthält nur ganze Zeitüberschreitungen (`Test timed out in …ms`, `Hook timed out in …ms`, `Test timeout of …ms exceeded`) und ausdrücklich harmlose Kopf- und Summenzeilen; jede andere Zeile mit einem Fehlerwort verhindert die Wiederholung | `ci`, nachdem die Last unter 30 liegt (höchstens 15 min warten) |
+| DDEV nicht erreichbar | **alle** Fehlerseiten des Pixelvergleichs mit `net::ERR_CONNECTION_REFUSED/CLOSED/RESET`, `ERR_EMPTY_RESPONSE` oder HTTP 502/503/504, und zwar zur Adresse der Website (`ddevUrl`) | nur diese Seiten neu aufnehmen (`pixel-2/`), sobald DDEV antwortet (höchstens 5 min warten); zusammengeführt in `pixel/bericht-gesamt.txt` |
+
+Nicht wiederholt wird alles andere, etwa eine gescheiterte Zusicherung neben
+Zeitüberschreitungen, eine Playwright-Erwartung mit Zeitgrenze
+(`expect(…) failed … Timeout`) oder Aktion (`locator.click: Test timeout …`),
+ein Speicherüberlauf, ein Lint- oder Snapshot-Fehler, ein veraltetes Generat,
+ein Schritt ohne Vitest- oder Playwright-Fehlerteil oder eine Fehlerseite mit
+HTTP 404. Der Bericht nennt jede Wiederholung mit Ursache und beiden
+Protokollen (`ci.log` und `ci-2.log`, `pixel.log` und `pixel-2.log`); die
+Kennzahl heißt dann „grün nach Wiederholung (…)“ oder „rot auch nach
+Wiederholung (…)“. Ein zweites Rot bleibt rot, ein Unterschied auf einer
+wiederholten Seite bleibt ein Haltepunkt. Grenze: Ein Test, der unter Last
+wirklich langsamer geworden ist, kann nach der Wiederholung grün sein — darum
+zählt der Bericht die Wiederholungen, und die Kennzahl gehört so in den
+Commit-Rumpf.
 
 ## `pruefen:pixel`
 
@@ -93,8 +160,25 @@ unter `.pruefen/pixel-<zeit>/<breite>/`, dazu `bericht.txt` und `bericht.json`.
 - **Seitenliste** frisch aus der DDEV-Datenbank (`path_alias`), ohne
   unveröffentlichte Knoten, plus Startseite; Ausschluss über
   `seitenAusschluss`. Die Liste des Laufs steht in `seiten.txt` daneben.
-- **Bekanntes Rauschen:** `/produkte/workplace` malt große Bilder mitunter
-  leer und bleibt *unklar* (Entscheidung Frank 21.10.2026, kein Ausschluss).
+- **Ruhige Aufnahme (I32, 03.12.2026):** CSS-Animationen sind aus,
+  „Bewegung reduzieren“ ist an. Außerdem bekommt jeder
+  `requestAnimationFrame`-Aufruf denselben Zeitstempel, und `Math.random`
+  liefert je Seitenaufruf dieselbe Folge. So steht die Aurora auf
+  `/loesungen` in jeder Aufnahme gleich. Es wird nichts verdeckt oder
+  ausgenommen; eine Maske wäre erst der Rückfall. Gemessen unter
+  Rechnerlast 50 bis 80: `/loesungen` alt 4 von 6 Läufen mit Rauschen,
+  neu 0 von 6.
+- **Bekanntes Rauschen:** `/produkte/workplace` malt unter Last selten ein
+  großes Bildschirmbild aus `neo-feature-list.js` nicht und bleibt dann
+  *unklar* (Entscheidung Frank 21.10.2026, kein Ausschluss). I32 maß
+  2 von 30 Läufen mit der alten Aufnahme, 0 von 68 mit der neuen;
+  `decoding="sync"` brachte nachweislich nichts und ist nicht drin.
+  Grenze: Ein Skript, das etwas über die Zeitdifferenz zwischen zwei
+  `requestAnimationFrame`-Bildern einblendet, bliebe am Anfang stehen.
+  Im Theme gibt es das bei reduzierter Bewegung nicht (Widersacher
+  03.12.2026: alle Aufrufer in `neo-behaviors.js` und
+  `neo-story-gallery.js` nutzen den Zeitstempel nicht, Parallax endet
+  vorher). Ein neues Skript dieser Art braucht einen Weg ohne Bewegung.
 - **Die Kopfzeile zählt nur *geändert*.** Seiten mit *unklar* stehen
   darunter und zählen nicht mit; eine echte Änderung auf einer rauschenden
   Seite kann so „0 von N“ ergeben. Dann ist der Ausgang trotzdem 1 —
@@ -229,9 +313,35 @@ gleichzeitig **prüfen**. Der Skill `/pakete-parallel` hält das ein.
 | Prüfung | Gemeinsamer Zustand | Folge bei Gleichzeitigkeit |
 |---|---|---|
 | `pruefen:modul` | App im Drupal-Modul, Test-Themes | der zweite Lauf überschreibt die App des ersten |
-| `ci:lokal --e2e`, `e2e:wirkung` | Playwright-Ports 3100/3101 (`E2E_PORT`, `E2E_DRUPAL_PORT`) | Server-Start scheitert oder misst den falschen Bau |
+| `ci:lokal --e2e`, `e2e:wirkung` | Playwright-Ports 3100/3101 (`E2E_PORT`, `E2E_DRUPAL_PORT`) | Server-Start scheitert oder misst den falschen Bau — **`pruefen:alles` wählt seit I32 je Lauf freie Ports ab 3100** und nennt sie im Bericht; nur ein direkter Aufruf von `ci:lokal` nutzt noch fest 3100/3101 |
 | `pruefen:bilder` | Docker-Volumes `dockerVolumes` | `node_modules` des Abbilds werden gegenseitig ersetzt |
 | `pruefen:pixel`, `pruefen:gegenprobe` | DDEV-Website (nur gelesen) | möglich, aber unter Last mehr „unklar“ |
+
+### Warteschlange über alle Worktrees (I32, 03.12.2026)
+
+`pruefen:alles` hält das selbst ein: Vor der ersten schweren Stufe (`ci` mit
+e2e, `bilder`, `pixel`, `modul`) nimmt es die Sperrdatei
+`~/Sites/_worktrees/.gate-lock` und gibt sie am Ende frei; Bau und `npm test`
+laufen ohne Warten. Ein zweites Gate wartet und meldet jede Minute „wartet auf
+<Worktree> · <Prüfung> seit …“. Der Bericht nennt die Wartezeit getrennt von
+der Prüfdauer.
+
+- Verwaist ist eine Sperre, wenn ihr Prozess nicht mehr lebt oder ihr
+  Herzschlag (alle 30 s) älter als 10 min ist; das nächste Gate übernimmt sie
+  und nennt das im Bericht. Auch wenn mehrere Gates zugleich eine verwaiste
+  Sperre übernehmen wollen, räumt nur eines sie weg (Räumdatei
+  `.gate-lock.ueb`, exklusiv angelegt) und hält sie danach nur eines.
+- Abbruch mit Strg-C, SIGTERM oder SIGHUP beendet alle laufenden Prüfungen
+  samt ihren Kindprozessen (npm, Playwright, Docker-Aufrufe) und gibt die
+  Sperre sofort frei. Nur nach `kill -9` des Gates laufen sie weiter; die
+  Sperre übernimmt dann das nächste Gate.
+- `npm run pruefen:sperre` zeigt, wer sie hält; `-- --freigeben` löscht eine
+  verwaiste, `-- --freigeben --erzwingen` auch eine lebende (dann prüfen zwei
+  Gates gleichzeitig).
+- `npm run pruefen:alles -- --sperre-probe 20` nimmt nur die Sperre und hält
+  sie 20 s (zum Ausprobieren).
+- Nur `pruefen:alles` kennt die Sperre. Einzelaufrufe (`pruefen:modul`,
+  `pruefen:bilder`, `ci:lokal`) und Worktrees mit älterem Stand warten nicht.
 
 `pruefen:gegenprobe` misst ohne `--css` die **ausgelieferte** `styles.css` —
 für ein Paket also `--css <Worktree des Pakets>/styles.css` (den frischen Bau)
@@ -267,4 +377,5 @@ feldweise überschreibend, `~` wird aufgelöst.
 `einstellungen` · `seiten` · `bau` (gleiche Regel wie der Schutz-Hook) ·
 `browser` (Playwright aus `apps/theme-configurator`, keine zweite Fassung in
 der Wurzel) · `aufnahme` · `vergleich` (Canvas, in Streifen) · `messung` ·
-`pixel-bericht` · `gegenprobe` · `bilder` · `modul` · `medien-ton`.
+`pixel-bericht` · `gegenprobe` · `bilder` · `modul` · `medien-ton` · `ports` · `sperre` ·
+`umgebung` · `wiederholung` · `cache`.
