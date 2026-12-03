@@ -233,6 +233,32 @@ gleichzeitig **prüfen**. Der Skill `/pakete-parallel` hält das ein.
 | `pruefen:bilder` | Docker-Volumes `dockerVolumes` | `node_modules` des Abbilds werden gegenseitig ersetzt |
 | `pruefen:pixel`, `pruefen:gegenprobe` | DDEV-Website (nur gelesen) | möglich, aber unter Last mehr „unklar“ |
 
+### Warteschlange über alle Worktrees (I32, 03.12.2026)
+
+`pruefen:alles` hält das selbst ein: Vor der ersten schweren Stufe (`ci` mit
+e2e, `bilder`, `pixel`, `modul`) nimmt es die Sperrdatei
+`~/Sites/_worktrees/.gate-lock` und gibt sie am Ende frei; Bau und `npm test`
+laufen ohne Warten. Ein zweites Gate wartet und meldet jede Minute „wartet auf
+<Worktree> · <Prüfung> seit …“. Der Bericht nennt die Wartezeit getrennt von
+der Prüfdauer.
+
+- Verwaist ist eine Sperre, wenn ihr Prozess nicht mehr lebt oder ihr
+  Herzschlag (alle 30 s) älter als 10 min ist; das nächste Gate übernimmt sie
+  und nennt das im Bericht. Auch wenn mehrere Gates zugleich eine verwaiste
+  Sperre übernehmen wollen, räumt nur eines sie weg (Räumdatei
+  `.gate-lock.ueb`, exklusiv angelegt) und hält sie danach nur eines.
+- Abbruch mit Strg-C, SIGTERM oder SIGHUP beendet alle laufenden Prüfungen
+  samt ihren Kindprozessen (npm, Playwright, Docker-Aufrufe) und gibt die
+  Sperre sofort frei. Nur nach `kill -9` des Gates laufen sie weiter; die
+  Sperre übernimmt dann das nächste Gate.
+- `npm run pruefen:sperre` zeigt, wer sie hält; `-- --freigeben` löscht eine
+  verwaiste, `-- --freigeben --erzwingen` auch eine lebende (dann prüfen zwei
+  Gates gleichzeitig).
+- `npm run pruefen:alles -- --sperre-probe 20` nimmt nur die Sperre und hält
+  sie 20 s (zum Ausprobieren).
+- Nur `pruefen:alles` kennt die Sperre. Einzelaufrufe (`pruefen:modul`,
+  `pruefen:bilder`, `ci:lokal`) und Worktrees mit älterem Stand warten nicht.
+
 `pruefen:gegenprobe` misst ohne `--css` die **ausgelieferte** `styles.css` —
 für ein Paket also `--css <Worktree des Pakets>/styles.css` (den frischen Bau)
 und `--bauteile` mit dem Selektor des betroffenen Elements angeben. Ist die
@@ -267,4 +293,4 @@ feldweise überschreibend, `~` wird aufgelöst.
 `einstellungen` · `seiten` · `bau` (gleiche Regel wie der Schutz-Hook) ·
 `browser` (Playwright aus `apps/theme-configurator`, keine zweite Fassung in
 der Wurzel) · `aufnahme` · `vergleich` (Canvas, in Streifen) · `messung` ·
-`pixel-bericht` · `gegenprobe` · `bilder` · `modul` · `medien-ton`.
+`pixel-bericht` · `gegenprobe` · `bilder` · `modul` · `medien-ton` · `ports` · `sperre`.

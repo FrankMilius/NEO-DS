@@ -63,7 +63,13 @@ if (spawnSync('docker', ['info'], { stdio: 'ignore' }).status !== 0) abbruch('Do
 console.error(`Bildvergleich im Abbild ${einst.dockerAbbild}${a.aktualisieren ? ' (Referenzbilder werden neu geschrieben)' : ''} …`)
 const start = Date.now()
 let ausgabe = ''
-const kind = spawn('docker', dockerArgumente({ wurzel, einst, aktualisieren: a.aktualisieren }), { stdio: ['ignore', 'pipe', 'pipe'] })
+const container = `neo-bilder-${process.pid}`
+// Abbruch (auch durch pruefen:alles): Container mit beenden, sonst läuft er weiter
+// und teilt sich die Docker-Volumes mit dem nächsten Gate (Befund Widersacher 03.12.2026)
+for (const [sig, c] of [['SIGINT', 130], ['SIGTERM', 143], ['SIGHUP', 129]]) {
+  process.on(sig, () => { spawnSync('docker', ['rm', '-f', container], { stdio: 'ignore' }); process.exit(c) })
+}
+const kind = spawn('docker', dockerArgumente({ wurzel, einst, aktualisieren: a.aktualisieren, name: container }), { stdio: ['ignore', 'pipe', 'pipe'] })
 kind.stdout.on('data', (d) => { ausgabe += d; process.stdout.write(d) })
 kind.stderr.on('data', (d) => { ausgabe += d; process.stderr.write(d) })
 const code = await new Promise((r) => kind.on('close', r))

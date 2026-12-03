@@ -23,6 +23,9 @@
 // pruefen:modul entfällt, wenn npm test oder CI rot sind.
 // CI bekommt je Lauf freie Ports ab 3100 für Docs-Server und Drupal-Attrappe
 // (E2E_PORT, E2E_DRUPAL_PORT; lib/ports.mjs, I32 Phase 1); der Bericht nennt sie.
+// Die schweren Stufen (ci, bilder, pixel, modul) warten in einer Warteschlange
+// über alle Worktrees (~/Sites/_worktrees/.gate-lock, lib/sperre.mjs, I32
+// Phase 2); --sperre-probe <s> nimmt nur die Sperre und hält sie s Sekunden.
 //
 // Ausgang: 0 alles grün · 1 mindestens eine Prüfung rot oder entfallen.
 // Zeigt der Pixelvergleich Unterschiede, steht „HALTEPUNKT“ im Bericht (E6).
@@ -36,6 +39,7 @@ import { parseArgs } from 'node:util'
 import { lade } from './lib/einstellungen.mjs'
 import { waehle, kennzahl, urteil, PRUEFUNGEN } from './lib/auswahl.mjs'
 import { freiePorts } from './lib/ports.mjs'
+import { nimm as nimmSperre, SPERRDATEI } from './lib/sperre.mjs'
 
 const WURZEL = path.resolve(import.meta.dirname, '../..')
 let a
@@ -49,10 +53,28 @@ try {
       gleichzeitig: { type: 'boolean', default: false },
       'pixel-erzwingen': { type: 'boolean', default: false },
       ausgabe: { type: 'string' },
+      'sperre-probe': { type: 'string' },
     },
   }))
 } catch (f) { console.error(`Aufruf: ${f.message}`); process.exit(2) }
+// Kindprozesse laufen in eigenen Prozessgruppen (detached) und werden bei Abbruch
+// des Gates mitsamt ihren Kindern (npm, Playwright, Docker-Aufrufe) beendet; sonst
+// liefen sie nach Freigabe der Sperre weiter (Befund Widersacher 03.12.2026).
+// Registriert vor der Sperre: process.exit löst deren Freigabe über 'exit' aus.
+const kinder = new Set()
+const beendeKinder = () => { for (const pid of kinder) { try { process.kill(-pid, 'SIGTERM') } catch {} } kinder.clear() }
+process.on('exit', beendeKinder)
+for (const [sig, code] of [['SIGINT', 130], ['SIGTERM', 143], ['SIGHUP', 129]]) process.on(sig, () => { console.error(`\n${sig}: Gate abgebrochen, Prüfungen werden beendet`); beendeKinder(); process.exit(code) })
 if (a['pixel-erzwingen'] && a.ohne.includes('pixel')) { console.error('--pixel-erzwingen und --ohne pixel widersprechen sich.'); process.exit(2) }
+// --sperre-probe <s>: nur die Warteschlange prüfen — Sperre nehmen, s Sekunden halten, freigeben
+if (a['sperre-probe'] !== undefined) {
+  const s = await nimmSperre({ wer: { worktree: WURZEL, zweig: 'probe', pruefung: 'sperre-probe' } })
+  console.log(`Sperre genommen nach ${Math.round(s.wartezeit / 1000)} s gewartet${s.uebernommen ? ` (übernommen von ${s.uebernommen.worktree}: ${s.uebernommen.grund})` : ''} — halte ${a['sperre-probe']} s`)
+  await new Promise((r) => setTimeout(r, Number(a['sperre-probe']) * 1000))
+  s.gib()
+  console.log('Sperre freigegeben')
+  process.exit(0)
+}
 let einst
 try { einst = lade() } catch (f) { console.error(`Einstellungen: ${f.message}`); process.exit(2) }
 const unbekannt = a.ohne.filter((p) => !PRUEFUNGEN.includes(p))
@@ -119,10 +141,13 @@ function lauf (name, befehl, args, env = {}) {
     const log = createWriteStream(protokoll)
     let text = ''
     console.log(`▸ ${name} gestartet`)
-    const k = spawn(befehl, args, { cwd: WURZEL, env: { ...process.env, FORCE_COLOR: '0', ...env } })
+    const k = spawn(befehl, args, { cwd: WURZEL, detached: true, env: { ...process.env, FORCE_COLOR: '0', ...env } })
+    const kpid = k.pid
+    kinder.add(kpid)
     const nimm = (b) => { log.write(b); text += b; if (text.length > 400000) text = text.slice(-200000) }
     k.stdout.on('data', nimm); k.stderr.on('data', nimm)
     k.on('close', (ausgang) => {
+      kinder.delete(kpid)
       log.end()
       let k = kennzahl(name, text)
       if (ausgang !== 0 && !(k ?? '').startsWith('rot')) k = `rot (Ausgang ${ausgang})${k ? ` — ${k}` : ''}`
@@ -132,6 +157,24 @@ function lauf (name, befehl, args, env = {}) {
       fertig(e)
     })
   })
+}
+// Warteschlange über alle Worktrees (I32 Phase 2): die schweren Stufen ci, bilder,
+// pixel, modul laufen erst, wenn kein anderes Gate gerade schwer prüft. Eine
+// Sperre je Gate, genommen vor der ersten schweren Stufe, freigegeben am Ende.
+let sperre = null
+const warteSek = {}
+let uebernahme = null
+async function schwerLauf (name, befehl, args, env) {
+  if (!sperre) {
+    sperre = nimmSperre({ wer: { worktree: WURZEL, zweig: git('branch', '--show-current').trim(), pruefung: name } })
+    const s = await sperre
+    warteSek[name] = Math.round(s.wartezeit / 1000)
+    uebernahme = s.uebernommen
+    if (warteSek[name]) console.log(`  Warteschlange: ${warteSek[name]} s gewartet`)
+  } else (await sperre).setzePruefung(name)
+  const e = await lauf(name, befehl, args, env)
+  if (warteSek[name]) e.wartezeit = warteSek[name]
+  return e
 }
 const entfaellt = (name, grund) => { ergebnisse[name] = { ausgang: null, dauer: 0, kennzahl: null, entfallen: grund }; console.log(`· ${name} entfällt — ${grund}`) }
 
@@ -148,7 +191,8 @@ if (bau.ausgang !== 0) {
       if (!pruefungen.includes(p)) continue
       if (rot) { entfaellt(p, `${rot} ist rot`); continue }
       if (p === 'ci' && !ports) { entfaellt(p, `keine freien e2e-Ports: ${portFehler}`); rot = p; continue }
-      if ((await lauf(p, 'npm', args, p === 'ci' ? ports : {})).ausgang !== 0) rot = p
+      const laeufer = p === 'test' ? lauf : schwerLauf
+      if ((await laeufer(p, 'npm', args, p === 'ci' ? ports : {})).ausgang !== 0) rot = p
     }
   }
   // CSS immer vergleichen: weicht der Bau von der ausgelieferten styles.css ab,
@@ -168,28 +212,31 @@ if (bau.ausgang !== 0) {
       console.log(`✓ pixel — ${ergebnisse.pixel.kennzahl}`)
       return
     }
-    await lauf('pixel', 'node', ['scripts/pruefen/pixel.mjs', '--vorher', vorher, '--nachher', nachherCss, '--ausgabe', path.join(aus, 'pixel')])
+    await schwerLauf('pixel', 'node', ['scripts/pruefen/pixel.mjs', '--vorher', vorher, '--nachher', nachherCss, '--ausgabe', path.join(aus, 'pixel')])
   }
   if (a.gleichzeitig) await Promise.all([lokal(), website()])
   else { await lokal(); await website() }
   if (pruefungen.includes('modul')) {
     const rotLokal = ['test', 'ci'].find((p) => ergebnisse[p] && ergebnisse[p].ausgang !== 0)
     if (rotLokal) entfaellt('modul', `${rotLokal} ist rot`)
-    else await lauf('modul', 'npm', ['run', 'pruefen:modul'])
+    else await schwerLauf('modul', 'npm', ['run', 'pruefen:modul'])
   }
 }
+
+if (sperre) (await sperre).gib()
 
 // --- Bericht ------------------------------------------------------------------
 const u = urteil(ergebnisse)
 const zeile = (p) => {
   const e = ergebnisse[p]
   const ergebnis = e.entfallen ? `entfallen: ${e.entfallen}` : e.ausgang === 0 ? 'grün' : `rot (Ausgang ${e.ausgang})`
-  return `| ${p} | ${gruende[p]} | ${ergebnis} | ${e.kennzahl ?? '–'} | ${e.dauer} s | ${e.protokoll ? path.relative(WURZEL, e.protokoll) : '–'} |`
+  return `| ${p} | ${gruende[p]} | ${ergebnis} | ${e.kennzahl ?? '–'} | ${e.dauer} s${e.wartezeit ? ` (+ ${e.wartezeit} s gewartet)` : ''} | ${e.protokoll ? path.relative(WURZEL, e.protokoll) : '–'} |`
 }
 const md = [
   `# Fertig-Gate ${zeit}`,
   '',
   `Zweig: ${git('branch', '--show-current').trim() || '(losgelöst)'} · Stand ${git('rev-parse', '--short', 'HEAD').trim()} · Basis ${a.basis} · ${dateien.size} geänderte Datei(en) · Rechnerlast ${lastStart} → ${last()}${ports ? ` · e2e-Ports ${ports.E2E_PORT}/${ports.E2E_DRUPAL_PORT}` : ''}`,
+  ...(Object.keys(warteSek).length ? ['', `Warteschlange (${SPERRDATEI}): ${Object.values(warteSek).reduce((x, y) => x + y, 0)} s gewartet, bevor die schweren Stufen starteten${uebernahme ? ` · verwaiste Sperre von ${uebernahme.worktree} · ${uebernahme.pruefung} übernommen (${uebernahme.grund})` : ''}. Die Dauer je Prüfung zählt ohne Wartezeit.`] : []),
   ...(Number(lastStart) > 40 && ergebnisse.ci?.ausgang ? ['', `> Hinweis: Rechnerlast beim Start ${lastStart}. Zeitüberschreitungen in CI sind dann oft Last, kein Code-Befund — den roten Test einzeln wiederholen, bevor etwas geändert wird.`] : []),
   '',
   `**Gesamt: ${u.gruen ? 'GRÜN' : `ROT — ${u.rot.join(', ')}`}**`,
@@ -204,7 +251,7 @@ const md = [
   '',
 ].join('\n')
 writeFileSync(path.join(aus, 'bericht.md'), md)
-writeFileSync(path.join(aus, 'bericht.json'), JSON.stringify({ zeit, basis: a.basis, dateien: [...dateien], gruende, ports, ergebnisse, urteil: u }, null, 2) + '\n')
+writeFileSync(path.join(aus, 'bericht.json'), JSON.stringify({ zeit, basis: a.basis, dateien: [...dateien], gruende, ports, warteschlange: { datei: SPERRDATEI, gewartet: warteSek, uebernommen: uebernahme }, ergebnisse, urteil: u }, null, 2) + '\n')
 console.log(`\n${u.gruen ? '✓ GRÜN' : `✗ ROT — ${u.rot.join(', ')}`}${u.haltepunkt ? ' · HALTEPUNKT Website-Unterschiede' : ''}`)
 console.log(`Bericht: ${path.relative(WURZEL, path.join(aus, 'bericht.md'))}`)
 process.exit(u.gruen ? 0 : 1)
