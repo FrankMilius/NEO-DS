@@ -35461,6 +35461,69 @@
           }
         }
       },
+      "nc-nav-auswahl-radius-karte": {
+        "$value": "{foundation._configurator.radius.2xl}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl: Radius Karte",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-nav-auswahl-dunkel-fg2": {
+        "$value": "color-mix(in srgb, var(--nc-nav-auswahl-dunkel-fg) 62%, transparent)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl dunkel: Schrift leise",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-nav-auswahl-dunkel-karte": {
+        "$value": "{primitives.neutralleitern.graphit.shades.950}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl dunkel: Karte",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-nav-auswahl-hell-fg2": {
+        "$value": "{primitives.neutralleitern.graphit.shades.700}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl hell: Schrift leise",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-nav-auswahl-hell-karte": {
+        "$value": "{primitives.neutralleitern.graphit.shades.100}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl hell: Karte",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-nav-auswahl-abdunkeln": {
+        "$value": "color-mix(in srgb, var(--fnd-color-always-dark) 45%, transparent)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl: Abdunkeln unter dem Panel",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-nav-auswahl-karte-schatten": {
+        "$value": "0 20px 40px -16px color-mix(in srgb, var(--fnd-color-always-dark) 45%, transparent)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl: Schatten Karte",
+            "cssType": "shadow"
+          }
+        }
+      },
       "nc-nav-menu-item-gap": {
         "$type": "dimension",
         "$value": {

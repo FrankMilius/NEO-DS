@@ -3240,6 +3240,16 @@
   --nc-nav-auswahl-hell-zustand:  color-mix(in srgb, var(--fnd-primitive-medien-gruen-500) 40%, var(--fnd-primitive-black-100)); // = Stufe 800 (Sass-Leiter), 4,9:1 auf der Gleiter-Fläche (22 %)
   --nc-nav-auswahl-cta-bg:        var(--fnd-primitive-accent-500);    // Akzentgrün in beiden Tönen
   --nc-nav-auswahl-cta-fg:        color-mix(in srgb, var(--fnd-primitive-graphit-950) 45%, var(--fnd-primitive-black-100)); // 12,1:1 auf Akzentgrün
+  // Panels und kleine Menüs (Phase 3): Teaser-Karte, leise Schrift
+  // (Eyebrow, Teasertext), Abdunkeln der Seite unter einem offenen Panel und
+  // die Karte der einfachen Menüs. Zwilling: #171b18 / #f1f4f0, #5a5f5a.
+  --nc-nav-auswahl-radius-karte:  var(--fnd-radius-2xl);              // 12px
+  --nc-nav-auswahl-dunkel-fg2:    color-mix(in srgb, var(--nc-nav-auswahl-dunkel-fg) 62%, transparent);
+  --nc-nav-auswahl-dunkel-karte:  var(--fnd-primitive-graphit-950);
+  --nc-nav-auswahl-hell-fg2:      var(--fnd-primitive-graphit-700);
+  --nc-nav-auswahl-hell-karte:    var(--fnd-primitive-graphit-100);
+  --nc-nav-auswahl-abdunkeln:     color-mix(in srgb, var(--fnd-color-always-dark) 45%, transparent);
+  --nc-nav-auswahl-karte-schatten: 0 20px 40px -16px color-mix(in srgb, var(--fnd-color-always-dark) 45%, transparent);
 }
 
 // ---------------------------------------------------------------------------

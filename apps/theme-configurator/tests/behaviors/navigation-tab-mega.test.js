@@ -724,4 +724,41 @@ describe('navigation-tab-mega: Variante auswahl, geschlossener Kopf', () => {
     expect(['is-solid', 'is-mobil', 'is-ohne-cta'].some((k) => d.kopf.classList.contains(k))).toBe(false)
     expect(d.kopf.style.getPropertyValue('--nav-auswahl-kante')).toBe('')
   })
+
+  // I28 Phase 3: Karten und Kopfmenüs liegen unter ihrem Knopf, 8 px nach
+  // links versetzt, mindestens 8 px vom Rand (Zwilling: --drop-x, --pop-x).
+  it('Karte und Kopfmenü: --nav-auswahl-x = Knopf links − Leiste links − 8, mindestens 8 px', () => {
+    const d = aufbauA()
+    const karteKnopf = d.$('#trigger-nav213')
+    rechteck(karteKnopf, { left: 747.3, top: 18, width: 120, height: 36 })
+    karteKnopf.click()
+    expect(d.ziel(karteKnopf).style.getPropertyValue('--nav-auswahl-x')).toBe('739.3px')
+    const sprache = d.sprache
+    rechteck(sprache.knopf, { left: 4, top: 18, width: 36, height: 36 })
+    sprache.knopf.click()
+    expect(sprache.pop.style.getPropertyValue('--nav-auswahl-x')).toBe('8px')
+  })
+
+  it('aktueller Eintrag im Panel bekommt aria-current="page", auch wenn der Server den Menüpunkt schon markiert hat', () => {
+    const d = aufbauA({
+      vorBinden: (k) => {
+        const a = k.querySelector('a.nav-auswahl__eintrag')
+        k.dataset.neoNavPfad = a.getAttribute('href') + '/'
+        k.querySelector('.nav-auswahl__punkt').setAttribute('aria-current', 'true')
+      }
+    })
+    const eintraege = d.$$('a.nav-auswahl__eintrag[aria-current]')
+    expect(eintraege).toHaveLength(1)
+    expect(eintraege[0]).toBe(d.$('a.nav-auswahl__eintrag'))
+    expect(eintraege[0].getAttribute('aria-current')).toBe('page')
+  })
+
+  it('Klick auf die Abdunklung (den Kopf selbst) schließt das Mega-Panel', () => {
+    const d = aufbauA()
+    d.mega.click()
+    expect(istOffen(d.panel(d.mega))).toBe(true)
+    d.kopf.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+    expect(d.panel(d.mega).classList.contains('is-open')).toBe(false)
+    expect(d.mega.getAttribute('aria-expanded')).toBe('false')
+  })
 })

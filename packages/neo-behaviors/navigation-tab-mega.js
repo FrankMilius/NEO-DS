@@ -566,14 +566,39 @@ function bindeAuswahl ({ wurzel, dok, fenster, signal, drawerOffen }) {
     gleiter.classList.toggle('is-offen', ziel.getAttribute('aria-expanded') === 'true')
   }
 
-  const alles = () => { messeKante(); platz(); ton(); txtDy(); setzeGleiter() }
+  // Karten (einfache Menüs) und Kopfmenüs liegen unter ihrem Knopf, 8 px nach
+  // links versetzt und mindestens 8 px vom Rand (Zwilling: --drop-x, --pop-x).
+  const kartenLage = () => {
+    const l = rect(leiste)
+    for (const knopf of wurzel.querySelectorAll('.nav-auswahl__punkt[aria-expanded="true"], .hdr-btn[aria-expanded="true"]')) {
+      const ziel = dok.getElementById(knopf.getAttribute('aria-controls') || '')
+      if (!ziel || !ziel.matches('.nav-auswahl__panel--karte, .nav-auswahl__pop')) continue
+      const x = Math.max(8, rect(/** @type {HTMLElement} */ (knopf)).left - l.left - 8)
+      ziel.style.setProperty('--nav-auswahl-x', `${Math.round(x * 100) / 100}px`)
+    }
+  }
+
+  // Aktueller Eintrag im Panel (Zwilling: Strich links). Der Server markiert
+  // nur den Menüpunkt; der Eintrag mit genau diesem Pfad bekommt „page“.
+  if (!wurzel.querySelector('a.nav-auswahl__eintrag[aria-current]')) {
+    const norm = (/** @type {string} */ p) => {
+      try { p = decodeURI(p || '') } catch { /* roher Pfad */ }
+      p = p.split('?')[0].split('#')[0]
+      return p.length > 1 ? p.replace(/\/+$/, '') : p
+    }
+    const hier = norm(wurzel.dataset.neoNavPfad || fenster.location?.pathname || '')
+    const treffer = [...wurzel.querySelectorAll('a.nav-auswahl__eintrag')].find((a) => norm(a.getAttribute('href') || '') === hier)
+    treffer?.setAttribute('aria-current', 'page')
+  }
+
+  const alles = () => { messeKante(); platz(); ton(); txtDy(); setzeGleiter(); kartenLage() }
   alles()
   fenster.addEventListener('resize', alles, { signal })
   fenster.addEventListener('load', alles, { signal })
   dok.fonts?.ready?.then(() => { if (!signal.aborted) alles() })
   fenster.addEventListener('scroll', ton, { passive: true, signal })
   for (const n of ['panel', 'menu', 'drawer']) {
-    wurzel.addEventListener(`navigation-tab-mega-${n}`, () => { zeiger = null; ton(); setzeGleiter() }, { signal })
+    wurzel.addEventListener(`navigation-tab-mega-${n}`, () => { zeiger = null; ton(); setzeGleiter(); kartenLage() }, { signal })
   }
   leiste.addEventListener('mouseover', (e) => {
     const s = /** @type {HTMLElement|null} */ (/** @type {Element} */ (e.target).closest('.nav-auswahl__punkt, .nav-auswahl__symbol'))

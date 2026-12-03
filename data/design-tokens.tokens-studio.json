@@ -17148,6 +17148,41 @@
           "type": "other",
           "description": "Auswahl: CTA Schrift"
         },
+        "nc-nav-auswahl-radius-karte": {
+          "value": "{foundation.radius.2xl}",
+          "type": "borderRadius",
+          "description": "Auswahl: Radius Karte"
+        },
+        "nc-nav-auswahl-dunkel-fg2": {
+          "value": "color-mix(in srgb, var(--nc-nav-auswahl-dunkel-fg) 62%, transparent)",
+          "type": "other",
+          "description": "Auswahl dunkel: Schrift leise"
+        },
+        "nc-nav-auswahl-dunkel-karte": {
+          "value": "{primitives.neutralleitern.graphit.shades.950}",
+          "type": "color",
+          "description": "Auswahl dunkel: Karte"
+        },
+        "nc-nav-auswahl-hell-fg2": {
+          "value": "{primitives.neutralleitern.graphit.shades.700}",
+          "type": "color",
+          "description": "Auswahl hell: Schrift leise"
+        },
+        "nc-nav-auswahl-hell-karte": {
+          "value": "{primitives.neutralleitern.graphit.shades.100}",
+          "type": "color",
+          "description": "Auswahl hell: Karte"
+        },
+        "nc-nav-auswahl-abdunkeln": {
+          "value": "color-mix(in srgb, var(--fnd-color-always-dark) 45%, transparent)",
+          "type": "other",
+          "description": "Auswahl: Abdunkeln unter dem Panel"
+        },
+        "nc-nav-auswahl-karte-schatten": {
+          "value": "0 20px 40px -16px color-mix(in srgb, var(--fnd-color-always-dark) 45%, transparent)",
+          "type": "other",
+          "description": "Auswahl: Schatten Karte"
+        },
         "nc-nav-menu-item-gap": {
           "value": "0.125rem",
           "type": "spacing",

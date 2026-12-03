@@ -1,6 +1,6 @@
 // AUTO-GENERATED from data/design-tokens.json — DO NOT EDIT DIRECTLY.
 // Token Contract v2.0.0 — Theme Configurator App Data Model
-// Generated: 2026-12-02
+// Generated: 2026-12-03
 
 // ==========================================================================
 // NEO Theme Configurator — Token Data Model (Generated)
@@ -23902,7 +23902,8 @@ export const componentTokenGroups = [
           "nc-nav-auswahl-hoehe",
           "nc-nav-auswahl-hoehe-niedrig",
           "nc-nav-auswahl-knopf",
-          "nc-nav-auswahl-radius"
+          "nc-nav-auswahl-radius",
+          "nc-nav-auswahl-radius-karte"
         ]
       },
       {
@@ -23975,7 +23976,13 @@ export const componentTokenGroups = [
           "nc-nav-auswahl-hell-linie",
           "nc-nav-auswahl-hell-zustand",
           "nc-nav-auswahl-cta-bg",
-          "nc-nav-auswahl-cta-fg"
+          "nc-nav-auswahl-cta-fg",
+          "nc-nav-auswahl-dunkel-fg2",
+          "nc-nav-auswahl-dunkel-karte",
+          "nc-nav-auswahl-hell-fg2",
+          "nc-nav-auswahl-hell-karte",
+          "nc-nav-auswahl-abdunkeln",
+          "nc-nav-auswahl-karte-schatten"
         ]
       },
       {
@@ -24678,6 +24685,48 @@ export const componentTokenGroups = [
         "label": "Auswahl: CTA Schrift",
         "type": "color",
         "default": "color-mix(in srgb, var(--fnd-primitive-graphit-950) 45%, var(--fnd-primitive-black-100))"
+      },
+      {
+        "id": "nc-nav-auswahl-radius-karte",
+        "label": "Auswahl: Radius Karte",
+        "type": "size",
+        "default": "var(--fnd-radius-2xl)"
+      },
+      {
+        "id": "nc-nav-auswahl-dunkel-fg2",
+        "label": "Auswahl dunkel: Schrift leise",
+        "type": "color",
+        "default": "color-mix(in srgb, var(--nc-nav-auswahl-dunkel-fg) 62%, transparent)"
+      },
+      {
+        "id": "nc-nav-auswahl-dunkel-karte",
+        "label": "Auswahl dunkel: Karte",
+        "type": "color",
+        "default": "var(--fnd-primitive-graphit-950)"
+      },
+      {
+        "id": "nc-nav-auswahl-hell-fg2",
+        "label": "Auswahl hell: Schrift leise",
+        "type": "color",
+        "default": "var(--fnd-primitive-graphit-700)"
+      },
+      {
+        "id": "nc-nav-auswahl-hell-karte",
+        "label": "Auswahl hell: Karte",
+        "type": "color",
+        "default": "var(--fnd-primitive-graphit-100)"
+      },
+      {
+        "id": "nc-nav-auswahl-abdunkeln",
+        "label": "Auswahl: Abdunkeln unter dem Panel",
+        "type": "color",
+        "default": "color-mix(in srgb, var(--fnd-color-always-dark) 45%, transparent)"
+      },
+      {
+        "id": "nc-nav-auswahl-karte-schatten",
+        "label": "Auswahl: Schatten Karte",
+        "type": "shadow",
+        "default": "0 20px 40px -16px color-mix(in srgb, var(--fnd-color-always-dark) 45%, transparent)"
       },
       {
         "id": "nc-nav-menu-item-gap",

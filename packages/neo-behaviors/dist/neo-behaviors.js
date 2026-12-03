@@ -1,4 +1,4 @@
-/*! neo-behaviors 0.26.0 — NEO Design System. Gebaut aus packages/neo-behaviors (scripts/baue-behaviors.mjs). Nicht von Hand aendern. */
+/*! neo-behaviors 0.27.0 — NEO Design System. Gebaut aus packages/neo-behaviors (scripts/baue-behaviors.mjs). Nicht von Hand aendern. */
 (() => {
   // packages/neo-behaviors/kern.js
   var GEBUNDEN = /* @__PURE__ */ new WeakMap();
@@ -2945,7 +2945,7 @@
   var MOBIL_UNTER = 1200;
   var KOPF_LUFT = 2 * 24 + 2 * 32;
   function bindeAuswahl({ wurzel, dok, fenster, signal, drawerOffen }) {
-    var _a, _b;
+    var _a, _b, _c;
     const $ = (s) => (
       /** @type {HTMLElement|null} */
       wurzel.querySelector(s)
@@ -3031,17 +3031,43 @@
       gleiter.classList.add("is-an");
       gleiter.classList.toggle("is-offen", ziel.getAttribute("aria-expanded") === "true");
     };
+    const kartenLage = () => {
+      const l = rect(leiste);
+      for (const knopf of wurzel.querySelectorAll('.nav-auswahl__punkt[aria-expanded="true"], .hdr-btn[aria-expanded="true"]')) {
+        const ziel = dok.getElementById(knopf.getAttribute("aria-controls") || "");
+        if (!ziel || !ziel.matches(".nav-auswahl__panel--karte, .nav-auswahl__pop")) continue;
+        const x = Math.max(8, rect(
+          /** @type {HTMLElement} */
+          knopf
+        ).left - l.left - 8);
+        ziel.style.setProperty("--nav-auswahl-x", `${Math.round(x * 100) / 100}px`);
+      }
+    };
+    if (!wurzel.querySelector("a.nav-auswahl__eintrag[aria-current]")) {
+      const norm = (p) => {
+        try {
+          p = decodeURI(p || "");
+        } catch {
+        }
+        p = p.split("?")[0].split("#")[0];
+        return p.length > 1 ? p.replace(/\/+$/, "") : p;
+      };
+      const hier = norm(wurzel.dataset.neoNavPfad || ((_a = fenster.location) == null ? void 0 : _a.pathname) || "");
+      const treffer = [...wurzel.querySelectorAll("a.nav-auswahl__eintrag")].find((a) => norm(a.getAttribute("href") || "") === hier);
+      treffer == null ? void 0 : treffer.setAttribute("aria-current", "page");
+    }
     const alles = () => {
       messeKante();
       platz();
       ton();
       txtDy();
       setzeGleiter();
+      kartenLage();
     };
     alles();
     fenster.addEventListener("resize", alles, { signal });
     fenster.addEventListener("load", alles, { signal });
-    (_b = (_a = dok.fonts) == null ? void 0 : _a.ready) == null ? void 0 : _b.then(() => {
+    (_c = (_b = dok.fonts) == null ? void 0 : _b.ready) == null ? void 0 : _c.then(() => {
       if (!signal.aborted) alles();
     });
     fenster.addEventListener("scroll", ton, { passive: true, signal });
@@ -3050,6 +3076,7 @@
         zeiger = null;
         ton();
         setzeGleiter();
+        kartenLage();
       }, { signal });
     }
     leiste.addEventListener("mouseover", (e) => {
@@ -7791,7 +7818,7 @@
   // packages/neo-behaviors/package.json
   var package_default = {
     name: "neo-behaviors",
-    version: "0.26.0",
+    version: "0.27.0",
     private: true,
     description: "Verhalten der NEO-Bauteile (Tabs, Akkordeon, Select, Suche, Formular-Bauteile, Overlays, Navigation) — eine Quelle fuer Drupal, Doku und Theme-Konfigurator",
     type: "module",

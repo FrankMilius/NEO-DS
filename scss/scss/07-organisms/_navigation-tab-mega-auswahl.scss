@@ -13,8 +13,8 @@
 // .hdr-btn), setzt die Variante seine Variablen um oder trägt selbst
 // .site-header + Attribut (0,3,0) — kein !important.
 //
-// Hier: der geschlossene Kopf (Phase 2). Panels, Such-Palette und Drawer
-// folgen in eigenen Phasen. Das Behavior navigation-tab-mega setzt am Kopf
+// Hier: der geschlossene Kopf (Phase 2), Panels und kleine Menüs (Phase 3).
+// Such-Palette und Drawer folgen in eigenen Phasen. Das Behavior navigation-tab-mega setzt am Kopf
 // data-nav-ton (hell | dunkel), .is-solid, .is-offen, .is-ohne-cta,
 // .is-mobil, --nav-auswahl-kante und --nav-auswahl-txt-dy und führt den
 // Gleiter. Ohne Skript gilt: Ton hell, Kante wie der Container ab 1200 px.
@@ -36,6 +36,8 @@ $_st: '.nav-auswahl__logo, .nav-auswahl__punkt, .nav-auswahl__symbol, .nav-auswa
   --a-panel: var(--nc-nav-auswahl-hell-panel);
   --a-linie: var(--nc-nav-auswahl-hell-linie);
   --a-st: var(--nc-nav-auswahl-hell-zustand);
+  --a-fg2: var(--nc-nav-auswahl-hell-fg2);
+  --a-karte: var(--nc-nav-auswahl-hell-karte);
   // Variablen des Standards, die in die Variante greifen
   --nav-l1-weight-rest: var(--fnd-font-weight-medium);
   --nav-l1-weight-active: var(--fnd-font-weight-medium);
@@ -61,6 +63,8 @@ $_st: '.nav-auswahl__logo, .nav-auswahl__punkt, .nav-auswahl__symbol, .nav-auswa
   --a-panel: var(--nc-nav-auswahl-dunkel-panel);
   --a-linie: var(--nc-nav-auswahl-dunkel-linie);
   --a-st: var(--nc-nav-auswahl-dunkel-zustand);
+  --a-fg2: var(--nc-nav-auswahl-dunkel-fg2);
+  --a-karte: var(--nc-nav-auswahl-dunkel-karte);
 }
 // Niedriger Bildschirm: Kopf 56 statt 72 px
 @media (max-height: 759.98px) {
@@ -219,3 +223,245 @@ $_st: '.nav-auswahl__logo, .nav-auswahl__punkt, .nav-auswahl__symbol, .nav-auswa
 #{$_k}.is-mobil .nav-auswahl__symbol--menue { display: inline-flex; }
 #{$_k}.is-mobil .nav-auswahl__leiste { grid-template-columns: 1fr auto; }
 #{$_k}.is-mobil .nav-auswahl__aktionen { grid-column: 2; }
+
+/* ==========================================================================
+   Panels und kleine Menüs (Phase 3)
+   Mega-Panel „Spalten verteilt“: Fläche vollbreit unter der Leiste, Inhalt an
+   der Inhaltskante, die Gruppen teilen sich --n Spalten (--k je Gruppe,
+   --rows Zeilen; berechnet im Theme), daneben der Teaser. Einfache Menüs
+   (Community, Unternehmen) sowie Sprache und Erscheinungsbild als Karte unter
+   ihrem Knopf; die Lage --nav-auswahl-x setzt das Behavior.
+   ========================================================================== */
+$_karte: '.nav-auswahl__panel--karte';
+$_mega: '.nav-auswahl__panel:not(#{$_karte})';
+
+/* Eyebrow: Mono-Versalien in der leisen Schrift */
+#{$_k} .nav-auswahl__eyebrow {
+  margin: 0;
+  color: var(--a-fg2);
+  font-family: var(--font-mono);
+  font-size: .75rem;
+  font-weight: var(--fnd-font-weight-medium);
+  line-height: 2.4;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+/* Einträge, Übersicht, Teaser-Link und Optionen: Zustandsebene wie im Kopf */
+#{$_k} :is(.nav-auswahl__eintrag, .nav-auswahl__uebersicht, .nav-auswahl__teaser-link, .nav-auswahl__option) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border: 0;
+  border-radius: var(--a-r);
+  background: none;
+  color: var(--a-fg);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#{$_k} :is(.nav-auswahl__eintrag, .nav-auswahl__uebersicht, .nav-auswahl__teaser-link, .nav-auswahl__option)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--a-st);
+  opacity: 0;
+  transition: opacity .18s;
+  pointer-events: none;
+}
+#{$_k} :is(.nav-auswahl__eintrag, .nav-auswahl__uebersicht, .nav-auswahl__teaser-link, .nav-auswahl__option):hover {
+  background: none;
+  text-decoration: none;
+}
+#{$_k} :is(.nav-auswahl__eintrag, .nav-auswahl__uebersicht, .nav-auswahl__teaser-link, .nav-auswahl__option):hover::before { opacity: var(--nc-nav-auswahl-hover); }
+#{$_k} :is(.nav-auswahl__eintrag, .nav-auswahl__uebersicht, .nav-auswahl__teaser-link, .nav-auswahl__option):focus-visible {
+  outline: 2px solid var(--a-st);
+  outline-offset: 2px;
+}
+#{$_k}[data-nav-ton="dunkel"] :is(.nav-auswahl__eintrag, .nav-auswahl__uebersicht, .nav-auswahl__teaser-link, .nav-auswahl__option):hover { color: var(--a-st); }
+
+/* Übersicht und Teaser-Link: 15/600 mit Pfeil 16 px, der beim Zeigen nachrückt */
+#{$_k} :is(.nav-auswahl__uebersicht, .nav-auswahl__teaser-link) {
+  display: inline-flex;
+  gap: 8px;
+  inline-size: auto;
+  block-size: var(--a-ih);
+  min-block-size: 0;
+  padding: 0 12px;
+  font-size: .9375rem;
+  font-weight: var(--fnd-font-weight-semibold);
+  letter-spacing: normal;
+}
+#{$_k} :is(.nav-auswahl__uebersicht, .nav-auswahl__teaser-link) :is(.nav-arrow, svg) {
+  inline-size: 16px;
+  block-size: 16px;
+  margin: 0;
+  transition: transform .2s var(--fnd-motion-ease-expressive);
+}
+#{$_k} :is(.nav-auswahl__uebersicht, .nav-auswahl__teaser-link):hover :is(.nav-arrow, svg) { transform: translateX(3px); }
+
+/* --- Mega-Panel ----------------------------------------------------------- */
+#{$_k} #{$_mega} {
+  max-block-size: calc(100dvh - var(--a-hh) - 16px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  border-block: 0;
+  border-block-end: 1px solid var(--a-linie);
+  background: var(--a-panel);
+  color: var(--a-fg);
+  box-shadow: none;
+  clip-path: none;
+}
+#{$_a} .nav-auswahl__panel-inhalt {
+  display: grid;
+  gap: 12px;
+  padding: 24px var(--nav-auswahl-kante, 16px) 20px;
+}
+#{$_a} .nav-auswahl__panel-koerper {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 32px;
+  align-items: start;
+}
+#{$_a} .nav-auswahl__panel-koerper:has(.nav-auswahl__teaser--bild) { grid-template-columns: minmax(0, 1fr) 420px; }
+#{$_a} .nav-auswahl__spalten {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
+  column-gap: 24px;
+}
+#{$_a} .nav-auswahl__gruppe { grid-column: span var(--k, 1); min-inline-size: 0; }
+#{$_a} .nav-auswahl__gruppe .nav-auswahl__eyebrow { margin-block-end: 8px; }
+#{$_a} .nav-auswahl__eintraege {
+  display: grid;
+  grid-template-columns: repeat(var(--k, 1), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--rows, 1), auto);
+  grid-auto-flow: column;
+  column-gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#{$_a} .nav-auswahl__eintraege > li { margin: 0; }
+#{$_k} .nav-auswahl__eintrag {
+  min-block-size: 34px;
+  padding: 7px 12px;
+  margin-inline: -12px;
+  font-size: .9375rem;
+  font-weight: var(--fnd-font-weight-regular);
+  line-height: 1.3;
+}
+// Aktueller Eintrag: Strich links in der Zustandsfarbe (Zwilling „strich“)
+#{$_k} .nav-auswahl__eintrag[aria-current]::after {
+  content: "";
+  position: absolute;
+  inset: 8px auto 8px 0;
+  inline-size: 2px;
+  border-radius: 1px;
+  background: var(--a-st);
+  pointer-events: none;
+}
+#{$_a} .nav-auswahl__panel-fuss { display: flex; }
+#{$_k} .nav-auswahl__uebersicht { margin: 0 -12px; }
+
+/* Teaser quer: Karte, mit Bild 136 px links */
+#{$_a} .nav-auswahl__teaser {
+  display: grid;
+  align-content: start;
+  overflow: hidden;
+  border-radius: var(--nc-nav-auswahl-radius-karte);
+  background: var(--a-karte);
+}
+#{$_a} .nav-auswahl__teaser--bild { grid-template-columns: 136px minmax(0, 1fr); align-items: stretch; }
+#{$_a} .nav-auswahl__teaser-bild { display: block; inline-size: 100%; block-size: 100%; min-block-size: 148px; object-fit: cover; }
+#{$_a} .nav-auswahl__teaser-text { display: grid; gap: 8px; align-content: start; min-inline-size: 0; padding: 20px; }
+#{$_a} .nav-auswahl__teaser-titel {
+  margin: 0;
+  color: var(--a-fg);
+  font-size: 1.125rem;
+  font-weight: var(--fnd-font-weight-semibold);
+  line-height: 1.3;
+  letter-spacing: -.01em;
+}
+#{$_a} .nav-auswahl__teaser-satz { margin: 0; color: var(--a-fg2); font-size: .9375rem; line-height: 1.5; }
+#{$_k} .nav-auswahl__teaser-link { justify-self: start; margin: 4px -12px 0; }
+
+/* Unter 1360 px: Teaser unter die Spalten, mit Bild halb so breit */
+@media (max-width: 1360px) {
+  #{$_a} :is(.nav-auswahl__panel-koerper, .nav-auswahl__panel-koerper:has(.nav-auswahl__teaser--bild)) { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  // Halb breit auch ohne Bild (der Zwilling kennt nur Teaser mit Bild):
+  // ein Text-Teaser über die ganze Inhaltsbreite läse sich wie ein Banner.
+  #{$_a} .nav-auswahl__teaser { inline-size: 50%; justify-self: start; }
+  #{$_a} .nav-auswahl__teaser--bild { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  #{$_a} .nav-auswahl__teaser--bild .nav-auswahl__teaser-bild { min-block-size: 0; }
+}
+/* Niedriges Fenster: Teasertext entfällt, das Panel bleibt im Fenster */
+@media (max-height: 759.98px) {
+  #{$_a} #{$_mega} .nav-auswahl__teaser-satz { display: none; }
+}
+
+/* Abdunkeln: die Seite unter einem offenen Mega-Panel (nicht unter Karten).
+   Ein Klick darauf trifft den Kopf selbst und schließt das Panel (Behavior). */
+#{$_k}::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  z-index: -1;
+  block-size: 100dvh;
+  background: var(--nc-nav-auswahl-abdunkeln);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s var(--fnd-motion-ease-expressive);
+}
+#{$_k}:has(#{$_mega}.is-open)::after { opacity: 1; pointer-events: auto; }
+
+/* --- Karten: einfache Menüs und Kopfmenüs --------------------------------- */
+#{$_a} .nav-auswahl__aktionen .hdr-menu { position: static; }
+#{$_k} :is(#{$_karte}, .nav-auswahl__pop) {
+  inset: calc(100% + 6px) auto auto var(--nav-auswahl-x, 8px);
+  inline-size: 240px;
+  min-inline-size: 0;
+  max-block-size: none;
+  overflow: visible;
+  padding: 0;
+  border: 1px solid var(--a-linie);
+  border-radius: var(--nc-nav-auswahl-radius-karte);
+  background: var(--a-panel);
+  color: var(--a-fg);
+  box-shadow: var(--nc-nav-auswahl-karte-schatten);
+  clip-path: none;
+}
+// Kopfmenüs hängen an der Leiste, deren Innenmaß 1 px Rahmen kürzer ist als
+// der Kopf: deshalb die Kopfhöhe statt 100 %.
+#{$_k} .nav-auswahl__pop { inset-block-start: calc(var(--a-hh) + 6px); padding: 12px; }
+#{$_a} .nav-auswahl__karte { padding: 12px; }
+#{$_k} :is(.nav-auswahl__karte, .nav-auswahl__pop) .nav-auswahl__eyebrow { margin: 0; padding: 4px 8px 8px; }
+#{$_a} .nav-auswahl__karte .nav-auswahl__eintraege { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; }
+#{$_k} :is(.nav-auswahl__karte .nav-auswahl__eintrag, .nav-auswahl__karte .nav-auswahl__uebersicht, .nav-auswahl__option) {
+  min-block-size: var(--a-ih);
+  padding: 0 8px;
+  margin: 0;
+  font-size: .9375rem;
+  font-weight: var(--fnd-font-weight-regular);
+  line-height: 1.3;
+}
+#{$_a} .nav-auswahl__pop .hdr-pop__list { margin: 0; padding: 0; list-style: none; }
+#{$_a} .nav-auswahl__pop .hdr-pop__list > li { margin: 0; }
+#{$_k} .nav-auswahl__option {
+  justify-content: space-between;
+  gap: 8px;
+  inline-size: 100%;
+  block-size: var(--a-ih);
+  letter-spacing: normal;
+  text-align: start;
+}
+#{$_k} .nav-auswahl__option[aria-checked="true"] { font-weight: var(--fnd-font-weight-regular); }
+#{$_k} .nav-auswahl__option .hdr-opt__code {
+  margin-inline-start: auto;
+  color: var(--a-fg2);
+  font-family: var(--font-mono);
+  font-size: .75rem;
+  font-weight: var(--fnd-font-weight-regular);
+  letter-spacing: normal;
+}
+#{$_k} .nav-auswahl__option .hdr-opt__check { inline-size: 16px; block-size: 16px; color: var(--a-st); }
