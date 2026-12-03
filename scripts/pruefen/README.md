@@ -153,8 +153,25 @@ unter `.pruefen/pixel-<zeit>/<breite>/`, dazu `bericht.txt` und `bericht.json`.
 - **Seitenliste** frisch aus der DDEV-Datenbank (`path_alias`), ohne
   unveröffentlichte Knoten, plus Startseite; Ausschluss über
   `seitenAusschluss`. Die Liste des Laufs steht in `seiten.txt` daneben.
-- **Bekanntes Rauschen:** `/produkte/workplace` malt große Bilder mitunter
-  leer und bleibt *unklar* (Entscheidung Frank 21.10.2026, kein Ausschluss).
+- **Ruhige Aufnahme (I32, 03.12.2026):** CSS-Animationen sind aus,
+  „Bewegung reduzieren“ ist an. Außerdem bekommt jeder
+  `requestAnimationFrame`-Aufruf denselben Zeitstempel, und `Math.random`
+  liefert je Seitenaufruf dieselbe Folge. So steht die Aurora auf
+  `/loesungen` in jeder Aufnahme gleich. Es wird nichts verdeckt oder
+  ausgenommen; eine Maske wäre erst der Rückfall. Gemessen unter
+  Rechnerlast 50 bis 80: `/loesungen` alt 4 von 6 Läufen mit Rauschen,
+  neu 0 von 6.
+- **Bekanntes Rauschen:** `/produkte/workplace` malt unter Last selten ein
+  großes Bildschirmbild aus `neo-feature-list.js` nicht und bleibt dann
+  *unklar* (Entscheidung Frank 21.10.2026, kein Ausschluss). I32 maß
+  2 von 30 Läufen mit der alten Aufnahme, 0 von 68 mit der neuen;
+  `decoding="sync"` brachte nachweislich nichts und ist nicht drin.
+  Grenze: Ein Skript, das etwas über die Zeitdifferenz zwischen zwei
+  `requestAnimationFrame`-Bildern einblendet, bliebe am Anfang stehen.
+  Im Theme gibt es das bei reduzierter Bewegung nicht (Widersacher
+  03.12.2026: alle Aufrufer in `neo-behaviors.js` und
+  `neo-story-gallery.js` nutzen den Zeitstempel nicht, Parallax endet
+  vorher). Ein neues Skript dieser Art braucht einen Weg ohne Bewegung.
 - **Die Kopfzeile zählt nur *geändert*.** Seiten mit *unklar* stehen
   darunter und zählen nicht mit; eine echte Änderung auf einer rauschenden
   Seite kann so „0 von N“ ergeben. Dann ist der Ausgang trotzdem 1 —
