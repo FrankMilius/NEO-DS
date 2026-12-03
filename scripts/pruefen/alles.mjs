@@ -21,6 +21,8 @@
 // Probelauf vom 21.10.2026 war das langsamer (CI 761 s statt ~263 s unter Last).
 // Schlägt npm test, CI oder Bilder fehl, entfallen die folgenden davon;
 // pruefen:modul entfällt, wenn npm test oder CI rot sind.
+// CI bekommt je Lauf freie Ports ab 3100 für Docs-Server und Drupal-Attrappe
+// (E2E_PORT, E2E_DRUPAL_PORT; lib/ports.mjs, I32 Phase 1); der Bericht nennt sie.
 //
 // Ausgang: 0 alles grün · 1 mindestens eine Prüfung rot oder entfallen.
 // Zeigt der Pixelvergleich Unterschiede, steht „HALTEPUNKT“ im Bericht (E6).
@@ -33,6 +35,7 @@ import path from 'node:path'
 import { parseArgs } from 'node:util'
 import { lade } from './lib/einstellungen.mjs'
 import { waehle, kennzahl, urteil, PRUEFUNGEN } from './lib/auswahl.mjs'
+import { freiePorts } from './lib/ports.mjs'
 
 const WURZEL = path.resolve(import.meta.dirname, '../..')
 let a
@@ -97,14 +100,26 @@ const ergebnisse = {}
 const last = () => { try { return execFileSync('uptime', { encoding: 'utf8' }).match(/load averages?: ([\d.,]+)/)?.[1].replace(',', '.') ?? '?' } catch { return '?' } }
 const lastStart = last()
 
-function lauf (name, befehl, args) {
+// Freie Ports für Docs-Server und Drupal-Attrappe der e2e-Tests (I32 Phase 1):
+// ein Server eines anderen Worktrees auf 3100/3101 macht CI sonst rot.
+let ports = null
+let portFehler = null
+if (pruefungen.includes('ci')) {
+  try {
+    const [e2e, drupal] = await freiePorts(2, 3100)
+    ports = { E2E_PORT: String(e2e), E2E_DRUPAL_PORT: String(drupal) }
+    console.log(`  e2e-Ports ${e2e} (Docs-Server) und ${drupal} (Drupal-Attrappe)`)
+  } catch (f) { portFehler = f.message }
+}
+
+function lauf (name, befehl, args, env = {}) {
   return new Promise((fertig) => {
     const start = Date.now()
     const protokoll = path.join(aus, `${name}.log`)
     const log = createWriteStream(protokoll)
     let text = ''
     console.log(`▸ ${name} gestartet`)
-    const k = spawn(befehl, args, { cwd: WURZEL, env: { ...process.env, FORCE_COLOR: '0' } })
+    const k = spawn(befehl, args, { cwd: WURZEL, env: { ...process.env, FORCE_COLOR: '0', ...env } })
     const nimm = (b) => { log.write(b); text += b; if (text.length > 400000) text = text.slice(-200000) }
     k.stdout.on('data', nimm); k.stderr.on('data', nimm)
     k.on('close', (ausgang) => {
@@ -132,7 +147,8 @@ if (bau.ausgang !== 0) {
     for (const [p, args] of [['test', ['test']], ['ci', ['run', 'ci:lokal', '--', '--e2e']], ['bilder', ['run', 'pruefen:bilder', '--', '--bauen']]]) {
       if (!pruefungen.includes(p)) continue
       if (rot) { entfaellt(p, `${rot} ist rot`); continue }
-      if ((await lauf(p, 'npm', args)).ausgang !== 0) rot = p
+      if (p === 'ci' && !ports) { entfaellt(p, `keine freien e2e-Ports: ${portFehler}`); rot = p; continue }
+      if ((await lauf(p, 'npm', args, p === 'ci' ? ports : {})).ausgang !== 0) rot = p
     }
   }
   // CSS immer vergleichen: weicht der Bau von der ausgelieferten styles.css ab,
@@ -173,7 +189,7 @@ const zeile = (p) => {
 const md = [
   `# Fertig-Gate ${zeit}`,
   '',
-  `Zweig: ${git('branch', '--show-current').trim() || '(losgelöst)'} · Stand ${git('rev-parse', '--short', 'HEAD').trim()} · Basis ${a.basis} · ${dateien.size} geänderte Datei(en) · Rechnerlast ${lastStart} → ${last()}`,
+  `Zweig: ${git('branch', '--show-current').trim() || '(losgelöst)'} · Stand ${git('rev-parse', '--short', 'HEAD').trim()} · Basis ${a.basis} · ${dateien.size} geänderte Datei(en) · Rechnerlast ${lastStart} → ${last()}${ports ? ` · e2e-Ports ${ports.E2E_PORT}/${ports.E2E_DRUPAL_PORT}` : ''}`,
   ...(Number(lastStart) > 40 && ergebnisse.ci?.ausgang ? ['', `> Hinweis: Rechnerlast beim Start ${lastStart}. Zeitüberschreitungen in CI sind dann oft Last, kein Code-Befund — den roten Test einzeln wiederholen, bevor etwas geändert wird.`] : []),
   '',
   `**Gesamt: ${u.gruen ? 'GRÜN' : `ROT — ${u.rot.join(', ')}`}**`,
@@ -188,7 +204,7 @@ const md = [
   '',
 ].join('\n')
 writeFileSync(path.join(aus, 'bericht.md'), md)
-writeFileSync(path.join(aus, 'bericht.json'), JSON.stringify({ zeit, basis: a.basis, dateien: [...dateien], gruende, ergebnisse, urteil: u }, null, 2) + '\n')
+writeFileSync(path.join(aus, 'bericht.json'), JSON.stringify({ zeit, basis: a.basis, dateien: [...dateien], gruende, ports, ergebnisse, urteil: u }, null, 2) + '\n')
 console.log(`\n${u.gruen ? '✓ GRÜN' : `✗ ROT — ${u.rot.join(', ')}`}${u.haltepunkt ? ' · HALTEPUNKT Website-Unterschiede' : ''}`)
 console.log(`Bericht: ${path.relative(WURZEL, path.join(aus, 'bericht.md'))}`)
 process.exit(u.gruen ? 0 : 1)

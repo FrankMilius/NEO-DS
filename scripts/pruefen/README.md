@@ -229,7 +229,7 @@ gleichzeitig **prüfen**. Der Skill `/pakete-parallel` hält das ein.
 | Prüfung | Gemeinsamer Zustand | Folge bei Gleichzeitigkeit |
 |---|---|---|
 | `pruefen:modul` | App im Drupal-Modul, Test-Themes | der zweite Lauf überschreibt die App des ersten |
-| `ci:lokal --e2e`, `e2e:wirkung` | Playwright-Ports 3100/3101 (`E2E_PORT`, `E2E_DRUPAL_PORT`) | Server-Start scheitert oder misst den falschen Bau |
+| `ci:lokal --e2e`, `e2e:wirkung` | Playwright-Ports 3100/3101 (`E2E_PORT`, `E2E_DRUPAL_PORT`) | Server-Start scheitert oder misst den falschen Bau — **`pruefen:alles` wählt seit I32 je Lauf freie Ports ab 3100** und nennt sie im Bericht; nur ein direkter Aufruf von `ci:lokal` nutzt noch fest 3100/3101 |
 | `pruefen:bilder` | Docker-Volumes `dockerVolumes` | `node_modules` des Abbilds werden gegenseitig ersetzt |
 | `pruefen:pixel`, `pruefen:gegenprobe` | DDEV-Website (nur gelesen) | möglich, aber unter Last mehr „unklar“ |
 
