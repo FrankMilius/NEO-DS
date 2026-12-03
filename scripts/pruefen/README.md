@@ -69,6 +69,32 @@ Bericht `.pruefen/fertig-<zeit>/bericht.md` mit Kennzahlen „für den
 Commit-Rumpf“, `bericht.json`, je Prüfung ein Protokoll. Der Skill
 `/fertig-pruefen` ruft das Gate und danach den Widersacher.
 
+### Umgebungsfehler: einmal wiederholen (I32, 03.12.2026)
+
+Scheitert eine Stufe eindeutig an der Umgebung, wiederholt das Gate nur diese
+Stufe, **höchstens einmal** (`lib/umgebung.mjs`, `lib/wiederholung.mjs`).
+Erkannt wird nur, was in den I29-Protokollen vorkam:
+
+| Ursache | Erkennung | Wiederholung |
+|---|---|---|
+| Port belegt | im gescheiterten CI-Schritt `is already used` oder `EADDRINUSE` | `ci` mit neuen freien Ports |
+| Rechnerlast | Last über 30 (Anfang oder Ende der Stufe) **und** der Fehlerteil von Vitest („Failed Tests“) oder Playwright („1) [projekt] ›“) enthält nur ganze Zeitüberschreitungen (`Test timed out in …ms`, `Hook timed out in …ms`, `Test timeout of …ms exceeded`) und ausdrücklich harmlose Kopf- und Summenzeilen; jede andere Zeile mit einem Fehlerwort verhindert die Wiederholung | `ci`, nachdem die Last unter 30 liegt (höchstens 15 min warten) |
+| DDEV nicht erreichbar | **alle** Fehlerseiten des Pixelvergleichs mit `net::ERR_CONNECTION_REFUSED/CLOSED/RESET`, `ERR_EMPTY_RESPONSE` oder HTTP 502/503/504, und zwar zur Adresse der Website (`ddevUrl`) | nur diese Seiten neu aufnehmen (`pixel-2/`), sobald DDEV antwortet (höchstens 5 min warten); zusammengeführt in `pixel/bericht-gesamt.txt` |
+
+Nicht wiederholt wird alles andere, etwa eine gescheiterte Zusicherung neben
+Zeitüberschreitungen, eine Playwright-Erwartung mit Zeitgrenze
+(`expect(…) failed … Timeout`) oder Aktion (`locator.click: Test timeout …`),
+ein Speicherüberlauf, ein Lint- oder Snapshot-Fehler, ein veraltetes Generat,
+ein Schritt ohne Vitest- oder Playwright-Fehlerteil oder eine Fehlerseite mit
+HTTP 404. Der Bericht nennt jede Wiederholung mit Ursache und beiden
+Protokollen (`ci.log` und `ci-2.log`, `pixel.log` und `pixel-2.log`); die
+Kennzahl heißt dann „grün nach Wiederholung (…)“ oder „rot auch nach
+Wiederholung (…)“. Ein zweites Rot bleibt rot, ein Unterschied auf einer
+wiederholten Seite bleibt ein Haltepunkt. Grenze: Ein Test, der unter Last
+wirklich langsamer geworden ist, kann nach der Wiederholung grün sein — darum
+zählt der Bericht die Wiederholungen, und die Kennzahl gehört so in den
+Commit-Rumpf.
+
 ## `pruefen:pixel`
 
 ```bash
@@ -293,4 +319,5 @@ feldweise überschreibend, `~` wird aufgelöst.
 `einstellungen` · `seiten` · `bau` (gleiche Regel wie der Schutz-Hook) ·
 `browser` (Playwright aus `apps/theme-configurator`, keine zweite Fassung in
 der Wurzel) · `aufnahme` · `vergleich` (Canvas, in Streifen) · `messung` ·
-`pixel-bericht` · `gegenprobe` · `bilder` · `modul` · `medien-ton` · `ports` · `sperre`.
+`pixel-bericht` · `gegenprobe` · `bilder` · `modul` · `medien-ton` · `ports` · `sperre` ·
+`umgebung` · `wiederholung`.

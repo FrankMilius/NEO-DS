@@ -26,6 +26,11 @@
 // Die schweren Stufen (ci, bilder, pixel, modul) warten in einer Warteschlange
 // über alle Worktrees (~/Sites/_worktrees/.gate-lock, lib/sperre.mjs, I32
 // Phase 2); --sperre-probe <s> nimmt nur die Sperre und hält sie s Sekunden.
+// Scheitert ci an einem belegten Port oder an Rechnerlast (nur
+// Zeitüberschreitungen bei Last > 30) oder findet der Pixelvergleich DDEV nicht,
+// wird die Stufe einmal wiederholt (lib/umgebung.mjs, I32 Phase 3): ci ganz,
+// pixel nur die Fehlerseiten. Der Bericht nennt Ursache und beide Protokolle;
+// ein zweites Rot bleibt rot.
 //
 // Ausgang: 0 alles grün · 1 mindestens eine Prüfung rot oder entfallen.
 // Zeigt der Pixelvergleich Unterschiede, steht „HALTEPUNKT“ im Bericht (E6).
@@ -40,6 +45,7 @@ import { lade } from './lib/einstellungen.mjs'
 import { waehle, kennzahl, urteil, PRUEFUNGEN } from './lib/auswahl.mjs'
 import { freiePorts } from './lib/ports.mjs'
 import { nimm as nimmSperre, SPERRDATEI } from './lib/sperre.mjs'
+import { wiederholeCi as wiederholeCiAblauf, wiederholePixel as wiederholePixelAblauf } from './lib/wiederholung.mjs'
 
 const WURZEL = path.resolve(import.meta.dirname, '../..')
 let a
@@ -134,10 +140,11 @@ if (pruefungen.includes('ci')) {
   } catch (f) { portFehler = f.message }
 }
 
-function lauf (name, befehl, args, env = {}) {
+function lauf (name, befehl, args, env = {}, datei = name) {
   return new Promise((fertig) => {
     const start = Date.now()
-    const protokoll = path.join(aus, `${name}.log`)
+    const lastVorher = last()
+    const protokoll = path.join(aus, `${datei}.log`)
     const log = createWriteStream(protokoll)
     let text = ''
     console.log(`▸ ${name} gestartet`)
@@ -151,7 +158,9 @@ function lauf (name, befehl, args, env = {}) {
       log.end()
       let k = kennzahl(name, text)
       if (ausgang !== 0 && !(k ?? '').startsWith('rot')) k = `rot (Ausgang ${ausgang})${k ? ` — ${k}` : ''}`
-      const e = { ausgang, dauer: Math.round((Date.now() - start) / 1000), kennzahl: k, protokoll }
+      // höchste Last am Anfang und Ende der Stufe: Grundlage der Erkennung „Rechnerlast“
+      const lastMax = Math.max(...[lastVorher, last()].map(Number).filter(Number.isFinite), -1)
+      const e = { ausgang, dauer: Math.round((Date.now() - start) / 1000), kennzahl: k, protokoll, ...(lastMax >= 0 ? { last: lastMax } : {}) }
       if (name !== 'bau') ergebnisse[name] = e
       console.log(`${ausgang === 0 ? '✓' : '✗'} ${name} (${e.dauer} s)${e.kennzahl ? ` — ${e.kennzahl}` : ''}`)
       fertig(e)
@@ -176,6 +185,42 @@ async function schwerLauf (name, befehl, args, env) {
   if (warteSek[name]) e.wartezeit = warteSek[name]
   return e
 }
+// --- Einmal wiederholen bei Umgebungsfehlern (I32 Phase 3) --------------------
+const wiederholungen = []
+const pause = (ms) => new Promise((r) => setTimeout(r, ms))
+async function warteBis (bedingung, { hoechstens, abstand, was }) {
+  const ende = Date.now() + hoechstens
+  while (!(await bedingung())) {
+    if (Date.now() >= ende) { console.log(`  ${was}: Frist von ${Math.round(hoechstens / 60_000)} min abgelaufen, wiederhole trotzdem`); return false }
+    await pause(abstand)
+  }
+  return true
+}
+
+async function wiederholeCi (erst, args) {
+  const r = await wiederholeCiAblauf(erst, { env: ports, lastStart, last, freiePorts, warteBis, lauf: (env) => lauf('ci', 'npm', args, env, 'ci-2') })
+  if (!r.wiederholung) return erst
+  ports = r.env
+  wiederholungen.push(r.wiederholung)
+  ergebnisse.ci = r.ergebnis
+  return r.ergebnis
+}
+
+const ddevAntwortet = () => {
+  try { const c = Number(execFileSync('curl', ['-sk', '-o', '/dev/null', '-m', '10', '-w', '%{http_code}', einst.ddevUrl], { encoding: 'utf8' })); return c >= 200 && c < 500 } catch { return false }
+}
+
+async function wiederholePixel (erst, pixelArgs) {
+  const r = await wiederholePixelAblauf(erst, {
+    ordner: path.join(aus, 'pixel'), aus, ddevAntwortet, ddevUrl: einst.ddevUrl, warteBis,
+    lauf: (seitenDatei, breiten, zweitOrdner) => lauf('pixel', 'node', [...pixelArgs, '--seiten', seitenDatei, ...breiten.flatMap((x) => ['--breite', x]), '--ausgabe', zweitOrdner], {}, 'pixel-2'),
+  })
+  if (!r.wiederholung) return erst
+  wiederholungen.push(r.wiederholung)
+  ergebnisse.pixel = r.ergebnis
+  return r.ergebnis
+}
+
 const entfaellt = (name, grund) => { ergebnisse[name] = { ausgang: null, dauer: 0, kennzahl: null, entfallen: grund }; console.log(`· ${name} entfällt — ${grund}`) }
 
 const bau = await lauf('bau', 'npm', ['run', 'build:css'])
@@ -192,7 +237,9 @@ if (bau.ausgang !== 0) {
       if (rot) { entfaellt(p, `${rot} ist rot`); continue }
       if (p === 'ci' && !ports) { entfaellt(p, `keine freien e2e-Ports: ${portFehler}`); rot = p; continue }
       const laeufer = p === 'test' ? lauf : schwerLauf
-      if ((await laeufer(p, 'npm', args, p === 'ci' ? ports : {})).ausgang !== 0) rot = p
+      let e = await laeufer(p, 'npm', args, p === 'ci' ? ports : {})
+      if (p === 'ci' && e.ausgang !== 0) e = await wiederholeCi(e, args)
+      if (e.ausgang !== 0) rot = p
     }
   }
   // CSS immer vergleichen: weicht der Bau von der ausgelieferten styles.css ab,
@@ -212,7 +259,9 @@ if (bau.ausgang !== 0) {
       console.log(`✓ pixel — ${ergebnisse.pixel.kennzahl}`)
       return
     }
-    await schwerLauf('pixel', 'node', ['scripts/pruefen/pixel.mjs', '--vorher', vorher, '--nachher', nachherCss, '--ausgabe', path.join(aus, 'pixel')])
+    const pixelArgs = ['scripts/pruefen/pixel.mjs', '--vorher', vorher, '--nachher', nachherCss]
+    const e = await schwerLauf('pixel', 'node', [...pixelArgs, '--ausgabe', path.join(aus, 'pixel')])
+    if (e.ausgang === 2) await wiederholePixel(e, pixelArgs)
   }
   if (a.gleichzeitig) await Promise.all([lokal(), website()])
   else { await lokal(); await website() }
@@ -237,6 +286,7 @@ const md = [
   '',
   `Zweig: ${git('branch', '--show-current').trim() || '(losgelöst)'} · Stand ${git('rev-parse', '--short', 'HEAD').trim()} · Basis ${a.basis} · ${dateien.size} geänderte Datei(en) · Rechnerlast ${lastStart} → ${last()}${ports ? ` · e2e-Ports ${ports.E2E_PORT}/${ports.E2E_DRUPAL_PORT}` : ''}`,
   ...(Object.keys(warteSek).length ? ['', `Warteschlange (${SPERRDATEI}): ${Object.values(warteSek).reduce((x, y) => x + y, 0)} s gewartet, bevor die schweren Stufen starteten${uebernahme ? ` · verwaiste Sperre von ${uebernahme.worktree} · ${uebernahme.pruefung} übernommen (${uebernahme.grund})` : ''}. Die Dauer je Prüfung zählt ohne Wartezeit.`] : []),
+  ...(wiederholungen.length ? ['', ...wiederholungen.map((w) => `↻ Wiederholt: ${w.pruefung} wegen ${w.ursache}${w.seiten ? ` (${w.seiten} Seite(n))` : ''} → ${w.ergebnis} · Protokolle ${w.protokolle.map((x) => path.relative(WURZEL, x)).join(' und ')}`)] : []),
   ...(Number(lastStart) > 40 && ergebnisse.ci?.ausgang ? ['', `> Hinweis: Rechnerlast beim Start ${lastStart}. Zeitüberschreitungen in CI sind dann oft Last, kein Code-Befund — den roten Test einzeln wiederholen, bevor etwas geändert wird.`] : []),
   '',
   `**Gesamt: ${u.gruen ? 'GRÜN' : `ROT — ${u.rot.join(', ')}`}**`,
@@ -251,7 +301,7 @@ const md = [
   '',
 ].join('\n')
 writeFileSync(path.join(aus, 'bericht.md'), md)
-writeFileSync(path.join(aus, 'bericht.json'), JSON.stringify({ zeit, basis: a.basis, dateien: [...dateien], gruende, ports, warteschlange: { datei: SPERRDATEI, gewartet: warteSek, uebernommen: uebernahme }, ergebnisse, urteil: u }, null, 2) + '\n')
+writeFileSync(path.join(aus, 'bericht.json'), JSON.stringify({ zeit, basis: a.basis, dateien: [...dateien], gruende, ports, wiederholungen, warteschlange: { datei: SPERRDATEI, gewartet: warteSek, uebernommen: uebernahme }, ergebnisse, urteil: u }, null, 2) + '\n')
 console.log(`\n${u.gruen ? '✓ GRÜN' : `✗ ROT — ${u.rot.join(', ')}`}${u.haltepunkt ? ' · HALTEPUNKT Website-Unterschiede' : ''}`)
 console.log(`Bericht: ${path.relative(WURZEL, path.join(aus, 'bericht.md'))}`)
 process.exit(u.gruen ? 0 : 1)
