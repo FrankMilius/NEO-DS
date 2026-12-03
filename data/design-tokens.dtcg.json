@@ -35524,6 +35524,60 @@
           }
         }
       },
+      "nc-nav-auswahl-palette-z": {
+        "$value": "{foundation._configurator.zindex.modal}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl: Ebene der Such-Palette",
+            "cssType": "generic"
+          }
+        }
+      },
+      "nc-nav-auswahl-palette-abdunkeln": {
+        "$value": "color-mix(in srgb, var(--fnd-color-always-dark) 50%, transparent)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl: Abdunkeln unter der Such-Palette",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-nav-auswahl-palette-radius": {
+        "$value": "{foundation._configurator.radius.4xl}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl: Radius Such-Palette",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-nav-auswahl-palette-schatten": {
+        "$value": "0 40px 80px -24px color-mix(in srgb, var(--fnd-color-always-dark) 70%, transparent)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl: Schatten Such-Palette",
+            "cssType": "shadow"
+          }
+        }
+      },
+      "nc-nav-auswahl-palette-gewaehlt": {
+        "$value": "0.1",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl: Deckkraft gewählter Treffer",
+            "cssType": "opacity"
+          }
+        }
+      },
+      "nc-nav-auswahl-hell-mark": {
+        "$value": "{primitives.neutralleitern.lime.shades.100}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl hell: Markierung im Treffer",
+            "cssType": "color"
+          }
+        }
+      },
       "nc-nav-menu-item-gap": {
         "$type": "dimension",
         "$value": {

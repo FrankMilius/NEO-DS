@@ -23903,7 +23903,8 @@ export const componentTokenGroups = [
           "nc-nav-auswahl-hoehe-niedrig",
           "nc-nav-auswahl-knopf",
           "nc-nav-auswahl-radius",
-          "nc-nav-auswahl-radius-karte"
+          "nc-nav-auswahl-radius-karte",
+          "nc-nav-auswahl-palette-radius"
         ]
       },
       {
@@ -23982,7 +23983,10 @@ export const componentTokenGroups = [
           "nc-nav-auswahl-hell-fg2",
           "nc-nav-auswahl-hell-karte",
           "nc-nav-auswahl-abdunkeln",
-          "nc-nav-auswahl-karte-schatten"
+          "nc-nav-auswahl-karte-schatten",
+          "nc-nav-auswahl-hell-mark",
+          "nc-nav-auswahl-palette-abdunkeln",
+          "nc-nav-auswahl-palette-schatten"
         ]
       },
       {
@@ -23996,7 +24000,9 @@ export const componentTokenGroups = [
           "nc-nav-menu-duration",
           "nc-nav-menu-ease",
           "nc-nav-auswahl-hover",
-          "nc-nav-auswahl-offen"
+          "nc-nav-auswahl-offen",
+          "nc-nav-auswahl-palette-gewaehlt",
+          "nc-nav-auswahl-palette-z"
         ]
       },
       {
@@ -24727,6 +24733,42 @@ export const componentTokenGroups = [
         "label": "Auswahl: Schatten Karte",
         "type": "shadow",
         "default": "0 20px 40px -16px color-mix(in srgb, var(--fnd-color-always-dark) 45%, transparent)"
+      },
+      {
+        "id": "nc-nav-auswahl-palette-z",
+        "label": "Auswahl: Ebene der Such-Palette",
+        "type": "generic",
+        "default": "var(--fnd-z-modal)"
+      },
+      {
+        "id": "nc-nav-auswahl-palette-abdunkeln",
+        "label": "Auswahl: Abdunkeln unter der Such-Palette",
+        "type": "color",
+        "default": "color-mix(in srgb, var(--fnd-color-always-dark) 50%, transparent)"
+      },
+      {
+        "id": "nc-nav-auswahl-palette-radius",
+        "label": "Auswahl: Radius Such-Palette",
+        "type": "size",
+        "default": "var(--fnd-radius-4xl)"
+      },
+      {
+        "id": "nc-nav-auswahl-palette-schatten",
+        "label": "Auswahl: Schatten Such-Palette",
+        "type": "shadow",
+        "default": "0 40px 80px -24px color-mix(in srgb, var(--fnd-color-always-dark) 70%, transparent)"
+      },
+      {
+        "id": "nc-nav-auswahl-palette-gewaehlt",
+        "label": "Auswahl: Deckkraft gewählter Treffer",
+        "type": "opacity",
+        "default": "0.1"
+      },
+      {
+        "id": "nc-nav-auswahl-hell-mark",
+        "label": "Auswahl hell: Markierung im Treffer",
+        "type": "color",
+        "default": "var(--fnd-accent-100)"
       },
       {
         "id": "nc-nav-menu-item-gap",

@@ -1,4 +1,4 @@
-/*! neo-behaviors 0.27.0 — NEO Design System. Gebaut aus packages/neo-behaviors (scripts/baue-behaviors.mjs). Nicht von Hand aendern. */
+/*! neo-behaviors 0.28.0 — NEO Design System. Gebaut aus packages/neo-behaviors (scripts/baue-behaviors.mjs). Nicht von Hand aendern. */
 (() => {
   // packages/neo-behaviors/kern.js
   var GEBUNDEN = /* @__PURE__ */ new WeakMap();
@@ -723,13 +723,13 @@
             /** @type {HTMLElement} */
             e.querySelector(".nc-search__item-label") || e
           );
-          const text = label.dataset.neoText || "";
-          const pos = q ? text.toLowerCase().indexOf(q) : -1;
+          const text2 = label.dataset.neoText || "";
+          const pos = q ? text2.toLowerCase().indexOf(q) : -1;
           const zeigen = !q || pos >= 0;
           e.hidden = !zeigen;
           if (zeigen) sichtbar++;
-          if (q && pos >= 0) label.innerHTML = escHtml(text.slice(0, pos)) + '<span class="nc-search__highlight">' + escHtml(text.slice(pos, pos + q.length)) + "</span>" + escHtml(text.slice(pos + q.length));
-          else label.textContent = text;
+          if (q && pos >= 0) label.innerHTML = escHtml(text2.slice(0, pos)) + '<span class="nc-search__highlight">' + escHtml(text2.slice(pos, pos + q.length)) + "</span>" + escHtml(text2.slice(pos + q.length));
+          else label.textContent = text2;
         }
         for (const g2 of liste.querySelectorAll(".nc-search__group")) {
           g2.hidden = ![...g2.querySelectorAll(".nc-search__item")].some((e) => !/** @type {HTMLElement} */
@@ -2391,6 +2391,212 @@
     }
   };
 
+  // packages/neo-behaviors/such-palette.js
+  var HOECHSTENS = 8;
+  var HAUPTMENUE = { de: "Hauptmenü", en: "Main menu" };
+  var ENTER = '<svg class="nav-auswahl__ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 10l-4 4 4 4"/><path d="M19 5v5a4 4 0 0 1-4 4H5"/></svg>';
+  var normiere = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  var text = (el) => ((el == null ? void 0 : el.textContent) || "").replace(/\s+/g, " ").trim();
+  function bindeSuchPalette({ palette, lupe, kopf, dok, signal }) {
+    const box = (
+      /** @type {HTMLElement|null} */
+      palette.querySelector('[role="dialog"]')
+    );
+    const feld = (
+      /** @type {HTMLInputElement|null} */
+      palette.querySelector('input[type="search"]')
+    );
+    if (!box || !feld) return;
+    const $ = (s) => (
+      /** @type {HTMLElement|null} */
+      palette.querySelector(s)
+    );
+    const vorschlaege = $(".nav-auswahl-palette__vorschlaege");
+    const ergebnisse = $(".nav-auswahl-palette__ergebnisse");
+    const leer = $(".nav-auswahl-palette__leer");
+    const liste = $("[data-such-palette-treffer]");
+    const zahl = $("[data-such-palette-zahl]");
+    const begriff = $("[data-such-palette-begriff]");
+    const loeschen = $(".nav-auswahl-palette__loeschen");
+    const offen = () => !palette.hidden;
+    const index = () => {
+      const sprache = (kopf.getAttribute("lang") || dok.documentElement.lang || "de").slice(0, 2);
+      const eintraege = [];
+      const gesehen = /* @__PURE__ */ new Set();
+      const dazu = (label, ort, href) => {
+        if (!label || !href || href === "#" || gesehen.has(href)) return;
+        gesehen.add(href);
+        eintraege.push({ label, ort, href });
+      };
+      for (const punkt of kopf.querySelectorAll(".nav-auswahl__punkt")) {
+        const name = text(punkt.querySelector(".nav-auswahl__label") || punkt);
+        if (punkt.tagName === "A") {
+          dazu(name, HAUPTMENUE[sprache] || HAUPTMENUE.de, punkt.getAttribute("href") || "");
+          continue;
+        }
+        const panel = dok.getElementById(punkt.getAttribute("aria-controls") || "");
+        if (!panel) continue;
+        for (const a of panel.querySelectorAll("a.nav-auswahl__eintrag")) {
+          const gruppe = a.closest(".nav-auswahl__gruppe");
+          const eb = gruppe ? text(gruppe.querySelector(".nav-auswahl__eyebrow")) : "";
+          dazu(text(a), eb && eb !== name ? `${name} › ${eb}` : name, a.getAttribute("href") || "");
+        }
+      }
+      for (const a of palette.querySelectorAll(".nav-auswahl-palette__vorschlaege a.nav-auswahl-palette__treffer")) {
+        dazu(text(a.querySelector(".nav-auswahl-palette__treffer-label")), text(a.querySelector(".nav-auswahl-palette__ort")), a.getAttribute("href") || "");
+      }
+      return eintraege;
+    };
+    const trefferHtml = (t, q) => {
+      const a = dok.createElement("a");
+      a.className = "nav-auswahl-palette__treffer";
+      a.href = t.href;
+      const lab = dok.createElement("span");
+      lab.className = "nav-auswahl-palette__treffer-label";
+      const i = normiere(t.label).indexOf(normiere(q));
+      if (q && i >= 0) {
+        const mark = dok.createElement("mark");
+        mark.textContent = t.label.slice(i, i + q.length);
+        lab.append(t.label.slice(0, i), mark, t.label.slice(i + q.length));
+      } else lab.textContent = t.label;
+      const meta = dok.createElement("span");
+      meta.className = "nav-auswahl-palette__treffer-meta";
+      if (t.ort) {
+        const ort = dok.createElement("small");
+        ort.className = "nav-auswahl-palette__ort";
+        ort.textContent = t.ort;
+        meta.append(ort);
+      }
+      const ent = dok.createElement("span");
+      ent.className = "nav-auswahl-palette__enter";
+      ent.innerHTML = ENTER;
+      meta.append(ent);
+      a.append(lab, meta);
+      const li = dok.createElement("li");
+      li.append(a);
+      return li;
+    };
+    const sichtbareTreffer = () => (
+      /** @type {HTMLElement[]} */
+      [...palette.querySelectorAll(".nav-auswahl-palette__treffer")].filter((a) => !a.closest("[hidden]"))
+    );
+    const waehle2 = (i) => {
+      var _a, _b;
+      const t = sichtbareTreffer();
+      t.forEach((a, n) => a.classList.toggle("is-aktiv", n === i));
+      (_b = (_a = t[i]) == null ? void 0 : _a.scrollIntoView) == null ? void 0 : _b.call(_a, { block: "nearest" });
+    };
+    const suche2 = () => {
+      const q = feld.value.trim();
+      if (loeschen) loeschen.hidden = !feld.value;
+      waehle2(-1);
+      if (vorschlaege) vorschlaege.hidden = !!q;
+      if (!q) {
+        if (ergebnisse) ergebnisse.hidden = true;
+        if (leer) leer.hidden = true;
+        return;
+      }
+      const n = normiere(q);
+      const treffer = index().filter((t) => normiere(t.label).includes(n) || normiere(t.ort).includes(n)).slice(0, HOECHSTENS);
+      if (liste) liste.replaceChildren(...treffer.map((t) => trefferHtml(t, q)));
+      if (zahl) zahl.textContent = String(treffer.length);
+      if (begriff) begriff.textContent = q;
+      if (ergebnisse) ergebnisse.hidden = !treffer.length;
+      if (leer) leer.hidden = !!treffer.length;
+    };
+    const heimat = palette.parentNode;
+    const nachbar2 = palette.nextSibling;
+    signal.addEventListener("abort", () => {
+      if (heimat && heimat.isConnected && palette.parentNode === dok.body) heimat.insertBefore(palette, nachbar2 && nachbar2.parentNode === heimat ? nachbar2 : null);
+    });
+    const oeffne = () => {
+      if (offen()) return;
+      if (dok.body && palette.parentNode !== dok.body) dok.body.append(palette);
+      palette.dataset.navTon = kopf.dataset.navTon || "hell";
+      feld.value = "";
+      suche2();
+      palette.hidden = false;
+      lupe.setAttribute("aria-expanded", "true");
+      dok.documentElement.classList.add("nav-auswahl-gesperrt");
+      feld.focus({ preventScroll: true });
+      sende(kopf, "navigation-tab-mega-search", { open: true });
+    };
+    const schliesse = () => {
+      if (!offen()) return;
+      palette.hidden = true;
+      lupe.setAttribute("aria-expanded", "false");
+      dok.documentElement.classList.remove("nav-auswahl-gesperrt");
+      if (lupe.isConnected) lupe.focus({ preventScroll: true });
+      sende(kopf, "navigation-tab-mega-search", { open: false });
+    };
+    lupe.addEventListener("click", (e) => {
+      e.preventDefault();
+      offen() ? schliesse() : oeffne();
+    }, { signal });
+    dok.addEventListener("keydown", (e) => {
+      var _a;
+      if (offen() || e.defaultPrevented || !palette.isConnected) return;
+      const kurz = (e.key === "k" || e.key === "K") && (e.metaKey || e.ctrlKey);
+      if (!kurz && (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey)) return;
+      const ziel = (
+        /** @type {HTMLElement} */
+        e.target
+      );
+      if ((_a = ziel.closest) == null ? void 0 : _a.call(ziel, 'input, textarea, select, [contenteditable=""], [contenteditable="true"], #toolbar-administration')) return;
+      e.preventDefault();
+      oeffne();
+    }, { signal });
+    palette.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopPropagation();
+        schliesse();
+        return;
+      }
+      if (e.target === feld && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
+        e.preventDefault();
+        const t = sichtbareTreffer();
+        if (!t.length) return;
+        const jetzt = t.findIndex((a) => a.classList.contains("is-aktiv"));
+        const schritt = e.key === "ArrowDown" ? 1 : -1;
+        waehle2(jetzt < 0 ? schritt > 0 ? 0 : t.length - 1 : (jetzt + schritt + t.length) % t.length);
+        return;
+      }
+      if (e.target === feld && e.key === "Enter") {
+        const gewaehlt = sichtbareTreffer().find((a) => a.classList.contains("is-aktiv"));
+        if (gewaehlt) {
+          e.preventDefault();
+          gewaehlt.click();
+        }
+        return;
+      }
+      fokusFalle(e, box);
+    }, { signal });
+    feld.addEventListener("input", suche2, { signal });
+    palette.addEventListener("click", (e) => {
+      const ziel = (
+        /** @type {HTMLElement} */
+        e.target
+      );
+      if (ziel === palette || ziel.closest("[data-such-palette-schliessen]")) {
+        schliesse();
+        return;
+      }
+      if (loeschen && ziel.closest(".nav-auswahl-palette__loeschen")) {
+        feld.value = "";
+        suche2();
+        feld.focus();
+        return;
+      }
+      const thema = ziel.closest("[data-such-palette-thema]");
+      if (thema) {
+        feld.value = text(thema);
+        suche2();
+        feld.focus();
+      }
+    }, { signal });
+  }
+
   // packages/neo-behaviors/navigation-tab-mega.js
   var AUSBLENDEN = 200;
   var FOKUS_NACH = 130;
@@ -2998,7 +3204,8 @@
       wurzel.dataset.navTon = dunkel ? "dunkel" : "hell";
       const offen = !!$('.nav-auswahl__punkt[aria-expanded="true"]');
       wurzel.classList.toggle("is-offen", offen);
-      wurzel.classList.toggle("is-solid", (fenster.scrollY || 0) > 4 || offen || drawerOffen());
+      const suche2 = !!$('[data-such-palette-oeffnen][aria-expanded="true"]');
+      wurzel.classList.toggle("is-solid", (fenster.scrollY || 0) > 4 || offen || suche2 || drawerOffen());
     };
     const txtDy = () => {
       wurzel.style.setProperty("--nav-auswahl-txt-dy", "0px");
@@ -3043,6 +3250,12 @@
         ziel.style.setProperty("--nav-auswahl-x", `${Math.round(x * 100) / 100}px`);
       }
     };
+    const lupe = $("[data-such-palette-oeffnen]");
+    const palette = lupe ? (
+      /** @type {HTMLElement|null} */
+      dok.getElementById(lupe.getAttribute("aria-controls") || "")
+    ) : null;
+    if (lupe && palette) bindeSuchPalette({ palette, lupe, kopf: wurzel, dok, signal });
     if (!wurzel.querySelector("a.nav-auswahl__eintrag[aria-current]")) {
       const norm = (p) => {
         try {
@@ -3071,7 +3284,7 @@
       if (!signal.aborted) alles();
     });
     fenster.addEventListener("scroll", ton, { passive: true, signal });
-    for (const n of ["panel", "menu", "drawer"]) {
+    for (const n of ["panel", "menu", "drawer", "search"]) {
       wurzel.addEventListener(`navigation-tab-mega-${n}`, () => {
         zeiger = null;
         ton();
@@ -3156,8 +3369,8 @@
     signal == null ? void 0 : signal.addEventListener("abort", () => zeile.remove());
     return zeile;
   }
-  function ansagen(zeile, text) {
-    zeile.textContent = zeile.textContent === text ? `${text} ` : text;
+  function ansagen(zeile, text2) {
+    zeile.textContent = zeile.textContent === text2 ? `${text2} ` : text2;
   }
 
   // packages/neo-behaviors/toast.js
@@ -3165,8 +3378,8 @@
   var STANDARD_DAUER = 5e3;
   var STEHEND = ".nc-toast--error, .nc-toast--warning";
   var OFFEN = /* @__PURE__ */ new Set();
-  function zeitwert(text, ersatz) {
-    const t = String(text || "").trim();
+  function zeitwert(text2, ersatz) {
+    const t = String(text2 || "").trim();
     if (!t) return ersatz;
     const zahl = parseFloat(t);
     if (Number.isNaN(zahl)) return ersatz;
@@ -3507,19 +3720,19 @@
   // packages/neo-behaviors/code-snippet.js
   var DAUER = 2e3;
   var NAME = "Code kopieren";
-  async function inZwischenablage(text, doc) {
+  async function inZwischenablage(text2, doc) {
     var _a, _b;
     try {
       const ablage = (_b = (_a = doc.defaultView) == null ? void 0 : _a.navigator) == null ? void 0 : _b.clipboard;
       if (ablage == null ? void 0 : ablage.writeText) {
-        await ablage.writeText(text);
+        await ablage.writeText(text2);
         return true;
       }
     } catch {
     }
     try {
       const feld = doc.createElement("textarea");
-      feld.value = text;
+      feld.value = text2;
       feld.setAttribute("readonly", "");
       feld.style.position = "fixed";
       feld.style.opacity = "0";
@@ -3575,8 +3788,8 @@
         if (mehr2 && eigen(mehr2)) {
           const offen = wurzel.classList.toggle("nc-code-snippet--expanded");
           mehr2.setAttribute("aria-expanded", String(offen));
-          const text = mehr2.querySelector(".nc-code-snippet__show-more-label");
-          if (text) text.textContent = offen ? "Weniger anzeigen" : "Mehr anzeigen";
+          const text2 = mehr2.querySelector(".nc-code-snippet__show-more-label");
+          if (text2) text2.textContent = offen ? "Weniger anzeigen" : "Mehr anzeigen";
           sende(wurzel, "code-snippet-toggle", { expanded: offen });
         }
       }, { signal });
@@ -3941,10 +4154,10 @@
       var _a, _b;
       if (!knopf) return;
       if (!vorherigeNamen.has(panel)) vorherigeNamen.set(panel, panel.getAttribute("aria-label"));
-      const text = knopf.getAttribute("data-info");
+      const text2 = knopf.getAttribute("data-info");
       const body = panel.querySelector(".nc-table-info-modal__body");
-      if (text !== null && body) {
-        body.replaceChildren(...text.split("\n").map((zeile) => {
+      if (text2 !== null && body) {
+        body.replaceChildren(...text2.split("\n").map((zeile) => {
           const p = panel.ownerDocument.createElement("p");
           p.textContent = zeile;
           return p;
@@ -4829,8 +5042,8 @@
     img.style.transformOrigin = fx + "% " + fy + "%";
     img.style.transform = z > 1 ? "scale(" + z + ")" : "";
   }
-  function liesFokus(text, zoomVorgabe) {
-    const teile = String(text || "").trim().split(/\s+/).filter(Boolean).map(Number);
+  function liesFokus(text2, zoomVorgabe) {
+    const teile = String(text2 || "").trim().split(/\s+/).filter(Boolean).map(Number);
     const [x, y, z] = teile;
     return { x: Number.isFinite(x) ? x : 0.5, y: Number.isFinite(y) ? y : 0.5, zoom: Number.isFinite(z) ? z : zoomVorgabe };
   }
@@ -5123,7 +5336,7 @@
       if (!huelle || !regler) return;
       const min = +(regler.min || 0);
       const max = +(regler.max || 100);
-      const text = () => regler.setAttribute("aria-valuetext", `${regler.value} %`);
+      const text2 = () => regler.setAttribute("aria-valuetext", `${regler.value} %`);
       const setze = (v) => {
         const wert = Math.min(max, Math.max(min, v));
         if (String(wert) === regler.value) return;
@@ -5132,10 +5345,10 @@
       };
       const melde = () => {
         setzeVergleich(huelle, regler.value);
-        text();
+        text2();
         sende(w, "shot-compare-change", { value: +regler.value });
       };
-      text();
+      text2();
       setzeVergleich(huelle, regler.value);
       regler.addEventListener("input", melde, { signal });
       const SCHRITT = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 10, PageDown: -10 };
@@ -5630,7 +5843,7 @@
       );
       const pressedBefore = buttons.map((b) => b.getAttribute("aria-pressed"));
       const wasHidden = wurzel.hidden;
-      const text = TEXTS[
+      const text2 = TEXTS[
         /** @type {'de'|'en'} */
         spracheVon(wurzel)
       ] || TEXTS.de;
@@ -5657,7 +5870,7 @@
           l.hidden = sector !== "" && l.dataset.sector !== sector;
           if (!l.hidden) count++;
         }
-        status.textContent = text(count);
+        status.textContent = text2(count);
         sende(wurzel, "logo-filter", { sector, count });
       };
       for (const b of buttons) b.addEventListener("click", () => apply(b), { signal });
@@ -6149,8 +6362,8 @@
         if (p) {
           p.classList.toggle("is-open", an);
           m.setze(p, "hidden", an ? null : "");
-          const text = an && neuEinblenden ? p.querySelector(".nc-product-showcase__description-text") : null;
-          if (text) text.replaceWith(text.cloneNode(true));
+          const text2 = an && neuEinblenden ? p.querySelector(".nc-product-showcase__description-text") : null;
+          if (text2) text2.replaceWith(text2.cloneNode(true));
         }
         const b = mediumZu(medien, o, i);
         if (b) b.classList.toggle("is-active", an);
@@ -6699,7 +6912,7 @@
         wurzel.querySelector(".nc-hero__ww-pause")
       );
       const buehne = wurzel.querySelector(".nc-hero__ww-stage");
-      const text = (
+      const text2 = (
         /** @type {HTMLElement|null} */
         wurzel.querySelector(".nc-hero__content")
       );
@@ -6789,7 +7002,7 @@
           wurzel.style.removeProperty("--_ww-fuell");
           return;
         }
-        const t = (text == null ? void 0 : text.getBoundingClientRect().height) || 0;
+        const t = (text2 == null ? void 0 : text2.getBoundingClientRect().height) || 0;
         const s = (buehne == null ? void 0 : buehne.getBoundingClientRect().height) || 0;
         wurzel.style.setProperty("--_ww-ausgleich", `${Math.max(0, (t - s) / 2)}px`);
         wurzel.style.setProperty("--_ww-fuell", "0px");
@@ -6995,12 +7208,12 @@
       if (!einheiten.length) return;
       const fehlerhaft = /* @__PURE__ */ new Set();
       const angelegt = [];
-      function zeige(e, text) {
+      function zeige(e, text2) {
         let p = (
           /** @type {HTMLElement|null} */
           dok.getElementById(e.fehlerId)
         );
-        if (text) {
+        if (text2) {
           if (!p) {
             p = dok.createElement("p");
             p.className = "nc-form-error";
@@ -7008,7 +7221,7 @@
             e.wrapper.appendChild(p);
             angelegt.push(p);
           }
-          p.textContent = text;
+          p.textContent = text2;
           e.wrapper.classList.add("nc-form-field--invalid");
           e.ziel.setAttribute("aria-invalid", "true");
           beschreibe(e.ziel, e.fehlerId, true);
@@ -7082,12 +7295,12 @@
         kopf.textContent = titel;
         const ul = dok.createElement("ul");
         ul.className = "nc-validation-summary__list";
-        for (const { e, text } of liste) {
+        for (const { e, text: text2 } of liste) {
           const li = dok.createElement("li");
           li.className = "nc-validation-summary__item";
           const a = dok.createElement("a");
           a.href = `#${e.ziel.id || e.wrapper.id}`;
-          a.textContent = text;
+          a.textContent = text2;
           li.appendChild(a);
           ul.appendChild(li);
         }
@@ -7115,8 +7328,8 @@
       formEl.addEventListener("submit", (ev) => {
         const liste = [];
         for (const e of einheiten) {
-          const text = pruefe(e);
-          if (text) liste.push({ e, text });
+          const text2 = pruefe(e);
+          if (text2) liste.push({ e, text: text2 });
         }
         if (liste.length) {
           ev.preventDefault();
@@ -7372,10 +7585,10 @@
   var BELEGT = /* @__PURE__ */ new WeakSet();
   var kodiere = (s) => encodeURIComponent(s).replace(/-/g, "%2D");
   function textFragment(roh) {
-    const text = roh.replace(/\s+/g, " ").trim();
-    const woerter = text.split(" ");
+    const text2 = roh.replace(/\s+/g, " ").trim();
+    const woerter = text2.split(" ");
     const absaetze = /\n/.test(roh.trim());
-    if (!absaetze && text.length <= KURZ || woerter.length < 2) return `#:~:text=${kodiere(text)}`;
+    if (!absaetze && text2.length <= KURZ || woerter.length < 2) return `#:~:text=${kodiere(text2)}`;
     const n = woerter.length >= 2 * RANDWOERTER ? RANDWOERTER : Math.ceil(woerter.length / 2);
     const anfang = woerter.slice(0, n).join(" ");
     const ende = woerter.slice(woerter.length >= 2 * RANDWOERTER ? -n : n).join(" ");
@@ -7480,13 +7693,13 @@
         });
       }, { signal });
       const bereich = wurzel.closest("[data-teilen-bereich], article");
-      const text = (
+      const text2 = (
         /** @type {HTMLElement|null} */
         (bereich == null ? void 0 : bereich.querySelector("[data-teilen-text]")) || null
       );
-      if (!text || BELEGT.has(text)) return;
-      BELEGT.add(text);
-      signal.addEventListener("abort", () => BELEGT.delete(text));
+      if (!text2 || BELEGT.has(text2)) return;
+      BELEGT.add(text2);
+      signal.addEventListener("abort", () => BELEGT.delete(text2));
       let blase = null;
       let auswahl2 = null;
       let gesperrt2 = null;
@@ -7550,7 +7763,7 @@
           );
           if (neu && !el.contains(neu)) schliesse();
         });
-        text.after(el);
+        text2.after(el);
         return el;
       };
       const setze = (range) => {
@@ -7625,7 +7838,7 @@
           return;
         }
         const range = sel.getRangeAt(0);
-        if (!text.contains(range.startContainer) || !text.contains(range.endContainer)) {
+        if (!text2.contains(range.startContainer) || !text2.contains(range.endContainer)) {
           schliesse();
           return;
         }
@@ -7818,7 +8031,7 @@
   // packages/neo-behaviors/package.json
   var package_default = {
     name: "neo-behaviors",
-    version: "0.27.0",
+    version: "0.28.0",
     private: true,
     description: "Verhalten der NEO-Bauteile (Tabs, Akkordeon, Select, Suche, Formular-Bauteile, Overlays, Navigation) — eine Quelle fuer Drupal, Doku und Theme-Konfigurator",
     type: "module",

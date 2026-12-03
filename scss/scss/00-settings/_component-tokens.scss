@@ -3250,6 +3250,13 @@
   --nc-nav-auswahl-hell-karte:    var(--fnd-primitive-graphit-100);
   --nc-nav-auswahl-abdunkeln:     color-mix(in srgb, var(--fnd-color-always-dark) 45%, transparent);
   --nc-nav-auswahl-karte-schatten: 0 20px 40px -16px color-mix(in srgb, var(--fnd-color-always-dark) 45%, transparent);
+  // Such-Palette (I28 Phase 4), Werte nach dem Zwilling (nz.css .pal, .pal-box, .hit)
+  --nc-nav-auswahl-palette-z:         var(--fnd-z-modal);
+  --nc-nav-auswahl-palette-abdunkeln: color-mix(in srgb, var(--fnd-color-always-dark) 50%, transparent);
+  --nc-nav-auswahl-palette-radius:    var(--fnd-radius-4xl);           // 16px
+  --nc-nav-auswahl-palette-schatten:  0 40px 80px -24px color-mix(in srgb, var(--fnd-color-always-dark) 70%, transparent);
+  --nc-nav-auswahl-palette-gewaehlt:  0.1;                               // Deckkraft am gewählten Treffer
+  --nc-nav-auswahl-hell-mark:         var(--fnd-accent-100);             // Markierung im Treffer (dunkel: Zustandsfarbe 28 %)
 }
 
 // ---------------------------------------------------------------------------

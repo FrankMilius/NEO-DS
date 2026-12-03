@@ -73,6 +73,7 @@
 //   navigation-tab-mega-hidden   { hidden }            Auto-Hide
 // ==========================================================================
 import { sende, nachbar } from './kern.js'
+import { bindeSuchPalette } from './such-palette.js'
 
 const AUSBLENDEN = 200 // ms, Dauer der Ausblende-Transition im SCSS
 const FOKUS_NACH = 130 // ms, zweiter Fokusversuch ins Suchfeld
@@ -469,7 +470,7 @@ export const navigationTabMega = {
 //                 unter die halbe Kopfhoehe reicht, sonst 'hell'. Der Zwilling
 //                 fragt nur nach einem Hero; alle seine Seiten haben einen
 //                 dunklen — ein heller Hero bekaeme sonst helle Schrift.
-//   .is-solid     ab 5 px Scroll, bei offenem Panel oder Drawer (Flaeche,
+//   .is-solid     ab 5 px Scroll, bei offenem Panel, offener Suche oder Drawer (Flaeche,
 //                 Linie, Unschaerfe)
 //   .is-offen     ein Panel ist offen (Flaeche wie das Panel)
 //   .is-ohne-cta, .is-mobil  Platzregel: unter 1200 px mobil (wie
@@ -533,7 +534,9 @@ function bindeAuswahl ({ wurzel, dok, fenster, signal, drawerOffen }) {
     wurzel.dataset.navTon = dunkel ? 'dunkel' : 'hell'
     const offen = !!$('.nav-auswahl__punkt[aria-expanded="true"]')
     wurzel.classList.toggle('is-offen', offen)
-    wurzel.classList.toggle('is-solid', (fenster.scrollY || 0) > 4 || offen || drawerOffen())
+    // Offene Such-Palette: Kopf deckend wie im Zwilling (is-search → is-solid)
+    const suche = !!$('[data-such-palette-oeffnen][aria-expanded="true"]')
+    wurzel.classList.toggle('is-solid', (fenster.scrollY || 0) > 4 || offen || suche || drawerOffen())
   }
 
   const txtDy = () => {
@@ -578,6 +581,11 @@ function bindeAuswahl ({ wurzel, dok, fenster, signal, drawerOffen }) {
     }
   }
 
+  // Such-Palette (Phase 4): Dialog außerhalb des Kopfes, Lupe zeigt per aria-controls darauf
+  const lupe = $('[data-such-palette-oeffnen]')
+  const palette = lupe ? /** @type {HTMLElement|null} */ (dok.getElementById(lupe.getAttribute('aria-controls') || '')) : null
+  if (lupe && palette) bindeSuchPalette({ palette, lupe, kopf: wurzel, dok, signal })
+
   // Aktueller Eintrag im Panel (Zwilling: Strich links). Der Server markiert
   // nur den Menüpunkt; der Eintrag mit genau diesem Pfad bekommt „page“.
   if (!wurzel.querySelector('a.nav-auswahl__eintrag[aria-current]')) {
@@ -597,7 +605,9 @@ function bindeAuswahl ({ wurzel, dok, fenster, signal, drawerOffen }) {
   fenster.addEventListener('load', alles, { signal })
   dok.fonts?.ready?.then(() => { if (!signal.aborted) alles() })
   fenster.addEventListener('scroll', ton, { passive: true, signal })
-  for (const n of ['panel', 'menu', 'drawer']) {
+  // Öffnen und Schließen geben den Zeiger frei (der Klick bringt ein mouseover
+  // mit); bei offener Suche ruht der Gleiter wie im Zwilling auf der Rubrik
+  for (const n of ['panel', 'menu', 'drawer', 'search']) {
     wurzel.addEventListener(`navigation-tab-mega-${n}`, () => { zeiger = null; ton(); setzeGleiter(); kartenLage() }, { signal })
   }
   leiste.addEventListener('mouseover', (e) => {

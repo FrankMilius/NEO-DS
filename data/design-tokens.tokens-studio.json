@@ -17183,6 +17183,36 @@
           "type": "other",
           "description": "Auswahl: Schatten Karte"
         },
+        "nc-nav-auswahl-palette-z": {
+          "value": "{foundation.zindex.modal}",
+          "type": "number",
+          "description": "Auswahl: Ebene der Such-Palette"
+        },
+        "nc-nav-auswahl-palette-abdunkeln": {
+          "value": "color-mix(in srgb, var(--fnd-color-always-dark) 50%, transparent)",
+          "type": "other",
+          "description": "Auswahl: Abdunkeln unter der Such-Palette"
+        },
+        "nc-nav-auswahl-palette-radius": {
+          "value": "{foundation.radius.4xl}",
+          "type": "borderRadius",
+          "description": "Auswahl: Radius Such-Palette"
+        },
+        "nc-nav-auswahl-palette-schatten": {
+          "value": "0 40px 80px -24px color-mix(in srgb, var(--fnd-color-always-dark) 70%, transparent)",
+          "type": "other",
+          "description": "Auswahl: Schatten Such-Palette"
+        },
+        "nc-nav-auswahl-palette-gewaehlt": {
+          "value": "0.1",
+          "type": "number",
+          "description": "Auswahl: Deckkraft gewählter Treffer"
+        },
+        "nc-nav-auswahl-hell-mark": {
+          "value": "{primitives.neutralleitern.lime.shades.100}",
+          "type": "color",
+          "description": "Auswahl hell: Markierung im Treffer"
+        },
         "nc-nav-menu-item-gap": {
           "value": "0.125rem",
           "type": "spacing",

@@ -753,6 +753,183 @@ describe('navigation-tab-mega: Variante auswahl, geschlossener Kopf', () => {
     expect(eintraege[0].getAttribute('aria-current')).toBe('page')
   })
 
+  // I28 Phase 4: Such-Palette (Zwilling R7, G7–G9). Dialog außerhalb des
+  // Kopfes; Index aus den Links der Panels, Vorschläge aus der Block-Einstellung.
+  describe('Such-Palette', () => {
+    const teile = (d) => {
+      const palette = d.$('#suchPalette')
+      return {
+        palette,
+        lupe: d.$('#suchToggle'),
+        feld: /** @type {HTMLInputElement} */ (d.$('#suchPaletteFeld')),
+        vorschlaege: palette.querySelector('.nav-auswahl-palette__vorschlaege'),
+        ergebnisse: palette.querySelector('.nav-auswahl-palette__ergebnisse'),
+        leer: palette.querySelector('.nav-auswahl-palette__leer'),
+        loeschen: palette.querySelector('.nav-auswahl-palette__loeschen'),
+        sichtbareTreffer: () => [...palette.querySelectorAll('.nav-auswahl-palette__treffer')].filter((a) => !a.closest('[hidden]'))
+      }
+    }
+    const tippe = (feld, text) => { feld.value = text; feld.dispatchEvent(new Event('input', { bubbles: true })) }
+
+    it('Lupe öffnet: Palette sichtbar, Fokus im Feld, Ton vom Kopf, Seite gesperrt, Vorschläge, Ereignis search', () => {
+      const d = aufbauA()
+      const ev = alleEreignisse(d.kopf)
+      const p = teile(d)
+      expect(p.palette.hidden).toBe(true)
+      p.lupe.click()
+      expect(p.palette.hidden).toBe(false)
+      expect(p.lupe.getAttribute('aria-expanded')).toBe('true')
+      expect(aktiv()).toBe(p.feld)
+      expect(p.palette.dataset.navTon).toBe('dunkel')
+      expect(document.documentElement.classList.contains('nav-auswahl-gesperrt')).toBe(true)
+      // Wie im Zwilling direkt an body: eine Drupal-Region (sticky, z-index)
+      // würde sonst eine eigene Ebene unter dem Kopf bilden
+      expect(p.palette.parentElement).toBe(document.body)
+      // Wie im Zwilling wird der Kopf bei offener Suche deckend, auch oben auf der Seite
+      expect(d.kopf.classList.contains('is-solid')).toBe(true)
+      expect(p.vorschlaege.hidden).toBe(false)
+      expect(p.ergebnisse.hidden).toBe(true)
+      expect(p.leer.hidden).toBe(true)
+      expect(ev.filter((e) => e.type === 'navigation-tab-mega-search').map((e) => e.detail.open)).toEqual([true])
+      // Wie im Zwilling: Öffnen der Suche gibt den Zeiger frei, der Gleiter
+      // verlässt die Lupe (Klick bringt ein mouseover mit)
+      p.lupe.click()
+      const g = d.$('.nav-auswahl__gleiter')
+      // Ohne aktuelle Rubrik im Muster ruht der Gleiter (nicht is-an)
+      expect(g.classList.contains('is-an')).toBe(false)
+      p.lupe.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }))
+      expect(g.classList.contains('is-an'), 'Zeiger setzt den Gleiter auf die Lupe').toBe(true)
+      p.lupe.click()
+      expect(g.classList.contains('is-an'), 'Suche offen: Gleiter verlässt die Lupe').toBe(false)
+    })
+
+    it('Esc, Esc-Knopf und Klick auf die Abdunklung schließen; Fokus zurück auf die Lupe', () => {
+      const d = aufbauA()
+      const p = teile(d)
+      const ev = alleEreignisse(d.kopf)
+      p.lupe.click()
+      taste(p.feld, 'Escape')
+      expect(p.palette.hidden).toBe(true)
+      expect(p.lupe.getAttribute('aria-expanded')).toBe('false')
+      expect(aktiv()).toBe(p.lupe)
+      expect(document.documentElement.classList.contains('nav-auswahl-gesperrt')).toBe(false)
+      expect(d.kopf.classList.contains('is-solid'), 'oben auf der Seite wieder durchsichtig').toBe(false)
+      p.lupe.click()
+      p.palette.querySelector('[data-such-palette-schliessen]').click()
+      expect(p.palette.hidden).toBe(true)
+      p.lupe.click()
+      p.palette.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+      expect(p.palette.hidden).toBe(true)
+      p.lupe.click()
+      p.palette.querySelector('.nav-auswahl-palette__box').dispatchEvent(new MouseEvent('click', { bubbles: true }))
+      expect(p.palette.hidden, 'Klick in die Box schließt nicht').toBe(false)
+      expect(ev.filter((e) => e.type === 'navigation-tab-mega-search').map((e) => e.detail.open)).toEqual([true, false, true, false, true, false, true])
+    })
+
+    it('⌘K, Strg+K und / öffnen — nicht aus einem Eingabefeld heraus', () => {
+      const d = aufbauA()
+      const p = teile(d)
+      const kurz = (init, ziel = document.body) => { const e = new KeyboardEvent('keydown', { bubbles: true, cancelable: true, ...init }); ziel.dispatchEvent(e); return e }
+      expect(kurz({ key: 'k', metaKey: true }).defaultPrevented).toBe(true)
+      expect(p.palette.hidden).toBe(false)
+      taste(p.feld, 'Escape')
+      kurz({ key: 'k', ctrlKey: true })
+      expect(p.palette.hidden).toBe(false)
+      taste(p.feld, 'Escape')
+      kurz({ key: '/' })
+      expect(p.palette.hidden).toBe(false)
+      taste(p.feld, 'Escape')
+      const eingabe = document.createElement('input')
+      d.b.append(eingabe)
+      const e = kurz({ key: '/' }, eingabe)
+      expect(e.defaultPrevented).toBe(false)
+      expect(p.palette.hidden).toBe(true)
+      kurz({ key: 'k', metaKey: true }, eingabe)
+      expect(p.palette.hidden).toBe(true)
+    })
+
+    it('Treffer aus den Panel-Links: ohne Akzente, markiert, mit Ort „Menüpunkt › Gruppe“, höchstens 8', () => {
+      const d = aufbauA()
+      const p = teile(d)
+      const eintrag = d.$('.nav-auswahl__gruppe a.nav-auswahl__eintrag')
+      const gruppe = eintrag.closest('.nav-auswahl__gruppe').querySelector('.nav-auswahl__eyebrow').textContent.trim()
+      const punkt = d.$(`[aria-controls="${eintrag.closest('.nav-auswahl__panel').id}"] .nav-auswahl__label`).textContent.trim()
+      const label = eintrag.textContent.trim()
+      p.lupe.click()
+      // Großschreibung und Akzente spielen keine Rolle
+      const roh = label.split(' ')[0].slice(0, 4)
+      const begriff = roh.toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+      tippe(p.feld, begriff)
+      expect(p.vorschlaege.hidden).toBe(true)
+      expect(p.ergebnisse.hidden).toBe(false)
+      expect(p.leer.hidden).toBe(true)
+      const treffer = p.sichtbareTreffer()
+      expect(treffer.length).toBeGreaterThan(0)
+      expect(treffer.length).toBeLessThanOrEqual(8)
+      const t = treffer.find((a) => a.getAttribute('href') === eintrag.getAttribute('href'))
+      expect(t, 'Eintrag gefunden').toBeTruthy()
+      expect(t.querySelector('.nav-auswahl-palette__treffer-label mark').textContent).toBe(roh)
+      expect(t.querySelector('.nav-auswahl-palette__ort').textContent).toBe(`${punkt} › ${gruppe}`)
+      expect(p.palette.querySelector('[data-such-palette-zahl]').textContent).toBe(String(treffer.length))
+      expect(p.loeschen.hidden).toBe(false)
+    })
+
+    it('Kein Treffer: Hinweis mit dem Begriff, Ergebnisse verborgen', () => {
+      const d = aufbauA()
+      const p = teile(d)
+      p.lupe.click()
+      tippe(p.feld, 'xqzvw')
+      expect(p.leer.hidden).toBe(false)
+      expect(p.ergebnisse.hidden).toBe(true)
+      expect(p.vorschlaege.hidden).toBe(true)
+      expect(p.palette.querySelector('[data-such-palette-begriff]').textContent).toBe('xqzvw')
+    })
+
+    it('Pfeiltasten wandern umlaufend, Enter öffnet den gewählten Treffer, ohne Wahl schickt das Formular', () => {
+      const d = aufbauA()
+      const p = teile(d)
+      p.lupe.click()
+      const liste = p.sichtbareTreffer()
+      expect(liste.length).toBeGreaterThan(1)
+      const gewaehlt = () => p.sichtbareTreffer().findIndex((a) => a.classList.contains('is-aktiv'))
+      // ohne Wahl: Enter bleibt dem Formular (/?search=)
+      expect(taste(p.feld, 'Enter').defaultPrevented).toBe(false)
+      taste(p.feld, 'ArrowDown')
+      expect(gewaehlt()).toBe(0)
+      taste(p.feld, 'ArrowUp')
+      expect(gewaehlt()).toBe(liste.length - 1)
+      taste(p.feld, 'ArrowDown')
+      expect(gewaehlt()).toBe(0)
+      const klick = vi.fn((e) => e.preventDefault())
+      liste[0].addEventListener('click', klick)
+      expect(taste(p.feld, 'Enter').defaultPrevented).toBe(true)
+      expect(klick).toHaveBeenCalledTimes(1)
+    })
+
+    it('Löschen-Knopf und Themen-Chip; Tab bleibt in der Palette', () => {
+      const d = aufbauA()
+      const p = teile(d)
+      p.lupe.click()
+      expect(p.loeschen.hidden).toBe(true)
+      tippe(p.feld, 'xqzvw')
+      p.loeschen.click()
+      expect(p.feld.value).toBe('')
+      expect(p.vorschlaege.hidden).toBe(false)
+      expect(p.loeschen.hidden).toBe(true)
+      expect(aktiv()).toBe(p.feld)
+      const chip = p.palette.querySelector('[data-such-palette-thema]')
+      chip.click()
+      expect(p.feld.value).toBe(chip.textContent.trim())
+      expect(aktiv()).toBe(p.feld)
+      // Fokus-Falle: vom letzten Bedienbaren weiter zum ersten
+      const box = p.palette.querySelector('.nav-auswahl-palette__box')
+      const bedienbar = [...box.querySelectorAll('a[href], button:not([disabled]), input')].filter((el) => !el.closest('[hidden]') && !el.hidden)
+      bedienbar.at(-1).focus()
+      taste(bedienbar.at(-1), 'Tab')
+      expect(aktiv()).toBe(bedienbar[0])
+    })
+  })
+
   it('Klick auf die Abdunklung (den Kopf selbst) schließt das Mega-Panel', () => {
     const d = aufbauA()
     d.mega.click()
