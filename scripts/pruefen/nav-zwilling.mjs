@@ -133,7 +133,10 @@ function fuehlen () {
   const punkte = nav ? [...nav.querySelectorAll(':scope > ul > li > :is(a, button)')].filter(sichtbar) : []
   const menue = {}
   for (const p of punkte) {
-    const lab = [...p.querySelectorAll('span')].find((s) => sichtbar(s) && s.children.length === 0 && s.textContent.trim()) || p
+    // Beschriftung = sichtbarer Span mit Text ohne sichtbare Kinder. Der
+    // Zwilling hängt eine 0×0-Messmarke (.bl) in die erste Beschriftung;
+    // sie zählt nicht als Kind (I28 Phase 2).
+    const lab = [...p.querySelectorAll('span')].find((s) => sichtbar(s) && ![...s.children].some(sichtbar) && s.textContent.trim()) || p
     menue[lab.textContent.trim()] = box(lab)
   }
   const symbole = {}

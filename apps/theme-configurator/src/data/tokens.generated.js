@@ -1,6 +1,6 @@
 // AUTO-GENERATED from data/design-tokens.json — DO NOT EDIT DIRECTLY.
 // Token Contract v2.0.0 — Theme Configurator App Data Model
-// Generated: 2026-11-28
+// Generated: 2026-12-02
 
 // ==========================================================================
 // NEO Theme Configurator — Token Data Model (Generated)
@@ -23898,7 +23898,11 @@ export const componentTokenGroups = [
           "nc-nav-menu-kicker-margin-bottom",
           "nc-nav-menu-callout-card-radius",
           "nc-nav-menu-callout-card-padding",
-          "nc-nav-menu-callout-card-min-height"
+          "nc-nav-menu-callout-card-min-height",
+          "nc-nav-auswahl-hoehe",
+          "nc-nav-auswahl-hoehe-niedrig",
+          "nc-nav-auswahl-knopf",
+          "nc-nav-auswahl-radius"
         ]
       },
       {
@@ -23959,7 +23963,19 @@ export const componentTokenGroups = [
           "nc-nav-menu-link-hover-bg",
           "nc-nav-menu-indicator-color",
           "nc-nav-menu-featured-bg",
-          "nc-nav-menu-kicker-color"
+          "nc-nav-menu-kicker-color",
+          "nc-nav-auswahl-dunkel-fg",
+          "nc-nav-auswahl-dunkel-grund",
+          "nc-nav-auswahl-dunkel-panel",
+          "nc-nav-auswahl-dunkel-linie",
+          "nc-nav-auswahl-dunkel-zustand",
+          "nc-nav-auswahl-hell-fg",
+          "nc-nav-auswahl-hell-grund",
+          "nc-nav-auswahl-hell-panel",
+          "nc-nav-auswahl-hell-linie",
+          "nc-nav-auswahl-hell-zustand",
+          "nc-nav-auswahl-cta-bg",
+          "nc-nav-auswahl-cta-fg"
         ]
       },
       {
@@ -23971,7 +23987,9 @@ export const componentTokenGroups = [
           "nc-nav-blur",
           "nc-nav-z-index",
           "nc-nav-menu-duration",
-          "nc-nav-menu-ease"
+          "nc-nav-menu-ease",
+          "nc-nav-auswahl-hover",
+          "nc-nav-auswahl-offen"
         ]
       },
       {
@@ -24552,6 +24570,114 @@ export const componentTokenGroups = [
         "label": "Max Width",
         "type": "size",
         "default": "var(--container-xwide)"
+      },
+      {
+        "id": "nc-nav-auswahl-hoehe",
+        "label": "Auswahl: Kopfhöhe",
+        "type": "size",
+        "default": "72px"
+      },
+      {
+        "id": "nc-nav-auswahl-hoehe-niedrig",
+        "label": "Auswahl: Kopfhöhe niedrig",
+        "type": "size",
+        "default": "56px"
+      },
+      {
+        "id": "nc-nav-auswahl-knopf",
+        "label": "Auswahl: Knopfhöhe",
+        "type": "size",
+        "default": "36px"
+      },
+      {
+        "id": "nc-nav-auswahl-radius",
+        "label": "Auswahl: Radius",
+        "type": "size",
+        "default": "var(--fnd-radius-lg)"
+      },
+      {
+        "id": "nc-nav-auswahl-hover",
+        "label": "Auswahl: Deckkraft Hover",
+        "type": "opacity",
+        "default": "0.22"
+      },
+      {
+        "id": "nc-nav-auswahl-offen",
+        "label": "Auswahl: Deckkraft offen",
+        "type": "opacity",
+        "default": "0.28"
+      },
+      {
+        "id": "nc-nav-auswahl-dunkel-fg",
+        "label": "Auswahl dunkel: Schrift",
+        "type": "color",
+        "default": "var(--fnd-primitive-graphit-100)"
+      },
+      {
+        "id": "nc-nav-auswahl-dunkel-grund",
+        "label": "Auswahl dunkel: Grund",
+        "type": "color",
+        "default": "color-mix(in srgb, var(--fnd-primitive-graphit-950) 35%, var(--fnd-primitive-black-100))"
+      },
+      {
+        "id": "nc-nav-auswahl-dunkel-panel",
+        "label": "Auswahl dunkel: Panel",
+        "type": "color",
+        "default": "color-mix(in srgb, var(--fnd-primitive-graphit-950) 65%, var(--fnd-primitive-black-100))"
+      },
+      {
+        "id": "nc-nav-auswahl-dunkel-linie",
+        "label": "Auswahl dunkel: Linie",
+        "type": "color",
+        "default": "color-mix(in srgb, var(--fnd-color-always-light) 9%, transparent)"
+      },
+      {
+        "id": "nc-nav-auswahl-dunkel-zustand",
+        "label": "Auswahl dunkel: Zustand",
+        "type": "color",
+        "default": "var(--fnd-primitive-medien-gruen-500)"
+      },
+      {
+        "id": "nc-nav-auswahl-hell-fg",
+        "label": "Auswahl hell: Schrift",
+        "type": "color",
+        "default": "color-mix(in srgb, var(--fnd-primitive-graphit-950) 75%, var(--fnd-primitive-black-100))"
+      },
+      {
+        "id": "nc-nav-auswahl-hell-grund",
+        "label": "Auswahl hell: Grund",
+        "type": "color",
+        "default": "var(--fnd-color-always-light)"
+      },
+      {
+        "id": "nc-nav-auswahl-hell-panel",
+        "label": "Auswahl hell: Panel",
+        "type": "color",
+        "default": "var(--fnd-color-always-light)"
+      },
+      {
+        "id": "nc-nav-auswahl-hell-linie",
+        "label": "Auswahl hell: Linie",
+        "type": "color",
+        "default": "color-mix(in srgb, var(--nc-nav-auswahl-hell-fg) 9%, transparent)"
+      },
+      {
+        "id": "nc-nav-auswahl-hell-zustand",
+        "label": "Auswahl hell: Zustand",
+        "type": "color",
+        "default": "color-mix(in srgb, var(--fnd-primitive-medien-gruen-500) 40%, var(--fnd-primitive-black-100))"
+      },
+      {
+        "id": "nc-nav-auswahl-cta-bg",
+        "label": "Auswahl: CTA Fläche",
+        "type": "color",
+        "default": "var(--fnd-primitive-accent-500)"
+      },
+      {
+        "id": "nc-nav-auswahl-cta-fg",
+        "label": "Auswahl: CTA Schrift",
+        "type": "color",
+        "default": "color-mix(in srgb, var(--fnd-primitive-graphit-950) 45%, var(--fnd-primitive-black-100))"
       },
       {
         "id": "nc-nav-menu-item-gap",

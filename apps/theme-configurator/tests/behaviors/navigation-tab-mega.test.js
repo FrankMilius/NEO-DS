@@ -12,10 +12,14 @@ import { anbinden, abbinden } from 'neo-behaviors'
 import { lebendigesMarkup, zellenMarkup, buehne, taste, tastenAus, deckeTastenAb, sammle, passtZumRecipe } from './_helfer.js'
 import { vorlageFuer } from '../../src/arena-templates/index.js'
 import { normalisiereRecipe, specimenAnsicht } from '../../src/lib/recipe-arena.js'
-import { rohesRecipe } from '../arena/_recipes.js'
+import { rohesRecipe, WURZEL } from '../arena/_recipes.js'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 
 const ID = 'navigation-tab-mega'
-afterEach(() => { document.body.innerHTML = ''; vi.useRealTimers() })
+// Erst loesen, dann leeren: sonst haengen Klick-Lauscher alter Instanzen am
+// Dokument und greifen nach Panels, die es nicht mehr gibt (I28 Phase 2).
+afterEach(() => { abbinden(document.body); document.body.innerHTML = ''; vi.useRealTimers() })
 const aktiv = () => document.activeElement
 
 /** Desktop- (Standard) oder Mobil-Instanz, gebunden. */
@@ -26,7 +30,7 @@ function aufbau ({ specimen = 'desktop-geschlossen', vorBinden, markup } = {}) {
   anbinden(b)
   const $ = (s) => b.querySelector(s)
   const $$ = (s) => [...b.querySelectorAll(s)]
-  const ziel = (el) => document.getElementById(el.getAttribute('aria-controls'))
+  const ziel = (el) => (el ? document.getElementById(el.getAttribute('aria-controls')) : null)
   const knoepfe = $$('.nav-btn')
   const menue = (art) => {
     const knopf = $(`.hdr-btn[id$="${art === 'sprache' ? 'langToggle' : 'themeToggle'}"]`)
@@ -570,5 +574,154 @@ describe('navigation-tab-mega: Variante zentriert', () => {
     const saetze = d.$$('.m-drawer .nav-eintrag__desc')
     expect(saetze.length).toBeGreaterThan(0)
     expect(saetze.every((s) => s.closest('a.m-link--eintrag'))).toBe(true)
+  })
+})
+
+// ---------------------------------------------------------------------------
+// Variante „auswahl“ (I28 Phase 2): geschlossener Kopf wie der digitale
+// Zwilling R7. jsdom rechnet kein Layout — die Masse, die das Behavior liest,
+// werden je Element gesetzt (Rechteck, Breite der Liste, Fensterbreite).
+// ---------------------------------------------------------------------------
+describe('navigation-tab-mega: Variante auswahl, geschlossener Kopf', () => {
+  const muster = () => readFileSync(resolve(WURZEL, 'data/markup/navigation-tab-mega.html'), 'utf8').split(/<!--\s*@fassung:[^>]*-->/)[10]
+  const rechteck = (el, r) => { el.getBoundingClientRect = () => ({ x: r.left, y: r.top, right: r.left + r.width, bottom: r.top + r.height, ...r }) }
+  const fenster = (w, h = 1080) => {
+    Object.defineProperty(window, 'innerWidth', { value: w, configurable: true })
+    Object.defineProperty(window, 'innerHeight', { value: h, configurable: true })
+  }
+  const scrolle = (y) => { Object.defineProperty(window, 'scrollY', { value: y, configurable: true }); window.dispatchEvent(new Event('scroll')) }
+  afterEach(() => { fenster(1024, 768); Object.defineProperty(window, 'scrollY', { value: 0, configurable: true }) })
+
+  /**
+   * Bühne mit Hero danach und Massen wie im Zwilling bei 1920 px: Leiste so
+   * breit wie das Fenster, Logo 137, Menü 648, Aktionen 315 mit CTA bzw. 151
+   * ohne. jsdom kennt keinen Container → Kante 16 px (Mindestwert). Voll
+   * passt ab 137 + 648 + 315 + 48 + 64 = 1212 px Innenbreite, also ab
+   * 1244 px Fensterbreite; ohne CTA ab 1048 px Innenbreite.
+   */
+  function aufbauA ({ w = 1920, hero = 'dunkel', heroUnten = 700, vorBinden } = {}) {
+    fenster(w)
+    window.requestAnimationFrame = (fn) => { fn(0); return 0 }
+    const heroHtml = hero ? `<section class="nc-hero${hero === 'dunkel' ? ' nc-hero--surface-dark' : ''}"></section>` : ''
+    return aufbau({
+      markup: muster() + heroHtml,
+      vorBinden: (kopf, b) => {
+        kopf.setAttribute('data-neo-nav-autohide', 'aus')
+        const leiste = kopf.querySelector('.nav-auswahl__leiste')
+        Object.defineProperty(leiste, 'clientWidth', { get: () => window.innerWidth, configurable: true })
+        rechteck(leiste, { left: 0, top: 0, width: window.innerWidth, height: 72 })
+        rechteck(kopf.querySelector('.nav-auswahl__logo'), { left: 192, top: 28, width: 137, height: 15 })
+        Object.defineProperty(kopf.querySelector('.nav-auswahl__liste'), 'scrollWidth', { get: () => 648, configurable: true })
+        const akt = kopf.querySelector('.nav-auswahl__aktionen')
+        const schmal = () => kopf.classList.contains('is-ohne-cta') || kopf.classList.contains('is-mobil')
+        akt.getBoundingClientRect = () => ({ left: 0, top: 18, height: 36, width: schmal() ? 151 : 315 })
+        const h = b.querySelector('.nc-hero')
+        if (h) rechteck(h, { left: 0, top: 0, width: window.innerWidth, height: heroUnten })
+        vorBinden?.(kopf, b)
+      }
+    })
+  }
+
+  it('Ton vom Hero: dunkler Hero unter dem halben Kopf → dunkel, sonst hell; ohne oder mit hellem Hero hell', () => {
+    expect(aufbauA().kopf.dataset.navTon).toBe('dunkel')
+    document.body.innerHTML = ''
+    expect(aufbauA({ heroUnten: 30 }).kopf.dataset.navTon).toBe('hell')
+    document.body.innerHTML = ''
+    expect(aufbauA({ hero: null }).kopf.dataset.navTon).toBe('hell')
+    document.body.innerHTML = ''
+    expect(aufbauA({ hero: 'hell' }).kopf.dataset.navTon).toBe('hell')
+  })
+
+  it('Ton folgt dem Scrollen: Hero aus dem Kopf → hell; ab 5 px Scroll is-solid', () => {
+    const d = aufbauA()
+    expect(d.kopf.classList.contains('is-solid')).toBe(false)
+    rechteck(d.b.querySelector('.nc-hero'), { left: 0, top: -680, width: 1920, height: 700 })
+    scrolle(680)
+    expect(d.kopf.dataset.navTon).toBe('hell')
+    expect(d.kopf.classList.contains('is-solid')).toBe(true)
+    rechteck(d.b.querySelector('.nc-hero'), { left: 0, top: -4, width: 1920, height: 700 })
+    scrolle(4)
+    expect(d.kopf.dataset.navTon).toBe('dunkel')
+    expect(d.kopf.classList.contains('is-solid')).toBe(false)
+  })
+
+  it('offenes Panel macht den Kopf fest (is-solid, is-offen)', () => {
+    const d = aufbauA()
+    d.mega.click()
+    expect(d.kopf.classList.contains('is-solid')).toBe(true)
+    expect(d.kopf.classList.contains('is-offen')).toBe(true)
+    d.mega.click()
+    expect(d.kopf.classList.contains('is-offen')).toBe(false)
+    expect(d.kopf.classList.contains('is-solid')).toBe(false)
+  })
+
+  it('Platzregel: unter 1200 px mobil; zu eng erst ohne CTA, dann mobil; sonst voll', () => {
+    const zustand = (d) => (d.kopf.classList.contains('is-mobil') ? 'mobil' : d.kopf.classList.contains('is-ohne-cta') ? 'ohne-cta' : 'voll')
+    const fall = (w, menue = 648) => {
+      const d = aufbauA({ w, vorBinden: (k) => Object.defineProperty(k.querySelector('.nav-auswahl__liste'), 'scrollWidth', { get: () => menue, configurable: true }) })
+      const z = zustand(d)
+      document.body.innerHTML = ''
+      return z
+    }
+    expect(fall(1199)).toBe('mobil')
+    expect(fall(1200)).toBe('ohne-cta')
+    expect(fall(1243)).toBe('ohne-cta')
+    expect(fall(1244)).toBe('voll')
+    expect(fall(1920)).toBe('voll')
+    // auch ohne CTA zu eng → mobil
+    expect(fall(1300, 1100)).toBe('mobil')
+    // Fenster wird breiter: Klassen folgen
+    const d = aufbauA({ w: 1200 })
+    expect(zustand(d)).toBe('ohne-cta')
+    fenster(1600)
+    window.dispatchEvent(new Event('resize'))
+    expect(zustand(d)).toBe('voll')
+  })
+
+  it('Inhaltskante: --nav-auswahl-kante aus dem Inhalts-Container, mindestens 16 px', () => {
+    const d = aufbauA()
+    expect(d.kopf.style.getPropertyValue('--nav-auswahl-kante')).toBe('16px')
+  })
+
+  it('Gleiter liegt auf der aktuellen Rubrik, wandert beim Zeigen und kehrt zurück', () => {
+    const d = aufbauA({ vorBinden: (k) => { k.dataset.neoNavPfad = '/produkte/ai' } })
+    const g = d.$('.nav-auswahl__gleiter')
+    const punkte = d.$$('.nav-auswahl__punkt')
+    punkte.forEach((p, i) => rechteck(p, { left: 365 + i * 120, top: 18, width: 108, height: 36 }))
+    const aktuell = d.$('.nav-auswahl__punkt[aria-current]')
+    expect(aktuell).not.toBeNull()
+    window.dispatchEvent(new Event('resize'))
+    const i = punkte.indexOf(aktuell)
+    expect(g.classList.contains('is-an')).toBe(true)
+    expect(g.classList.contains('is-offen')).toBe(false)
+    expect(g.style.transform).toBe(`translate(${365 + i * 120}px, 18px)`)
+    expect(g.style.width).toBe('108px')
+    const anderer = punkte[(i + 1) % punkte.length]
+    anderer.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }))
+    expect(g.style.transform).toBe(`translate(${365 + punkte.indexOf(anderer) * 120}px, 18px)`)
+    d.$('.nav-auswahl__leiste').dispatchEvent(new MouseEvent('mouseleave'))
+    expect(g.style.transform).toBe(`translate(${365 + i * 120}px, 18px)`)
+  })
+
+  it('ohne aktuelle Rubrik und ohne Zeiger ist der Gleiter aus; offenes Panel → is-an und is-offen', () => {
+    const d = aufbauA({ vorBinden: (k) => { k.dataset.neoNavPfad = '/gibt-es-nicht' } })
+    const g = d.$('.nav-auswahl__gleiter')
+    expect(g.classList.contains('is-an')).toBe(false)
+    d.mega.click()
+    expect(g.classList.contains('is-an') && g.classList.contains('is-offen')).toBe(true)
+  })
+
+  it('kein Auto-Hide: der Kopf bleibt beim Scrollen stehen wie im Zwilling', () => {
+    const d = aufbauA({ vorBinden: (k) => k.removeAttribute('data-neo-nav-autohide') })
+    scrolle(0); scrolle(300); scrolle(900)
+    expect(d.kopf.classList.contains('is-nav-hidden')).toBe(false)
+    expect(d.kopf.classList.contains('is-solid')).toBe(true)
+  })
+
+  it('Standard bleibt unberührt (kein Ton, keine Platzklassen, keine Kante)', () => {
+    const d = aufbau()
+    expect(d.kopf.dataset.navTon).toBeUndefined()
+    expect(['is-solid', 'is-mobil', 'is-ohne-cta'].some((k) => d.kopf.classList.contains(k))).toBe(false)
+    expect(d.kopf.style.getPropertyValue('--nav-auswahl-kante')).toBe('')
   })
 })

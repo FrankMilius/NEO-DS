@@ -88,7 +88,8 @@ describe('navigation-tab-mega aus dem Recipe', () => {
     const r = rohesRecipe(ID)
     const ziel = 'apps/theme-configurator/src/components/laboratory/RecipeArena.vue'
     expect(r.meta.pipeline.arena).toBe(ziel)
-    expect(r.meta.pipeline.scss).toEqual(['scss/scss/07-organisms/_navigation-tab-mega.scss'])
+    // Seit I28: Variante „auswahl“ als Teildatei derselben Komponente
+    expect(r.meta.pipeline.scss).toEqual(['scss/scss/07-organisms/_navigation-tab-mega-auswahl.scss', 'scss/scss/07-organisms/_navigation-tab-mega.scss'])
     for (const p of [...r.meta.pipeline.scss, r.meta.pipeline.story, 'data/markup/navigation-tab-mega.html']) expect(existsSync(resolve(WURZEL, p)), p).toBe(true)
     const spec = JSON.parse(readFileSync(resolve(WURZEL, `specs/${ID}.spec.json`), 'utf8'))
     expect(JSON.stringify(spec)).toContain(ziel)
@@ -96,7 +97,7 @@ describe('navigation-tab-mega aus dem Recipe', () => {
     expect(reg.components[ID].paths.arena).toBe(ziel)
     expect(reg.components[ID].paths.scss).toEqual(r.meta.pipeline.scss)
     const index = readFileSync(resolve(WURZEL, 'scss/scss/07-organisms/_index.scss'), 'utf8')
-    expect(index).toMatch(/@forward 'navigation-tab-mega';/)
+    expect(index).toMatch(/@forward 'navigation-tab-mega';\s*(\/\/[^\n]*\n\s*)*@forward 'navigation-tab-mega-auswahl';/)
   })
 
   it('nur Klassen aus styles.css bzw. der Anatomie; Arena-Rahmen nie an Bauteil-Elementen', () => {

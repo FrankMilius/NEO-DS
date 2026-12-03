@@ -35287,6 +35287,180 @@
           }
         }
       },
+      "nc-nav-auswahl-hoehe": {
+        "$type": "dimension",
+        "$value": {
+          "value": 72,
+          "unit": "px"
+        },
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl: Kopfhöhe",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-nav-auswahl-hoehe-niedrig": {
+        "$type": "dimension",
+        "$value": {
+          "value": 56,
+          "unit": "px"
+        },
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl: Kopfhöhe niedrig",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-nav-auswahl-knopf": {
+        "$type": "dimension",
+        "$value": {
+          "value": 36,
+          "unit": "px"
+        },
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl: Knopfhöhe",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-nav-auswahl-radius": {
+        "$value": "{foundation._configurator.radius.lg}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl: Radius",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-nav-auswahl-hover": {
+        "$value": "0.22",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl: Deckkraft Hover",
+            "cssType": "opacity"
+          }
+        }
+      },
+      "nc-nav-auswahl-offen": {
+        "$value": "0.28",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl: Deckkraft offen",
+            "cssType": "opacity"
+          }
+        }
+      },
+      "nc-nav-auswahl-dunkel-fg": {
+        "$value": "{primitives.neutralleitern.graphit.shades.100}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl dunkel: Schrift",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-nav-auswahl-dunkel-grund": {
+        "$value": "color-mix(in srgb, var(--fnd-primitive-graphit-950) 35%, var(--fnd-primitive-black-100))",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl dunkel: Grund",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-nav-auswahl-dunkel-panel": {
+        "$value": "color-mix(in srgb, var(--fnd-primitive-graphit-950) 65%, var(--fnd-primitive-black-100))",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl dunkel: Panel",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-nav-auswahl-dunkel-linie": {
+        "$value": "color-mix(in srgb, var(--fnd-color-always-light) 9%, transparent)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl dunkel: Linie",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-nav-auswahl-dunkel-zustand": {
+        "$value": "{primitives.supporting.medien-gruen.shades.500}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl dunkel: Zustand",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-nav-auswahl-hell-fg": {
+        "$value": "color-mix(in srgb, var(--fnd-primitive-graphit-950) 75%, var(--fnd-primitive-black-100))",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl hell: Schrift",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-nav-auswahl-hell-grund": {
+        "$value": "{primitives.foundation.white.shades.100}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl hell: Grund",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-nav-auswahl-hell-panel": {
+        "$value": "{primitives.foundation.white.shades.100}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl hell: Panel",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-nav-auswahl-hell-linie": {
+        "$value": "color-mix(in srgb, var(--nc-nav-auswahl-hell-fg) 9%, transparent)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl hell: Linie",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-nav-auswahl-hell-zustand": {
+        "$value": "color-mix(in srgb, var(--fnd-primitive-medien-gruen-500) 40%, var(--fnd-primitive-black-100))",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl hell: Zustand",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-nav-auswahl-cta-bg": {
+        "$value": "{primitives.brand.accent.shades.500}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl: CTA Fläche",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-nav-auswahl-cta-fg": {
+        "$value": "color-mix(in srgb, var(--fnd-primitive-graphit-950) 45%, var(--fnd-primitive-black-100))",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl: CTA Schrift",
+            "cssType": "color"
+          }
+        }
+      },
       "nc-nav-menu-item-gap": {
         "$type": "dimension",
         "$value": {

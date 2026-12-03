@@ -58,7 +58,8 @@
 //                8 px), weg beim Hochscrollen; gesperrt, solange etwas offen
 //                ist oder der Fokus im Header liegt; Spruenge mit
 //                [data-neo-sprung] an <html> zaehlen nicht.
-//                data-neo-nav-autohide="aus" schaltet es ab (Arena).
+//                data-neo-nav-autohide="aus" schaltet es ab (Arena), die
+//                Variante auswahl hat es nicht (Kopf bleibt stehen).
 //
 // Ereignisse (alle an der Wurzel, bubbles):
 //   navigation-tab-mega-panel    { value, open }       value = data-panel
@@ -419,7 +420,8 @@ export const navigationTabMega = {
     }
 
     // --- Auto-Hide ---------------------------------------------------------
-    if (wurzel.dataset.neoNavAutohide !== 'aus') {
+    // Variante auswahl: der Kopf bleibt stehen und wird beim Scrollen fest (Zwilling R7)
+    if (wurzel.dataset.neoNavAutohide !== 'aus' && wurzel.dataset.navVariante !== 'auswahl') {
       const VERSTECKT = 'is-nav-hidden'
       let zuletzt = fenster.scrollY || 0
       let wartet = false
@@ -447,6 +449,9 @@ export const navigationTabMega = {
       pruefe()
     }
 
+    // --- Variante auswahl: Kopf wie der digitale Zwilling R7 --------------
+    if (wurzel.dataset.navVariante === 'auswahl') bindeAuswahl({ wurzel, dok, fenster, signal, drawerOffen })
+
     signal.addEventListener('abort', () => {
       for (const u of uhren) fenster.clearTimeout(u)
       uhren.clear()
@@ -454,4 +459,125 @@ export const navigationTabMega = {
       for (const s of bildschirme()) s.removeAttribute('inert')
     })
   }
+}
+
+// ==========================================================================
+// Variante „auswahl“ (I28, Entwurf R7 „Deine Auswahl“ des digitalen
+// Zwillings, navi-zwilling/build/logic.js). Hier nur die Leiste; Panels,
+// Such-Palette und Drawer folgen in eigenen Phasen. Setzt am Kopf:
+//   data-nav-ton  'dunkel', solange ein dunkler Hero (.nc-hero--surface-dark)
+//                 unter die halbe Kopfhoehe reicht, sonst 'hell'. Der Zwilling
+//                 fragt nur nach einem Hero; alle seine Seiten haben einen
+//                 dunklen — ein heller Hero bekaeme sonst helle Schrift.
+//   .is-solid     ab 5 px Scroll, bei offenem Panel oder Drawer (Flaeche,
+//                 Linie, Unschaerfe)
+//   .is-offen     ein Panel ist offen (Flaeche wie das Panel)
+//   .is-ohne-cta, .is-mobil  Platzregel: unter 1200 px mobil (wie
+//                 --nc-nav-orch-mobile-breakpoint); passt die Leiste nicht
+//                 (Logo + Menue + Aktionen + 2 × 24 Raster + 2 × 32 Luft),
+//                 erst ohne CTA, dann mobil
+//   --nav-auswahl-kante   Inhaltskante: linke Innenkante eines .nc-container,
+//                 mindestens 16 px — Logo und Aktionen stehen daran
+//   --nav-auswahl-txt-dy  verschiebt Beschriftungen, bis die Mitte der
+//                 Versalien auf der Mitte der Leiste liegt (Schriftmass aus
+//                 dem Canvas; nach document.fonts.ready neu)
+// und fuehrt den Gleiter (.nav-auswahl__gleiter): auf dem Ziel des Zeigers,
+// sonst dem geoeffneten Punkt, dem offenen Kopfmenue oder der aktuellen
+// Rubrik; .is-an sichtbar, .is-offen (Ziel aufgeklappt) kraeftiger.
+// ==========================================================================
+const MOBIL_UNTER = 1200 // px
+const KOPF_LUFT = 2 * 24 + 2 * 32 // px
+
+/** @param {{ wurzel: HTMLElement, dok: Document, fenster: any, signal: AbortSignal, drawerOffen: () => boolean }} o */
+function bindeAuswahl ({ wurzel, dok, fenster, signal, drawerOffen }) {
+  const $ = (s) => /** @type {HTMLElement|null} */ (wurzel.querySelector(s))
+  const leiste = $('.nav-auswahl__leiste')
+  if (!leiste) return
+  const logo = $('.nav-auswahl__logo')
+  const liste = $('.nav-auswahl__liste')
+  const aktionen = $('.nav-auswahl__aktionen')
+  const gleiter = $('.nav-auswahl__gleiter')
+  const hero = /** @type {HTMLElement|null} */ (dok.querySelector('.nc-hero'))
+  const rect = (el) => el.getBoundingClientRect()
+  let kante = 16
+  let zeiger = /** @type {HTMLElement|null} */ (null)
+
+  const messeKante = () => {
+    const probe = dok.createElement('div')
+    probe.className = 'nc-container'
+    probe.style.cssText = 'height:0;overflow:hidden;visibility:hidden'
+    wurzel.append(probe)
+    const links = rect(probe).left || 0
+    const innen = parseFloat(fenster.getComputedStyle(probe).paddingLeft) || 0
+    probe.remove()
+    kante = Math.max(16, links + innen)
+    wurzel.style.setProperty('--nav-auswahl-kante', `${Math.round(kante * 100) / 100}px`)
+  }
+
+  const platz = () => {
+    wurzel.classList.remove('is-ohne-cta', 'is-mobil')
+    if (fenster.innerWidth < MOBIL_UNTER) { wurzel.classList.add('is-mobil'); return }
+    const zuEng = () => (logo ? rect(logo).width : 0) + (liste ? liste.scrollWidth : 0) + (aktionen ? rect(aktionen).width : 0) + KOPF_LUFT > leiste.clientWidth - 2 * kante
+    if (!zuEng()) return
+    if ($('.nav-auswahl__cta')) {
+      wurzel.classList.add('is-ohne-cta')
+      if (!zuEng()) return
+      wurzel.classList.remove('is-ohne-cta')
+    }
+    wurzel.classList.add('is-mobil')
+  }
+
+  const ton = () => {
+    const halb = (rect(leiste).height || 72) / 2
+    const dunkel = !!hero && hero.classList.contains('nc-hero--surface-dark') && rect(hero).bottom > halb
+    wurzel.dataset.navTon = dunkel ? 'dunkel' : 'hell'
+    const offen = !!$('.nav-auswahl__punkt[aria-expanded="true"]')
+    wurzel.classList.toggle('is-offen', offen)
+    wurzel.classList.toggle('is-solid', (fenster.scrollY || 0) > 4 || offen || drawerOffen())
+  }
+
+  const txtDy = () => {
+    wurzel.style.setProperty('--nav-auswahl-txt-dy', '0px')
+    const lb = $('.nav-auswahl__label')
+    const ctx = lb && fenster.OffscreenCanvas ? new fenster.OffscreenCanvas(1, 1).getContext('2d') : null
+    if (!lb || !ctx) return
+    const cs = fenster.getComputedStyle(lb)
+    ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`
+    const probe = dok.createElement('i')
+    probe.style.cssText = 'display:inline-block;width:0;height:0'
+    lb.append(probe)
+    const grundlinie = rect(probe).bottom
+    probe.remove()
+    const l = rect(leiste)
+    const dy = l.top + l.height / 2 - (grundlinie - ctx.measureText('H').actualBoundingBoxAscent / 2)
+    wurzel.style.setProperty('--nav-auswahl-txt-dy', `${dy.toFixed(2)}px`)
+  }
+
+  const setzeGleiter = (hin = zeiger) => {
+    if (!gleiter) return
+    const ziel = hin || $('.nav-auswahl__punkt[aria-expanded="true"]') || $('.hdr-btn[aria-expanded="true"]') || $('.nav-auswahl__punkt[aria-current]')
+    if (!ziel) { gleiter.classList.remove('is-an', 'is-offen'); return }
+    const l = rect(leiste)
+    const r = rect(ziel)
+    gleiter.style.width = `${r.width}px`
+    gleiter.style.height = `${r.height}px`
+    gleiter.style.transform = `translate(${r.left - l.left}px, ${r.top - l.top}px)`
+    gleiter.classList.add('is-an')
+    gleiter.classList.toggle('is-offen', ziel.getAttribute('aria-expanded') === 'true')
+  }
+
+  const alles = () => { messeKante(); platz(); ton(); txtDy(); setzeGleiter() }
+  alles()
+  fenster.addEventListener('resize', alles, { signal })
+  fenster.addEventListener('load', alles, { signal })
+  dok.fonts?.ready?.then(() => { if (!signal.aborted) alles() })
+  fenster.addEventListener('scroll', ton, { passive: true, signal })
+  for (const n of ['panel', 'menu', 'drawer']) {
+    wurzel.addEventListener(`navigation-tab-mega-${n}`, () => { zeiger = null; ton(); setzeGleiter() }, { signal })
+  }
+  leiste.addEventListener('mouseover', (e) => {
+    const s = /** @type {HTMLElement|null} */ (/** @type {Element} */ (e.target).closest('.nav-auswahl__punkt, .nav-auswahl__symbol'))
+    if (s && s !== zeiger) { zeiger = s; setzeGleiter() }
+  }, { signal })
+  leiste.addEventListener('mouseleave', () => { zeiger = null; setzeGleiter() }, { signal })
 }

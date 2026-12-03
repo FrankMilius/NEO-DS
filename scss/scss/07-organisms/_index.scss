@@ -72,6 +72,8 @@
 // Website-Hauptnavigation V3 Tab-Mega (neo_nav) — aufgenommen aus dem Drupal-Theme
 // (neo-nav.css). Zuletzt, wie auf der Website: neo-nav.css laedt dort nach styles.css.
 @forward 'navigation-tab-mega';
+// Variante „auswahl“ (I28) direkt danach: gewichtet über die Reihenfolge
+@forward 'navigation-tab-mega-auswahl';
 
 // Medien-Bauteil nc-shot (Molekuel, Recipe shot) — aufgenommen aus dem
 // Drupal-Theme (neo-shot.css). Bewusst HIER, nach den Organismen: auf der

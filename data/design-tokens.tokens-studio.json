@@ -17058,6 +17058,96 @@
           "type": "other",
           "description": "Max Width"
         },
+        "nc-nav-auswahl-hoehe": {
+          "value": "72px",
+          "type": "sizing",
+          "description": "Auswahl: Kopfhöhe"
+        },
+        "nc-nav-auswahl-hoehe-niedrig": {
+          "value": "56px",
+          "type": "sizing",
+          "description": "Auswahl: Kopfhöhe niedrig"
+        },
+        "nc-nav-auswahl-knopf": {
+          "value": "36px",
+          "type": "sizing",
+          "description": "Auswahl: Knopfhöhe"
+        },
+        "nc-nav-auswahl-radius": {
+          "value": "{foundation.radius.lg}",
+          "type": "borderRadius",
+          "description": "Auswahl: Radius"
+        },
+        "nc-nav-auswahl-hover": {
+          "value": "0.22",
+          "type": "number",
+          "description": "Auswahl: Deckkraft Hover"
+        },
+        "nc-nav-auswahl-offen": {
+          "value": "0.28",
+          "type": "number",
+          "description": "Auswahl: Deckkraft offen"
+        },
+        "nc-nav-auswahl-dunkel-fg": {
+          "value": "{primitives.neutralleitern.graphit.shades.100}",
+          "type": "color",
+          "description": "Auswahl dunkel: Schrift"
+        },
+        "nc-nav-auswahl-dunkel-grund": {
+          "value": "color-mix(in srgb, var(--fnd-primitive-graphit-950) 35%, var(--fnd-primitive-black-100))",
+          "type": "other",
+          "description": "Auswahl dunkel: Grund"
+        },
+        "nc-nav-auswahl-dunkel-panel": {
+          "value": "color-mix(in srgb, var(--fnd-primitive-graphit-950) 65%, var(--fnd-primitive-black-100))",
+          "type": "other",
+          "description": "Auswahl dunkel: Panel"
+        },
+        "nc-nav-auswahl-dunkel-linie": {
+          "value": "color-mix(in srgb, var(--fnd-color-always-light) 9%, transparent)",
+          "type": "other",
+          "description": "Auswahl dunkel: Linie"
+        },
+        "nc-nav-auswahl-dunkel-zustand": {
+          "value": "{primitives.supporting.medien-gruen.shades.500}",
+          "type": "color",
+          "description": "Auswahl dunkel: Zustand"
+        },
+        "nc-nav-auswahl-hell-fg": {
+          "value": "color-mix(in srgb, var(--fnd-primitive-graphit-950) 75%, var(--fnd-primitive-black-100))",
+          "type": "other",
+          "description": "Auswahl hell: Schrift"
+        },
+        "nc-nav-auswahl-hell-grund": {
+          "value": "{primitives.foundation.white.shades.100}",
+          "type": "color",
+          "description": "Auswahl hell: Grund"
+        },
+        "nc-nav-auswahl-hell-panel": {
+          "value": "{primitives.foundation.white.shades.100}",
+          "type": "color",
+          "description": "Auswahl hell: Panel"
+        },
+        "nc-nav-auswahl-hell-linie": {
+          "value": "color-mix(in srgb, var(--nc-nav-auswahl-hell-fg) 9%, transparent)",
+          "type": "other",
+          "description": "Auswahl hell: Linie"
+        },
+        "nc-nav-auswahl-hell-zustand": {
+          "value": "color-mix(in srgb, var(--fnd-primitive-medien-gruen-500) 40%, var(--fnd-primitive-black-100))",
+          "type": "other",
+          "description": "Auswahl hell: Zustand"
+        },
+        "nc-nav-auswahl-cta-bg": {
+          "value": "{primitives.brand.accent.shades.500}",
+          "type": "color",
+          "description": "Auswahl: CTA Fläche"
+        },
+        "nc-nav-auswahl-cta-fg": {
+          "value": "color-mix(in srgb, var(--fnd-primitive-graphit-950) 45%, var(--fnd-primitive-black-100))",
+          "type": "other",
+          "description": "Auswahl: CTA Schrift"
+        },
         "nc-nav-menu-item-gap": {
           "value": "0.125rem",
           "type": "spacing",

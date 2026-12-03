@@ -230,7 +230,12 @@ describe('CSS Output Quality', () => {
     // 22.11.2026: 147 → 152 KB (Entscheidung Frank, I15 Innovation Blog).
     // Stand 146,2 KB auf main; Byline, Teilen-Leiste und t-article--blog
     // (Phase 1) bringen +1,2 KB, die Magazin-Startseite (Phase 2) folgt.
-    expect(gz, `CSS gzip zu groß: ${gz.toFixed(0)}KB`).toBeLessThan(152);
+    //
+    // 02.12.2026: 152 → 157 KB (Entscheidung Frank, I28 Hauptnavigation wie
+    // der digitale Zwilling). Stand 151,6 KB auf main; der geschlossene Kopf
+    // der Variante „auswahl“ (Phase 2) bringt +1,4 KB, Panels, Such-Palette
+    // und Drawer (Phasen 3–5) folgen — Grenze einmal für den ganzen Punkt.
+    expect(gz, `CSS gzip zu groß: ${gz.toFixed(0)}KB`).toBeLessThan(157);
   });
 
   it('Rohgröße bleibt im Rahmen', () => {
@@ -304,7 +309,13 @@ describe('CSS Output Quality', () => {
     // zusammen mit gzip oben). Stand 1225,6 KB auf main; Byline,
     // Teilen-Leiste und t-article--blog (Phase 1) bringen +7,1 KB, die
     // Magazin-Startseite (Phase 2) folgt.
-    expect(sizeKB, `CSS zu groß: ${sizeKB.toFixed(0)}KB`).toBeLessThan(1260);
+    //
+    // 02.12.2026: 1260 → 1300 KB (Entscheidung Frank, I28 Hauptnavigation wie
+    // der digitale Zwilling). Stand 1258,1 KB auf main; der geschlossene Kopf
+    // der Variante „auswahl“ (Phase 2, 41 Regeln plus 18 Tokens) bringt
+    // +8,0 KB, Panels, Such-Palette und Drawer (Phasen 3–5) folgen — Grenze
+    // einmal für den ganzen Punkt.
+    expect(sizeKB, `CSS zu groß: ${sizeKB.toFixed(0)}KB`).toBeLessThan(1300);
   });
 
   it('CSS Build hat keine Fehler', () => {

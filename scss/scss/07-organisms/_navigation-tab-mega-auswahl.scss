@@ -1,0 +1,221 @@
+// ==========================================================================
+// organisms: navigation-tab-mega, Variante „auswahl“ (I28)
+// ==========================================================================
+// Hauptnavigation nach dem digitalen Zwilling, Entwurf R7 „Deine Auswahl“
+// (DRUPAL11 web/sites/default/files/navi-zwilling, nz.css und
+// build/logic.js). Markup: neo_fe templates/navigation/neo-nav--auswahl.html.twig,
+// Muster: data/markup/navigation-tab-mega.html, Fassungen „Auswahl — …“.
+//
+// ALLES hängt an data-nav-variante="auswahl" — Standard und zentriert bleiben
+// unberührt. Die Regeln stehen nach _navigation-tab-mega.scss (siehe
+// _index.scss) und gewinnen über die Reihenfolge. Wo der Standard eine
+// Klasse mit hoher Spezifität gestaltet (.site-header[data-neo-nav] .nav-btn,
+// .hdr-btn), setzt die Variante seine Variablen um oder trägt selbst
+// .site-header + Attribut (0,3,0) — kein !important.
+//
+// Hier: der geschlossene Kopf (Phase 2). Panels, Such-Palette und Drawer
+// folgen in eigenen Phasen. Das Behavior navigation-tab-mega setzt am Kopf
+// data-nav-ton (hell | dunkel), .is-solid, .is-offen, .is-ohne-cta,
+// .is-mobil, --nav-auswahl-kante und --nav-auswahl-txt-dy und führt den
+// Gleiter. Ohne Skript gilt: Ton hell, Kante wie der Container ab 1200 px.
+// Tokens: --nc-nav-auswahl-* in _component-tokens.scss.
+// ==========================================================================
+
+$_a: '[data-nav-variante="auswahl"]';
+$_k: '.site-header#{$_a}';
+// Teile mit Zustandsebene (Fläche als ::before) und Fokusring
+$_st: '.nav-auswahl__logo, .nav-auswahl__punkt, .nav-auswahl__symbol, .nav-auswahl__cta';
+
+/* Ton und Masse am Kopf. Hell ist der Ausgang (Seite ohne dunklen Hero). */
+#{$_k} {
+  --a-hh: var(--nc-nav-auswahl-hoehe);
+  --a-ih: var(--nc-nav-auswahl-knopf);
+  --a-r: var(--nc-nav-auswahl-radius);
+  --a-fg: var(--nc-nav-auswahl-hell-fg);
+  --a-grund: color-mix(in srgb, var(--nc-nav-auswahl-hell-grund) 86%, transparent);
+  --a-panel: var(--nc-nav-auswahl-hell-panel);
+  --a-linie: var(--nc-nav-auswahl-hell-linie);
+  --a-st: var(--nc-nav-auswahl-hell-zustand);
+  // Variablen des Standards, die in die Variante greifen
+  --nav-l1-weight-rest: var(--fnd-font-weight-medium);
+  --nav-l1-weight-active: var(--fnd-font-weight-medium);
+  --nav-hit-height: var(--a-ih);
+  --nn-radius-sm: var(--a-r);
+  --nn-surface-2: transparent;
+  --nav-focus-width: 2px;
+  --nav-focus-ring: var(--a-st);
+  --nav-focus-offset: 2px;
+
+  // Das Theme legt den Inhalt 64 px unter den Kopf; der Kopf ist höher und
+  // liegt über dem Hero (wie im Zwilling)
+  margin-block-end: calc(var(--nc-nav-height) - var(--a-hh));
+  background: none;
+  border-block-end: 0;
+  color: var(--a-fg);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+#{$_k}[data-nav-ton="dunkel"] {
+  --a-fg: var(--nc-nav-auswahl-dunkel-fg);
+  --a-grund: color-mix(in srgb, var(--nc-nav-auswahl-dunkel-grund) 78%, transparent);
+  --a-panel: var(--nc-nav-auswahl-dunkel-panel);
+  --a-linie: var(--nc-nav-auswahl-dunkel-linie);
+  --a-st: var(--nc-nav-auswahl-dunkel-zustand);
+}
+// Niedriger Bildschirm: Kopf 56 statt 72 px
+@media (max-height: 759.98px) {
+  #{$_k} { --a-hh: var(--nc-nav-auswahl-hoehe-niedrig); }
+}
+
+/* Leiste: Logo | Menü | Aktionen, Logo und Aktionen an der Inhaltskante */
+#{$_a} .nav-auswahl__leiste {
+  position: relative;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: 24px;
+  block-size: var(--a-hh);
+  padding-inline: var(--nav-auswahl-kante, max(var(--nc-container-padding-inline-constrained, 24px), (100% - var(--nn-content-max)) / 2));
+  border-block-end: 1px solid transparent;
+  transition: background-color .28s var(--fnd-motion-ease-expressive), border-color .28s var(--fnd-motion-ease-expressive);
+}
+// Gescrollt oder offen: Fläche, Linie, Unschärfe; mit Panel deckend
+#{$_k}.is-solid .nav-auswahl__leiste {
+  background: var(--a-grund);
+  border-block-end-color: var(--a-linie);
+  backdrop-filter: blur(16px) saturate(1.4);
+}
+#{$_k}.is-offen .nav-auswahl__leiste { background: var(--a-panel); backdrop-filter: none; }
+
+/* Zustandsebene: eine Fläche in der Zustandsfarbe. Menüpunkte und Symbole
+   zeigt der Gleiter, Logo und CTA ihre eigene. */
+#{$_a} :is(#{$_st}) { position: relative; border-radius: var(--a-r); -webkit-tap-highlight-color: transparent; }
+#{$_a} :is(.nav-auswahl__logo, .nav-auswahl__cta)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--a-st);
+  opacity: 0;
+  transition: opacity .18s;
+  pointer-events: none;
+}
+#{$_a} :is(.nav-auswahl__logo, .nav-auswahl__cta):hover::before { opacity: var(--nc-nav-auswahl-hover); }
+#{$_a} :is(#{$_st}):focus-visible { outline: 2px solid var(--a-st); outline-offset: 2px; }
+// Im dunklen Ton nimmt die Schrift beim Zeigen und Öffnen die Zustandsfarbe an
+#{$_k}[data-nav-ton="dunkel"] :is(.nav-auswahl__logo, .nav-auswahl__punkt, .nav-auswahl__symbol):is(:hover, [aria-expanded="true"]) { color: var(--a-st); }
+
+/* Symbole: 20 px, Strich 1,5 (der Winkel weiter unten kleiner). Auch das
+   Symbol, das neo-theme-switch.js beim Laden in [data-theme-icon] schreibt
+   (ohne Klasse). */
+#{$_a} :is(.nav-auswahl__ic, .nav-auswahl__symbol svg) { inline-size: 20px; block-size: 20px; flex: none; stroke-width: 1.5; }
+#{$_a} .nav-auswahl__symbol-bild { display: flex; }
+
+/* Logo: Signet 137 × 15 px */
+#{$_a} .nav-auswahl__logo { display: inline-flex; align-items: center; color: var(--a-fg); }
+#{$_a} .nav-auswahl__logo-svg { display: block; inline-size: 137px; block-size: 15px; fill: currentColor; }
+
+/* Menü links neben dem Logo */
+#{$_a} .nav-auswahl__menue { grid-column: 2; grid-row: 1; justify-self: start; margin: 0 0 0 12px; }
+#{$_a} .nav-auswahl__liste { gap: 4px; }
+#{$_k} .nav-auswahl__punkt {
+  z-index: 1;
+  gap: 6px;
+  block-size: var(--a-ih);
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: var(--a-fg);
+  line-height: inherit;
+  white-space: nowrap;
+}
+// Beschriftung auf die Mitte der Leiste (Versalmitte, vom Behavior gemessen)
+#{$_a} :is(.nav-auswahl__label, .nav-auswahl__code) { transform: translateY(var(--nav-auswahl-txt-dy, 0px)); }
+#{$_a} .nav-auswahl__pm { display: none; }
+#{$_a} .nav-auswahl__punkt .nav-auswahl__winkel {
+  display: block;
+  inline-size: 12px;
+  block-size: 12px;
+  stroke-width: 1.75;
+  opacity: .7;
+  transition: transform .24s;
+}
+#{$_a} [aria-expanded="true"] > .nav-auswahl__winkel { transform: rotate(180deg); }
+// Aktuelle Rubrik: Strich in der Zustandsfarbe (WCAG 1.4.11), die Fläche
+// darunter legt der Gleiter. Ersetzt die Kante des Standards.
+#{$_k} .nav-auswahl__punkt::after { content: none; }
+#{$_k} .nav-auswahl__punkt[aria-current]::after {
+  content: "";
+  inset: auto 12px 4px;
+  block-size: 2px;
+  border-radius: 1px;
+  background: var(--a-st);
+  transform: none;
+}
+
+/* Symbole */
+#{$_a} .nav-auswahl__aktionen { grid-column: 3; justify-self: end; gap: 4px; margin: 0; }
+#{$_a} .nav-auswahl__aktionen .hdr-menu { display: flex; }
+#{$_k} .nav-auswahl__symbol {
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  block-size: var(--a-ih);
+  min-block-size: 0;
+  min-inline-size: var(--a-ih);
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: var(--a-fg);
+  font-size: .9375rem;
+  font-weight: var(--fnd-font-weight-medium);
+}
+#{$_k} .nav-auswahl__symbol--sprache { padding: 0 10px 0 8px; gap: 6px; }
+#{$_k} .nav-auswahl__symbol--menue { display: none; }
+#{$_a} .nav-auswahl__offen,
+#{$_a} [aria-expanded="true"] > .nav-auswahl__zu { display: none; }
+#{$_a} [aria-expanded="true"] > .nav-auswahl__offen { display: block; }
+
+/* Trenner und CTA */
+#{$_a} .nav-auswahl__trenner { display: block; inline-size: 1px; block-size: 20px; margin: 0 8px; background: var(--a-linie); }
+#{$_a} .nav-auswahl__cta {
+  display: inline-flex;
+  align-items: center;
+  max-inline-size: 240px;
+  block-size: var(--a-ih);
+  padding: 0 16px;
+  overflow: hidden;
+  background: var(--nc-nav-auswahl-cta-bg);
+  color: var(--nc-nav-auswahl-cta-fg);
+  font-size: .9375rem;
+  font-weight: var(--fnd-font-weight-semibold);
+  white-space: nowrap;
+}
+#{$_a} .nav-auswahl__cta::before { background: var(--fnd-primitive-black-100); }
+
+/* Gleiter: eine Fläche wandert zum Ziel (Behavior) */
+#{$_a} .nav-auswahl__gleiter {
+  position: absolute;
+  inset: 0 auto auto 0;
+  z-index: 0;
+  inline-size: 0;
+  block-size: var(--a-ih);
+  border-radius: var(--a-r);
+  background: var(--a-st);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform .34s var(--fnd-motion-ease-expressive), width .34s var(--fnd-motion-ease-expressive), opacity .2s;
+}
+#{$_a} .nav-auswahl__gleiter.is-an { opacity: var(--nc-nav-auswahl-hover); }
+#{$_a} .nav-auswahl__gleiter.is-offen { opacity: var(--nc-nav-auswahl-offen); }
+
+/* Platzregel (Behavior): zu eng → ohne CTA, dann mobil (Menü weg, Burger da,
+   Sprache, Erscheinungsbild, Trenner und CTA weg) */
+#{$_k}:is(.is-ohne-cta, .is-mobil) :is(.nav-auswahl__trenner, .nav-auswahl__cta),
+#{$_k}.is-mobil :is(.nav-auswahl__menue, .hdr-menu) { display: none; }
+#{$_k}:is(.is-ohne-cta, .is-mobil) .nav-auswahl__aktionen { margin-inline-end: -8px; }
+#{$_k}.is-mobil .nav-auswahl__symbol--menue { display: inline-flex; }
+#{$_k}.is-mobil .nav-auswahl__leiste { grid-template-columns: 1fr auto; }
+#{$_k}.is-mobil .nav-auswahl__aktionen { grid-column: 2; }
