@@ -30,7 +30,9 @@ npm run pruefen:alles -- --ohne-cache   # vor dem Merge: alles frisch
 ```
 
 Wählt nach den Änderungen gegen `main` (Zweig + nicht Committetes, ohne
-`STAND.md`):
+`STAND.md`). Ist das lokale `main` älter als `origin/main`, mit
+`--basis origin/main` laufen lassen, sonst zählt das Gate fremde Änderungen
+mit und wählt mehr Prüfungen als nötig:
 
 | Geändert | npm test | ci:lokal --e2e | bilder | pixel | modul |
 |---|---|---|---|---|---|
@@ -63,6 +65,11 @@ roten Prüfung unter test/ci/bilder entfallen die folgenden davon;
   modul 58 s — gesamt 910 s. Schläft der Rechner während des Laufs (Akku,
   Deckel zu), melden Tests Zeitüberschreitungen nach Minuten: vorher
   `pmset -g log` ansehen, nicht die Zeitgrenze anheben.
+- **Dauer (I32, 03.12.2026, `--alle`):** frisch rund 16 min (ci 525 s,
+  pixel 300–330 s, modul 65 s, bilder 24 s, test 18 s); derselbe Stand
+  noch einmal aus dem Ergebnis-Speicher 3 s; nach einer Textänderung nur
+  `test` und `ci` neu. In I29 kosteten 15 Gates 4 h 11 min, 9 davon nur
+  wegen der Umgebung rot.
 
 Ausgang **0** alles grün, **1** sonst. Zeigt der Pixelvergleich geänderte
 oder unklare Seiten, steht im Bericht **HALTEPUNKT** (E6) — auch wenn er
