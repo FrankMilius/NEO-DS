@@ -5,6 +5,16 @@
 //   npm run pruefen:alles                 Auswahl nach Änderungen gegen main
 //        [-- --alle] [--ohne modul --ohne bilder] [--basis main]
 //        [--gleichzeitig] [--pixel-erzwingen] [--nur-zeigen] [--ausgabe <ordner>]
+//        [--leicht]
+//
+// Stufe leicht (--leicht, I33 Phase 3): Dateien seit dem letzten ganz grünen
+// Gate dieses Worktrees statt gegen die Basis (lib/stand.mjs); die
+// Wirkungsprüfung in ci misst nur die betroffenen Komponenten
+// (lib/wirkung-auswahl.mjs, WIRKUNG_KOMPONENTEN), alles andere wie immer.
+// Kein grüner Stand, älter als 24 h oder anderer Zweig: volle Auswahl, Grund
+// im Bericht. Jeder ganz grüne Lauf (leicht oder voll, ohne --ohne) merkt
+// seinen Stand in .pruefen/letztes-gruen/. Vor dem Push immer voll
+// (`--ohne-cache`).
 //
 // Welche Prüfung wann (lib/auswahl.mjs): npm test immer; ci:lokal --e2e bei
 // Code; Bildvergleich bei App/SCSS/Token; Pixelvergleich der Website bei
@@ -19,6 +29,8 @@
 // nur Rauschen, z. B. /produkte/workplace) — erzwingen mit --pixel-erzwingen.
 // --gleichzeitig lässt den Pixelvergleich neben test/ci/bilder laufen; im
 // Probelauf vom 21.10.2026 war das langsamer (CI 761 s statt ~263 s unter Last).
+// Im leichten Gate auch mit leichtGleichzeitig: true in den Einstellungen
+// (lib/auswahl.mjs gleichzeitig, Messung I33 Phase 4 im README).
 // Schlägt npm test, CI oder Bilder fehl, entfallen die folgenden davon;
 // pruefen:modul entfällt, wenn npm test oder CI rot sind.
 // CI bekommt je Lauf freie Ports ab 3100 für Docs-Server und Drupal-Attrappe
@@ -48,11 +60,14 @@ import { copyFileSync, createWriteStream, existsSync, mkdirSync, readFileSync, w
 import path from 'node:path'
 import { parseArgs } from 'node:util'
 import { lade } from './lib/einstellungen.mjs'
-import { waehle, kennzahl, urteil, PRUEFUNGEN } from './lib/auswahl.mjs'
+import { waehle, kennzahl, urteil, gleichzeitig, vorabNoetig, vorabSperrt, PRUEFUNGEN } from './lib/auswahl.mjs'
 import { freiePorts } from './lib/ports.mjs'
 import { nimm as nimmSperre, SPERRDATEI } from './lib/sperre.mjs'
 import { wiederholeCi as wiederholeCiAblauf, wiederholePixel as wiederholePixelAblauf } from './lib/wiederholung.mjs'
-import { baumHash, dateiHash, seitenFingerabdruck, schluessel, lies as liesCache, merke, treffer } from './lib/cache.mjs'
+import { baumHash, baumListe, hashListe, dateiHash, seitenFingerabdruck, schluessel, lies as liesCache, merke, treffer } from './lib/cache.mjs'
+import { merkeGruen, liesGruen, geaendertSeit, ciEingaben } from './lib/stand.mjs'
+import { waehleKomponenten, ladeBuehnen } from './lib/wirkung-auswahl.mjs'
+import { pathToFileURL } from 'node:url'
 import { seiten as seitenListe } from './lib/seiten.mjs'
 
 const WURZEL = path.resolve(import.meta.dirname, '../..')
@@ -70,6 +85,7 @@ try {
       'sperre-probe': { type: 'string' },
       'ohne-cache': { type: 'boolean', default: false },
       nur: { type: 'string', multiple: true, default: [] },
+      leicht: { type: 'boolean', default: false },
     },
   }))
 } catch (f) { console.error(`Aufruf: ${f.message}`); process.exit(2) }
@@ -105,11 +121,31 @@ try { git('rev-parse', '--verify', '--quiet', `${a.basis}^{commit}`) } catch {
   console.error(`Basis „${a.basis}“ gibt es nicht — ohne sie fielen committete Änderungen still heraus.`)
   process.exit(2)
 }
-// -z: Pfade ohne Anführungszeichen (Leerzeichen, Umlaute); --no-renames: bei
-// Verschiebungen zählen alter und neuer Pfad; -uall: neue Ordner Datei für Datei
+// Das Gate selbst schreibt die Datumszeile des Generats neu; sie zählt nicht
+const GENERAT = 'apps/theme-configurator/src/data/tokens.generated.js'
+const ohneDatum = (t) => t.replace(/^\/\/ Generated: .*$/m, '')
+const NORMALISIERE = { [GENERAT]: ohneDatum }
+const zweig = git('branch', '--show-current').trim()
+// Stand beim Start: Grundlage für „seit dem letzten grünen Gate“ und für das
+// Merken nach einem ganz grünen Lauf (lib/stand.mjs, I33 Phase 3)
+const GRUEN = path.join(WURZEL, '.pruefen/letztes-gruen')
+const listeStart = baumListe(WURZEL, { normalisiere: NORMALISIERE })
+let leicht = null
+let leichtRueckfall = null
+if (a.leicht) {
+  const eintrag = liesGruen(GRUEN)
+  const r = geaendertSeit(eintrag, listeStart, { zweig })
+  if (r.pfade) leicht = { eintrag, pfade: r.pfade }
+  else leichtRueckfall = r.grund
+}
 const dateien = new Set()
-for (const d of git('diff', '--name-only', '-z', '--no-renames', `${a.basis}...HEAD`).split('\0')) if (d) dateien.add(d)
-for (const z of git('status', '--porcelain', '-z', '--no-renames', '-uall').split('\0')) if (z.length > 3) dateien.add(z.slice(3))
+if (leicht) for (const d of leicht.pfade) dateien.add(d)
+else {
+  // -z: Pfade ohne Anführungszeichen (Leerzeichen, Umlaute); --no-renames: bei
+  // Verschiebungen zählen alter und neuer Pfad; -uall: neue Ordner Datei für Datei
+  for (const d of git('diff', '--name-only', '-z', '--no-renames', `${a.basis}...HEAD`).split('\0')) if (d) dateien.add(d)
+  for (const z of git('status', '--porcelain', '-z', '--no-renames', '-uall').split('\0')) if (z.length > 3) dateien.add(z.slice(3))
+}
 dateien.delete('STAND.md')
 
 let wahl
@@ -120,16 +156,57 @@ if (a['pixel-erzwingen'] && !a.ohne.includes('pixel') && !pruefungen.includes('p
   pruefungen.splice(PRUEFUNGEN.filter((p) => pruefungen.includes(p) || p === 'pixel').indexOf('pixel'), 0, 'pixel')
 }
 const BEFEHL = {
+  vorab: 'node scripts/ci-lokal.mjs --nur-job tokens',
   test: 'npm test',
   ci: 'npm run ci:lokal -- --e2e',
   bilder: 'npm run pruefen:bilder -- --bauen',
   pixel: 'npm run pruefen:pixel -- --vorher <neo_fe styles.css> --nachher <frischer Bau>',
   modul: 'npm run pruefen:modul',
 }
-console.log(`Fertig-Gate · ${dateien.size} geänderte Datei(en) gegen ${a.basis}`)
+const herkunft = leicht ? `seit grünem Gate ${new Date(leicht.eintrag.zeit).toISOString()} (${leicht.eintrag.bericht})` : `gegen ${a.basis}`
+console.log(`Fertig-Gate${a.leicht ? ` · Stufe ${leicht ? 'leicht' : 'voll'}` : ''} · ${dateien.size} geänderte Datei(en) ${herkunft}`)
+if (leichtRueckfall) console.log(`  leicht nicht möglich: ${leichtRueckfall} — volle Auswahl gegen ${a.basis}`)
 for (const p of PRUEFUNGEN) console.log(`  ${pruefungen.includes(p) ? '▸' : '·'} ${p.padEnd(7)} ${pruefungen.includes(p) ? `${BEFEHL[p]}  — ${gruende[p]}` : 'entfällt'}`)
 if (!pruefungen.includes('pixel') && !a.ohne.includes('pixel')) console.log('    (pixel kommt dazu, falls die frisch gebaute styles.css von der ausgelieferten abweicht)')
-if (a['nur-zeigen']) process.exit(0)
+// pixel kann nach dem Bau noch dazukommen (styles.css weicht ab) — dann läuft vorab auch
+if (vorabNoetig(pruefungen, einst)) console.log(`  ▸ vorab   ${BEFEHL.vorab}  — vor den schweren Stufen`)
+else if (vorabNoetig(['pixel'], einst) && !a.ohne.includes('pixel')) console.log(`  · vorab   läuft nur, falls pixel dazukommt`)
+
+// --- Wirkung nur für betroffene Komponenten (leicht) --------------------------
+// Grundlage: alte styles.css aus dem grünen Stand, neue aus dem frischen Bau
+// (lib/wirkung-auswahl.mjs). Ohne alten Stand: alle.
+let wirkung = 'alle'
+let wirkungGruende = []
+let gruppenZahl = null
+async function waehleWirkung (nachherCss) {
+  if (!leicht || !pruefungen.includes('ci')) return
+  const { componentTokenGroups: gruppen } = await import(`${pathToFileURL(path.join(WURZEL, GENERAT)).href}?t=${Date.now()}`)
+  gruppenZahl = gruppen.length
+  const lies = (d) => { try { return readFileSync(d, 'utf8') } catch { return null } }
+  const aenderungen = leicht.pfade.map((p) => ({
+    pfad: p,
+    alt: p === 'data/design-tokens.json' && leicht.eintrag.tokensDatei ? lies(leicht.eintrag.tokensDatei) : null,
+    neu: lies(path.join(WURZEL, p)),
+  }))
+  const css = leicht.eintrag.cssDatei ? { alt: lies(leicht.eintrag.cssDatei), neu: lies(nachherCss) } : null
+  const r = waehleKomponenten(aenderungen, { gruppen, css, buehnen: ladeBuehnen(WURZEL, gruppen) })
+  wirkung = r.komponenten
+  wirkungGruende = r.gruende
+  gruende.ci += ` · leicht: Smoke voll, ${wirkungText()}`
+  console.log(`  Wirkung (leicht): ${wirkungText()}${wirkung === 'alle' && r.gruende[0] ? ` — ${r.gruende[0]}` : ''}`)
+}
+const wirkungText = () => wirkung === 'alle' ? `Wirkung alle ${gruppenZahl ?? ''} Komponenten`.replace('  ', ' ') : `Wirkung ${wirkung.length} von ${gruppenZahl}${wirkung.length ? `: ${wirkung.join(', ')}` : ''}`
+// leicht mit voller Wirkung ist derselbe ci-Lauf wie voll — dann zählt er auch so
+const ciStufe = () => leicht && wirkung !== 'alle' ? 'leicht' : 'voll'
+const ciUmgebung = () => ({ ...ports, WIRKUNG_KOMPONENTEN: wirkung === 'alle' ? '' : wirkung.length ? wirkung.join(',') : 'keine' })
+
+if (a['nur-zeigen']) {
+  if (leicht && pruefungen.includes('ci')) {
+    execFileSync('npm', ['run', 'build:css'], { cwd: WURZEL, stdio: 'ignore' })
+    await waehleWirkung(path.join(WURZEL, 'styles.css'))
+  }
+  process.exit(0)
+}
 
 // --- Lauf -------------------------------------------------------------------
 const zeit = new Date().toISOString().replace(/[-:]/g, '').replace('T', '-').slice(0, 15)
@@ -211,7 +288,7 @@ async function warteBis (bedingung, { hoechstens, abstand, was }) {
 }
 
 async function wiederholeCi (erst, args) {
-  const r = await wiederholeCiAblauf(erst, { env: ports, lastStart, last, freiePorts, warteBis, lauf: (env) => lauf('ci', 'npm', args, env, 'ci-2') })
+  const r = await wiederholeCiAblauf(erst, { env: ports, lastStart, last, freiePorts, warteBis, lauf: (env) => lauf('ci', 'npm', args, { ...env, WIRKUNG_KOMPONENTEN: ciUmgebung().WIRKUNG_KOMPONENTEN }, 'ci-2') })
   if (!r.wiederholung) return erst
   ports = r.env
   wiederholungen.push(r.wiederholung)
@@ -238,12 +315,9 @@ async function wiederholePixel (erst, pixelArgs) {
 const CACHE = path.join(WURZEL, '.pruefen/cache.json')
 const nur = new Set(a.nur)
 const ausCache = []
-// Das Gate selbst schreibt die Datumszeile des Generats neu; sie zählt nicht
-const GENERAT = 'apps/theme-configurator/src/data/tokens.generated.js'
-const ohneDatum = (t) => t.replace(/^\/\/ Generated: .*$/m, '')
 let basisSchluessel = null
 const basis = () => (basisSchluessel ??= {
-  baum: baumHash(WURZEL, { normalisiere: { [GENERAT]: ohneDatum } }),
+  baum: baumHash(WURZEL, { normalisiere: NORMALISIERE }),
   node: process.version,
   pakete: [dateiHash(path.join(WURZEL, 'node_modules/.package-lock.json')), dateiHash(path.join(WURZEL, 'apps/theme-configurator/node_modules/.package-lock.json'))],
 })
@@ -255,7 +329,9 @@ const modulKopien = () => {
 }
 const SCHLUESSEL = {
   test: () => schluessel({ pruefung: 'test', ...basis() }),
-  ci: () => schluessel({ pruefung: 'ci', ...basis() }),
+  // leicht: mit Stufe und Wirkungsliste — ein leichtes Grün gilt nie als volles (R2)
+  ci: () => schluessel(ciEingaben(basis(), { stufe: ciStufe(), wirkung })),
+  vorab: () => schluessel({ pruefung: 'vorab', ...basis() }),
   bilder: () => schluessel({ pruefung: 'bilder', ...basis(), abbild: einst.dockerAbbild, abbildKennung: abbildKennung(), volumes: einst.dockerVolumes }),
   modul: () => schluessel({ pruefung: 'modul', ...basis(), einst, drupal: baumHash(einst.drupalWurzel, { ohne: modulKopien() }), neoFe: baumHash(einst.themePfad) }),
 }
@@ -299,16 +375,19 @@ if (bau.ausgang !== 0) {
 } else {
   const nachherCss = path.join(aus, 'nachher.css')
   copyFileSync(path.join(WURZEL, 'styles.css'), nachherCss)
+  try { await waehleWirkung(nachherCss) } catch (f) { wirkung = 'alle'; console.log(`  Wirkung (leicht): Auswahl gescheitert (${f.message.split('\n')[0]}) — alle`) }
 
   const lokal = async () => {
     let rot = null
     for (const [p, args] of [['test', ['test']], ['ci', ['run', 'ci:lokal', '--', '--e2e']], ['bilder', ['run', 'pruefen:bilder', '--', '--bauen']]]) {
       if (!pruefungen.includes(p)) continue
+      const gesperrt = vorabSperrt(ergebnisse, p)
+      if (gesperrt) { entfaellt(p, gesperrt); continue }
       if (rot) { entfaellt(p, `${rot} ist rot`); continue }
       if (p === 'ci' && !ports) { entfaellt(p, `keine freien e2e-Ports: ${portFehler}`); rot = p; continue }
       const laeufer = p === 'test' ? lauf : schwerLauf
       const e = await mitCache(p, SCHLUESSEL[p], async () => {
-        let e = await laeufer(p, 'npm', args, p === 'ci' ? ports : {})
+        let e = await laeufer(p, 'npm', args, p === 'ci' ? ciUmgebung() : {})
         if (p === 'ci' && e.ausgang !== 0) e = await wiederholeCi(e, args)
         return e
       })
@@ -326,6 +405,7 @@ if (bau.ausgang !== 0) {
   }
   const website = async () => {
     if (!pruefungen.includes('pixel')) return
+    if (vorabSperrt(ergebnisse, 'pixel')) return entfaellt('pixel', vorabSperrt(ergebnisse, 'pixel'))
     if (!existsSync(vorher)) return entfaellt('pixel', `ausgelieferte styles.css fehlt: ${vorher}`)
     if (!a['pixel-erzwingen'] && gleich) {
       ergebnisse.pixel = { ausgang: 0, dauer: 0, kennzahl: 'styles.css byte-gleich mit neo_fe — kein Unterschied möglich, nicht gemessen', protokoll: null }
@@ -352,6 +432,7 @@ if (bau.ausgang !== 0) {
   }
   const modulLauf = async () => {
     if (!pruefungen.includes('modul')) return
+    if (vorabSperrt(ergebnisse, 'modul')) return entfaellt('modul', vorabSperrt(ergebnisse, 'modul'))
     const rotLokal = ['test', 'ci'].find((p) => ergebnisse[p] && ergebnisse[p].ausgang !== 0)
     if (rotLokal) entfaellt('modul', `${rotLokal} ist rot`)
     else await mitCache('modul', SCHLUESSEL.modul, () => schwerLauf('modul', 'npm', ['run', 'pruefen:modul']))
@@ -359,11 +440,34 @@ if (bau.ausgang !== 0) {
   // modul vor pixel (I32 Phase 4): pruefen:modul leert den Drupal-Cache
   // (drush cr), danach liefert Drupal die Seiten neu aus. Liefe pixel davor,
   // passte sein gemerkter HTML-Fingerabdruck im nächsten Lauf nicht mehr.
-  if (a.gleichzeitig) { await Promise.all([lokal(), website()]); await modulLauf() }
+  // Stufe vorab (I33 Phase 5): tokens-Job aus ci:lokal vor allen anderen Prüfungen
+  // und vor der Sperre — veraltete Erzeugnisse fallen nach Sekunden auf, nicht
+  // erst nach e2e. Rot: npm test läuft, die schweren Stufen entfallen.
+  // Aus mit "vorab": false in den Einstellungen.
+  if (vorabNoetig(pruefungen, einst)) {
+    gruende.vorab = 'veraltete Erzeugnisse vor den schweren Stufen erkennen'
+    const vorabLauf = () => lauf('vorab', 'node', ['scripts/ci-lokal.mjs', '--nur-job', 'tokens'])
+    // mit --nur frisch (8 s): sonst entfiele vorab als „nicht angefordert“
+    const v = nur.size ? await vorabLauf() : await mitCache('vorab', SCHLUESSEL.vorab, vorabLauf)
+    if (v.ausgang !== 0) console.log('  vorab rot — ci, bilder, pixel, modul entfallen; beheben, dann neu starten')
+  }
+  if (gleichzeitig(a, einst)) { await Promise.all([lokal(), website()]); await modulLauf() }
   else { await lokal(); await modulLauf(); await website() }
 }
 
 if (sperre) (await sperre).gib()
+
+// --- Ganz grünen Stand merken (I33 Phase 3) -------------------------------------
+// Nur ohne --ohne (sonst fehlte eine Prüfung) und nur, wenn der Baum während des
+// Laufs gleich blieb (sonst gälte das Grün für einen anderen Stand).
+let gemerkt = null
+const ganzGruen = Object.values(ergebnisse).length > 0 && Object.values(ergebnisse).every((e) => e.ausgang === 0)
+if (ganzGruen && !a.ohne.length) {
+  if (hashListe(baumListe(WURZEL, { normalisiere: NORMALISIERE })) === hashListe(listeStart)) {
+    merkeGruen(GRUEN, { zweig, liste: listeStart, bericht: path.relative(WURZEL, path.join(aus, 'bericht.md')), stufe: leicht ? 'leicht' : 'voll', css: path.join(aus, 'nachher.css'), tokens: path.join(WURZEL, 'data/design-tokens.json') })
+    gemerkt = path.relative(WURZEL, GRUEN)
+  } else console.log('  Baum hat sich während des Laufs geändert — grüner Stand nicht gemerkt')
+}
 
 // --- Bericht ------------------------------------------------------------------
 const u = urteil(ergebnisse)
@@ -376,7 +480,10 @@ const zeile = (p) => {
 const md = [
   `# Fertig-Gate ${zeit}`,
   '',
-  `Zweig: ${git('branch', '--show-current').trim() || '(losgelöst)'} · Stand ${git('rev-parse', '--short', 'HEAD').trim()} · Basis ${a.basis} · ${dateien.size} geänderte Datei(en) · Rechnerlast ${lastStart} → ${last()}${ports ? ` · e2e-Ports ${ports.E2E_PORT}/${ports.E2E_DRUPAL_PORT}` : ''}`,
+  `Zweig: ${zweig || '(losgelöst)'} · Stand ${git('rev-parse', '--short', 'HEAD').trim()} · ${leicht ? `Stufe leicht · seit grünem Gate ${new Date(leicht.eintrag.zeit).toISOString()} (${leicht.eintrag.bericht})` : `Basis ${a.basis}`} · ${dateien.size} geänderte Datei(en) · Rechnerlast ${lastStart} → ${last()}${ports ? ` · e2e-Ports ${ports.E2E_PORT}/${ports.E2E_DRUPAL_PORT}` : ''}`,
+  ...(leicht ? ['', `Stufe leicht: npm test, Bau, tokens- und app-Job und Smoke voll; ${wirkungText()}${wirkung === 'alle' && wirkungGruende[0] ? ` (${wirkungGruende[0]})` : ''}. bilder, modul, pixel nach den Dateien seit dem grünen Gate. Vor dem Push immer voll: \`npm run pruefen:alles -- --ohne-cache\`.`] : []),
+  ...(leichtRueckfall ? ['', `Stufe leicht nicht möglich: ${leichtRueckfall} — volle Auswahl gegen ${a.basis}.`] : []),
+  ...(gemerkt ? ['', `Ganz grüner Stand gemerkt in ${gemerkt} (Grundlage für \`--leicht\`).`] : []),
   ...(Object.keys(warteSek).length ? ['', `Warteschlange (${SPERRDATEI}): ${Object.values(warteSek).reduce((x, y) => x + y, 0)} s gewartet, bevor die schweren Stufen starteten${uebernahme ? ` · verwaiste Sperre von ${uebernahme.worktree} · ${uebernahme.pruefung} übernommen (${uebernahme.grund})` : ''}. Die Dauer je Prüfung zählt ohne Wartezeit.`] : []),
   ...(ausCache.length ? ['', `Aus Cache (grün mit denselben Eingaben in den letzten 24 h): ${ausCache.join(', ')}. Vor dem Merge immer \`npm run pruefen:alles -- --ohne-cache\`.`] : []),
   ...(a['ohne-cache'] ? ['', 'Ohne Cache geprüft (--ohne-cache).'] : []),
@@ -389,14 +496,14 @@ const md = [
   '',
   '| Prüfung | Grund | Ergebnis | Kennzahl | Dauer | Protokoll |',
   '|---|---|---|---|---|---|',
-  ...PRUEFUNGEN.filter((p) => ergebnisse[p]).map(zeile),
+  ...['vorab', ...PRUEFUNGEN].filter((p) => ergebnisse[p]).map(zeile),
   '',
   '## Beleg für den Commit-Rumpf',
-  ...PRUEFUNGEN.filter((p) => ergebnisse[p]?.kennzahl).map((p) => `- ${BEFEHL[p].split(' -- ')[0]}: ${ergebnisse[p].kennzahl}`),
+  ...['vorab', ...PRUEFUNGEN].filter((p) => ergebnisse[p]?.kennzahl).map((p) => `- ${BEFEHL[p].split(' -- ')[0]}: ${ergebnisse[p].kennzahl}`),
   '',
 ].join('\n')
 writeFileSync(path.join(aus, 'bericht.md'), md)
-writeFileSync(path.join(aus, 'bericht.json'), JSON.stringify({ zeit, basis: a.basis, dateien: [...dateien], gruende, ports, wiederholungen, cache: { datei: CACHE, ohneCache: a['ohne-cache'], nur: [...nur], ausCache }, warteschlange: { datei: SPERRDATEI, gewartet: warteSek, uebernommen: uebernahme }, ergebnisse, urteil: u }, null, 2) + '\n')
+writeFileSync(path.join(aus, 'bericht.json'), JSON.stringify({ zeit, basis: a.basis, stufe: leicht ? 'leicht' : 'voll', ...(leicht ? { seitGruen: { zeit: leicht.eintrag.zeit, bericht: leicht.eintrag.bericht }, wirkung, wirkungGruende } : {}), ...(leichtRueckfall ? { leichtRueckfall } : {}), gemerkt, dateien: [...dateien], gruende, ports, wiederholungen, cache: { datei: CACHE, ohneCache: a['ohne-cache'], nur: [...nur], ausCache }, warteschlange: { datei: SPERRDATEI, gewartet: warteSek, uebernommen: uebernahme }, ergebnisse, urteil: u }, null, 2) + '\n')
 console.log(`\n${u.gruen ? '✓ GRÜN' : `✗ ROT — ${u.rot.join(', ')}`}${u.haltepunkt ? ' · HALTEPUNKT Website-Unterschiede' : ''}`)
 console.log(`Bericht: ${path.relative(WURZEL, path.join(aus, 'bericht.md'))}`)
 process.exit(u.gruen ? 0 : 1)

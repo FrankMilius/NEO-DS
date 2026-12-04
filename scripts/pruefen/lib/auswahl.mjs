@@ -58,6 +58,7 @@ export function kennzahl (pruefung, text) {
       const m = letzte(/Tests\s+(\d+ passed[^\n]*)/)
       return m ? `Tests ${m[1].trim()}` : null
     }
+    case 'vorab': // tokens-Job aus ci:lokal (I33 Phase 5), gleiche Ausgabe
     case 'ci': {
       const rot = letzte(/✗ \[(\w+)\] „([^“]+)“ fehlgeschlagen/)
       if (rot) {
@@ -83,6 +84,52 @@ export function kennzahl (pruefung, text) {
     }
     default: return null
   }
+}
+
+// --- Stufe vorab (I33 Phase 5, 04.12.2026) ----------------------------------
+// Vor den schweren Stufen läuft nur der tokens-Job aus ci:lokal: veraltete
+// Erzeugnisse (tokens.generated.js, Specs, Registry, Docs, Behaviors-dist,
+// Prüfvektoren) fallen dann nach unter einer Minute auf, bevor Sperre, e2e,
+// bilder oder pixel laufen. ci prüft dieselben Schritte danach noch einmal
+// (25 Schritte bleiben, Abnahme).
+const SCHWER = ['ci', 'bilder', 'pixel', 'modul']
+
+/**
+ * Braucht es die Stufe vorab? Nur, wenn eine schwere Stufe gewählt ist und
+ * die Einstellung vorab nicht false ist.
+ * @param {string[]} pruefungen
+ * @param {{ vorab?: boolean }} einst
+ */
+export function vorabNoetig (pruefungen, einst) {
+  return einst.vorab !== false && pruefungen.some((p) => SCHWER.includes(p))
+}
+
+/**
+ * Grund, aus dem eine Prüfung wegen roter Stufe vorab entfällt, sonst null.
+ * npm test läuft immer.
+ * @param {Record<string, { ausgang: number|null, kennzahl?: string|null, entfallen?: string }>} ergebnisse
+ * @param {string} pruefung
+ */
+export function vorabSperrt (ergebnisse, pruefung) {
+  const v = ergebnisse.vorab
+  if (!v || v.entfallen || v.ausgang === 0 || !SCHWER.includes(pruefung)) return null
+  // Kennzahl beginnt schon mit „rot …“ (kennzahl('vorab')) — nicht doppelt
+  if (v.kennzahl?.startsWith('rot')) return `vorab ${v.kennzahl}`
+  return `vorab rot${v.kennzahl ? `: ${v.kennzahl}` : ` (Ausgang ${v.ausgang})`}`
+}
+
+/**
+ * Läuft der Pixelvergleich neben test/ci/bilder? --gleichzeitig immer; im
+ * leichten Gate auch mit der Einstellung leichtGleichzeitig: true (I33 Phase 4).
+ * Standard nacheinander: gleichzeitig war am 04.12.2026 20,5 % schneller
+ * (607 statt 764 s), endete aber 2 von 2 rot durch Rauschen auf
+ * /produkte/workplace — ein rotes Gate merkt keinen Stand für das nächste
+ * leichte (Entscheidung Frank 04.12.2026).
+ * @param {{ gleichzeitig: boolean, leicht: boolean }} a  Aufrufschalter
+ * @param {{ leichtGleichzeitig?: boolean }} einst
+ */
+export function gleichzeitig (a, einst) {
+  return Boolean(a.gleichzeitig || (a.leicht && einst.leichtGleichzeitig === true))
 }
 
 /**

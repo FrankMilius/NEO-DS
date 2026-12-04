@@ -7,7 +7,7 @@ import { mkdtempSync, rmSync, writeFileSync, mkdirSync, readFileSync, existsSync
 import { execFileSync } from 'node:child_process'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
-import { baumHash, htmlFingerabdruck, schluessel, lies, merke, treffer, HOECHSTALTER } from '../../scripts/pruefen/lib/cache.mjs'
+import { baumHash, baumListe, htmlFingerabdruck, schluessel, lies, merke, treffer, HOECHSTALTER } from '../../scripts/pruefen/lib/cache.mjs'
 
 let ordner
 const git = (...a) => execFileSync('git', a, { cwd: ordner, encoding: 'utf8' })
@@ -22,6 +22,24 @@ beforeEach(() => {
   git('-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qm', 'start')
 })
 afterEach(() => rmSync(ordner, { recursive: true, force: true }))
+
+describe('baumListe (I33 Phase 3)', () => {
+  it('nennt jeden Pfad mit Inhalt; eine Änderung ändert genau diesen Eintrag', () => {
+    const vor = baumListe(ordner)
+    expect(Object.keys(vor).sort()).toEqual(['.gitignore', 'a.txt', 'scss/b.scss'])
+    writeFileSync(path.join(ordner, 'scss', 'b.scss'), '.x { color: rem; }\n')
+    const nach = baumListe(ordner)
+    expect(nach['scss/b.scss']).not.toBe(vor['scss/b.scss'])
+    expect(nach['a.txt']).toBe(vor['a.txt'])
+  })
+  it('normalisiere wirkt wie bei baumHash', () => {
+    writeFileSync(path.join(ordner, 'a.txt'), '// Generated: 1\nx')
+    const n = { 'a.txt': (t) => t.replace(/^\/\/ Generated: .*$/m, '') }
+    const vor = baumListe(ordner, { normalisiere: n })
+    writeFileSync(path.join(ordner, 'a.txt'), '// Generated: 2\nx')
+    expect(baumListe(ordner, { normalisiere: n })['a.txt']).toBe(vor['a.txt'])
+  })
+})
 
 describe('baumHash', () => {
   it('ist für denselben Stand gleich', () => {

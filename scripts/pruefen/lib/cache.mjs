@@ -24,19 +24,22 @@ export const HOECHSTALTER = 24 * 3600_000
 const sha = (x) => createHash('sha256').update(x).digest('hex')
 
 /**
- * Hash über den Inhalt eines Git-Arbeitsbaums: versionierte und neue,
- * nicht ignorierte Dateien mit Pfad, Inhalt und Ausführungsrecht; gelöschte
- * zählen als gelöscht, Verweise mit Ziel, eingebettete Repositorys mit ihrem Inhalt.
+ * Inhalt eines Git-Arbeitsbaums je Pfad: versionierte und neue, nicht
+ * ignorierte Dateien mit Inhalt und Ausführungsrecht; gelöschte zählen als
+ * gelöscht, Verweise mit Ziel, eingebettete Repositorys mit ihrem Inhalt.
  * Grenze: Was hinter einem Verweis auf ein Verzeichnis liegt, zählt nicht.
+ * Grundlage für baumHash und für „geändert seit dem letzten grünen Gate“
+ * (lib/stand.mjs, I33 Phase 3).
  * @param {string} wurzel
  * @param {{ nur?: string[], ohne?: string[], normalisiere?: Record<string, (text: string) => string> }} [o]
  *   nur: nur Pfade mit diesen Anfängen zählen; ohne: Pfadanfänge, die nicht zählen (z. B. von der Prüfung selbst geschriebene Kopien);
  *   normalisiere: je Pfad eine Funktion, die vor dem Hashen Veränderliches entfernt
+ * @returns {Record<string, string>}  Pfad → Inhaltskennung, nach Pfad sortiert
  */
-export function baumHash (wurzel, { nur = null, ohne = [], normalisiere = {} } = {}) {
+export function baumListe (wurzel, { nur = null, ohne = [], normalisiere = {} } = {}) {
   const liste = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], { cwd: wurzel, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
   const pfade = [...new Set(liste.split('\0').filter(Boolean))].filter((p) => (!nur || nur.some((n) => p.startsWith(n))) && !ohne.some((o) => p.startsWith(o))).sort()
-  const h = createHash('sha256')
+  const aus = {}
   for (const p of pfade) {
     const voll = path.join(wurzel, p)
     let inhalt
@@ -56,8 +59,24 @@ export function baumHash (wurzel, { nur = null, ohne = [], normalisiere = {} } =
         inhalt = `${recht}:${normalisiere[p] ? sha(normalisiere[p](roh.toString('utf8'))) : sha(roh)}`
       }
     } catch (f) { inhalt = f.code === 'ENOENT' ? '<gelöscht>' : `<${f.code}>` }
-    h.update(`${p}\0${inhalt}\n`)
+    aus[p] = inhalt
   }
+  return aus
+}
+
+/**
+ * Hash über den Inhalt eines Git-Arbeitsbaums (siehe baumListe).
+ * @param {string} wurzel
+ * @param {{ nur?: string[], ohne?: string[], normalisiere?: Record<string, (text: string) => string> }} [o]
+ */
+export function baumHash (wurzel, o = {}) {
+  return hashListe(baumListe(wurzel, o))
+}
+
+/** Hash über eine baumListe (gleich wie baumHash über denselben Stand). */
+export function hashListe (liste) {
+  const h = createHash('sha256')
+  for (const p of Object.keys(liste).sort()) h.update(`${p}\0${liste[p]}\n`)
   return h.digest('hex')
 }
 

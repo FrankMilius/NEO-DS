@@ -25,8 +25,9 @@ steht in der letzten Ausgabe.
 npm run pruefen:alles -- --nur-zeigen   # Auswahl ansehen
 npm run pruefen:alles                   # laufen lassen
 #   [--alle] [--ohne modul --ohne bilder] [--basis main] [--ausgabe <ordner>]
-#   [--gleichzeitig] [--pixel-erzwingen] [--ohne-cache] [--nur ci]
-npm run pruefen:alles -- --ohne-cache   # vor dem Merge: alles frisch
+#   [--gleichzeitig] [--pixel-erzwingen] [--ohne-cache] [--nur ci] [--leicht]
+npm run pruefen:alles -- --leicht       # je Phase: nur, was sich seit dem letzten Grün geändert hat
+npm run pruefen:alles -- --ohne-cache   # vor dem Push, vor dem Merge und vor dem Commit der letzten Phase: alles frisch
 ```
 
 Wählt nach den Änderungen gegen `main` (Zweig + nicht Committetes, ohne
@@ -59,7 +60,21 @@ roten Prüfung unter test/ci/bilder entfallen die folgenden davon;
   (`/produkte/workplace`). Erzwingen: `--pixel-erzwingen`.
 - **`--gleichzeitig`** lässt den Pixelvergleich neben test/ci/bilder laufen.
   Im Probelauf vom 21.10.2026 war das nicht schneller: CI brauchte unter der
-  Last 761 s statt ~263 s (gesamt ~15 min).
+  Last 761 s statt ~263 s (gesamt ~15 min). Im leichten Gate (I33 Phase 4,
+  04.12.2026, Probe in `_story-gallery.scss`, gleicher Vergleichsstand,
+  `--ohne-cache`, abwechselnd, Last der letzten Minute beim Start unter 8):
+  gleichzeitig 565 und 649 s, nacheinander 759 und 768 s — 20,5 % schneller.
+  Der Pixelvergleich brauchte neben ci 467 und 541 s statt 328 und 340 s, und
+  beide gleichzeitigen Läufe endeten rot durch Rauschen auf
+  `/produkte/workplace` (0 von 98, „unklar“). Nacheinander kam das am selben
+  Tag einmal in fünf Läufen vor — bei so wenigen Läufen ein Hinweis, kein
+  Beleg für eine Ursache. Ein rotes Gate merkt keinen Stand für das nächste
+  leichte. Darum bleibt nacheinander Standard (Entscheidung Frank
+  04.12.2026); `"leichtGleichzeitig": true` in `einstellungen.lokal.json`
+  schaltet es für das leichte Gate ein (`gleichzeitig` in `lib/auswahl.mjs`).
+  Die Einstellungen gehen in die Schlüssel von pixel und modul ein: Wer den
+  Wert setzt, lässt beide einmal neu laufen — in `einstellungen.json` stünde
+  das für alle Arbeitsplätze zugleich an.
 - **Dauer (I05, 03.11.2026, nacheinander, alle fünf grün):** test 16 s,
   ci 563 s (25 Schritte, vorher 27 in 794–1013 s), bilder 35 s, pixel 236 s,
   modul 58 s — gesamt 910 s. Schläft der Rechner während des Laufs (Akku,
@@ -93,7 +108,8 @@ nie gemerkt. Speicher: `.pruefen/cache.json` im Worktree (`lib/cache.mjs`).
 | `modul` | dazu Inhalt von DRUPAL11 (ohne die Kopien, die `pruefen:modul` selbst ins Modul schreibt) und von neo_fe, Einstellungen |
 | `pixel` | statt des Worktrees: ausgelieferte und frisch gebaute `styles.css`, Seitenliste, Breiten, Einstellungen, HTML-Fingerabdruck aller Seiten (ohne `form_build_id`, `form_token`, View-Kennungen, `nonce` und ohne die Kennung hinter CSS- und JS-Adressen, die `drush cr` neu setzt), Inhalt von neo_fe, `scripts/pruefen/`, Node-Version, Paketstände |
 
-- **Vor dem Merge immer `--ohne-cache`** (Entscheidung Frank 03.12.2026):
+- **Vor dem Push, vor dem Merge und vor dem Zweig-Commit der letzten Phase
+  immer `--ohne-cache`** (Entscheidung Frank 03.12.2026, ergänzt 04.12.2026, I33):
   Was der Schlüssel nicht kennt, etwa Bilddateien in DDEV oder ein
   zeitabhängiger Test, kann sonst falsch grün bleiben.
 - `--nur ci` prüft `ci` frisch und nimmt die übrigen nur aus dem Cache; was
@@ -109,6 +125,46 @@ nie gemerkt. Speicher: `.pruefen/cache.json` im Worktree (`lib/cache.mjs`).
   `NODE_OPTIONS` oder `TZ`, die installierten Playwright-Browser und den
   Inhalt hinter einem Verweis auf ein Verzeichnis. Darum vor dem Merge
   `--ohne-cache`.
+
+### Stufe leicht (I33 Phase 3, 04.12.2026)
+
+`--leicht` wählt die Dateien **seit dem letzten ganz grünen Gate dieses
+Worktrees** statt gegen die Basis. Jeder ganz grüne Lauf (leicht oder voll,
+ohne `--ohne`, Baum während des Laufs unverändert) merkt seinen Stand in
+`.pruefen/letztes-gruen/` (`lib/stand.mjs`): Pfade mit Inhalts-Hash, die
+geprüfte `styles.css` und `design-tokens.json`. Kein Stand, älter als 24 h
+oder anderer Zweig: volle Auswahl gegen die Basis, der Grund steht im Bericht.
+
+Leicht heißt: `npm test`, Bau, tokens- und app-Job und Smoke laufen **voll**;
+die **Wirkungsprüfung** misst nur die betroffenen Komponenten
+(`lib/wirkung-auswahl.mjs`, alte gegen neue `styles.css`;
+`WIRKUNG_KOMPONENTEN=a,b`, `keine` = keine). `bilder`, `modul` und `pixel`
+wählen nach den Dateien seit dem grünen Gate; der Pixelvergleich kommt wie
+immer dazu, sobald `styles.css` von der ausgelieferten abweicht. Ergibt die
+Auswahl „alle“, ist der ci-Lauf derselbe wie voll und zählt im Cache auch so;
+sonst hat ci im leichten Lauf einen eigenen Cache-Schlüssel (Stufe und
+Wirkungsliste) — ein leichtes Grün gilt nie als volles. Der Bericht nennt
+Stufe, Vergleichsstand und „Wirkung n von N“. Vor dem Push immer voll mit
+`--ohne-cache`.
+
+Ebenfalls Rückfall: losgelöster Kopf (kein Zweig), Stand-Zeit in der Zukunft,
+unbrauchbares `stand.json`. Bewusst so (Widersacher 04.12.2026): Jeder ganz
+grüne Lauf erneuert die 24 h, auch ein leichter — eine Kette leichter Läufe
+vergleicht immer mit dem letzten Grün, nie mit der Basis; das fängt das volle
+Gate vor dem Push. `--nur-zeigen --leicht` baut `styles.css`, um die Wirkung
+zeigen zu können.
+
+### Stufe vorab: veraltete Erzeugnisse zuerst (I33 Phase 5, 04.12.2026)
+
+Ist eine schwere Stufe gewählt (ci, bilder, pixel, modul), läuft nach dem Bau
+zuerst `node scripts/ci-lokal.mjs --nur-job tokens` — die 17 Schritte des
+tokens-Jobs (Generat, Specs, Registry, Docs, Behaviors-dist, Prüfvektoren …),
+vor der Warteschlange und vor `npm test`. Rot: `npm test` läuft noch, ci,
+bilder, pixel und modul entfallen mit „vorab rot: <Schritt>“, der Bericht nennt
+den Schritt. Grün kostet sie 8 s (gemessen 04.12.2026); ci prüft dieselben
+Schritte danach noch einmal (25 Schritte bleiben). Mit Cache-Schlüssel wie
+test (Baum, Node, Pakete), mit `--nur` frisch. Aus: `"vorab": false` in den
+Einstellungen.
 
 ### Umgebungsfehler: einmal wiederholen (I32, 03.12.2026)
 
@@ -370,6 +426,8 @@ feldweise überschreibend, `~` wird aufgelöst.
 | `dockerAbbild`, `dockerEinhaengen`, `dockerVolumes` | Bildvergleich: Abbild, eingehängter Ordner, Volumes für Linux-`node_modules` |
 | `breiten` | Breiten des Pixelvergleichs |
 | `seitenAusschluss` | Muster für Seiten, die nicht geprüft werden |
+| `vorab` | `false` schaltet die Stufe vorab aus (ohne Feld an) |
+| `e2eWorker` | Playwright-Worker für Smoke und Wirkung in `ci:lokal` (ohne Feld 2 wie in GitHub; `E2E_WORKERS` in der Umgebung gewinnt). Gemessen 04.12.2026 (I33): 4 ist am schnellsten, 6 überlastet den Rechner |
 
 ## Aufbau
 
@@ -378,4 +436,41 @@ feldweise überschreibend, `~` wird aufgelöst.
 `browser` (Playwright aus `apps/theme-configurator`, keine zweite Fassung in
 der Wurzel) · `aufnahme` · `vergleich` (Canvas, in Streifen) · `messung` ·
 `pixel-bericht` · `gegenprobe` · `bilder` · `modul` · `medien-ton` · `ports` · `sperre` ·
-`umgebung` · `wiederholung` · `cache`.
+`umgebung` · `wiederholung` · `cache` · `wirkung-auswahl` · `stand`.
+
+`wirkung-auswahl` (I33 Phase 2) ordnet eine Änderung den Komponenten zu,
+deren Wirkungsprüfung sie braucht (`WIRKUNG_KOMPONENTEN=a,b npm run
+e2e:wirkung` misst nur diese Bühnen, die Ratsche vergleicht nur deren Tokens,
+`--setzen` verweigert einen Teilstand). SCSS zählt über das **gebaute CSS**:
+alte und neue `styles.css` werden Deklaration für Deklaration verglichen, und
+von jeder geänderten Deklaration aus folgt die Zuordnung den Variablen-Ketten
+aufwärts (welche Tokens fließen ein) und abwärts (wer liest eine geänderte
+Variable). Dazu kommen die Komponenten-Klassen im Selektor. Grund: Eine
+Zuordnung nach Quelldatei übersah, dass die Share-Bar
+`--mod-button-ghost-color` setzt, die `_button.scss` liest (Widersacher
+04.12.2026). Geänderte Reihenfolge von Regeln oder Deklarationen und
+geänderte Anweisungen wie `@layer a,b;` → alle (Kaskade). Hat das Ziel einer
+geänderten Regel (letztes Selektor-Glied) keine `.nc-`-Klasse (`input`, `*`,
+`.u-…`, `@keyframes`, `@font-face`, `@property`), oder liest eine solche Regel
+eine geänderte Variable, kann das jede Bühne treffen → alle. Zu jeder geänderten Deklaration
+zählen auch ihre Konkurrenten: Deklarationen derselben Eigenschaftsfamilie auf
+derselben Komponenten-Klasse, samt den Tokens, die sie lesen (eine feste Farbe
+auf `.nc-button--ghost` schlägt die Umlenkung der Share-Bar über
+`--mod-button-ghost-color`); `gap`/`column-gap`/`row-gap` und
+`inset`/`top`/`left`… gelten als eine Familie. Jede `.nc-`-Klasse eines
+geänderten Selektors wählt die gleichnamige Komponente und jede Komponente, in
+deren Bühnen-Quelle sie vorkommt (`ladeBuehnen`: Vorlage
+`arena-templates/<id>.js` samt lokaler Imports und `data/<id>-recipe.json`;
+jede Zeichenkette `nc-…`, gleich wie das Markup sie zusammensetzt; ein ganz
+offenes `nc-${…}` wie in `fieldset.js` macht die Bühne zum Treffer für jede
+Klasse). So zählt
+`.nc-toaster` für Toast und `.nc-card-grid` auch für Content-Feed. Eine Klasse
+ohne beides → alle (Behaviors können sie zur Laufzeit setzen). Ein Token, das
+in mehreren Gruppen steht, wählt alle diese Gruppen. Rest-Risiko (fängt das
+volle Gate vor dem Push): eine Klasse, die erst ein Behavior zur Laufzeit setzt
+und zugleich als Text in einer anderen Bühne steht. `design-tokens.json` →
+zusätzlich die Gruppen mit geänderten Vorgaben, Änderung außerhalb der
+Komponenten → alle. Text, Tests, Prüfwerkzeuge und Exporte → keine. App-Quelltext,
+`package-lock.json`, Recipes, Unbekanntes und SCSS ohne CSS-Vergleich → alle.
+Proben: eine Zeile in Button 4, Story-Gallery 1, Card 1, Register-Zeile
+`--nc-input-bg` 3 von 119, nur Kommentar 0. Das volle Gate misst immer alle.

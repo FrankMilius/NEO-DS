@@ -56,19 +56,22 @@ Vorrangregeln: Skill `neo-superpowers`.
 
 **Die Prüfschranke steht im Plan.** Sie ist der Maßstab, nicht diese Liste hier.
 
-**Vor der Fertigmeldung immer `/fertig-pruefen`** (`npm run pruefen:alles`):
-es wählt nach den Änderungen npm test, ci:lokal mit e2e, Bildvergleich,
-Pixelvergleich der Website und Modul-e2e, schreibt einen Bericht und lässt
-die Fertigmeldung vom Widersacher prüfen. Das volle Gate gehört zu **jeder**
-Phase (Entscheidung Frank 03.12.2026, I32); ein Ergebnis „aus Cache“ zählt
-als Beleg, der Abschlusslauf vor dem Merge läuft mit `--ohne-cache`. Die
-Einzelbefehle unten bleiben für gezielte Prüfungen während der Arbeit.
+**Vor der Fertigmeldung immer `/fertig-pruefen`**: es wählt nach den
+Änderungen npm test, ci:lokal mit e2e, Bildvergleich, Pixelvergleich der
+Website und Modul-e2e, schreibt einen Bericht und lässt die Fertigmeldung vom
+Widersacher prüfen. **Je Phase leicht:** `npm run pruefen:alles -- --leicht`
+prüft alles, was sich seit dem letzten ganz grünen Gate dieses Worktrees
+geändert hat (Entscheidung Frank 04.12.2026, I33; löst „volles Gate in jeder
+Phase“ vom 03.12.2026 ab). **Voll mit `--ohne-cache`** vor dem Push und vor
+dem Zweig-Commit der letzten Phase eines Plans. Ein Ergebnis „aus Cache“ zählt
+als Beleg. Die Einzelbefehle unten bleiben für gezielte Prüfungen während der
+Arbeit.
 
 Was unten steht, ist das Minimum, wenn der Plan nichts Genaueres sagt:
 
 | Geändert | Pflicht |
 |---|---|
-| SCSS, Token | `npm run build:css`, dann `npm run sync:drupal`, `ddev drush cr` |
+| SCSS, Token | `npm run build:css`; erst **nach** grünem `/fertig-pruefen` `npm run sync:drupal`, `ddev drush cr` (sonst ist die ausgelieferte styles.css schon gleich dem Bau und der Pixelvergleich entfällt) |
 | irgendetwas Sichtbares | Referenzstand + `npm run kontrast -- <neu> --gegen <alt>` |
 | eine Verschiebung ohne gewollte Wirkung | `npm run baseline:diff` — **null Abweichung** |
 | Farben, Flächen | `npm run artefakt` |
