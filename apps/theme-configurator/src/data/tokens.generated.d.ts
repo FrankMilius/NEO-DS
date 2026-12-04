@@ -218,6 +218,7 @@ export type ComponentGroupId =
   | "reference-page"
   | "type"
   | "chapter-nav"
+  | "lightbox"
 
 export declare const primitiveColors: {
   primary: {

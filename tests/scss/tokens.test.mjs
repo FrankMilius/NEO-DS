@@ -235,7 +235,15 @@ describe('CSS Output Quality', () => {
     // der digitale Zwilling). Stand 151,6 KB auf main; der geschlossene Kopf
     // der Variante „auswahl“ (Phase 2) bringt +1,4 KB, Panels, Such-Palette
     // und Drawer (Phasen 3–5) folgen — Grenze einmal für den ganzen Punkt.
-    expect(gz, `CSS gzip zu groß: ${gz.toFixed(0)}KB`).toBeLessThan(157);
+    //
+    // 02.12.2026: 152 → 156 KB (Entscheidung Frank, I29 Lightbox). Stand
+    // 151,9 KB auf main nach I27; die Lightbox (Phase 1) bringt +1,5 KB, Morph,
+    // Minikarte, Theatermodus und die Anbindung an die Story Gallery folgen.
+    //
+    // 04.12.2026: 157 → 160 KB (Entscheidung Frank, I28 und I29 zusammen).
+    // Gemessen 158,3 KB mit Hauptnavigation „auswahl“ (I28) und Lightbox
+    // (I29) auf main b497f387; Summe beider Freigaben plus Puffer.
+    expect(gz, `CSS gzip zu groß: ${gz.toFixed(0)}KB`).toBeLessThan(160);
   });
 
   it('Rohgröße bleibt im Rahmen', () => {
@@ -315,7 +323,15 @@ describe('CSS Output Quality', () => {
     // der Variante „auswahl“ (Phase 2, 41 Regeln plus 18 Tokens) bringt
     // +8,0 KB, Panels, Such-Palette und Drawer (Phasen 3–5) folgen — Grenze
     // einmal für den ganzen Punkt.
-    expect(sizeKB, `CSS zu groß: ${sizeKB.toFixed(0)}KB`).toBeLessThan(1300);
+    //
+    // 02.12.2026: 1260 → 1285 KB (Entscheidung Frank, I29 Lightbox,
+    // zusammen mit gzip oben). Stand 1260,7 KB auf main nach I27 (dort
+    // schon über der alten Grenze); die Lightbox (Phase 1) bringt +10,4 KB,
+    // die Phasen 3 bis 5 folgen.
+    //
+    // 04.12.2026: 1300 → 1320 KB (Entscheidung Frank, I28 und I29 zusammen,
+    // mit gzip oben). Gemessen 1310,8 KB auf main b497f387.
+    expect(sizeKB, `CSS zu groß: ${sizeKB.toFixed(0)}KB`).toBeLessThan(1320);
   });
 
   it('CSS Build hat keine Fehler', () => {

@@ -51,7 +51,9 @@ const AUS_BLOECKE = ['bento-grid', 'question', 'tab-nav', 'hero']
 const INLINE_ERLAUBT = {
   'hero-tmob': (el) => el.matches('.nc-hero-tmob') && /^background-color: var\(--fnd-color-[\w-]+\);$/.test(el.getAttribute('style')),
   'parallax-bg': (el) => el.matches('.nc-parallax-bg, .nc-parallax-grid, .nc-parallax-square, .nc-parallax-bar, .nc-hero-tmob'),
-  'story-gallery': (el) => el.matches('.nc-story-gallery__cursor-paddle') && /^left: [\d.]+%; top: \d+px;$/.test(el.getAttribute('style'))
+  // Lightbox (I29 Phase 5): eigenes Bauteil mit eigener Arena, ihre
+  // Bildebene steht per Inline-Stil wie spaeter per Verhalten
+  'story-gallery': (el) => (el.matches('.nc-story-gallery__cursor-paddle') && /^left: [\d.]+%; top: \d+px;$/.test(el.getAttribute('style'))) || !!el.closest('dialog.nc-lightbox')
 }
 INLINE_ERLAUBT['hero-tmob-parallax'] = INLINE_ERLAUBT['parallax-bg']
 
@@ -238,11 +240,42 @@ describe('Bewegung-Block: Zustände und Aufbau', () => {
     const [unten, oben] = alle('story-gallery', 'navigation')
     expect(unten.querySelector('.nc-story-gallery + .nc-story-gallery__footer .nc-story-gallery__paddles--below')).not.toBeNull()
     expect(oben.querySelector('.nc-story-gallery > .nc-story-gallery__paddles--overlay')).not.toBeNull()
-    expect(oben.querySelector('.nc-story-gallery__footer')).toBeNull()
+    // Overlay: Fussleiste nur fuer den Vollbild-Knopf (I29 Phase 5)
+    expect(oben.querySelector('.nc-story-gallery__footer > .nc-story-gallery__paddles, .nc-story-gallery__footer > .nc-story-gallery__progress')).toBeNull()
+    expect(oben.querySelector('.nc-story-gallery + .nc-story-gallery__footer > .nc-story-gallery__fullscreen')).not.toBeNull()
     const [schleife] = alle('story-gallery', 'loop')
     expect(schleife.querySelector('.ra-bildschirm > .nc-story-gallery.nc-story-gallery--loop')).not.toBeNull()
     expect(schleife.querySelector('.nc-story-gallery__cursor-paddle.is-visible[data-cursor-dir="next"]')).not.toBeNull()
     expect(unten.querySelector('.nc-story-gallery__paddle--prev').disabled).toBe(true)
+  })
+
+  it('story-gallery: Lupe je Karte, ganze Karte ohne Endlos-Modus, Vollbild vor den Pfeilen, eine Lightbox (I29 Phase 5)', () => {
+    const [unten] = alle('story-gallery', 'navigation')
+    const dialog = unten.querySelector('dialog.nc-lightbox')
+    expect(dialog).not.toBeNull()
+    expect(dialog.getAttribute('data-lightbox-anker')).toBe('')
+    const lupen = [...unten.querySelectorAll('.nc-story-gallery__card > .nc-story-gallery__media > .nc-story-gallery__zoom')]
+    expect(lupen).toHaveLength(unten.querySelectorAll('.nc-story-gallery__card').length)
+    for (const l of lupen) {
+      expect(l.getAttribute('aria-controls')).toBe(dialog.id)
+      expect(l.getAttribute('aria-label')).toMatch(/^Bild vergrößern: /)
+      expect(l.dataset.lightboxSrc).toBeTruthy()
+    }
+    expect(JSON.parse(lupen[0].dataset.lightboxPunkte)).toHaveLength(3)
+    expect(unten.querySelectorAll('.nc-story-gallery__card[data-lightbox-flaeche]')).toHaveLength(lupen.length)
+    const voll = unten.querySelector('.nc-story-gallery__footer > .nc-story-gallery__fullscreen + .nc-story-gallery__paddles--below')
+    expect(voll).not.toBeNull()
+    const knopfVoll = unten.querySelector('.nc-story-gallery__fullscreen')
+    expect(knopfVoll.getAttribute('aria-controls')).toBe(dialog.id)
+    expect(knopfVoll.dataset.lightboxAnsicht).toBe('theater')
+    // Endlos-Modus: nur die Lupe oeffnet, der Klick in die Karte blaettert
+    const [schleife] = alle('story-gallery', 'loop')
+    expect(schleife.querySelector('.nc-story-gallery__zoom')).not.toBeNull()
+    expect(schleife.querySelector('[data-lightbox-flaeche]')).toBeNull()
+    // Schalter aus: weder Lupe noch Vollbild noch Lightbox
+    const [an, aus] = alle('story-gallery', 'bildansicht')
+    expect(an.querySelector('.nc-story-gallery__zoom')).not.toBeNull()
+    expect(aus.querySelector('.nc-story-gallery__zoom, .nc-story-gallery__fullscreen, .nc-lightbox, [data-lightbox-flaeche]')).toBeNull()
   })
 
   it('hero-tom / hero-tmob: Inhaltsbreite als Modifier, Ton, Badges, Parallax im Hero', () => {

@@ -44,7 +44,8 @@ export function buehne (html) {
 
 /** Recipe-Tastenname → KeyboardEvent-Init ('Space' → ' ', 'Shift+Tab' …). */
 export function tastenInit (name) {
-  const teile = name.split('+')
+  // '+' allein ist die Plus-Taste, kein Trenner (Lightbox, I29)
+  const teile = name === '+' ? ['+'] : name.split('+')
   const key = teile.pop()
   return { key: key === 'Space' ? ' ' : key, shiftKey: teile.includes('Shift'), altKey: teile.includes('Alt'), ctrlKey: teile.includes('Ctrl') }
 }

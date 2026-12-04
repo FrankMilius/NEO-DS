@@ -1,6 +1,6 @@
 # StoryGallery
 
-> **Layer:** organism | **Coverage:** 5/6 (good) | **Status:** stable
+> **Layer:** organism | **Coverage:** 6/6 (complete) | **Status:** stable
 
 *AUTO-GENERIERT — nicht manuell bearbeiten. Neu generieren: `npm run components`*
 
@@ -12,7 +12,7 @@
 | SCSS | `scss/scss/07-organisms/_story-gallery.scss` | present |
 | Storybook | `stories/organisms/story-gallery.stories.js` | present |
 | Arena | `apps/theme-configurator/src/components/laboratory/RecipeArena.vue` | present |
-| Docs | — | missing |
+| Docs | `docs/story-gallery-docs.html` | present |
 | Drupal | `block--block-content--neo-story-gallery.html.twig, block--inline-block--neo-story-gallery.html.twig, includes/neo_story_gallery.inc (Karten aus field_sg_cards, neo_sg_cards)` | present |
 
 ## Spec
@@ -22,6 +22,7 @@
 
 ## Dependencies
 
+- [`lightbox`](../lightbox/)
 - [`section`](../section/)
 - [`shot`](../shot/)
 - [`video`](../video/)
@@ -32,3 +33,4 @@
 - [SCSS](../scss/scss/07-organisms/_story-gallery.scss)
 - [Storybook Story](../stories/organisms/story-gallery.stories.js)
 - [Theme Configurator Arena](../apps/theme-configurator/src/components/laboratory/RecipeArena.vue)
+- [Documentation](../docs/story-gallery-docs.html)

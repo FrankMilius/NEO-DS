@@ -19617,6 +19617,17 @@
               "nc-story-gallery-progress-track",
               "nc-story-gallery-progress-bar"
             ]
+          },
+          {
+            "id": "zoom",
+            "label": "Lupe",
+            "tokenIds": [
+              "nc-story-gallery-zoom-size",
+              "nc-story-gallery-zoom-offset",
+              "nc-story-gallery-zoom-bg",
+              "nc-story-gallery-zoom-color",
+              "nc-story-gallery-zoom-shadow"
+            ]
           }
         ],
         "tokens": [
@@ -19943,6 +19954,36 @@
             "label": "Fortschritt – Balken",
             "type": "color",
             "default": "var(--fnd-color-text-primary)"
+          },
+          {
+            "id": "nc-story-gallery-zoom-size",
+            "label": "Lupe Größe",
+            "type": "size",
+            "default": "var(--nc-story-gallery-paddle-size)"
+          },
+          {
+            "id": "nc-story-gallery-zoom-offset",
+            "label": "Lupe Abstand zur Kante",
+            "type": "spacing",
+            "default": "var(--fnd-spacing-03)"
+          },
+          {
+            "id": "nc-story-gallery-zoom-bg",
+            "label": "Lupe Fläche",
+            "type": "color",
+            "default": "var(--fnd-color-always-dark)"
+          },
+          {
+            "id": "nc-story-gallery-zoom-color",
+            "label": "Lupe Symbolfarbe",
+            "type": "color",
+            "default": "var(--fnd-color-always-light)"
+          },
+          {
+            "id": "nc-story-gallery-zoom-shadow",
+            "label": "Lupe Schatten",
+            "type": "color",
+            "default": "var(--nc-story-gallery-paddle-shadow)"
           }
         ]
       },
@@ -25523,6 +25564,240 @@
             "label": "Toc Number Color",
             "type": "color",
             "ref": "text-tertiary"
+          }
+        ]
+      },
+      {
+        "id": "lightbox",
+        "label": "Lightbox",
+        "icon": "zoom-in",
+        "subgroups": [
+          {
+            "id": "flaeche",
+            "label": "Fläche",
+            "tokenIds": [
+              "nc-lightbox-bg",
+              "nc-lightbox-color",
+              "nc-lightbox-color-muted",
+              "nc-lightbox-accent",
+              "nc-lightbox-on-accent",
+              "nc-lightbox-divider",
+              "nc-lightbox-bar-padding",
+              "nc-lightbox-caption-title-size",
+              "nc-lightbox-caption-text-size"
+            ]
+          },
+          {
+            "id": "knoepfe",
+            "label": "Knöpfe",
+            "tokenIds": [
+              "nc-lightbox-button-size",
+              "nc-lightbox-button-bg",
+              "nc-lightbox-button-bg-hover",
+              "nc-lightbox-button-gap",
+              "nc-lightbox-tooltip-bg",
+              "nc-lightbox-tooltip-color"
+            ]
+          },
+          {
+            "id": "bild",
+            "label": "Bild und Bewegung",
+            "tokenIds": [
+              "nc-lightbox-image-radius",
+              "nc-lightbox-motion-duration",
+              "nc-lightbox-motion-ease"
+            ]
+          },
+          {
+            "id": "detailpunkte",
+            "label": "Detailpunkte",
+            "tokenIds": [
+              "nc-lightbox-punkt-size",
+              "nc-lightbox-punkt-ring",
+              "nc-lightbox-hint-bg"
+            ]
+          },
+          {
+            "id": "minikarte",
+            "label": "Minikarte",
+            "tokenIds": [
+              "nc-lightbox-minimap-width",
+              "nc-lightbox-minimap-border"
+            ]
+          },
+          {
+            "id": "theater",
+            "label": "Theatermodus",
+            "tokenIds": [
+              "nc-lightbox-aside-width",
+              "nc-lightbox-aside-title-size",
+              "nc-lightbox-thumb-height",
+              "nc-lightbox-progress-height"
+            ]
+          }
+        ],
+        "tokens": [
+          {
+            "id": "nc-lightbox-bg",
+            "label": "Fläche",
+            "type": "color",
+            "default": "var(--fnd-color-always-dark)"
+          },
+          {
+            "id": "nc-lightbox-color",
+            "label": "Text und Symbole",
+            "type": "color",
+            "default": "var(--fnd-color-always-light)"
+          },
+          {
+            "id": "nc-lightbox-color-muted",
+            "label": "Text gedämpft (Zähler, Bildtext)",
+            "type": "color",
+            "default": "color-mix(in srgb, var(--fnd-color-always-light) 72%, transparent)"
+          },
+          {
+            "id": "nc-lightbox-accent",
+            "label": "Akzent (gedrückte Knöpfe, Detailpunkte, Rahmen)",
+            "type": "color",
+            "default": "var(--fnd-color-background-accent)"
+          },
+          {
+            "id": "nc-lightbox-on-accent",
+            "label": "Symbol auf Akzent",
+            "type": "color",
+            "default": "var(--fnd-color-on-accent)"
+          },
+          {
+            "id": "nc-lightbox-divider",
+            "label": "Trennlinie",
+            "type": "color",
+            "default": "color-mix(in srgb, var(--fnd-color-always-light) 12%, transparent)"
+          },
+          {
+            "id": "nc-lightbox-bar-padding",
+            "label": "Innenabstand der Leiste",
+            "type": "spacing",
+            "default": "var(--fnd-spacing-03) var(--fnd-spacing-04)"
+          },
+          {
+            "id": "nc-lightbox-caption-title-size",
+            "label": "Bildunterschrift — Größe Titel",
+            "type": "size",
+            "default": "var(--fs-lg)"
+          },
+          {
+            "id": "nc-lightbox-caption-text-size",
+            "label": "Bildunterschrift — Größe Text",
+            "type": "size",
+            "default": "var(--fs-sm)"
+          },
+          {
+            "id": "nc-lightbox-button-size",
+            "label": "Knopfgröße",
+            "type": "size",
+            "default": "2.75rem"
+          },
+          {
+            "id": "nc-lightbox-button-bg",
+            "label": "Knopf — Fläche",
+            "type": "color",
+            "default": "color-mix(in srgb, var(--fnd-color-always-light) 10%, transparent)"
+          },
+          {
+            "id": "nc-lightbox-button-bg-hover",
+            "label": "Knopf — Fläche beim Überfahren",
+            "type": "color",
+            "default": "color-mix(in srgb, var(--fnd-color-always-light) 20%, transparent)"
+          },
+          {
+            "id": "nc-lightbox-button-gap",
+            "label": "Abstand der Knöpfe",
+            "type": "spacing",
+            "default": "var(--fnd-spacing-02)"
+          },
+          {
+            "id": "nc-lightbox-tooltip-bg",
+            "label": "Tooltip Fläche",
+            "type": "color",
+            "default": "var(--fnd-color-always-light)"
+          },
+          {
+            "id": "nc-lightbox-tooltip-color",
+            "label": "Tooltip Schriftfarbe",
+            "type": "color",
+            "default": "var(--fnd-color-always-dark)"
+          },
+          {
+            "id": "nc-lightbox-image-radius",
+            "label": "Bild — Radius",
+            "type": "radius",
+            "default": "var(--fnd-radius-xs)"
+          },
+          {
+            "id": "nc-lightbox-motion-duration",
+            "label": "Übergang — Dauer",
+            "type": "duration",
+            "default": ".5s"
+          },
+          {
+            "id": "nc-lightbox-motion-ease",
+            "label": "Übergang — Kurve",
+            "type": "generic",
+            "default": "cubic-bezier(0.16, 1, 0.3, 1)"
+          },
+          {
+            "id": "nc-lightbox-punkt-size",
+            "label": "Detailpunkt — Trefferfläche",
+            "type": "size",
+            "default": "2.75rem"
+          },
+          {
+            "id": "nc-lightbox-punkt-ring",
+            "label": "Detailpunkt — Ring",
+            "type": "color",
+            "default": "color-mix(in srgb, var(--fnd-color-always-light) 90%, transparent)"
+          },
+          {
+            "id": "nc-lightbox-hint-bg",
+            "label": "Hinweis — Fläche",
+            "type": "color",
+            "default": "color-mix(in srgb, var(--fnd-color-always-dark) 86%, transparent)"
+          },
+          {
+            "id": "nc-lightbox-minimap-width",
+            "label": "Minikarte — Breite",
+            "type": "size",
+            "default": "8rem"
+          },
+          {
+            "id": "nc-lightbox-minimap-border",
+            "label": "Minikarte — Rahmen",
+            "type": "color",
+            "default": "color-mix(in srgb, var(--fnd-color-always-light) 30%, transparent)"
+          },
+          {
+            "id": "nc-lightbox-aside-width",
+            "label": "Theater — Breite der Textspalte",
+            "type": "size",
+            "default": "21.25rem"
+          },
+          {
+            "id": "nc-lightbox-aside-title-size",
+            "label": "Theater — Größe Titel",
+            "type": "size",
+            "default": "var(--fs-2xl)"
+          },
+          {
+            "id": "nc-lightbox-thumb-height",
+            "label": "Theater — Höhe Filmstreifen",
+            "type": "size",
+            "default": "4rem"
+          },
+          {
+            "id": "nc-lightbox-progress-height",
+            "label": "Theater — Höhe Fortschrittsbalken",
+            "type": "size",
+            "default": "3px"
           }
         ]
       }

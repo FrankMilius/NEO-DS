@@ -5121,6 +5121,15 @@
   --nc-story-gallery-paddle-color:   var(--fnd-color-text-primary);
   --nc-story-gallery-paddle-bg:      var(--fnd-color-surface-elevated);
   --nc-story-gallery-paddle-shadow:  var(--fnd-shadow-md);
+  // Lupe auf der Medienfläche (I29 Phase 5, 02.12.2026): Größe wie die
+  // Pfeile, Abstand zur Innenkante der Bühne. Invertiert (Vorgabe Frank
+  // 04.12.2026): schwarze Fläche, weiße Lupe — in jedem Farbmodus, damit sie
+  // auf hellen Bildschirmfotos steht
+  --nc-story-gallery-zoom-size:      var(--nc-story-gallery-paddle-size);
+  --nc-story-gallery-zoom-offset:    var(--fnd-spacing-03);
+  --nc-story-gallery-zoom-bg:        var(--fnd-color-always-dark);
+  --nc-story-gallery-zoom-color:     var(--fnd-color-always-light);
+  --nc-story-gallery-zoom-shadow:    var(--nc-story-gallery-paddle-shadow);
 }
 
 // ---------------------------------------------------------------------------
@@ -5655,4 +5664,55 @@
   --nc-blog-article-quote-border-color: var(--fnd-color-text-primary);
   --nc-blog-article-mark-bg:          var(--fnd-color-selection-bg);
   --nc-blog-article-mark-color:       var(--fnd-color-selection-color);
+}
+
+// ---------------------------------------------------------------------------
+// Lightbox Tokens
+// ---------------------------------------------------------------------------
+// Lightbox .nc-lightbox (I29, 02.12.2026): Bildansicht mit Detailzoom und
+// Theatermodus der Story Gallery. Die Fläche ist in jedem Farbmodus dunkel
+// (Fotobetrachter), darum always-dark/always-light statt der Semantik und
+// kein eigener Dunkelblock. Akzent wie die Marke (background-accent).
+
+:root,
+:where(.neo-light-theme, .neo-dark-theme, .customer-light-theme, .customer-dark-theme) {
+  // -- Fläche --
+  --nc-lightbox-bg:                   var(--fnd-color-always-dark);
+  --nc-lightbox-color:                var(--fnd-color-always-light);
+  --nc-lightbox-color-muted:          color-mix(in srgb, var(--fnd-color-always-light) 72%, transparent);
+  --nc-lightbox-accent:               var(--fnd-color-background-accent);
+  --nc-lightbox-on-accent:            var(--fnd-color-on-accent);
+  --nc-lightbox-divider:              color-mix(in srgb, var(--fnd-color-always-light) 12%, transparent);
+  --nc-lightbox-bar-padding:          var(--fnd-spacing-03) var(--fnd-spacing-04);
+  --nc-lightbox-caption-title-size:   var(--fs-lg);
+  --nc-lightbox-caption-text-size:    var(--fs-sm);
+
+  // -- Knöpfe (44 px Trefferfläche, WCAG 2.5.5) --
+  --nc-lightbox-button-size:          2.75rem;
+  --nc-lightbox-button-bg:            color-mix(in srgb, var(--fnd-color-always-light) 10%, transparent);
+  --nc-lightbox-button-bg-hover:      color-mix(in srgb, var(--fnd-color-always-light) 20%, transparent);
+  --nc-lightbox-button-gap:           var(--fnd-spacing-02);
+  // Tooltips der Symbolknöpfe (04.12.2026): hell auf der dunklen Fläche
+  --nc-lightbox-tooltip-bg:           var(--fnd-color-always-light);
+  --nc-lightbox-tooltip-color:        var(--fnd-color-always-dark);
+
+  // -- Bild und Bewegung (Werte aus dem Entwurf, Auswahl Frank 02.12.2026) --
+  --nc-lightbox-image-radius:         var(--fnd-radius-xs);
+  --nc-lightbox-motion-duration:      .5s;
+  --nc-lightbox-motion-ease:          cubic-bezier(0.16, 1, 0.3, 1);
+
+  // -- Detailpunkte und Hinweis --
+  --nc-lightbox-punkt-size:           2.75rem;
+  --nc-lightbox-punkt-ring:           color-mix(in srgb, var(--fnd-color-always-light) 90%, transparent);
+  --nc-lightbox-hint-bg:              color-mix(in srgb, var(--fnd-color-always-dark) 86%, transparent);
+
+  // -- Minikarte --
+  --nc-lightbox-minimap-width:        8rem;
+  --nc-lightbox-minimap-border:       color-mix(in srgb, var(--fnd-color-always-light) 30%, transparent);
+
+  // -- Theatermodus --
+  --nc-lightbox-aside-width:          21.25rem;
+  --nc-lightbox-aside-title-size:     var(--fs-2xl);
+  --nc-lightbox-thumb-height:         4rem;
+  --nc-lightbox-progress-height:      3px;
 }

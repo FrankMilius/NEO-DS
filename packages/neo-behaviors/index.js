@@ -70,6 +70,7 @@ import { form } from './form.js'
 import { einblenden } from './einblenden.js'
 import { contentFeed } from './content-feed.js'
 import { teilen } from './teilen.js'
+import { lightbox } from './lightbox.js'
 
 export { setzeIndikator } from './segmented-control.js'
 export { shotAufbauen, shotBauen, setzeFokus, shotSchaerfe, shotKasten } from './shot.js'
@@ -172,6 +173,10 @@ export const BEHAVIORS = Object.freeze({
   // Link kopieren und die Blase an einer markierten Textstelle. In Drupal
   // nur per nur
   'share-bar': teilen,
+  // Website-Bauteil (I29 Phase 2, 02.12.2026): Lightbox — Bild gross
+  // ansehen (natives dialog), Blaettern, Zoom, Gesten, Direktlink. In
+  // Drupal nur per nur
+  lightbox,
   // Medien-Bauteil der Website (Entscheidung 07.10.2026): in Drupal nur per nur
   shot,
   toast,
