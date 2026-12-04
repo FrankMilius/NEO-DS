@@ -27,7 +27,7 @@ npm run pruefen:alles                   # laufen lassen
 #   [--alle] [--ohne modul --ohne bilder] [--basis main] [--ausgabe <ordner>]
 #   [--gleichzeitig] [--pixel-erzwingen] [--ohne-cache] [--nur ci] [--leicht]
 npm run pruefen:alles -- --leicht       # je Phase: nur, was sich seit dem letzten Grün geändert hat
-npm run pruefen:alles -- --ohne-cache   # vor dem Merge: alles frisch
+npm run pruefen:alles -- --ohne-cache   # vor dem Push, vor dem Merge und vor dem Commit der letzten Phase: alles frisch
 ```
 
 Wählt nach den Änderungen gegen `main` (Zweig + nicht Committetes, ohne
@@ -108,7 +108,8 @@ nie gemerkt. Speicher: `.pruefen/cache.json` im Worktree (`lib/cache.mjs`).
 | `modul` | dazu Inhalt von DRUPAL11 (ohne die Kopien, die `pruefen:modul` selbst ins Modul schreibt) und von neo_fe, Einstellungen |
 | `pixel` | statt des Worktrees: ausgelieferte und frisch gebaute `styles.css`, Seitenliste, Breiten, Einstellungen, HTML-Fingerabdruck aller Seiten (ohne `form_build_id`, `form_token`, View-Kennungen, `nonce` und ohne die Kennung hinter CSS- und JS-Adressen, die `drush cr` neu setzt), Inhalt von neo_fe, `scripts/pruefen/`, Node-Version, Paketstände |
 
-- **Vor dem Merge immer `--ohne-cache`** (Entscheidung Frank 03.12.2026):
+- **Vor dem Push, vor dem Merge und vor dem Zweig-Commit der letzten Phase
+  immer `--ohne-cache`** (Entscheidung Frank 03.12.2026, ergänzt 04.12.2026, I33):
   Was der Schlüssel nicht kennt, etwa Bilddateien in DDEV oder ein
   zeitabhängiger Test, kann sonst falsch grün bleiben.
 - `--nur ci` prüft `ci` frisch und nimmt die übrigen nur aus dem Cache; was
