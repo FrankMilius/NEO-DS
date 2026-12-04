@@ -3,7 +3,7 @@
 // in GitHub). Anlass: 05.10.2026, typecheck und Docs-Pruefung liefen lokal nie.
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
-import { schritte, lokalerPlan, schrittUmgebung } from '../scripts/ci-lokal.mjs'
+import { schritte, lokalerPlan, schrittUmgebung, jobsAus } from '../scripts/ci-lokal.mjs'
 
 const text = readFileSync(new URL('../.github/workflows/theme-configurator.yml', import.meta.url), 'utf8')
 
@@ -66,5 +66,28 @@ describe('ci-lokal: Schritte aus theme-configurator.yml', () => {
     it('ohne Einstellung bleibt es bei 2 wie in GitHub', () => {
       expect(schrittUmgebung({}, {}).E2E_WORKERS).toBe('2')
     })
+  })
+})
+
+// I33 Phase 5 (04.12.2026): Das Fertig-Gate lässt vor den schweren Stufen nur
+// den tokens-Job laufen („vorab“) — veraltete Erzeugnisse fallen dann nach
+// unter einer Minute auf statt erst nach Sperre und e2e.
+describe('Jobauswahl', () => {
+  it('ohne Schalter tokens und app, mit --e2e dazu e2e', () => {
+    expect(jobsAus([])).toEqual(['tokens', 'app'])
+    expect(jobsAus(['--e2e'])).toEqual(['tokens', 'app', 'e2e'])
+  })
+  it('--nur-job tokens: nur dieser Job', () => {
+    expect(jobsAus(['--nur-job', 'tokens'])).toEqual(['tokens'])
+    expect(jobsAus(['--nur-job', 'tokens', '--e2e'])).toEqual(['tokens'])
+  })
+  it('unbekannter oder fehlender Job: Fehler', () => {
+    expect(() => jobsAus(['--nur-job', 'gibt-es-nicht'])).toThrow(/nur-job/)
+    expect(() => jobsAus(['--nur-job'])).toThrow(/nur-job/)
+  })
+  it('lokalerPlan mit nur tokens liefert nur tokens-Schritte, darunter das Generat', () => {
+    const plan = lokalerPlan(text, jobsAus(['--nur-job', 'tokens']), { mitCi: false })
+    expect(new Set(plan.map((s) => s.job))).toEqual(new Set(['tokens']))
+    expect(plan.some((s) => /Generat aktuell/.test(s.name))).toBe(true)
   })
 })

@@ -153,6 +153,18 @@ vergleicht immer mit dem letzten Grün, nie mit der Basis; das fängt das volle
 Gate vor dem Push. `--nur-zeigen --leicht` baut `styles.css`, um die Wirkung
 zeigen zu können.
 
+### Stufe vorab: veraltete Erzeugnisse zuerst (I33 Phase 5, 04.12.2026)
+
+Ist eine schwere Stufe gewählt (ci, bilder, pixel, modul), läuft nach dem Bau
+zuerst `node scripts/ci-lokal.mjs --nur-job tokens` — die 17 Schritte des
+tokens-Jobs (Generat, Specs, Registry, Docs, Behaviors-dist, Prüfvektoren …),
+vor der Warteschlange und vor `npm test`. Rot: `npm test` läuft noch, ci,
+bilder, pixel und modul entfallen mit „vorab rot: <Schritt>“, der Bericht nennt
+den Schritt. Grün kostet sie 8 s (gemessen 04.12.2026); ci prüft dieselben
+Schritte danach noch einmal (25 Schritte bleiben). Mit Cache-Schlüssel wie
+test (Baum, Node, Pakete), mit `--nur` frisch. Aus: `"vorab": false` in den
+Einstellungen.
+
 ### Umgebungsfehler: einmal wiederholen (I32, 03.12.2026)
 
 Scheitert eine Stufe eindeutig an der Umgebung, wiederholt das Gate nur diese
@@ -413,6 +425,7 @@ feldweise überschreibend, `~` wird aufgelöst.
 | `dockerAbbild`, `dockerEinhaengen`, `dockerVolumes` | Bildvergleich: Abbild, eingehängter Ordner, Volumes für Linux-`node_modules` |
 | `breiten` | Breiten des Pixelvergleichs |
 | `seitenAusschluss` | Muster für Seiten, die nicht geprüft werden |
+| `vorab` | `false` schaltet die Stufe vorab aus (ohne Feld an) |
 | `e2eWorker` | Playwright-Worker für Smoke und Wirkung in `ci:lokal` (ohne Feld 2 wie in GitHub; `E2E_WORKERS` in der Umgebung gewinnt). Gemessen 04.12.2026 (I33): 4 ist am schnellsten, 6 überlastet den Rechner |
 
 ## Aufbau

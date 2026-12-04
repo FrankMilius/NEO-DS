@@ -60,7 +60,7 @@ import { copyFileSync, createWriteStream, existsSync, mkdirSync, readFileSync, w
 import path from 'node:path'
 import { parseArgs } from 'node:util'
 import { lade } from './lib/einstellungen.mjs'
-import { waehle, kennzahl, urteil, gleichzeitig, PRUEFUNGEN } from './lib/auswahl.mjs'
+import { waehle, kennzahl, urteil, gleichzeitig, vorabNoetig, vorabSperrt, PRUEFUNGEN } from './lib/auswahl.mjs'
 import { freiePorts } from './lib/ports.mjs'
 import { nimm as nimmSperre, SPERRDATEI } from './lib/sperre.mjs'
 import { wiederholeCi as wiederholeCiAblauf, wiederholePixel as wiederholePixelAblauf } from './lib/wiederholung.mjs'
@@ -156,6 +156,7 @@ if (a['pixel-erzwingen'] && !a.ohne.includes('pixel') && !pruefungen.includes('p
   pruefungen.splice(PRUEFUNGEN.filter((p) => pruefungen.includes(p) || p === 'pixel').indexOf('pixel'), 0, 'pixel')
 }
 const BEFEHL = {
+  vorab: 'node scripts/ci-lokal.mjs --nur-job tokens',
   test: 'npm test',
   ci: 'npm run ci:lokal -- --e2e',
   bilder: 'npm run pruefen:bilder -- --bauen',
@@ -167,6 +168,9 @@ console.log(`Fertig-Gate${a.leicht ? ` · Stufe ${leicht ? 'leicht' : 'voll'}` :
 if (leichtRueckfall) console.log(`  leicht nicht möglich: ${leichtRueckfall} — volle Auswahl gegen ${a.basis}`)
 for (const p of PRUEFUNGEN) console.log(`  ${pruefungen.includes(p) ? '▸' : '·'} ${p.padEnd(7)} ${pruefungen.includes(p) ? `${BEFEHL[p]}  — ${gruende[p]}` : 'entfällt'}`)
 if (!pruefungen.includes('pixel') && !a.ohne.includes('pixel')) console.log('    (pixel kommt dazu, falls die frisch gebaute styles.css von der ausgelieferten abweicht)')
+// pixel kann nach dem Bau noch dazukommen (styles.css weicht ab) — dann läuft vorab auch
+if (vorabNoetig(pruefungen, einst)) console.log(`  ▸ vorab   ${BEFEHL.vorab}  — vor den schweren Stufen`)
+else if (vorabNoetig(['pixel'], einst) && !a.ohne.includes('pixel')) console.log(`  · vorab   läuft nur, falls pixel dazukommt`)
 
 // --- Wirkung nur für betroffene Komponenten (leicht) --------------------------
 // Grundlage: alte styles.css aus dem grünen Stand, neue aus dem frischen Bau
@@ -327,6 +331,7 @@ const SCHLUESSEL = {
   test: () => schluessel({ pruefung: 'test', ...basis() }),
   // leicht: mit Stufe und Wirkungsliste — ein leichtes Grün gilt nie als volles (R2)
   ci: () => schluessel(ciEingaben(basis(), { stufe: ciStufe(), wirkung })),
+  vorab: () => schluessel({ pruefung: 'vorab', ...basis() }),
   bilder: () => schluessel({ pruefung: 'bilder', ...basis(), abbild: einst.dockerAbbild, abbildKennung: abbildKennung(), volumes: einst.dockerVolumes }),
   modul: () => schluessel({ pruefung: 'modul', ...basis(), einst, drupal: baumHash(einst.drupalWurzel, { ohne: modulKopien() }), neoFe: baumHash(einst.themePfad) }),
 }
@@ -376,6 +381,8 @@ if (bau.ausgang !== 0) {
     let rot = null
     for (const [p, args] of [['test', ['test']], ['ci', ['run', 'ci:lokal', '--', '--e2e']], ['bilder', ['run', 'pruefen:bilder', '--', '--bauen']]]) {
       if (!pruefungen.includes(p)) continue
+      const gesperrt = vorabSperrt(ergebnisse, p)
+      if (gesperrt) { entfaellt(p, gesperrt); continue }
       if (rot) { entfaellt(p, `${rot} ist rot`); continue }
       if (p === 'ci' && !ports) { entfaellt(p, `keine freien e2e-Ports: ${portFehler}`); rot = p; continue }
       const laeufer = p === 'test' ? lauf : schwerLauf
@@ -398,6 +405,7 @@ if (bau.ausgang !== 0) {
   }
   const website = async () => {
     if (!pruefungen.includes('pixel')) return
+    if (vorabSperrt(ergebnisse, 'pixel')) return entfaellt('pixel', vorabSperrt(ergebnisse, 'pixel'))
     if (!existsSync(vorher)) return entfaellt('pixel', `ausgelieferte styles.css fehlt: ${vorher}`)
     if (!a['pixel-erzwingen'] && gleich) {
       ergebnisse.pixel = { ausgang: 0, dauer: 0, kennzahl: 'styles.css byte-gleich mit neo_fe — kein Unterschied möglich, nicht gemessen', protokoll: null }
@@ -424,6 +432,7 @@ if (bau.ausgang !== 0) {
   }
   const modulLauf = async () => {
     if (!pruefungen.includes('modul')) return
+    if (vorabSperrt(ergebnisse, 'modul')) return entfaellt('modul', vorabSperrt(ergebnisse, 'modul'))
     const rotLokal = ['test', 'ci'].find((p) => ergebnisse[p] && ergebnisse[p].ausgang !== 0)
     if (rotLokal) entfaellt('modul', `${rotLokal} ist rot`)
     else await mitCache('modul', SCHLUESSEL.modul, () => schwerLauf('modul', 'npm', ['run', 'pruefen:modul']))
@@ -431,6 +440,17 @@ if (bau.ausgang !== 0) {
   // modul vor pixel (I32 Phase 4): pruefen:modul leert den Drupal-Cache
   // (drush cr), danach liefert Drupal die Seiten neu aus. Liefe pixel davor,
   // passte sein gemerkter HTML-Fingerabdruck im nächsten Lauf nicht mehr.
+  // Stufe vorab (I33 Phase 5): tokens-Job aus ci:lokal vor allen anderen Prüfungen
+  // und vor der Sperre — veraltete Erzeugnisse fallen nach Sekunden auf, nicht
+  // erst nach e2e. Rot: npm test läuft, die schweren Stufen entfallen.
+  // Aus mit "vorab": false in den Einstellungen.
+  if (vorabNoetig(pruefungen, einst)) {
+    gruende.vorab = 'veraltete Erzeugnisse vor den schweren Stufen erkennen'
+    const vorabLauf = () => lauf('vorab', 'node', ['scripts/ci-lokal.mjs', '--nur-job', 'tokens'])
+    // mit --nur frisch (8 s): sonst entfiele vorab als „nicht angefordert“
+    const v = nur.size ? await vorabLauf() : await mitCache('vorab', SCHLUESSEL.vorab, vorabLauf)
+    if (v.ausgang !== 0) console.log('  vorab rot — ci, bilder, pixel, modul entfallen; beheben, dann neu starten')
+  }
   if (gleichzeitig(a, einst)) { await Promise.all([lokal(), website()]); await modulLauf() }
   else { await lokal(); await modulLauf(); await website() }
 }
@@ -476,10 +496,10 @@ const md = [
   '',
   '| Prüfung | Grund | Ergebnis | Kennzahl | Dauer | Protokoll |',
   '|---|---|---|---|---|---|',
-  ...PRUEFUNGEN.filter((p) => ergebnisse[p]).map(zeile),
+  ...['vorab', ...PRUEFUNGEN].filter((p) => ergebnisse[p]).map(zeile),
   '',
   '## Beleg für den Commit-Rumpf',
-  ...PRUEFUNGEN.filter((p) => ergebnisse[p]?.kennzahl).map((p) => `- ${BEFEHL[p].split(' -- ')[0]}: ${ergebnisse[p].kennzahl}`),
+  ...['vorab', ...PRUEFUNGEN].filter((p) => ergebnisse[p]?.kennzahl).map((p) => `- ${BEFEHL[p].split(' -- ')[0]}: ${ergebnisse[p].kennzahl}`),
   '',
 ].join('\n')
 writeFileSync(path.join(aus, 'bericht.md'), md)
