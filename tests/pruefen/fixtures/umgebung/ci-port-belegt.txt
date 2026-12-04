@@ -1,0 +1,9 @@
+▶ [e2e] E2E (Smoke, Ablaeufe, axe)
+
+> theme-configurator@1.2.39 e2e
+> playwright test --project=smoke --project=drupal
+
+Error: http://127.0.0.1:3100/config/theme-config.html is already used, make sure that nothing is running on the port/url or set reuseExistingServer:true in config.webServer.
+
+
+✗ [e2e] „E2E (Smoke, Ablaeufe, axe)“ fehlgeschlagen (Exit 1). So scheitert auch GitHub.

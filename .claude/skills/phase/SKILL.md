@@ -59,8 +59,10 @@ Vorrangregeln: Skill `neo-superpowers`.
 **Vor der Fertigmeldung immer `/fertig-pruefen`** (`npm run pruefen:alles`):
 es wählt nach den Änderungen npm test, ci:lokal mit e2e, Bildvergleich,
 Pixelvergleich der Website und Modul-e2e, schreibt einen Bericht und lässt
-die Fertigmeldung vom Widersacher prüfen. Die Einzelbefehle unten bleiben
-für gezielte Prüfungen während der Arbeit.
+die Fertigmeldung vom Widersacher prüfen. Das volle Gate gehört zu **jeder**
+Phase (Entscheidung Frank 03.12.2026, I32); ein Ergebnis „aus Cache“ zählt
+als Beleg, der Abschlusslauf vor dem Merge läuft mit `--ohne-cache`. Die
+Einzelbefehle unten bleiben für gezielte Prüfungen während der Arbeit.
 
 Was unten steht, ist das Minimum, wenn der Plan nichts Genaueres sagt:
 

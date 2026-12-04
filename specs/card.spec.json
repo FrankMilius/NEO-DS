@@ -1,7 +1,7 @@
 {
   "$schema": "../data/component-spec-schema.json",
   "component": "card",
-  "version": "3.5.0",
+  "version": "3.6.0",
   "status": "stable",
   "layer": "molecule",
   "tags": [
@@ -338,6 +338,21 @@
       "Interactive": [
         {
           "token": "--nc-card-hover-border"
+        },
+        {
+          "token": "--nc-card-nav-hover-border"
+        },
+        {
+          "token": "--nc-card-hover-marker-bg"
+        },
+        {
+          "token": "--nc-card-hover-marker-color"
+        },
+        {
+          "token": "--nc-card-hover-marker-thickness"
+        },
+        {
+          "token": "--nc-card-hover-marker-offset"
         },
         {
           "token": "--nc-card-link-hover-decoration"
