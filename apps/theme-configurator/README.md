@@ -1566,6 +1566,14 @@ ganze Karte. „Galerie im Vollbild“ steht in der Fußleiste vor den Pfeilen (
 Pfeilen über den Karten in einer eigenen Fußleiste) und öffnet den
 Theatermodus. Neues Beispiel „Bildansicht“ (Vergrößern an gegen aus).
 
+Lightbox und Story Gallery (I29 Nachbesserung, 04.12.2026, Befund Frank, ohne
+App-Version — CSS und neo-behaviors 0.26.1): Die Lupe ist schwarz mit weißem
+Symbol (Tokens „Lupe Fläche“ und „Lupe Symbolfarbe“ stehen jetzt auf immer
+dunkel und immer hell). Lupe, „Galerie im Vollbild“ und die Knöpfe der
+Lightbox zeigen ihren Namen als Tooltip; zwei neue Tokens in „Lightbox ›
+Knöpfe“: „Tooltip Fläche“ (immer hell) und „Tooltip Schriftfarbe“ (immer
+dunkel). Im Theatermodus trennt eine Linie Bild und Filmstreifen.
+
 ## Bekannte Grenzen
 
 - **Speichern in Drupal:** Vertrag, App und Server stehen — Drupal-Modul

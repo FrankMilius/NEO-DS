@@ -28,6 +28,9 @@ body:has(.nc-lightbox[open]) {
 .nc-lightbox {
   // Fokusring hell auf der dunklen Fläche
   --fnd-focus-ring-color: var(--nc-lightbox-color);
+  // Tooltips der Symbolknöpfe hell auf der dunklen Fläche
+  --mod-tooltip-bg: var(--nc-lightbox-tooltip-bg);
+  --mod-tooltip-color: var(--nc-lightbox-tooltip-color);
   --_lightbox-inv: 1;
   --_lightbox-progress: 0;
   position: fixed;
@@ -152,6 +155,22 @@ body:has(.nc-lightbox[open]) {
   &:focus-visible {
     @include focus-ring;
   }
+}
+
+// Tooltip aus dem Namen (04.12.2026, Befund Frank): Knöpfe der Leiste stehen
+// rechts, der Tooltip schließt mit ihrer rechten Kante ab und bleibt so im
+// Fenster; die Pfeile zeigen ihn zur Bildmitte hin
+.nc-lightbox__bar .nc-lightbox__button {
+  position: relative;
+  @include tooltip-aus-label(unten, ende);
+}
+
+.nc-lightbox__nav--prev {
+  @include tooltip-aus-label(rechts);
+}
+
+.nc-lightbox__nav--next {
+  @include tooltip-aus-label(links);
 }
 
 // Autoplay gibt es nur im Theater
@@ -429,9 +448,12 @@ body:has(.nc-lightbox[open]) {
     }
   }
 
+  // Linie zwischen Bühne (samt Text) und Filmstreifen, wie die Linie
+  // zwischen Bühne und Text (04.12.2026, Befund Frank)
   .nc-lightbox__filmstrip {
     display: flex;
     gap: var(--fnd-spacing-03);
+    border-block-start: 1px solid var(--nc-lightbox-divider);
     padding: var(--fnd-spacing-03) var(--fnd-spacing-04) var(--fnd-spacing-04);
     overflow-x: auto;
     @include hide-scrollbar;

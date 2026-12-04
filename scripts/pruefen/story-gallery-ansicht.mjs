@@ -112,6 +112,67 @@ const seite = (schleife, mehr) => `<!doctype html><html lang="de"><head><meta ch
 const fehler = []
 const zeilen = []
 /** @param {string} fall @param {boolean} ok @param {string} [info] */
+// --- Aussehen und Tooltips (I29 Nachbesserung, 04.12.2026, Befund Frank) ---
+// Fokus per Tastatur, damit :focus-visible greift (Skript-Fokus nach Klick
+// zählt im Browser nicht als Tastaturfokus)
+async function tastaturFokus (p, loc) {
+  await loc.focus(); await p.keyboard.press('Tab'); await p.keyboard.press('Shift+Tab')
+  await warte(p, 700)
+}
+// Tooltip aus aria-label: Text und Sichtbarkeit des ::after
+const tipp = (loc) => loc.evaluate((e) => {
+  const s = getComputedStyle(e, '::after')
+  return { text: s.content, label: e.getAttribute('aria-label') || '', sichtbar: s.visibility === 'visible' && s.opacity === '1' }
+})
+const tippOk = (t) => t.sichtbar && t.text === JSON.stringify(t.label)
+async function pruefeLupeUndTipp (p, wo, lupeLoc, vollLoc) {
+  await lupeLoc.scrollIntoViewIfNeeded()
+  const farbe = await lupeLoc.evaluate((e) => { const s = getComputedStyle(e); const i = e.querySelector('svg'); return { bg: s.backgroundColor, fg: s.color, strich: i ? getComputedStyle(i).stroke : '' } })
+  melde(wo, 'lupe-farbe', farbe.bg === 'rgb(0, 0, 0)' && farbe.fg === 'rgb(255, 255, 255)', `Fläche ${farbe.bg}, Lupe ${farbe.fg}`)
+  await tastaturFokus(p, lupeLoc)
+  const an = await tipp(lupeLoc)
+  await p.keyboard.press('Escape'); await warte(p, 150)
+  const nachEsc = await tipp(lupeLoc)
+  melde(wo, 'tooltip-lupe', tippOk(an) && !nachEsc.sichtbar, `Fokus: ${an.sichtbar ? 'sichtbar' : 'unsichtbar'} ${an.text}; nach Esc ${nachEsc.sichtbar ? 'sichtbar' : 'weg'}`)
+  if (vollLoc && await vollLoc.count()) {
+    await vollLoc.scrollIntoViewIfNeeded()
+    await tastaturFokus(p, vollLoc)
+    const v = await tipp(vollLoc)
+    melde(wo, 'tooltip-vollbild', tippOk(v), `${v.sichtbar ? 'sichtbar' : 'unsichtbar'} ${v.text}`)
+  }
+  await p.evaluate(() => document.activeElement?.blur())
+}
+// Im offenen Theater: Linie über dem Filmstreifen, Tooltips der Knöpfe
+async function pruefeTheaterAussehen (p, wo, dSel) {
+  const linie = await p.locator(`${dSel} .nc-lightbox__filmstrip`).evaluate((e) => { const s = getComputedStyle(e); return `${s.borderTopWidth} ${s.borderTopStyle}` })
+  melde(wo, 'linie-filmstreifen', linie === '1px solid', `Filmstreifen oben: ${linie}`)
+  // Fokus vom Öffnen (Skript) zeigt keinen Tooltip
+  await warte(p, 700)
+  const start = await p.evaluate(() => { const e = document.activeElement; const st = getComputedStyle(e, '::after'); return { name: e.getAttribute('aria-label') || '', sichtbar: st.visibility === 'visible' && st.opacity === '1' } })
+  melde(wo, 'tooltip-oeffnen', !start.sichtbar, `Fokus nach dem Öffnen „${start.name}“, Tooltip ${start.sichtbar ? 'sichtbar' : 'aus'}`)
+  const knoepfe = ['punkte', 'play', 'theater', 'close', 'previous', 'next']
+  const ergebnis = []
+  for (const a of knoepfe) {
+    const k = p.locator(`${dSel} [data-lightbox-action="${a}"]`)
+    // Gesperrte Knöpfe (Bild ohne Detailpunkte) bekommen keinen Fokus
+    if (!(await k.isVisible()) || await k.isDisabled()) continue
+    await tastaturFokus(p, k)
+    const t = await tipp(k)
+    // Tooltip im Fenster (nicht abgeschnitten): Knopf-Rechteck plus Lage des ::after
+    const drin = await k.evaluate((e) => {
+      const r = e.getBoundingClientRect(); const s = getComputedStyle(e, '::after')
+      const w = parseFloat(s.width); const h = parseFloat(s.height)
+      const l = s.left === 'auto' ? r.width - parseFloat(s.right) - w : parseFloat(s.left)
+      const tt = s.top === 'auto' ? r.height - parseFloat(s.bottom) - h : parseFloat(s.top)
+      const tr = (s.translate || '').split(' ').map((x) => x.endsWith('%') ? parseFloat(x) / 100 : 0)
+      const x = r.left + l + (tr[0] || 0) * w; const y = r.top + tt + (tr[1] || 0) * h
+      return x >= 0 && y >= 0 && x + w <= innerWidth && y + h <= innerHeight
+    })
+    ergebnis.push({ a, ok: tippOk(t) && drin, info: `${a} ${t.sichtbar ? '' : 'unsichtbar '}${drin ? '' : 'abgeschnitten '}${t.text}` })
+  }
+  melde(wo, 'tooltip-theater', ergebnis.length > 0 && ergebnis.every((x) => x.ok), ergebnis.map((x) => x.info).join(', '))
+}
+
 function melde (breite, fall, ok, info = '') {
   zeilen.push(`${ok ? '✓' : '✗'} ${breite} ${fall}${info ? ': ' + info : ''}`)
   if (!ok) fehler.push(`${breite} ${fall}: ${info}`)
@@ -189,6 +250,9 @@ for (const breite of a.breiten.split(',').map(Number).filter(Boolean)) {
   try {
     await p.setContent(seite(false), { waitUntil: 'load' })
     await warte(p, 300)
+
+    // --- Lupe (schwarz/weiß) und Tooltips an Lupe und Vollbild-Knopf ------
+    await pruefeLupeUndTipp(p, breite, lupe(0), p.locator('.nc-story-gallery__fullscreen').first())
 
     // --- karte: Klick auf die Medienfläche der zweiten Karte -------------
     const medium = p.locator('.nc-story-gallery__card').nth(1).locator('.nc-story-gallery__media')
@@ -296,6 +360,7 @@ for (const breite of a.breiten.split(',').map(Number).filter(Boolean)) {
     const film = await p.locator('dialog.nc-lightbox .nc-lightbox__thumb').count()
     melde(breite, 'theater', s.offen && s.theater && film === 4, `Theater ${s.theater}, Filmstreifen ${film}, „${s.zaehler}“`)
     await axePruefung('axe-theater')
+    await pruefeTheaterAussehen(p, breite, 'dialog.nc-lightbox')
     await p.locator('dialog.nc-lightbox .nc-lightbox__thumb').nth(2).click(); await warte(p, RUHE)
     const nachBildchen = (await zustand()).zaehler
     const aktuell = await p.locator('dialog.nc-lightbox .nc-lightbox__thumb[aria-current="true"]').count()
@@ -459,6 +524,7 @@ async function pruefeGalerie (p, kontext, wo, g, handy) {
   const stufeZahl = (x) => parseFloat(String(x).replace(/[^\d,.]/g, '').replace(',', '.'))
   const lupe = (i) => gal.locator('.nc-story-gallery__card:not(.nc-story-gallery__card--clone) .nc-story-gallery__zoom').nth(i)
   const zu = async () => { if ((await zustand()).offen) { await p.keyboard.press('Escape'); await warte(p, RUHE) } }
+  await pruefeLupeUndTipp(p, wo, lupe(0), daten.vollbild ? sektion.locator('.nc-story-gallery__fullscreen').first() : null)
   const falle = async (fall) => {
     const tabs = []
     for (let i = 0; i < 24; i++) {
@@ -571,6 +637,7 @@ async function pruefeGalerie (p, kontext, wo, g, handy) {
     const film = await p.locator(`${dSel} .nc-lightbox__thumb`).count()
     melde(wo, 'theater', s.offen && s.theater && film === n, `Theater ${s.theater}, Filmstreifen ${film}, „${s.zaehler}“`)
     await axePruefung('axe-theater')
+    await pruefeTheaterAussehen(p, wo, dSel)
     if (n > 2) {
       await p.locator(`${dSel} .nc-lightbox__thumb`).nth(2).click(); await warte(p, RUHE)
       const nach = (await zustand()).zaehler

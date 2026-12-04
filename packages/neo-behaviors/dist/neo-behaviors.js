@@ -1,4 +1,4 @@
-/*! neo-behaviors 0.26.0 — NEO Design System. Gebaut aus packages/neo-behaviors (scripts/baue-behaviors.mjs). Nicht von Hand aendern. */
+/*! neo-behaviors 0.26.1 — NEO Design System. Gebaut aus packages/neo-behaviors (scripts/baue-behaviors.mjs). Nicht von Hand aendern. */
 (() => {
   // packages/neo-behaviors/kern.js
   var GEBUNDEN = /* @__PURE__ */ new WeakMap();
@@ -8031,6 +8031,34 @@
         var _a2;
         if (istTheater()) (_a2 = knopf("theater")) == null ? void 0 : _a2.setAttribute("aria-pressed", String(dok.fullscreenElement === d));
       }, { signal });
+      const tippAus = (k) => {
+        if (!(k instanceof ansicht.HTMLElement) || k.hasAttribute("data-tooltip-aus")) return;
+        k.setAttribute("data-tooltip-aus", "");
+        const frei = () => {
+          if (k === dok.activeElement || k.matches(":hover")) return;
+          k.removeAttribute("data-tooltip-aus");
+          k.removeEventListener("pointerleave", frei);
+          k.removeEventListener("blur", frei);
+        };
+        k.addEventListener("pointerleave", frei, { signal });
+        k.addEventListener("blur", frei, { signal });
+      };
+      const istAusloeser = (k) => k.getAttribute("aria-controls") === d.id && !d.contains(k);
+      dok.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape" || d.open || !d.id) return;
+        for (const k of [...dok.querySelectorAll("[aria-controls]")]) {
+          if (istAusloeser(k) && (k === dok.activeElement || k.matches(":hover"))) tippAus(k);
+        }
+      }, { signal });
+      d.addEventListener("lightbox-open", (e) => {
+        if (e.target === d && d.contains(dok.activeElement)) tippAus(dok.activeElement);
+      }, { signal });
+      d.addEventListener("close", () => {
+        ansicht.setTimeout(() => {
+          const f = dok.activeElement;
+          if (f && d.id && istAusloeser(f)) tippAus(f);
+        }, 0);
+      }, { signal });
       d.addEventListener("pointerdown", (e) => {
         var _a2, _b;
         if (!/** @type {Element} */
@@ -8401,7 +8429,7 @@
   // packages/neo-behaviors/package.json
   var package_default = {
     name: "neo-behaviors",
-    version: "0.26.0",
+    version: "0.26.1",
     private: true,
     description: "Verhalten der NEO-Bauteile (Tabs, Akkordeon, Select, Suche, Formular-Bauteile, Overlays, Navigation) — eine Quelle fuer Drupal, Doku und Theme-Konfigurator",
     type: "module",

@@ -29994,7 +29994,7 @@
         }
       },
       "nc-story-gallery-zoom-bg": {
-        "$value": "{components.story-gallery.nc-story-gallery-paddle-bg}",
+        "$value": "{primitives.foundation.black.shades.100}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Lupe Fläche",
@@ -30003,7 +30003,7 @@
         }
       },
       "nc-story-gallery-zoom-color": {
-        "$value": "{components.story-gallery.nc-story-gallery-paddle-color}",
+        "$value": "{primitives.foundation.white.shades.100}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Lupe Symbolfarbe",
@@ -36691,6 +36691,24 @@
           "de.neocosmo": {
             "label": "Abstand der Knöpfe",
             "cssType": "spacing"
+          }
+        }
+      },
+      "nc-lightbox-tooltip-bg": {
+        "$value": "{primitives.foundation.white.shades.100}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Tooltip Fläche",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-lightbox-tooltip-color": {
+        "$value": "{primitives.foundation.black.shades.100}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Tooltip Schriftfarbe",
+            "cssType": "color"
           }
         }
       },

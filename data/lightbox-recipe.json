@@ -3,7 +3,7 @@
   "meta": {
     "schemaVersion": "3.1.0",
     "component": "lightbox",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "status": "stable",
     "label": "Lightbox",
     "description": "Bildansicht im Vollbild auf dunkler Fläche: ein Bild groß mit Detailzoom, Blättern, Minikarte und Detailpunkten; als Theatermodus die ganze Strecke mit Text daneben, Filmstreifen und Präsentation mit Autoplay. Natives <dialog>.",
@@ -53,6 +53,12 @@
         "version": "1.3.0",
         "changes": [
           "I29 Phase 4 (02.12.2026, Freigabe ausstehend): Verhalten lightbox ergänzt. Theatermodus (V6): ein Auslöser mit data-lightbox-ansicht=\"theater\" (ohne -src) öffnet die ganze Strecke beim ersten Bild; der Knopf „Ganze Galerie im Vollbild“ (data-lightbox-action=\"theater\") wechselt aus der Lightbox dorthin und heißt im Theater „Browser-Vollbild“ (requestFullscreen am Dialog, aria-pressed; ohne API ausgeblendet). Text daneben (.nc-lightbox__aside mit Nummer „3 / 6“), Filmstreifen aus den Auslösern (Knopf „Bild 2: Titel“, aria-current). Autoplay (V7) nur auf Knopfdruck oder Leertaste: alle 6 s weiter, Fortschrittsbalken über --_lightbox-progress (bei reduzierter Bewegung steht er, das Weiterblättern bleibt), Knopf „Automatisch weiterblättern“ ↔ „Anhalten“ mit wechselndem Symbol, Ereignis lightbox-play; jeder Zeigerdruck, jede andere Taste und das Schließen halten an. Im Theater bekommt Autoplay beim Öffnen den Fokus; außerhalb des Theaters sind Autoplay-Knopf und Filmstreifen, im Theater die Zoomknöpfe per hidden aus dem Tab-Weg genommen. Beim Abbinden hält das Autoplay still an. Der Dialog-Markup trägt Bildunterschrift, Text daneben, Filmstreifen und Fortschrittsbalken für beide Ansichten."
+        ]
+      },
+      {
+        "version": "1.4.0",
+        "changes": [
+          "I29 Nachbesserung (04.12.2026, Befund Frank, Freigabe ausstehend): Linie zwischen Bühne und Filmstreifen im Theatermodus (border-block-start mit --nc-lightbox-divider, wie die Linie zum Text daneben). Tooltips aus dem Namen an den Knöpfen der Leiste (unter dem Knopf, rechtsbündig) und an den Blätterknöpfen (zur Bildmitte), Mixin tooltip-aus-label (01-tools): Text per attr(aria-label), folgt den wechselnden Namen; erscheint bei Überfahren (nur Zeigegerät) und Tastaturfokus nach 300 ms, überfahrbar, Esc blendet an Auslösern aus (WCAG 1.4.13), auch an gesperrten Knöpfen beim Überfahren. Beim Fokus, den das Verhalten beim Öffnen und Schließen setzt, kein Tooltip ([data-tooltip-aus] bis Zeiger und Fokus gehen). Tokens --nc-lightbox-tooltip-bg (immer hell) und --nc-lightbox-tooltip-color (immer dunkel), gesetzt als --mod-tooltip-bg/-color. neo-behaviors 0.26.1."
         ]
       }
     ]
@@ -208,7 +214,8 @@
         "Jeder Knopf mit aria-label, Symbole aria-hidden; Umschalter mit aria-pressed",
         "Knöpfe mindestens 44 × 44 px (WCAG 2.5.5), Detailpunkte ebenso als Trefferfläche",
         "Autoplay startet nur auf Knopfdruck und hält bei jeder Berührung an (WCAG 2.2.2)",
-        "Filmstreifen: gezeigtes Bild mit aria-current=\"true\""
+        "Filmstreifen: gezeigtes Bild mit aria-current=\"true\"",
+          "Symbolknöpfe zeigen ihren Namen als Tooltip bei Überfahren und Tastaturfokus; überfahrbar, Esc blendet aus (WCAG 1.4.13); nicht beim Fokus, den das Öffnen setzt"
       ],
       "note": "Kontrast Text und Knöpfe hell auf immer dunkler Fläche."
     },
@@ -344,7 +351,9 @@
           "nc-lightbox-button-size",
           "nc-lightbox-button-bg",
           "nc-lightbox-button-bg-hover",
-          "nc-lightbox-button-gap"
+          "nc-lightbox-button-gap",
+          "nc-lightbox-tooltip-bg",
+          "nc-lightbox-tooltip-color"
         ]
       },
       "bild": {

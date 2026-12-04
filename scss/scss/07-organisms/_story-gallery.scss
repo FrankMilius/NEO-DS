@@ -548,6 +548,10 @@
   &:focus-visible {
     @include focus-ring;
   }
+
+  // Tooltip aus dem Namen (04.12.2026): unter der Lupe, rechtsbündig, damit
+  // er auf der Medienfläche bleibt
+  @include tooltip-aus-label(unten, ende);
 }
 
 .nc-story-gallery__card:hover .nc-story-gallery__zoom,
@@ -570,6 +574,7 @@
 // Knopf „Galerie im Vollbild“ in der Fußleiste vor den Pfeilen; gleiche Form
 // wie die Pfeile, öffnet den Theatermodus der Lightbox
 .nc-story-gallery__fullscreen {
+  position: relative;
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -596,4 +601,9 @@
   &:focus-visible {
     @include focus-ring;
   }
+
+  // Tooltip aus dem Namen (04.12.2026): über dem Knopf, rechtsbündig —
+  // der Knopf kann ganz rechts stehen (schmal, ohne Pfeile), mittig ragte
+  // der Tooltip auch ausgeblendet über den Rand und machte die Seite breiter
+  @include tooltip-aus-label(oben, ende);
 }

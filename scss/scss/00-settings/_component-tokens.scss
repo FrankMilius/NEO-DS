@@ -5065,12 +5065,14 @@
   --nc-story-gallery-paddle-color:   var(--fnd-color-text-primary);
   --nc-story-gallery-paddle-bg:      var(--fnd-color-surface-elevated);
   --nc-story-gallery-paddle-shadow:  var(--fnd-shadow-md);
-  // Lupe auf der Medienfläche (I29 Phase 5, 02.12.2026): wie die Pfeile,
-  // Abstand zur Innenkante der Bühne
+  // Lupe auf der Medienfläche (I29 Phase 5, 02.12.2026): Größe wie die
+  // Pfeile, Abstand zur Innenkante der Bühne. Invertiert (Vorgabe Frank
+  // 04.12.2026): schwarze Fläche, weiße Lupe — in jedem Farbmodus, damit sie
+  // auf hellen Bildschirmfotos steht
   --nc-story-gallery-zoom-size:      var(--nc-story-gallery-paddle-size);
   --nc-story-gallery-zoom-offset:    var(--fnd-spacing-03);
-  --nc-story-gallery-zoom-bg:        var(--nc-story-gallery-paddle-bg);
-  --nc-story-gallery-zoom-color:     var(--nc-story-gallery-paddle-color);
+  --nc-story-gallery-zoom-bg:        var(--fnd-color-always-dark);
+  --nc-story-gallery-zoom-color:     var(--fnd-color-always-light);
   --nc-story-gallery-zoom-shadow:    var(--nc-story-gallery-paddle-shadow);
 }
 
@@ -5634,6 +5636,9 @@
   --nc-lightbox-button-bg:            color-mix(in srgb, var(--fnd-color-always-light) 10%, transparent);
   --nc-lightbox-button-bg-hover:      color-mix(in srgb, var(--fnd-color-always-light) 20%, transparent);
   --nc-lightbox-button-gap:           var(--fnd-spacing-02);
+  // Tooltips der Symbolknöpfe (04.12.2026): hell auf der dunklen Fläche
+  --nc-lightbox-tooltip-bg:           var(--fnd-color-always-light);
+  --nc-lightbox-tooltip-color:        var(--fnd-color-always-dark);
 
   // -- Bild und Bewegung (Werte aus dem Entwurf, Auswahl Frank 02.12.2026) --
   --nc-lightbox-image-radius:         var(--fnd-radius-xs);

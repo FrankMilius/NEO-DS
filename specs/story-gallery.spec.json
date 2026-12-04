@@ -1,7 +1,7 @@
 {
   "$schema": "../data/component-spec-schema.json",
   "component": "story-gallery",
-  "version": "1.14.0",
+  "version": "1.15.0",
   "status": "stable",
   "layer": "organism",
   "tags": [
@@ -460,7 +460,8 @@
     "focusIndicator": null,
     "assertions": [
       "2.2.2: Karten-Videos mit eigenem Pause-Knopf (.nc-video-pause, Recipe video); ausser Sicht (auch seitlich aus der Spur) pausiert.",
-      "Lupe als Knopf mit aria-label „Bild vergrößern: Titel“ und aria-haspopup=\"dialog\", per Tab erreichbar und bei Fokus sichtbar; die Lightbox bringt Fokus-Falle, Esc und Fokus zurück (Recipe lightbox)."
+      "Lupe als Knopf mit aria-label „Bild vergrößern: Titel“ und aria-haspopup=\"dialog\", per Tab erreichbar und bei Fokus sichtbar; die Lightbox bringt Fokus-Falle, Esc und Fokus zurück (Recipe lightbox).",
+      "Lupe und Vollbild-Knopf zeigen ihren Namen als Tooltip bei Überfahren und Tastaturfokus; Esc blendet aus (WCAG 1.4.13). Lupe weiß auf Schwarz (21:1)."
     ],
     "overrides": []
   },

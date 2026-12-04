@@ -19931,13 +19931,13 @@
             "id": "nc-story-gallery-zoom-bg",
             "label": "Lupe Fläche",
             "type": "color",
-            "default": "var(--nc-story-gallery-paddle-bg)"
+            "default": "var(--fnd-color-always-dark)"
           },
           {
             "id": "nc-story-gallery-zoom-color",
             "label": "Lupe Symbolfarbe",
             "type": "color",
-            "default": "var(--nc-story-gallery-paddle-color)"
+            "default": "var(--fnd-color-always-light)"
           },
           {
             "id": "nc-story-gallery-zoom-shadow",
@@ -25337,7 +25337,9 @@
               "nc-lightbox-button-size",
               "nc-lightbox-button-bg",
               "nc-lightbox-button-bg-hover",
-              "nc-lightbox-button-gap"
+              "nc-lightbox-button-gap",
+              "nc-lightbox-tooltip-bg",
+              "nc-lightbox-tooltip-color"
             ]
           },
           {
@@ -25455,6 +25457,18 @@
             "label": "Abstand der Knöpfe",
             "type": "spacing",
             "default": "var(--fnd-spacing-02)"
+          },
+          {
+            "id": "nc-lightbox-tooltip-bg",
+            "label": "Tooltip Fläche",
+            "type": "color",
+            "default": "var(--fnd-color-always-light)"
+          },
+          {
+            "id": "nc-lightbox-tooltip-color",
+            "label": "Tooltip Schriftfarbe",
+            "type": "color",
+            "default": "var(--fnd-color-always-dark)"
           },
           {
             "id": "nc-lightbox-image-radius",

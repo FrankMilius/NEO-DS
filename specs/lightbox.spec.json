@@ -1,7 +1,7 @@
 {
   "$schema": "../data/component-spec-schema.json",
   "component": "lightbox",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "status": "stable",
   "layer": "organism",
   "tags": [
@@ -182,6 +182,12 @@
         },
         {
           "token": "--nc-lightbox-button-gap"
+        },
+        {
+          "token": "--nc-lightbox-tooltip-bg"
+        },
+        {
+          "token": "--nc-lightbox-tooltip-color"
         }
       ],
       "Bild und Bewegung": [
@@ -326,7 +332,8 @@
       "Jeder Knopf mit aria-label, Symbole aria-hidden; Umschalter mit aria-pressed",
       "Knöpfe mindestens 44 × 44 px (WCAG 2.5.5), Detailpunkte ebenso als Trefferfläche",
       "Autoplay startet nur auf Knopfdruck und hält bei jeder Berührung an (WCAG 2.2.2)",
-      "Filmstreifen: gezeigtes Bild mit aria-current=\"true\""
+      "Filmstreifen: gezeigtes Bild mit aria-current=\"true\"",
+      "Symbolknöpfe zeigen ihren Namen als Tooltip bei Überfahren und Tastaturfokus; überfahrbar, Esc blendet aus (WCAG 1.4.13); nicht beim Fokus, den das Öffnen setzt"
     ],
     "overrides": []
   },

@@ -1,6 +1,6 @@
 {
   "$schema": "./component-registry-schema.json",
-  "generated": "2026-12-02",
+  "generated": "2026-12-04",
   "description": "Kanonisches Mapping ALLER NEO Design System Artefakte über alle 10 ITCSS-Schichten. AUTO-GENERIERT — nicht manuell bearbeiten. Neu generieren: node scripts/generate-component-registry.js",
   "foundations": {
     "typography": {
@@ -483,6 +483,11 @@
       {
         "name": "mixins-responsive",
         "path": "scss/scss/01-tools/_mixins-responsive.scss",
+        "docs": null
+      },
+      {
+        "name": "mixins-tooltip",
+        "path": "scss/scss/01-tools/_mixins-tooltip.scss",
         "docs": null
       },
       {
@@ -4693,7 +4698,7 @@
       "withStory": 0
     },
     "infrastructure": {
-      "tools": 8,
+      "tools": 9,
       "generic": 3,
       "elements": 8
     },

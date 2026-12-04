@@ -499,6 +499,36 @@ export const lightbox = {
     }, { signal })
     ansicht.addEventListener('resize', () => { if (d.open) einpasse({ still: true }) }, { signal })
     dok.addEventListener('fullscreenchange', () => { if (istTheater()) knopf('theater')?.setAttribute('aria-pressed', String(dok.fullscreenElement === d)) }, { signal })
+    // Tooltips aus aria-label (04.12.2026, Mixin tooltip-aus-label):
+    // [data-tooltip-aus] blendet den Tooltip eines Knopfs aus, bis Zeiger und
+    // Fokus ihn verlassen haben. Gesetzt bei Escape an einem Ausloeser
+    // (WCAG 1.4.13; im offenen Dialog schliesst Escape ohnehin) und beim
+    // Fokus, den das Skript setzt: beim Oeffnen (Knopf im Dialog) und beim
+    // Schliessen (zurueck am Ausloeser) — sonst stuende dort ungefragt ein
+    // Tooltip. Mit Tab oder Ueberfahren erscheint er wie sonst.
+    const tippAus = (/** @type {Element|null} */ k) => {
+      if (!(k instanceof ansicht.HTMLElement) || k.hasAttribute('data-tooltip-aus')) return
+      k.setAttribute('data-tooltip-aus', '')
+      const frei = () => {
+        if (k === dok.activeElement || k.matches(':hover')) return
+        k.removeAttribute('data-tooltip-aus')
+        k.removeEventListener('pointerleave', frei)
+        k.removeEventListener('blur', frei)
+      }
+      k.addEventListener('pointerleave', frei, { signal })
+      k.addEventListener('blur', frei, { signal })
+    }
+    const istAusloeser = (/** @type {Element} */ k) => k.getAttribute('aria-controls') === d.id && !d.contains(k)
+    dok.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || d.open || !d.id) return
+      for (const k of [...dok.querySelectorAll('[aria-controls]')]) {
+        if (istAusloeser(k) && (k === dok.activeElement || k.matches(':hover'))) tippAus(k)
+      }
+    }, { signal })
+    d.addEventListener('lightbox-open', (e) => { if (e.target === d && d.contains(dok.activeElement)) tippAus(dok.activeElement) }, { signal })
+    d.addEventListener('close', () => {
+      ansicht.setTimeout(() => { const f = dok.activeElement; if (f && d.id && istAusloeser(f)) tippAus(f) }, 0)
+    }, { signal })
     // Jede Beruehrung haelt das Autoplay an, ausser am Knopf selbst
     d.addEventListener('pointerdown', (e) => {
       if (!(/** @type {Element} */ (e.target)).closest?.('[data-lightbox-action="play"]')) halte()

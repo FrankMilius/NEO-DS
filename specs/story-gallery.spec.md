@@ -1,5 +1,5 @@
 # story-gallery Component Spec
-> Version 1.14.0 | Status: stable | Layer: organism
+> Version 1.15.0 | Status: stable | Layer: organism
 
 Tags: `display`, `gallery`, `scroll`, `cards`
 
@@ -191,6 +191,7 @@ Contrast Target: WCAG AA normal text (4.5:1)
 
 - 2.2.2: Karten-Videos mit eigenem Pause-Knopf (.nc-video-pause, Recipe video); ausser Sicht (auch seitlich aus der Spur) pausiert.
 - Lupe als Knopf mit aria-label „Bild vergrößern: Titel“ und aria-haspopup="dialog", per Tab erreichbar und bei Fokus sichtbar; die Lightbox bringt Fokus-Falle, Esc und Fokus zurück (Recipe lightbox).
+- Lupe und Vollbild-Knopf zeigen ihren Namen als Tooltip bei Überfahren und Tastaturfokus; Esc blendet aus (WCAG 1.4.13). Lupe weiß auf Schwarz (21:1).
 
 ## Web Components Mapping
 Derived from anatomy for potential `<nc-story-gallery>` custom element:

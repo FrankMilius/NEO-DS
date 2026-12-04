@@ -1,5 +1,5 @@
 # lightbox Component Spec
-> Version 1.3.0 | Status: stable | Layer: organism
+> Version 1.4.0 | Status: stable | Layer: organism
 
 Tags: `organisms`, `overlay`, `media`, `gallery`, `website`
 
@@ -64,6 +64,8 @@ Base classes: `nc-lightbox`
 | `--nc-lightbox-button-bg` | — | — |
 | `--nc-lightbox-button-bg-hover` | — | — |
 | `--nc-lightbox-button-gap` | — | — |
+| `--nc-lightbox-tooltip-bg` | — | — |
+| `--nc-lightbox-tooltip-color` | — | — |
 
 ### Bild und Bewegung
 | Token | CSS Property | Override |
@@ -125,6 +127,7 @@ Contrast Target: WCAG AA normal text (4.5:1)
 - Knöpfe mindestens 44 × 44 px (WCAG 2.5.5), Detailpunkte ebenso als Trefferfläche
 - Autoplay startet nur auf Knopfdruck und hält bei jeder Berührung an (WCAG 2.2.2)
 - Filmstreifen: gezeigtes Bild mit aria-current="true"
+- Symbolknöpfe zeigen ihren Namen als Tooltip bei Überfahren und Tastaturfokus; überfahrbar, Esc blendet aus (WCAG 1.4.13); nicht beim Fokus, den das Öffnen setzt
 
 ## Web Components Mapping
 Derived from anatomy for potential `<nc-lightbox>` custom element:

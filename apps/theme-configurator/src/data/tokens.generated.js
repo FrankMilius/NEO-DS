@@ -1,6 +1,6 @@
 // AUTO-GENERATED from data/design-tokens.json — DO NOT EDIT DIRECTLY.
 // Token Contract v2.0.0 — Theme Configurator App Data Model
-// Generated: 2026-12-03
+// Generated: 2026-12-04
 
 // ==========================================================================
 // NEO Theme Configurator — Token Data Model (Generated)
@@ -20148,13 +20148,13 @@ export const componentTokenGroups = [
         "id": "nc-story-gallery-zoom-bg",
         "label": "Lupe Fläche",
         "type": "color",
-        "default": "var(--nc-story-gallery-paddle-bg)"
+        "default": "var(--fnd-color-always-dark)"
       },
       {
         "id": "nc-story-gallery-zoom-color",
         "label": "Lupe Symbolfarbe",
         "type": "color",
-        "default": "var(--nc-story-gallery-paddle-color)"
+        "default": "var(--fnd-color-always-light)"
       },
       {
         "id": "nc-story-gallery-zoom-shadow",
@@ -25554,7 +25554,9 @@ export const componentTokenGroups = [
           "nc-lightbox-button-size",
           "nc-lightbox-button-bg",
           "nc-lightbox-button-bg-hover",
-          "nc-lightbox-button-gap"
+          "nc-lightbox-button-gap",
+          "nc-lightbox-tooltip-bg",
+          "nc-lightbox-tooltip-color"
         ]
       },
       {
@@ -25672,6 +25674,18 @@ export const componentTokenGroups = [
         "label": "Abstand der Knöpfe",
         "type": "spacing",
         "default": "var(--fnd-spacing-02)"
+      },
+      {
+        "id": "nc-lightbox-tooltip-bg",
+        "label": "Tooltip Fläche",
+        "type": "color",
+        "default": "var(--fnd-color-always-light)"
+      },
+      {
+        "id": "nc-lightbox-tooltip-color",
+        "label": "Tooltip Schriftfarbe",
+        "type": "color",
+        "default": "var(--fnd-color-always-dark)"
       },
       {
         "id": "nc-lightbox-image-radius",
