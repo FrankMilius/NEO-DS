@@ -1517,6 +1517,35 @@ Story Gallery: volle Breite ab 1920 px und Text über die ganze Karte (I22, 26.1
   breit. Prüfung: `npm run pruefen:sg-rand -- --voll` und
   `npm run pruefen:sg-kante -- --voll`.
 
+Hauptnavigation: Variante „Auswahl“ (I28 Phase 6, 03.12.2026, ohne App-Version — Daten und Arena-Vorlage):
+
+- Komponente Navigation Tab Mega: 31 Werte „Auswahl …“ (`nc-nav-auswahl-*`,
+  Gruppe `nav` in `data/design-tokens.json`) — Kopfhöhe, Knopfhöhe, Radien,
+  Deckkraft Hover/offen, je Ton hell und dunkel Schrift, Grund, Panel,
+  Karte, Linie, Nebentext und Zustand, Aktionsknopf, Abdunkeln, Schatten,
+  Such-Palette. Beschriftungen nach BEGRIFFE.md: „Aktionsknopf“ statt „CTA“,
+  „Nebentext“ statt „Schrift leise“.
+- Recipe 1.6.0: Achse `variante` mit dem Wert `auswahl`
+  (`data-nav-variante="auswahl"`, tokenGroups `auswahl`), Tasten „Mod+K“
+  und „/“ öffnen die Such-Palette, Drawer-Ereignis mit `reason: 'resize'`.
+- Bühne: neue Vorschau „auswahl-desktop“ (geschlossen, Mega-Panel offen,
+  Karte offen). Die Arena-Vorlage baut für `auswahl` kein eigenes Markup,
+  sondern nimmt die Fassung aus `data/markup/navigation-tab-mega.html`
+  (Import mit `?fassungen=Name|Name`, `fassungen-plugin.js` für Vite und
+  Vitest: nur die drei benutzten Fassungen, ohne Einrückung — mit `?raw`
+  käme die ganze Datei, 622 kB, ins Bundle und risse das Bundle-Budget von
+  7 MB; jetzt 6,94 MB)
+  und setzt vor jede id einen Vorsatz je Zelle, damit
+  ids und aria-Verweise auf der Bühne eindeutig bleiben. Die Such-Palette
+  (fest über der Seite) ist nicht Teil der Vorschau.
+- Wirkung auf der Bühne (Desktop, Vorschau auswahl-desktop): 25 von 31
+  Werten ändern sie; Kopfhöhe niedrig, Deckkraft Hover, Grund hell/dunkel,
+  gewählter Treffer und Markierung wirken nur in Zuständen
+  (`.pruefen/arena-p6/messung.log`).
+- Prüfung: `tests/arena/navigation-tab-mega.test.js` (Fassungen, ids,
+  aria-controls, `fassungenAus`), Tasten in
+  `tests/behaviors/navigation-tab-mega.test.js`.
+
 ## Bekannte Grenzen
 
 - **Speichern in Drupal:** Vertrag, App und Server stehen — Drupal-Modul

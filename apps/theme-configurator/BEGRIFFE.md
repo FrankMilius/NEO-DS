@@ -39,6 +39,15 @@ Systems (Button, Card, Accordion …) — ausgeschrieben, ohne Kürzel
 | Primär · Sekundär · Akzent | Primary, Secondary, Accent; „Neo Lime“ als Name einer geänderten Palette | Rollen der Markenpaletten und ihr Name (UX-34). Der NEO-Name (Graphit, Neo Lime) steht nur beim Wert des NEO-Standards; geändert heißt es „Akzent · eigene Farbe“ |
 | Fläche (Navigation): Standard · Sekundär · Invertiert · Akzent | – | feste Liste für Leiste, Panels und mobiles Menü; jede Fläche setzt Hintergrund, Text, Nebentext, Linie, Hover und Fokus gemeinsam |
 | Button-Typ (Übersichtslink): Ghost · Primär · Sekundär · Akzent | – | Aussehen des Links „Zur Übersicht“ in der Variante zentriert, für alle Panels gleich |
+| Variante (Navigation): Standard · Zentriert · Auswahl | Layout, Typ, R7, Zwilling | Aufbau der Hauptnavigation, gewählt am Drupal-Block; „Auswahl“ folgt dem digitalen Zwilling, Entwurf R7 „Deine Auswahl“ (Werte „Auswahl: …“, I28 03.12.2026) |
+| Ton (Navigation): hell · dunkel | Theme, Modus, Light/Dark | Erscheinung des Kopfes der Variante Auswahl, vom Hero darunter übernommen; je Ton eigene Werte für Schrift, Grund, Panel, Karte, Linie, Nebentext und Zustand. Nicht das „Ton“ beim Bilder einfärben und nicht die App-Darstellung |
+| Zustand (Navigation) | State Color, Hover-Farbe | Farbe für Gleiter, aktuelle Rubrik, Fokus und Zeigen in der Variante Auswahl (im NEO-Standard Medien-Grün); „Deckkraft Hover“ und „Deckkraft offen“ steuern, wie stark sie als Fläche erscheint |
+| Gleiter | Slider, Indicator, Pill | Fläche, die in der Leiste der Variante Auswahl dem Zeiger von Menüpunkt zu Menüpunkt folgt |
+| Karte (Navigation) | Dropdown, Flyout, Popover | kleines Menü unter seinem Knopf in der Variante Auswahl (z. B. Community); nicht die Komponente Card |
+| Abdunkeln (unter dem Panel · unter der Such-Palette) | Overlay, Backdrop, Scrim | Abdunklung der Seite, solange ein Panel oder die Such-Palette offen ist |
+| Such-Palette · Treffer · Markierung im Treffer | Command Palette, Spotlight, Suggestions, Highlight | Suchfeld über der Seite (Lupe, ⌘K bzw. Strg+K, /), darunter höchstens acht Treffer aus den Links der Panels; der Suchtext ist im Treffer markiert, der gewählte Treffer hat eine Fläche |
+| Aktionsknopf | CTA, Call to Action | der hervorgehobene Knopf rechts in der Leiste und im mobilen Menü (z. B. „Demo anfragen“); in der Variante Auswahl Akzentgrün |
+| Nebentext | Schrift leise, Muted, Subtext | leiserer Text neben dem Haupttext, z. B. Erklärsatz unter einem Link (auch bei „Fläche (Navigation)“) |
 | Stufe (50–950) | Shade, 5-%-Schritt | eine der 11 Abstufungen einer Palette, wie die Website sie nutzt |
 | Farbrollen (Ebene 2) | Semantic Colors, Semantik, Bedeutungen | Rollen wie Text, Fläche, Rahmen; verweisen auf Grundfarben |
 | Komponentenwerte (Ebene 3) | Level L3, Component Tokens | Werte einzelner Komponenten |

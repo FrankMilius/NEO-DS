@@ -24,6 +24,7 @@ import RecipeArena from '../../src/components/laboratory/RecipeArena.vue'
 import { vorlageFuer } from '../../src/arena-templates/index.js'
 import { normalisiereRecipe, specimenAnsicht, fuerWeiteresThema } from '../../src/lib/recipe-arena.js'
 import { hasArena, arenaQuelle } from '../../src/composables/useArenaResolver.js'
+import { fassungenAus } from '../../fassungen-plugin.js'
 import { vorschauVariablen } from '../../src/lib/vorschau-variablen.js'
 import { useThemeStore } from '../../src/stores/theme.js'
 import { WURZEL, rohesRecipe } from './_recipes.js'
@@ -45,6 +46,9 @@ function dom (html) {
 }
 
 const alle = (sp) => zellen(sp).map((z) => dom(z.html))
+// Zellen aus der Vorlage selbst; die Variante auswahl zeigt Muster-Markup der
+// Website und hat einen eigenen Test (describe „Variante auswahl“).
+const vorlagenZellen = (sp) => zellen(sp).filter((z) => z.specimen.id !== 'auswahl-desktop')
 const offenesPanel = (d) => d.querySelectorAll('.panel:not([hidden])')
 
 function dsKlassen () {
@@ -80,8 +84,8 @@ describe('navigation-tab-mega aus dem Recipe', () => {
     const recipe = normalisiereRecipe(rohesRecipe(ID))
     expect(recipe.arena.hinweise).toEqual([])
     expect(new Set(z.map((c) => c.specimen.id))).toEqual(new Set(recipe.specimens.map((s) => s.id)))
-    expect(recipe.specimens.map((s) => s.id)).toEqual(['desktop-geschlossen', 'panel-offen', 'kopfleiste-offen', 'teaser-flaechen', 'teaser-knopf', 'mobil', 'zentriert-desktop', 'zentriert-mobil', 'zentriert-teaser'])
-    expect(z.length).toBe(39)
+    expect(recipe.specimens.map((s) => s.id)).toEqual(['desktop-geschlossen', 'panel-offen', 'kopfleiste-offen', 'teaser-flaechen', 'teaser-knopf', 'mobil', 'zentriert-desktop', 'zentriert-mobil', 'zentriert-teaser', 'auswahl-desktop'])
+    expect(z.length).toBe(42)
   })
 
   it('Recipe, Spec, Registry und Story zeigen auf dieselben Artefakte', () => {
@@ -103,7 +107,7 @@ describe('navigation-tab-mega aus dem Recipe', () => {
   it('nur Klassen aus styles.css bzw. der Anatomie; Arena-Rahmen nie an Bauteil-Elementen', () => {
     const bekannt = dsKlassen()
     const anatomie = anatomieKlassen()
-    for (const z of zellen()) {
+    for (const z of vorlagenZellen()) {
       const d = dom(z.html)
       expect(d.querySelector('header.site-header[data-neo-nav]'), z.id).not.toBeNull()
       for (const el of d.querySelectorAll('[class]')) {
@@ -136,7 +140,7 @@ describe('navigation-tab-mega aus dem Recipe', () => {
   })
 
   it('keine Inline-Stile, nur Zustandsklassen aus neo-nav.css am richtigen Element', () => {
-    for (const z of zellen()) {
+    for (const z of vorlagenZellen()) {
       const d = dom(z.html)
       expect(d.querySelector('[style]'), `${z.specimen.id}/${z.id}`).toBeNull()
       for (const el of d.querySelectorAll('[class*="is-"]')) {
@@ -180,7 +184,7 @@ describe('navigation-tab-mega aus dem Recipe', () => {
 
 describe('navigation-tab-mega: Markup je Specimen', () => {
   it('Grundgeruest wie neo-nav.html.twig + neo-nav.js', () => {
-    for (const d of alle()) {
+    for (const d of vorlagenZellen().map((z) => dom(z.html))) {
       const kopf = d.querySelector('header.site-header[data-neo-nav]')
       expect(kopf.querySelector(':scope > .container.header-inner > a.brand[rel="home"]')).not.toBeNull()
       expect(kopf.querySelector(':scope > .container.header-inner > nav.primary-nav[aria-label="Hauptnavigation"] > ul.nav-list')).not.toBeNull()
@@ -359,6 +363,40 @@ describe('navigation-tab-mega: Markup je Specimen', () => {
   })
 })
 
+// Variante „auswahl“ (I28 Phase 6): die Arena zeigt die Fassungen 10–12 aus
+// data/markup (geerntet von der Website), ids je Zelle eindeutig.
+describe('navigation-tab-mega, Variante auswahl', () => {
+  const teile = () => readFileSync(resolve(WURZEL, 'data/markup/navigation-tab-mega.html'), 'utf8').split(/<!--\s*@fassung:[^>]*-->/)
+  const ids = (d) => [...d.querySelectorAll('[id]')].map((e) => e.id)
+
+  it('Specimen auswahl-desktop: geschlossen, Mega-Panel offen, Karte offen — aus dem Muster-Markup', () => {
+    const z = zellen('auswahl-desktop')
+    expect(z.map((c) => c.axisValues.offen)).toEqual(['keins', 'mega', 'dropdown'])
+    const fassung = { keins: 10, mega: 11, dropdown: 12 }
+    for (const c of z) {
+      const d = dom(c.html)
+      expect(d.querySelector('header.site-header[data-nav-variante="auswahl"]'), c.label).not.toBeNull()
+      expect(d.querySelector('.m-drawer[data-nav-variante="auswahl"]'), c.label).not.toBeNull()
+      const muster = dom(teile()[fassung[c.axisValues.offen]])
+      // gleicher Aufbau, nur die ids tragen den Zellen-Vorsatz
+      expect(d.firstElementChild.className).toMatch(/^ra-kopf/)
+      expect(d.firstElementChild.querySelectorAll('*').length).toBe(muster.querySelectorAll('*').length)
+      expect(ids(d).length).toBe(ids(muster).length)
+      for (const id of ids(d)) expect(ids(muster)).not.toContain(id)
+      for (const el of d.querySelectorAll('[aria-controls]')) expect(d.querySelector(`#${CSS.escape(el.getAttribute('aria-controls'))}`), el.getAttribute('aria-controls')).not.toBeNull()
+    }
+    const offen = (c) => dom(c.html).querySelectorAll('.nav-auswahl__punkt[aria-expanded="true"]').length
+    expect(z.map(offen)).toEqual([0, 1, 1])
+    // ids zweier Zellen kollidieren nicht
+    const alleIds = z.flatMap((c) => ids(dom(c.html)))
+    expect(new Set(alleIds).size).toBe(alleIds.length)
+  })
+
+  it('außerhalb der Variante steht kein auswahl-Markup', () => {
+    for (const c of zellen().filter((x) => x.specimen.id !== 'auswahl-desktop')) expect(c.html).not.toContain('data-nav-variante="auswahl"')
+  })
+})
+
 // Variante „zentriert“ (I06, 04.11.2026): Fassungen 6–9 in data/markup,
 // erzeugt aus der Vorlage mit variante=zentriert.
 describe('navigation-tab-mega, Variante zentriert', () => {
@@ -498,10 +536,10 @@ describe('navigation-tab-mega in der RecipeArena', () => {
     }
     const recipe = normalisiereRecipe(rohesRecipe(ID))
     expect(w.findAll('.ra-specimen').length).toBe(recipe.specimens.length)
-    expect(w.findAll('.ra-cell').length).toBe(39)
+    expect(w.findAll('.ra-cell').length).toBe(42)
     expect(w.find('.ra-modus').exists()).toBe(true)
     expect(w.find('[data-quelle="heuristik"], .ra-fallback').exists()).toBe(false)
-    expect(w.findAll('header.site-header[data-neo-nav]').length).toBe(39)
+    expect(w.findAll('header.site-header[data-neo-nav]').length).toBe(42)
     expect(w.find('[data-neo-behavior]').exists()).toBe(false)
     await w.findAll('.ra-modus__knopf')[1].trigger('click')
     await flushPromises()
@@ -562,5 +600,22 @@ describe('navigation-tab-mega, Variante auswahl', () => {
       expect(wert, el.textContent).toBeTruthy()
       expect(Object.keys(JSON.parse(wert)).sort()).toEqual(['de', 'en'])
     }
+  })
+})
+
+// Bundle-Budget (I28 Phase 6): ins Bundle kommen nur die genannten Fassungen
+describe('fassungenAus', () => {
+  const text = '<!-- @fassung: A — eins -->\n  <p>1</p>\n    <b>x</b>\n<!-- @fassung: B -->\n<p>2</p>\n<!-- @fassung: A — zwei -->\n<p>3</p>'
+  it('liefert nur die genannten Fassungen samt Marke, ohne Einrueckung', () => {
+    expect(fassungenAus(text, 'A — eins|A — zwei')).toBe('<!-- @fassung: A — eins -->\n<p>1</p>\n<b>x</b>\n<!-- @fassung: A — zwei -->\n<p>3</p>')
+  })
+  it('unbekannter Name liefert nichts', () => {
+    expect(fassungenAus(text, 'C')).toBe('')
+  })
+  it('die Vorlage bekommt nicht die ganze Musterdatei', () => {
+    const muster = readFileSync(resolve(import.meta.dirname, '../../../../data/markup/navigation-tab-mega.html'), 'utf8')
+    const auswahl = fassungenAus(muster, 'Auswahl — geschlossen|Auswahl — Mega-Panel offen (Plattform)|Auswahl — Karte offen (Community)')
+    expect(auswahl.match(/@fassung:/g)).toHaveLength(3)
+    expect(auswahl.length).toBeLessThan(muster.length / 3)
   })
 })

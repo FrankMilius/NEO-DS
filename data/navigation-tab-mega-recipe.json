@@ -3,7 +3,7 @@
   "meta": {
     "schemaVersion": "3.1.0",
     "component": "navigation-tab-mega",
-    "version": "1.5.0",
+    "version": "1.6.0",
     "status": "stable",
     "tags": [
       "navigation",
@@ -21,6 +21,12 @@
     "description": "Hauptnavigation der Website: Kopfleiste mit Menuepunkten, Mega-Panel mit vertikalen Tabs, Dropdown-Panels, optionaler Teaser-Karte, Such-Band, Sprach- und Erscheinungsbild-Menue sowie mobiler Push-Navigation. Aus dem Drupal-Theme aufgenommen (Modul neo_nav, Theme neo_fe, neo-nav.css).",
     "whenToUse": "Fuer die Hauptnavigation der Website. Die Struktur kommt aus dem Drupal-Menue \"main\" (bis zu drei Ebenen) und bestimmt den Panel-Typ selbst: Ebene 1 ohne Kinder = Link, mit Kindern = Dropdown, mit Enkeln = Mega-Panel. Fuer App-Kopfzeilen im DS ist navigation (.nc-header/.nc-nav) das Bauteil.",
     "changelog": [
+      {
+        "version": "1.6.0",
+        "changes": [
+          "03.12.2026 (I28, Phase 6): Wert „auswahl“ der Achse variante (Entwurf R7 „Deine Auswahl“ des digitalen Zwillings): data-nav-variante=\"auswahl\" an Header, Such-Palette und Drawer; eigene Vorlage neo-nav--auswahl.html.twig, SCSS _navigation-tab-mega-auswahl.scss. Tokengruppe auswahl mit den Werten nc-nav-auswahl-* (Konfig-App, Gruppe Nav). Tasten Mod+K und / öffnen die Such-Palette; Enter, Pfeile und Escape gelten auch dort. Ereignis drawer kennt reason 'resize'. Stories aus den vier Fassungen „Auswahl — …“ im Muster-Markup; Specimen auswahl-desktop zeigt drei davon in der Arena."
+        ]
+      },
       {
         "version": "1.5.0",
         "changes": [
@@ -265,10 +271,11 @@
     },
     "variante": {
       "label": "Variante",
-      "description": "Aufbau der Navigation, am Drupal-Block gewaehlt. Standard: Menuepunkte links, Mega-Panel mit vertikalen Tabs. Zentriert: Menuepunkte mittig, Mega-Panel mit Gruppen und Eyebrow, Eintraege mit optionalem Icon und Erklaersatz (Panel und mobil).",
+      "description": "Aufbau der Navigation, am Drupal-Block gewaehlt. Standard: Menuepunkte links, Mega-Panel mit vertikalen Tabs. Zentriert: Menuepunkte mittig, Mega-Panel mit Gruppen und Eyebrow, Eintraege mit optionalem Icon und Erklaersatz (Panel und mobil). Auswahl: nach dem digitalen Zwilling R7 (eigene Vorlage neo-nav--auswahl), Kopf im Ton des Heros, Gleiter, Karten fuer einfache Menues, Such-Palette; Werte nc-nav-auswahl-*.",
       "values": {
         "standard": { "modifier": null, "tokenGroups": ["leiste"], "renderHint": "tabmega-standard", "description": "Vorgabe; die Website nutzt sie." },
-        "zentriert": { "modifier": null, "attribut": { "data-nav-variante": "zentriert" }, "tokenGroups": ["leiste", "zentriert"], "renderHint": "tabmega-zentriert", "description": "data-nav-variante=\"zentriert\" an Header und Drawer." }
+        "zentriert": { "modifier": null, "attribut": { "data-nav-variante": "zentriert" }, "tokenGroups": ["leiste", "zentriert"], "renderHint": "tabmega-zentriert", "description": "data-nav-variante=\"zentriert\" an Header und Drawer." },
+        "auswahl": { "modifier": null, "attribut": { "data-nav-variante": "auswahl" }, "tokenGroups": ["auswahl"], "renderHint": "tabmega-auswahl", "description": "Entwurf R7 „Deine Auswahl“ des digitalen Zwillings: Kopf im Ton des Heros (hell | dunkel), Gleiter, Menü links, Mega-Panel mit Spalten und Teaser, Karten für einfache Menüs, Such-Palette, Platzregel (unter 1200 px oder zu eng erst ohne Aktionsknopf, dann mobil). data-nav-variante=\"auswahl\" an Header, Such-Palette und Drawer; eigene Vorlage neo-nav--auswahl.html.twig. Nur im Muster-Markup und in den Stories, nicht in der Arena." }
       }
     }
   },
@@ -394,7 +401,7 @@
     },
     "ArrowDown": {
       "action": "next-tab-or-option",
-      "note": "Im Mega-Panel auf einem Tab: naechster Tab, aktiviert ihn sofort (rundum). Im Sprach-/Erscheinungsbild-Menue: naechste Option (rundum)."
+      "note": "Im Mega-Panel auf einem Tab: naechster Tab, aktiviert ihn sofort (rundum). Im Sprach-/Erscheinungsbild-Menue: naechste Option (rundum). Variante auswahl, Such-Palette: naechster Treffer (rundum), der Fokus bleibt im Feld."
     },
     "ArrowUp": {
       "action": "prev-tab-or-option",
@@ -402,7 +409,15 @@
     },
     "Escape": {
       "action": "close",
-      "note": "Schliesst in dieser Reihenfolge: Kopfleisten-Menue, Such-Band, Panel, Drawer — Fokus zurueck auf den Ausloeser (beim Drawer nur, wenn der Fokus im Drawer lag: der geschlossene Drawer ist inert)."
+      "note": "Schliesst in dieser Reihenfolge: Kopfleisten-Menue, Such-Band, Panel, Drawer — Fokus zurueck auf den Ausloeser (beim Drawer nur, wenn der Fokus im Drawer lag: der geschlossene Drawer ist inert). Variante auswahl: schliesst die Such-Palette, Fokus zurueck an die Lupe."
+    },
+    "Mod+K": {
+      "action": "open-search",
+      "note": "Nur Variante auswahl: ⌘K (macOS) bzw. Strg+K oeffnet die Such-Palette, Fokus ins Feld, Seite gesperrt. Nicht bei offener Palette."
+    },
+    "/": {
+      "action": "open-search",
+      "note": "Nur Variante auswahl: wie Mod+K, aber nicht aus Eingabefeldern, Auswahllisten, editierbaren Bereichen und der Drupal-Werkzeugleiste."
     }
   },
   "events": {
@@ -427,7 +442,7 @@
       "detail": {
         "open": "boolean"
       },
-      "note": "Such-Band geoeffnet/geschlossen."
+      "note": "Such-Band geoeffnet/geschlossen; in der Variante auswahl die Such-Palette."
     },
     "navigation-tab-mega-menu": {
       "bubbles": true,
@@ -458,7 +473,7 @@
         "open": "boolean",
         "reason": "string"
       },
-      "note": "Mobiler Drawer geoeffnet/geschlossen. reason: 'trigger' | 'escape'."
+      "note": "Mobiler Drawer geoeffnet/geschlossen. reason: 'trigger' | 'escape' | 'resize' (nur Variante auswahl: der Kopf verlaesst den mobilen Zustand)."
     },
     "navigation-tab-mega-screen": {
       "bubbles": true,
@@ -581,6 +596,43 @@
           "nav-ico-size",
           "nn-gruppen-min",
           "nn-eintrag-einzug"
+        ]
+      },
+      "auswahl": {
+        "label": "Variante auswahl",
+        "description": "Werte der Variante auswahl (Kopf, Panels, Karten, Such-Palette, Drawer; hell und dunkel). In der Konfig-App unter Nav einstellbar.",
+        "tokens": [
+          "nc-nav-auswahl-abdunkeln",
+          "nc-nav-auswahl-cta-bg",
+          "nc-nav-auswahl-cta-fg",
+          "nc-nav-auswahl-dunkel-fg",
+          "nc-nav-auswahl-dunkel-fg2",
+          "nc-nav-auswahl-dunkel-grund",
+          "nc-nav-auswahl-dunkel-karte",
+          "nc-nav-auswahl-dunkel-linie",
+          "nc-nav-auswahl-dunkel-panel",
+          "nc-nav-auswahl-dunkel-zustand",
+          "nc-nav-auswahl-hell-fg",
+          "nc-nav-auswahl-hell-fg2",
+          "nc-nav-auswahl-hell-grund",
+          "nc-nav-auswahl-hell-karte",
+          "nc-nav-auswahl-hell-linie",
+          "nc-nav-auswahl-hell-mark",
+          "nc-nav-auswahl-hell-panel",
+          "nc-nav-auswahl-hell-zustand",
+          "nc-nav-auswahl-hoehe",
+          "nc-nav-auswahl-hoehe-niedrig",
+          "nc-nav-auswahl-hover",
+          "nc-nav-auswahl-karte-schatten",
+          "nc-nav-auswahl-knopf",
+          "nc-nav-auswahl-offen",
+          "nc-nav-auswahl-palette-abdunkeln",
+          "nc-nav-auswahl-palette-gewaehlt",
+          "nc-nav-auswahl-palette-radius",
+          "nc-nav-auswahl-palette-schatten",
+          "nc-nav-auswahl-palette-z",
+          "nc-nav-auswahl-radius",
+          "nc-nav-auswahl-radius-karte"
         ]
       }
     }
@@ -852,6 +904,29 @@
       "a11y": {
         "contrastTarget": "WCAG AA normal text (4.5:1)",
         "note": "Bild ist Schmuck (alt leer). Video ohne Autoplay, mit Steuerelementen; gesprochener Inhalt braucht Untertitel."
+      }
+    },
+    {
+      "id": "auswahl-desktop",
+      "label": "Auswahl — Desktop",
+      "description": "Variante auswahl (Entwurf R7 „Deine Auswahl“): Kopf geschlossen, Mega-Panel „Plattform“ offen, Karte „Community“ offen. Markup aus den Fassungen „Auswahl — …“ in data/markup (von der Website geerntet).",
+      "matrix": {
+        "axes": {
+          "ausgabe": ["desktop"],
+          "offen": ["keins", "mega", "dropdown"],
+          "teaser": ["mit"],
+          "teaserFlaeche": ["standard"],
+          "teaserKnopf": ["dark"],
+          "drawer": ["zu"],
+          "variante": ["auswahl"]
+        },
+        "states": ["default"]
+      },
+      "layout": "row",
+      "render": { "label": "{offen}" },
+      "a11y": {
+        "contrastTarget": "WCAG AA normal text (4.5:1), Zustände ≥ 3:1",
+        "note": "Aktuelle Rubrik mit Fläche und Strich (WCAG 1.4.11). Karten sind region mit aria-label; die Such-Palette ist role=dialog mit Fokus-Falle."
       }
     }
   ]

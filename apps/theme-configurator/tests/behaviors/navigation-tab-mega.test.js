@@ -432,6 +432,13 @@ describe('navigation-tab-mega: Auto-Hide', () => {
 })
 
 describe('navigation-tab-mega: Tasten aus dem Recipe', () => {
+  const kurz = (init, ziel = document.body) => { const e = new KeyboardEvent('keydown', { bubbles: true, cancelable: true, ...init }); ziel.dispatchEvent(e); return e }
+  /** Variante auswahl aus dem Muster-Markup (Fassung „Auswahl — geschlossen“). */
+  const aufbauAuswahl = () => {
+    const markup = readFileSync(resolve(WURZEL, 'data/markup/navigation-tab-mega.html'), 'utf8').split(/<!--\s*@fassung:[^>]*-->/)[10]
+    const d = aufbau({ markup })
+    return { d, palette: d.$('#suchPalette'), feld: d.$('#suchPaletteFeld') }
+  }
   const pruefungen = {
     Enter: () => {
       const d = aufbau()
@@ -508,6 +515,28 @@ describe('navigation-tab-mega: Tasten aus dem Recipe', () => {
       expect(aktiv()).toBe(m.burger) // Fokus lag im Drawer, der jetzt inert ist
       expect(m.$('.m-screen[data-screen="root"]').classList.contains('is-active')).toBe(true)
       expect(ev.at(-1).detail).toEqual({ open: false, reason: 'escape' })
+    },
+    // Variante auswahl (I28): Kürzel öffnen die Such-Palette am Dokument
+    'Mod+K': () => {
+      const a = aufbauAuswahl()
+      for (const mod of [{ metaKey: true }, { ctrlKey: true }]) {
+        const e = kurz({ key: 'k', ...mod })
+        expect(e.defaultPrevented).toBe(true)
+        expect(a.palette.hidden).toBe(false)
+        expect(aktiv()).toBe(a.feld)
+        taste(a.feld, 'Escape')
+        expect(a.palette.hidden).toBe(true)
+      }
+    },
+    '/': () => {
+      const a = aufbauAuswahl()
+      const eingabe = document.createElement('input')
+      a.d.b.append(eingabe)
+      expect(kurz({ key: '/' }, eingabe).defaultPrevented).toBe(false)
+      expect(a.palette.hidden).toBe(true)
+      expect(kurz({ key: '/' }).defaultPrevented).toBe(true)
+      expect(a.palette.hidden).toBe(false)
+      expect(aktiv()).toBe(a.feld)
     }
   }
   it('jede Taste hat eine Pruefung', () => deckeTastenAb(ID, pruefungen))

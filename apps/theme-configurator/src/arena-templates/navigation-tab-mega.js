@@ -15,7 +15,7 @@
 //     div.search-band
 //   div.m-drawer > div.m-viewport > div.m-screen (Start + je Menuepunkt)
 //
-// Achsen: variante (standard | zentriert, I06), offen (was geoeffnet ist), teaser (mit/ohne Teaser-Karte),
+// Achsen: variante (standard | zentriert, I06 | auswahl, I28: Markup aus data/markup), offen (was geoeffnet ist), teaser (mit/ohne Teaser-Karte),
 // teaserFlaeche/teaserKnopf (Modifier am Kind aside.teaser), ausgabe
 // (desktop/mobil), drawer (zu/start/unterseite). Zustaende: active (aktueller
 // Ast: aria-current + .is-active am Menuepunkt), hidden (.is-nav-hidden am
@@ -38,6 +38,11 @@
 // (schmale Buehne; die Mobil-Lage schaltet das Bauteil nur ueber die
 // Fensterbreite, siehe RecipeArena.vue).
 import { esc } from './_helfer.js'
+// Variante „auswahl“ (I28): Markup der Website aus den Fassungen in
+// data/markup, nicht nachgebaut (eigene Twig-Vorlage neo-nav--auswahl).
+// Nur die drei Fassungen aus AUSWAHL (fassungen-plugin.js), nicht die ganze
+// Datei — sonst reißt das Bundle-Budget. Neue Fassung: hier und in AUSWAHL.
+import MUSTER from '../../../../data/markup/navigation-tab-mega.html?fassungen=Auswahl — geschlossen|Auswahl — Mega-Panel offen (Plattform)|Auswahl — Karte offen (Community)'
 
 // --- Inhalte (DE) — Struktur wie neo_nav_get_items() ------------------------
 export const NAV = [
@@ -487,8 +492,32 @@ ${NAV.filter((item) => item.type !== 'link').map((item) => mobilUnterseite(item,
 </div>`
 }
 
+// Fassungen „Auswahl — …“ je offenem Teil; ohne passende Fassung geschlossen.
+const AUSWAHL = { keins: 'Auswahl — geschlossen', mega: 'Auswahl — Mega-Panel offen (Plattform)', dropdown: 'Auswahl — Karte offen (Community)' }
+const fassungen = () => {
+  const teile = MUSTER.split(/<!--\s*@fassung:\s*(.+?)\s*-->/)
+  const f = {}
+  for (let i = 1; i < teile.length; i += 2) f[teile[i]] = teile[i + 1].trim()
+  return f
+}
+// ids und ihre Bezüge bekommen den Vorsatz der Zelle (wie I() im Standard)
+export function eindeutig (html, uid) {
+  if (!uid) return html
+  return html
+    .replace(/\b(id|for|aria-controls|aria-labelledby|aria-describedby)="([^"]+)"/g, (_, a, w) => `${a}="${w.split(' ').map((x) => `${uid}-${x}`).join(' ')}"`)
+    .replace(/href="#([^"]+)"/g, (_, w) => `href="#${uid}-${w}"`)
+}
+function auswahl (o) {
+  const f = fassungen()
+  return eindeutig(f[AUSWAHL[o.offen]] || f[AUSWAHL.keins], o.uid)
+}
+
 export default (zelle, m) => {
   const o = optionen(m)
+  if (m.wert('variante') === 'auswahl') {
+    const rahmen = ['ra-kopf', o.offen === 'mega' || o.offen === 'dropdown' ? 'ra-kopf--offen' : ''].filter(Boolean).join(' ')
+    return `<div class="${rahmen}">\n${auswahl(o)}\n</div>`
+  }
   const teile = `${kopf(o)}\n${drawer(o)}`
   if (m.wert('ausgabe') === 'mobil') return `<div class="ra-nav-mobil">\n${teile}\n</div>`
   const rahmen = ['ra-kopf', o.offen !== 'keins' ? 'ra-kopf--offen' : ''].filter(Boolean).join(' ')

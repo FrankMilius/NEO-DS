@@ -24682,13 +24682,13 @@ export const componentTokenGroups = [
       },
       {
         "id": "nc-nav-auswahl-cta-bg",
-        "label": "Auswahl: CTA Fläche",
+        "label": "Auswahl: Aktionsknopf Fläche",
         "type": "color",
         "default": "var(--fnd-primitive-accent-500)"
       },
       {
         "id": "nc-nav-auswahl-cta-fg",
-        "label": "Auswahl: CTA Schrift",
+        "label": "Auswahl: Aktionsknopf Schrift",
         "type": "color",
         "default": "color-mix(in srgb, var(--fnd-primitive-graphit-950) 45%, var(--fnd-primitive-black-100))"
       },
@@ -24700,7 +24700,7 @@ export const componentTokenGroups = [
       },
       {
         "id": "nc-nav-auswahl-dunkel-fg2",
-        "label": "Auswahl dunkel: Schrift leise",
+        "label": "Auswahl dunkel: Nebentext",
         "type": "color",
         "default": "color-mix(in srgb, var(--nc-nav-auswahl-dunkel-fg) 62%, transparent)"
       },
@@ -24712,7 +24712,7 @@ export const componentTokenGroups = [
       },
       {
         "id": "nc-nav-auswahl-hell-fg2",
-        "label": "Auswahl hell: Schrift leise",
+        "label": "Auswahl hell: Nebentext",
         "type": "color",
         "default": "var(--fnd-primitive-graphit-700)"
       },
