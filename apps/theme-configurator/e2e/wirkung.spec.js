@@ -32,6 +32,7 @@ import fs from 'node:fs'
 import { resolve } from 'node:path'
 import { test, oeffneSektion, SEKTIONEN } from './hilfen.js'
 import { componentTokenGroups } from '../src/data/tokens.generated.js'
+import { teilAusUmgebung } from '../scripts/wirkung.mjs'
 import { EIGENSCHAFTEN, PSEUDO, HANDY, zusammenfuehren, schluesselwortPruefwert } from './wirkung-messung.js'
 
 const AUS = resolve(import.meta.dirname, '../wirkung-ergebnis')
@@ -179,7 +180,9 @@ async function aufHandy (page) {
   return true
 }
 
-const gruppen = componentTokenGroups.filter((g) => SEKTIONEN.includes(`component-${g.id}`))
+// Teillauf (I33 Phase 2): WIRKUNG_KOMPONENTEN=a,b misst nur diese Bühnen
+const teil = teilAusUmgebung(process.env.WIRKUNG_KOMPONENTEN)
+const gruppen = componentTokenGroups.filter((g) => SEKTIONEN.includes(`component-${g.id}`) && (!teil || teil.has(g.id)))
 
 for (const g of gruppen) {
   test(`Wirkung ${g.id}`, async ({ page }) => {

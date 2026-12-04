@@ -379,4 +379,41 @@ feldweise überschreibend, `~` wird aufgelöst.
 `browser` (Playwright aus `apps/theme-configurator`, keine zweite Fassung in
 der Wurzel) · `aufnahme` · `vergleich` (Canvas, in Streifen) · `messung` ·
 `pixel-bericht` · `gegenprobe` · `bilder` · `modul` · `medien-ton` · `ports` · `sperre` ·
-`umgebung` · `wiederholung` · `cache`.
+`umgebung` · `wiederholung` · `cache` · `wirkung-auswahl`.
+
+`wirkung-auswahl` (I33 Phase 2) ordnet eine Änderung den Komponenten zu,
+deren Wirkungsprüfung sie braucht (`WIRKUNG_KOMPONENTEN=a,b npm run
+e2e:wirkung` misst nur diese Bühnen, die Ratsche vergleicht nur deren Tokens,
+`--setzen` verweigert einen Teilstand). SCSS zählt über das **gebaute CSS**:
+alte und neue `styles.css` werden Deklaration für Deklaration verglichen, und
+von jeder geänderten Deklaration aus folgt die Zuordnung den Variablen-Ketten
+aufwärts (welche Tokens fließen ein) und abwärts (wer liest eine geänderte
+Variable). Dazu kommen die Komponenten-Klassen im Selektor. Grund: Eine
+Zuordnung nach Quelldatei übersah, dass die Share-Bar
+`--mod-button-ghost-color` setzt, die `_button.scss` liest (Widersacher
+04.12.2026). Geänderte Reihenfolge von Regeln oder Deklarationen und
+geänderte Anweisungen wie `@layer a,b;` → alle (Kaskade). Hat das Ziel einer
+geänderten Regel (letztes Selektor-Glied) keine `.nc-`-Klasse (`input`, `*`,
+`.u-…`, `@keyframes`, `@font-face`, `@property`), oder liest eine solche Regel
+eine geänderte Variable, kann das jede Bühne treffen → alle. Zu jeder geänderten Deklaration
+zählen auch ihre Konkurrenten: Deklarationen derselben Eigenschaftsfamilie auf
+derselben Komponenten-Klasse, samt den Tokens, die sie lesen (eine feste Farbe
+auf `.nc-button--ghost` schlägt die Umlenkung der Share-Bar über
+`--mod-button-ghost-color`); `gap`/`column-gap`/`row-gap` und
+`inset`/`top`/`left`… gelten als eine Familie. Jede `.nc-`-Klasse eines
+geänderten Selektors wählt die gleichnamige Komponente und jede Komponente, in
+deren Bühnen-Quelle sie vorkommt (`ladeBuehnen`: Vorlage
+`arena-templates/<id>.js` samt lokaler Imports und `data/<id>-recipe.json`;
+jede Zeichenkette `nc-…`, gleich wie das Markup sie zusammensetzt; ein ganz
+offenes `nc-${…}` wie in `fieldset.js` macht die Bühne zum Treffer für jede
+Klasse). So zählt
+`.nc-toaster` für Toast und `.nc-card-grid` auch für Content-Feed. Eine Klasse
+ohne beides → alle (Behaviors können sie zur Laufzeit setzen). Ein Token, das
+in mehreren Gruppen steht, wählt alle diese Gruppen. Rest-Risiko (fängt das
+volle Gate vor dem Push): eine Klasse, die erst ein Behavior zur Laufzeit setzt
+und zugleich als Text in einer anderen Bühne steht. `design-tokens.json` →
+zusätzlich die Gruppen mit geänderten Vorgaben, Änderung außerhalb der
+Komponenten → alle. Text, Tests, Prüfwerkzeuge und Exporte → keine. App-Quelltext,
+`package-lock.json`, Recipes, Unbekanntes und SCSS ohne CSS-Vergleich → alle.
+Proben: eine Zeile in Button 4, Story-Gallery 1, Card 1, Register-Zeile
+`--nc-input-bg` 3 von 119, nur Kommentar 0. Das volle Gate misst immer alle.

@@ -19,6 +19,12 @@
 //   node scripts/wirkung.mjs --leeren    Ergebnisordner leeren (vor dem Lauf)
 //   node scripts/wirkung.mjs --pruefen   Ratsche: nichts darf schlechter werden
 //   node scripts/wirkung.mjs --setzen    Stand festschreiben
+//
+// Teillauf (I33 Phase 2, 04.12.2026): WIRKUNG_KOMPONENTEN=a,b misst nur diese
+// Bühnen (e2e/wirkung.spec.js) und vergleicht hier nur deren Tokens — sonst
+// gälten alle ungemessenen als „ohne-buehne“. --setzen verweigert einen
+// Teilstand. Leer oder nicht gesetzt = alle. Das Fertig-Gate wählt die Liste
+// (scripts/pruefen/lib/wirkung-auswahl.mjs).
 // ==========================================================================
 import fs from 'node:fs'
 import process from 'node:process'
@@ -85,6 +91,38 @@ export function auswerten (ergebnisse, gruppen = componentTokenGroups) {
   return Object.fromEntries(Object.entries(art).sort(([a], [b]) => a.localeCompare(b)))
 }
 
+/**
+ * Komponenten aus WIRKUNG_KOMPONENTEN; null = alle. Unbekannte IDs sind ein
+ * Fehler: ein Tippfehler mäße sonst still nichts.
+ * @param {string|undefined} wert
+ * @param {{ id: string }[]} gruppen
+ * @returns {Set<string>|null}
+ */
+export function teilAusUmgebung (wert, gruppen = componentTokenGroups) {
+  const ids = String(wert ?? '').split(',').map((x) => x.trim()).filter(Boolean)
+  if (!ids.length) return null
+  const bekannt = new Set(gruppen.map((g) => g.id))
+  const fremd = ids.filter((id) => !bekannt.has(id))
+  if (fremd.length) throw new Error(`WIRKUNG_KOMPONENTEN: unbekannte Komponente ${fremd.join(', ')}`)
+  return new Set(ids)
+}
+
+/**
+ * Ratsche: jetzt gegen den festgeschriebenen Stand, nur die Tokens von jetzt.
+ * @param {Record<string, string>} stand
+ * @param {Record<string, string>} jetzt
+ */
+export function vergleiche (stand, jetzt) {
+  const schlechter = []; const besser = []
+  for (const [id, a] of Object.entries(jetzt)) {
+    const alt = stand[id]
+    if (alt === undefined) { if (TOT.has(a)) schlechter.push(`${id}: neu und ${a}`); continue }
+    if (RANG[a] > RANG[alt]) schlechter.push(`${id}: ${alt} → ${a}`)
+    else if (RANG[a] < RANG[alt]) besser.push(`${id}: ${alt} → ${a}`)
+  }
+  return { schlechter, besser }
+}
+
 // Ab hier nur beim Aufruf als Skript (der Test importiert auswerten)
 const alsSkript = () => { try { return import.meta.url === pathToFileURL(fs.realpathSync(process.argv[1])).href } catch { return false } }
 if (process.argv[1] && alsSkript()) hauptprogramm()
@@ -107,25 +145,22 @@ function hauptprogramm () {
     if (!d.elemente) { console.error(`✗ ${f}: Bühne ohne Elemente — Messung ungültig`); process.exit(1) }
     ergebnisse[f.slice(0, -5)] = d
   }
-  const jetzt = auswerten(ergebnisse)
+  let teil
+  try { teil = teilAusUmgebung(process.env.WIRKUNG_KOMPONENTEN) } catch (f) { console.error(`✗ ${f.message}`); process.exit(1) }
+  const jetzt = auswerten(ergebnisse, teil ? componentTokenGroups.filter((g) => teil.has(g.id)) : componentTokenGroups)
   const z = zaehle(jetzt)
   const zeile = Object.entries(z).map(([a, n]) => `${a} ${n}`).join(', ')
 
   if (modus === '--setzen') {
+    if (teil) { console.error('✗ --setzen nur nach einem vollen Lauf (WIRKUNG_KOMPONENTEN ist gesetzt) — ein Teilstand würde die übrigen Tokens löschen'); process.exit(1) }
     fs.writeFileSync(DATEI, JSON.stringify({ zaehlung: z, tokens: jetzt }, null, 1) + '\n')
     console.log(`✓ Festgeschrieben: ${Object.keys(jetzt).length} Tokens — ${zeile}`)
     process.exit(0)
   }
 
   const stand = fs.existsSync(DATEI) ? JSON.parse(fs.readFileSync(DATEI, 'utf8')).tokens : {}
-  const schlechter = []; const besser = []
-  for (const [id, a] of Object.entries(jetzt)) {
-    const alt = stand[id]
-    if (alt === undefined) { if (TOT.has(a)) schlechter.push(`${id}: neu und ${a}`); continue }
-    if (RANG[a] > RANG[alt]) schlechter.push(`${id}: ${alt} → ${a}`)
-    else if (RANG[a] < RANG[alt]) besser.push(`${id}: ${alt} → ${a}`)
-  }
-  console.log(`Wirkungsprüfung: ${Object.keys(jetzt).length} Tokens — ${zeile}`)
+  const { schlechter, besser } = vergleiche(stand, jetzt)
+  console.log(`Wirkungsprüfung${teil ? ` (Teil: ${teil.size} von ${componentTokenGroups.length} Komponenten — ${[...teil].join(', ')})` : ''}: ${Object.keys(jetzt).length} Tokens — ${zeile}`)
   if (besser.length) console.log(`  Besser geworden (${besser.length}), mit \`node scripts/wirkung.mjs --setzen\` festschreiben:\n    ${besser.slice(0, 20).join('\n    ')}`)
   if (schlechter.length) {
     console.error(`✗ ${schlechter.length} Token(s) schlechter als der festgeschriebene Stand:\n    ${schlechter.join('\n    ')}`)
