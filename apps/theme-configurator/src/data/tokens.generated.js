@@ -1,6 +1,6 @@
 // AUTO-GENERATED from data/design-tokens.json — DO NOT EDIT DIRECTLY.
 // Token Contract v2.0.0 — Theme Configurator App Data Model
-// Generated: 2026-12-03
+// Generated: 2026-12-04
 
 // ==========================================================================
 // NEO Theme Configurator — Token Data Model (Generated)
@@ -4177,7 +4177,7 @@ export const componentTokenGroups = [
         "id": "nc-bento-grid-border-hover",
         "label": "Border Hover",
         "type": "color",
-        "default": "var(--fnd-color-interactive-default)"
+        "default": "var(--nc-card-hover-border)"
       },
       {
         "id": "nc-bento-grid-accent",
@@ -5358,7 +5358,12 @@ export const componentTokenGroups = [
         "id": "interactive",
         "label": "Interaktiv",
         "tokenIds": [
-          "nc-card-hover-border"
+          "nc-card-hover-border",
+          "nc-card-nav-hover-border",
+          "nc-card-hover-marker-bg",
+          "nc-card-hover-marker-color",
+          "nc-card-hover-marker-thickness",
+          "nc-card-hover-marker-offset"
         ]
       },
       {
@@ -5526,7 +5531,7 @@ export const componentTokenGroups = [
         "label": "Shadow (Hover)",
         "type": "shadow",
         "group": "basis",
-        "ref": "elevation-raised"
+        "default": "xs"
       },
       {
         "id": "nc-card-border-width",
@@ -5624,7 +5629,7 @@ export const componentTokenGroups = [
         "label": "Hover Border Color",
         "type": "color",
         "group": "interactive",
-        "ref": "border-strong"
+        "ref": "border-control"
       },
       {
         "id": "nc-card-selected-border",
@@ -5785,13 +5790,13 @@ export const componentTokenGroups = [
         "id": "nc-card-hover-surface",
         "label": "Hover Surface",
         "type": "color",
-        "ref": "background-hover"
+        "default": "color-mix(in srgb, var(--nc-card-color) 4%, transparent)"
       },
       {
         "id": "nc-card-hover-lift",
         "label": "Hover Lift",
         "type": "size",
-        "default": "-6px"
+        "default": "0px"
       },
       {
         "id": "nc-card-hover-glow",
@@ -5803,7 +5808,7 @@ export const componentTokenGroups = [
         "id": "nc-card-hover-glow-opacity",
         "label": "Hover Glow Opacity",
         "type": "color",
-        "default": ".55"
+        "default": "0"
       },
       {
         "id": "nc-card-hover-duration",
@@ -5822,6 +5827,41 @@ export const componentTokenGroups = [
         "label": "Hover Ease",
         "type": "generic",
         "default": "var(--fnd-motion-ease-informative)"
+      },
+      {
+        "id": "nc-card-nav-hover-border",
+        "label": "Navigational Hover Border",
+        "type": "color",
+        "group": "interactive",
+        "ref": "border-strong"
+      },
+      {
+        "id": "nc-card-hover-marker-bg",
+        "label": "Highlighter Surface",
+        "type": "color",
+        "group": "interactive",
+        "ref": "background-accent"
+      },
+      {
+        "id": "nc-card-hover-marker-color",
+        "label": "Highlighter Text",
+        "type": "color",
+        "group": "interactive",
+        "ref": "on-accent"
+      },
+      {
+        "id": "nc-card-hover-marker-thickness",
+        "label": "Highlighter Thickness",
+        "type": "size",
+        "group": "interactive",
+        "default": "1.15em"
+      },
+      {
+        "id": "nc-card-hover-marker-offset",
+        "label": "Highlighter Offset",
+        "type": "size",
+        "group": "interactive",
+        "default": "-0.95em"
       },
       {
         "id": "nc-card-link-hover-decoration",
@@ -16706,7 +16746,7 @@ export const componentTokenGroups = [
         "id": "nc-radio-size-md",
         "label": "Size MD",
         "type": "size",
-        "default": "20px"
+        "default": "var(--nc-checkbox-size-md)"
       },
       {
         "id": "nc-radio-size-lg",
@@ -16784,7 +16824,7 @@ export const componentTokenGroups = [
         "id": "nc-radio-label-gap",
         "label": "Label Gap",
         "type": "spacing",
-        "ref": "spacing-03"
+        "default": "var(--nc-checkbox-label-gap)"
       },
       {
         "id": "nc-radio-label-color",
@@ -16887,6 +16927,24 @@ export const componentTokenGroups = [
         "label": "Segmented Border",
         "type": "color",
         "ref": "border-secondary"
+      },
+      {
+        "id": "nc-radio-font-size",
+        "label": "Font Size",
+        "type": "size",
+        "default": "var(--nc-checkbox-font-size)"
+      },
+      {
+        "id": "nc-radio-line-height",
+        "label": "Line Height",
+        "type": "number",
+        "default": "var(--nc-checkbox-line-height)"
+      },
+      {
+        "id": "nc-radio-min-height",
+        "label": "Min Height",
+        "type": "size",
+        "default": "var(--nc-checkbox-min-height)"
       }
     ],
     "subgroups": [
@@ -16947,7 +17005,10 @@ export const componentTokenGroups = [
         "label": "Label",
         "tokenIds": [
           "nc-radio-label-gap",
-          "nc-radio-label-color"
+          "nc-radio-label-color",
+          "nc-radio-font-size",
+          "nc-radio-line-height",
+          "nc-radio-min-height"
         ]
       },
       {

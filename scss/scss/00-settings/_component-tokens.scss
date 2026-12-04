@@ -267,9 +267,10 @@
   --nc-card-radius: var(--fnd-radius-lg);
   --nc-card-padding: var(--fnd-spacing-06);
   --nc-card-shadow: var(--fnd-elevation-base);
-  // Ueberfahren: schwebend (shadow-md) — kommt dem frueheren eigenen Wert
-  // 0 10px 28px am naechsten (R10, 20.10.2026)
-  --nc-card-shadow-hover: var(--fnd-elevation-floating);
+  // Ueberfahren: derselbe Schatten wie in Ruhe — die Karte antwortet mit der
+  // Flaeche, nicht mit Schweben (I27, 29.11.2026, Variante B). Vorher
+  // schwebend (elevation-floating, R10, 20.10.2026).
+  --nc-card-shadow-hover: var(--nc-card-shadow);
 
   // -- Card: Header --
   --nc-card-header-gap: var(--fnd-spacing-02);
@@ -320,20 +321,41 @@
   --nc-card-border-width: var(--fnd-border-width-xs);
 
   // -- Card: Interactive States --
-  // Hover ist bewusst 1:1 die Bento-Zelle (07-organisms/_bento-grid.scss):
-  // Lift, Border-Wechsel, staerkerer Schatten und ein radialer Glow. Vorher
-  // hatte die Karte nur Border+Schatten und stattdessen zwei FARBWECHSEL am
-  // Text (Titel -> Akzent, Footer -> interactive). Farbe als Hover-Signal ist
-  // die schwaechste Variante: sie trifft nur Text, wandert bei Themewechsel
-  // und kollidiert mit der Bedeutung der Akzentfarbe.
-  --nc-card-hover-border: var(--fnd-color-interactive-default);
-  --nc-card-hover-surface: var(--fnd-color-background-hover);
-  --nc-card-hover-lift: -6px;
+  // „Flaeche antwortet“ (I27, 29.11.2026, Variante B aus dem neo-Workplace-
+  // Prototyp v24): Beim Hover wird der Rahmen dunkler (border-control) und
+  // die Flaeche um 4 % Textfarbe getoent — kein Anheben, kein Schatten-
+  // Sprung, kein Leuchten. Vorher hob sich die Karte um 6px, schwebte und
+  // leuchtete (1:1 wie die Bento-Zelle); das ergab mit Strich, Lift und Glow
+  // drei Signale fuer ein „hier geht es weiter“. Bento- und Events-Karte
+  // lesen dieselben Tokens. Lift und Glow bleiben als Tokens einstellbar.
+  // Farbe als Hover-Signal bleibt ausgeschlossen: sie trifft nur Text,
+  // wandert bei Themewechsel und kollidiert mit der Akzentfarbe.
+  --nc-card-hover-border: var(--fnd-color-border-control);
+  // Toenung als SCHICHT (4 % Textfarbe), nicht als fertige Flaeche: Raster
+  // und Sections setzen eigene Kartenflaechen (--mod-card-bg); eine fertige
+  // Mischung mit --nc-card-bg haette dort aufgehellt statt getoent. Gleiches
+  // Prinzip wie die Auswahl (--nc-card-selected-*).
+  --nc-card-hover-surface: color-mix(in srgb, var(--nc-card-color) 4%, transparent);
+  --nc-card-hover-lift: 0px;
   --nc-card-hover-glow: var(--fnd-color-interactive-default);
-  --nc-card-hover-glow-opacity: .55;
+  --nc-card-hover-glow-opacity: 0;
   --nc-card-hover-duration: var(--fnd-motion-duration-300);
   --nc-card-hover-glow-duration: var(--fnd-motion-duration-450);
   --nc-card-hover-ease: var(--fnd-motion-ease-informative);
+  // Navigational cards only — "ink edge + highlighter" (variant 12,
+  // 02.12.2026). The edge turns ink and doubles to 2px (border + outline
+  // ring), the surface is no longer tinted, and a lime highlighter runs
+  // behind the kicker — or behind the title when the card has no kicker.
+  // A separate token on purpose: bento cell, events card and the selectable
+  // card keep reading --nc-card-hover-border/-surface ("surface responds", I27).
+  --nc-card-nav-hover-border: var(--fnd-color-border-strong);
+  // Highlighter: lime is a surface, the text on it is ink (on-accent).
+  // Drawn as a thick underline behind the glyphs: it wraps line by line,
+  // needs no extra markup and never moves the text.
+  --nc-card-hover-marker-bg: var(--fnd-color-background-accent);
+  --nc-card-hover-marker-color: var(--fnd-color-on-accent);
+  --nc-card-hover-marker-thickness: 1.15em;
+  --nc-card-hover-marker-offset: -0.95em;
 
   // -- Card: Navigational --
   --nc-card-link-hover-decoration: none;
@@ -604,7 +626,7 @@
   --nc-checkbox-size-md: 18px;
   --nc-checkbox-size-lg: 24px;
   --nc-checkbox-radius: var(--fnd-radius-sm);                  // 4px
-  --nc-checkbox-border-width: var(--fnd-border-width-sm);      // 2px
+  --nc-checkbox-border-width: var(--fnd-border-width-sm);      // 1.5px
 
   // -- Colors --
   --nc-checkbox-bg: var(--fnd-color-surface-elevated);
@@ -649,9 +671,10 @@
 
   // -- Geometry --
   --nc-radio-size-sm: 16px;
-  --nc-radio-size-md: 20px;
+  // md wie die Checkbox aus I24 (18px), erbt von ihr (I26)
+  --nc-radio-size-md: var(--nc-checkbox-size-md);               // 18px
   --nc-radio-size-lg: 24px;
-  --nc-radio-border-width: var(--fnd-border-width-sm);         // 2px
+  --nc-radio-border-width: var(--fnd-border-width-sm);         // 1.5px
 
   // -- Colors --
   --nc-radio-bg: var(--fnd-color-surface-elevated);
@@ -668,7 +691,11 @@
   --nc-radio-disabled-opacity: var(--fnd-opacity-disabled);
 
   // -- Label --
-  --nc-radio-label-gap: var(--fnd-spacing-03);                 // 12px
+  // Zeile wie die Checkbox: 10px zum Text, Text 15px / 1.45, mind. 32px hoch (I26)
+  --nc-radio-label-gap: var(--nc-checkbox-label-gap);          // 10px
+  --nc-radio-font-size: var(--nc-checkbox-font-size);          // 15px
+  --nc-radio-line-height: var(--nc-checkbox-line-height);      // 1.45
+  --nc-radio-min-height: var(--nc-checkbox-min-height);        // 32px
   --nc-radio-label-color: var(--fnd-color-text-primary);
 
   // -- Error --
@@ -5221,7 +5248,7 @@
   --nc-bento-grid-padding:           var(--fnd-spacing-07);
   --nc-bento-grid-surface:           var(--fnd-color-surface-elevated);
   --nc-bento-grid-border:            var(--fnd-color-border-primary);
-  --nc-bento-grid-border-hover:      var(--fnd-color-interactive-default);
+  --nc-bento-grid-border-hover:      var(--nc-card-hover-border); // wie Karte (I27, 29.11.2026)
   --nc-bento-grid-accent:            var(--fnd-color-interactive-default);
   --nc-bento-grid-title:             var(--fnd-color-text-primary);
   --nc-bento-grid-text:              var(--fnd-color-text-secondary);

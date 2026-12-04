@@ -3,7 +3,7 @@
   "meta": {
     "schemaVersion": "3.1.0",
     "component": "card",
-    "version": "3.4.0",
+    "version": "3.6.0",
     "status": "stable",
     "tags": [
       "container",
@@ -17,6 +17,18 @@
       "docs": "/docs/card-docs"
     },
     "changelog": [
+      {
+        "version": "3.6.0",
+        "changes": [
+          "Variante 12 (02.12.2026, Freigabe ausstehend): Hover der navigierenden Karte „Tintenkante mit Textmarker“ (Entscheidung Frank 02.12.2026, Artefakt Card-Hover Alternativen) — Rahmen --fnd-color-border-strong in 2 px (Rahmen plus Outline-Ring mit Abstand −2 × Rahmenbreite, --nc-card-nav-hover-border), keine Tönung der Fläche mehr, Lime-Marker (--nc-card-hover-marker-bg, Schrift --nc-card-hover-marker-color) hinter der Dachzeile oder — ohne Dachzeile — hinter dem Titel. Der Marker ist eine dicke Unterstreichung hinter den Zeichen (--nc-card-hover-marker-thickness/-offset): bricht zeilenweise um, braucht kein Markup und verschiebt den Text nicht. In Forced Colors aus. Bento-Zelle, Events-Karte und Auswahlkarte behalten „Fläche antwortet“ (--nc-card-hover-border/-surface). In Ruhe unverändert."
+        ]
+      },
+      {
+        "version": "3.5.0",
+        "changes": [
+          "I27 (29.11.2026, Freigabe ausstehend): Hover „Fläche antwortet“ (Variante B aus dem neo-Workplace-Prototyp v24, Entscheidung Frank 29.11.2026) — Rahmen --fnd-color-border-control, Inhalt und Fußzeile mit einer Tönungsschicht aus 4 % Textfarbe (--nc-card-hover-surface, wirkt auch über --mod-card-bg), kein Anheben (--nc-card-hover-lift 0px), Schatten wie in Ruhe (--nc-card-shadow-hover = --nc-card-shadow), Leuchten aus (--nc-card-hover-glow-opacity 0). Navigierende Karte ohne Lime-Rahmen. Bildzoom und Pfeil bleiben. Lift und Glow bleiben in der Konfig-App einstellbar. In Ruhe unverändert."
+        ]
+      },
       {
         "version": "3.4.0",
         "changes": [
@@ -794,6 +806,11 @@
         "label": "Interactive",
         "tokens": [
           "nc-card-hover-border",
+          "nc-card-nav-hover-border",
+          "nc-card-hover-marker-bg",
+          "nc-card-hover-marker-color",
+          "nc-card-hover-marker-thickness",
+          "nc-card-hover-marker-offset",
           "nc-card-link-hover-decoration"
         ]
       },

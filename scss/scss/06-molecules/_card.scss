@@ -407,18 +407,67 @@
   // :focus-visible trifft die <a>-Wurzel; :has(...:focus-visible) die
   // Partial-Variante, deren Karte selbst nicht fokussierbar ist. Ohne den
   // zweiten Fall bekaeme die Tastaturbedienung dort keine Rueckmeldung.
+  //
+  // Variant 12 (02.12.2026): the surface is no longer tinted — the former
+  // > __content/__footer background rule is gone. The hover state only sets
+  // --_cm/--_cmi; the highlighter targets below read them.
   &:hover,
   &:focus-visible,
   &:has(.nc-card__title-link:focus-visible) {
+    --_cm: var(--nc-card-hover-marker-bg);
+    --_cmi: var(--nc-card-hover-marker-color);
     transform: translateY(var(--nc-card-hover-lift));
-    border-color: var(--mod-card-hover-border, var(--nc-card-hover-border));
+    border-color: var(--mod-card-hover-border, var(--nc-card-nav-hover-border));
     box-shadow: var(--mod-card-shadow-hover, var(--nc-card-shadow-hover));
 
     &::after { opacity: var(--nc-card-hover-glow-opacity); }
-
-    > .nc-card__content,
-    > .nc-card__footer { background-color: var(--nc-card-hover-surface); }
   }
+}
+
+// --------------------------------------------------------------------------
+// Ink edge + highlighter (variant 12, 02.12.2026)
+// --------------------------------------------------------------------------
+// One :is() parent instead of the two-selector list above: every rule here
+// stays a single selector (CSS size budget, tests/scss/tokens.test.mjs).
+// Same specificity as .nc-card:has(.nc-card__title-link): (0,2,0).
+.nc-card:is(.nc-card--navigational, :has(.nc-card__title-link)) {
+  // Highlighter: an underline behind the glyphs, invisible at rest. Only its
+  // colour changes on hover — the text itself never moves. On the kicker;
+  // without a kicker on the title. Wraps line by line, no extra markup.
+  .nc-card__kicker,
+  &:not(:has(.nc-card__kicker)) .nc-card__title {
+    // Longhands on purpose: Safari ignores the thickness inside the
+    // text-decoration shorthand and drops the whole declaration.
+    text-decoration-line: var(--_cml, underline);
+    text-decoration-color: var(--_cm, transparent);
+    text-decoration-thickness: var(--nc-card-hover-marker-thickness);
+    text-underline-offset: var(--nc-card-hover-marker-offset);
+    text-decoration-skip-ink: none;
+    transition:
+      text-decoration-color var(--nc-card-hover-duration) var(--nc-card-hover-ease),
+      color var(--nc-card-hover-duration) var(--nc-card-hover-ease);
+  }
+
+  .nc-card__kicker { color: var(--_cmi, var(--mod-card-label-color, var(--nc-card-label-color))); }
+  &:not(:has(.nc-card__kicker)) .nc-card__title { color: var(--_cmi, var(--mod-card-title-color, var(--nc-card-title-color))); }
+
+  // Second pixel of the ink edge: an outline laid directly inside the border.
+  // Outline instead of box-shadow because it is painted above the image and
+  // because a comma list with --nc-card-shadow-hover would be dropped whole
+  // when an elevation token resolves to an invalid value (known website
+  // defect, see neo-overrides.css). Not on the root's :focus-visible — there
+  // the outline is the focus ring, and it must survive a hover as well.
+  &:hover:not(:focus-visible),
+  &:has(.nc-card__title-link:focus-visible) {
+    outline: var(--nc-card-border-width) solid var(--mod-card-hover-border, var(--nc-card-nav-hover-border));
+    outline-offset: calc(-2 * var(--nc-card-border-width));
+  }
+}
+
+// Forced colours paint the underline in the text colour and would cover the
+// text — the highlighter is switched off there; the edge carries the signal.
+@media (forced-colors: active) {
+  .nc-card { --_cml: none; }
 }
 
 // ==========================================================================
@@ -809,7 +858,10 @@
 // Modifier nicht setzt, der Titel aber verlinkt ist.
 .nc-card--navigational,
 .nc-card:has(.nc-card__title-link) {
-  --nc-card-hover-border: var(--fnd-color-background-accent);
+  // Rahmen beim Hover: border-control wie jede Karte (I27, 29.11.2026) —
+  // vorher Lime. Das Leuchten behaelt den Akzent, steht aber auf
+  // Deckkraft 0 (--nc-card-hover-glow-opacity) und wirkt nur, wenn es
+  // jemand in der Konfig-App wieder einschaltet.
   --nc-card-hover-glow: var(--fnd-color-background-accent);
 }
 

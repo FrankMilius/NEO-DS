@@ -19,11 +19,15 @@ export function versionAusAbbild (abbild) {
 }
 
 /** Argumente für `docker`; wurzel ist der Worktree, im Container unter demselben Pfad. */
-export function dockerArgumente ({ wurzel, einst, aktualisieren = false }) {
+// name: Containername, damit ein abgebrochener Lauf ihn mit `docker rm -f` beenden kann
+// (der Container gehört dem Docker-Dienst, nicht der Prozessgruppe des Gates).
+// --init: bash ist nicht PID 1 und folgt SIGTERM.
+export function dockerArgumente ({ wurzel, einst, aktualisieren = false, name = null }) {
   const ci = (wer) => `npm ci --no-audit --no-fund >/dev/null 2>&1 || { echo "npm ci (${wer}) fehlgeschlagen" >&2; exit 3; }`
   const lauf = 'npm run e2e:visuell' + (aktualisieren ? ' -- --update-snapshots=all' : '')
   return [
-    'run', '--rm', '--ipc=host',
+    'run', '--rm', '--init', '--ipc=host',
+    ...(name ? ['--name', name] : []),
     '-v', `${einst.dockerEinhaengen}:${einst.dockerEinhaengen}`,
     '-v', `${einst.dockerVolumes.wurzel}:${wurzel}/node_modules`,
     '-v', `${einst.dockerVolumes.app}:${wurzel}/apps/theme-configurator/node_modules`,

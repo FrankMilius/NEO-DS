@@ -45,17 +45,22 @@
   color: var(--nc-bento-grid-text);
   transition:
     transform var(--fnd-motion-duration-300) var(--fnd-motion-ease-informative),
-    border-color var(--fnd-motion-duration-300) var(--fnd-motion-ease-informative);
+    border-color var(--fnd-motion-duration-300) var(--fnd-motion-ease-informative),
+    background-color var(--fnd-motion-duration-300) var(--fnd-motion-ease-informative);
 }
 
 a.nc-bento-grid__cell {
   text-decoration: none;
 }
 
+// Hover wie die Karte (I27, 29.11.2026, „Flaeche antwortet“): Hub und
+// Leuchten aus den Karten-Tokens (Standard 0), Flaeche um 4 % Textfarbe
+// getoent. Vorher fest -6px und Leuchten 0.55.
 .nc-bento-grid__cell:hover,
 .nc-bento-grid__cell:focus-visible {
-  transform: translateY(-6px);
+  transform: translateY(var(--nc-card-hover-lift));
   border-color: var(--nc-bento-grid-border-hover);
+  background-color: color-mix(in srgb, var(--nc-bento-grid-surface), var(--nc-bento-grid-text) 4%);
 }
 
 .nc-bento-grid__cell:focus-visible {
@@ -77,7 +82,7 @@ a.nc-bento-grid__cell {
 
 .nc-bento-grid__cell:hover::after,
 .nc-bento-grid__cell:focus-visible::after {
-  opacity: 0.55;
+  opacity: var(--nc-card-hover-glow-opacity);
 }
 
 // Link-Zelle (Plan v4, Phase 7, Block 4, 13.10.2026): Die Zelle ist ein
@@ -98,13 +103,13 @@ a.nc-bento-grid__cell {
 }
 
 .nc-bento-grid__cell:has(> .nc-bento-grid__link:focus-visible) {
-  transform: translateY(-6px);
+  transform: translateY(var(--nc-card-hover-lift));
   border-color: var(--nc-bento-grid-border-hover);
   outline: 2px solid var(--fnd-color-interactive-focus);
   outline-offset: 2px;
 
   &::after {
-    opacity: 0.55;
+    opacity: var(--nc-card-hover-glow-opacity);
   }
 }
 
@@ -296,7 +301,7 @@ a.nc-bento-grid__cell {
   --nc-bento-grid-title: var(--fnd-color-text-primary);
   --nc-bento-grid-text: var(--fnd-color-text-secondary);
   --nc-bento-grid-accent: var(--fnd-color-text-accent);
-  --nc-bento-grid-border-hover: var(--fnd-color-background-accent);
+  --nc-bento-grid-border-hover: var(--nc-card-hover-border); // wie Karte, vorher Lime (I27, 29.11.2026)
 }
 
 .neo-dark-theme .nc-bento-grid,

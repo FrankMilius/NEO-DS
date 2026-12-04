@@ -6997,6 +6997,29 @@
         }
       }
     },
+    "link-hover-bg": {
+      "$value": "color-mix(in srgb, var(--fnd-color-background-accent) 20%, transparent)",
+      "$extensions": {
+        "de.neocosmo": {
+          "css": "color-mix(in srgb, var(--fnd-color-background-accent) 20%, transparent)",
+          "modes": {
+            "neo-dark": {
+              "$value": "color-mix(in srgb, var(--fnd-color-background-accent) 20%, transparent)",
+              "css": "color-mix(in srgb, var(--fnd-color-background-accent) 20%, transparent)"
+            },
+            "customer-light": {
+              "$value": "color-mix(in srgb, var(--fnd-color-background-accent) 20%, transparent)",
+              "css": "color-mix(in srgb, var(--fnd-color-background-accent) 20%, transparent)"
+            },
+            "customer-dark": {
+              "$value": "color-mix(in srgb, var(--fnd-color-background-accent) 20%, transparent)",
+              "css": "color-mix(in srgb, var(--fnd-color-background-accent) 20%, transparent)"
+            }
+          },
+          "nurInBruecke": true
+        }
+      }
+    },
     "border-hairline": {
       "$value": "{primitives.neutralleitern.graphit.shades.200}",
       "$extensions": {
@@ -9581,7 +9604,7 @@
         }
       },
       "nc-bento-grid-border-hover": {
-        "$value": "{semantic.interactive-default}",
+        "$value": "{components.card.nc-card-hover-border}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Border Hover",
@@ -11209,13 +11232,12 @@
         }
       },
       "nc-card-shadow-hover": {
-        "$value": "{foundation._configurator.elevation.raised}",
+        "$value": "xs",
         "$extensions": {
           "de.neocosmo": {
             "label": "Shadow (Hover)",
             "cssType": "shadow",
-            "group": "basis",
-            "ref": "elevation-raised"
+            "group": "basis"
           }
         }
       },
@@ -11359,13 +11381,13 @@
         }
       },
       "nc-card-hover-border": {
-        "$value": "{semantic.border-strong}",
+        "$value": "{semantic.border-control}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Hover Border Color",
             "cssType": "color",
             "group": "interactive",
-            "ref": "border-strong"
+            "ref": "border-control"
           }
         }
       },
@@ -11622,19 +11644,18 @@
         }
       },
       "nc-card-hover-surface": {
-        "$value": "{semantic.background-hover}",
+        "$value": "color-mix(in srgb, var(--nc-card-color) 4%, transparent)",
         "$extensions": {
           "de.neocosmo": {
             "label": "Hover Surface",
-            "cssType": "color",
-            "ref": "background-hover"
+            "cssType": "color"
           }
         }
       },
       "nc-card-hover-lift": {
         "$type": "dimension",
         "$value": {
-          "value": -6,
+          "value": 0,
           "unit": "px"
         },
         "$extensions": {
@@ -11655,7 +11676,7 @@
         }
       },
       "nc-card-hover-glow-opacity": {
-        "$value": ".55",
+        "$value": "0",
         "$extensions": {
           "de.neocosmo": {
             "label": "Hover Glow Opacity",
@@ -11687,6 +11708,59 @@
           "de.neocosmo": {
             "label": "Hover Ease",
             "cssType": "generic"
+          }
+        }
+      },
+      "nc-card-nav-hover-border": {
+        "$value": "{semantic.border-strong}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Navigational Hover Border",
+            "cssType": "color",
+            "group": "interactive",
+            "ref": "border-strong"
+          }
+        }
+      },
+      "nc-card-hover-marker-bg": {
+        "$value": "{semantic.background-accent}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Highlighter Surface",
+            "cssType": "color",
+            "group": "interactive",
+            "ref": "background-accent"
+          }
+        }
+      },
+      "nc-card-hover-marker-color": {
+        "$value": "{semantic.on-accent}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Highlighter Text",
+            "cssType": "color",
+            "group": "interactive",
+            "ref": "on-accent"
+          }
+        }
+      },
+      "nc-card-hover-marker-thickness": {
+        "$value": "1.15em",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Highlighter Thickness",
+            "cssType": "size",
+            "group": "interactive"
+          }
+        }
+      },
+      "nc-card-hover-marker-offset": {
+        "$value": "-0.95em",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Highlighter Offset",
+            "cssType": "size",
+            "group": "interactive"
           }
         }
       },
@@ -25647,11 +25721,7 @@
         }
       },
       "nc-radio-size-md": {
-        "$type": "dimension",
-        "$value": {
-          "value": 20,
-          "unit": "px"
-        },
+        "$value": "{components.checkbox.nc-checkbox-size-md}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Size MD",
@@ -25782,12 +25852,11 @@
         }
       },
       "nc-radio-label-gap": {
-        "$value": "{foundation._configurator.spacing.03}",
+        "$value": "{components.checkbox.nc-checkbox-label-gap}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Label Gap",
-            "cssType": "spacing",
-            "ref": "spacing-03"
+            "cssType": "spacing"
           }
         }
       },
@@ -25953,6 +26022,33 @@
             "label": "Segmented Border",
             "cssType": "color",
             "ref": "border-secondary"
+          }
+        }
+      },
+      "nc-radio-font-size": {
+        "$value": "{components.checkbox.nc-checkbox-font-size}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Font Size",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-radio-line-height": {
+        "$value": "{components.checkbox.nc-checkbox-line-height}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Line Height",
+            "cssType": "number"
+          }
+        }
+      },
+      "nc-radio-min-height": {
+        "$value": "{components.checkbox.nc-checkbox-min-height}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Min Height",
+            "cssType": "size"
           }
         }
       }

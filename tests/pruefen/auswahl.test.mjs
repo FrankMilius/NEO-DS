@@ -1,7 +1,7 @@
 // Fertig-Gate (E4): Auswahl der Prüfungen nach geänderten Dateien, Kennzahlen
 // aus den Ausgaben, Gesamturteil mit Haltepunkt „Website-Unterschiede“.
 import { describe, it, expect } from 'vitest'
-import { waehle, kennzahl, urteil, PRUEFUNGEN } from '../../scripts/pruefen/lib/auswahl.mjs'
+import { waehle, kennzahl, urteil, gleichzeitig, vorabSperrt, vorabNoetig, PRUEFUNGEN } from '../../scripts/pruefen/lib/auswahl.mjs'
 
 describe('waehle', () => {
   it('nur Text (.claude, docs, md): nur npm test', () => {
@@ -70,5 +70,58 @@ describe('urteil', () => {
     expect(urteil({ pixel: { ausgang: 1, kennzahl: 'Seiten mit Unterschied 1280: 0 von 71 · unklar 1' } }).haltepunkt).toBe(true)
     expect(urteil({ pixel: { ausgang: 2, kennzahl: 'Seiten mit Unterschied 1280: 0 von 71' } }).haltepunkt).toBe(false)
     expect(urteil({ pixel: { ausgang: 0, kennzahl: 'styles.css byte-gleich mit neo_fe — kein Unterschied möglich, nicht gemessen' } }).haltepunkt).toBe(false)
+  })
+})
+
+// I33 Phase 4: Pixel neben ci — im leichten Gate nur mit leichtGleichzeitig
+// (Messung 04.12.2026: 20,5 % schneller, aber 2 von 2 rot durch Rauschen;
+// Entscheidung Frank: nacheinander bleibt Standard)
+describe('gleichzeitig', () => {
+  it('--gleichzeitig gilt immer', () => {
+    expect(gleichzeitig({ gleichzeitig: true, leicht: false }, {})).toBe(true)
+    expect(gleichzeitig({ gleichzeitig: true, leicht: true }, { leichtGleichzeitig: false })).toBe(true)
+  })
+  it('leicht ohne Einstellung oder mit false: nacheinander', () => {
+    expect(gleichzeitig({ gleichzeitig: false, leicht: true }, {})).toBe(false)
+    expect(gleichzeitig({ gleichzeitig: false, leicht: true }, { leichtGleichzeitig: false })).toBe(false)
+  })
+  it('leichtGleichzeitig: true wirkt nur im leichten Gate', () => {
+    expect(gleichzeitig({ gleichzeitig: false, leicht: true }, { leichtGleichzeitig: true })).toBe(true)
+    expect(gleichzeitig({ gleichzeitig: false, leicht: false }, { leichtGleichzeitig: true })).toBe(false)
+  })
+})
+
+// I33 Phase 5: Kennzahl der Stufe vorab (tokens-Job aus ci:lokal)
+describe('kennzahl vorab', () => {
+  it('rot: nennt den Schritt', () => {
+    expect(kennzahl('vorab', '▶ [tokens] Generat aktuell (tokens.generated.js + .d.ts)\n\n✗ [tokens] „Generat aktuell (tokens.generated.js + .d.ts)“ fehlgeschlagen (Exit 1). So scheitert auch GitHub.'))
+      .toBe('rot in [tokens] „Generat aktuell (tokens.generated.js + .d.ts)“')
+  })
+  it('grün: Schritte und Dauer', () => {
+    expect(kennzahl('vorab', '✓ 17 Schritte aus .github/workflows/theme-configurator.yml gruen (tokens, 30 s).')).toMatch(/^17 Schritte .*gruen \(tokens/)
+  })
+})
+
+describe('vorabSperrt', () => {
+  it('vorab rot: schwere Stufen entfallen, npm test nicht', () => {
+    const rot = { vorab: { ausgang: 1, kennzahl: 'rot in [tokens] „X“' } }
+    expect(vorabSperrt(rot, 'ci')).toBe('vorab rot in [tokens] „X“')
+    expect(vorabSperrt({ vorab: { ausgang: 2, kennzahl: null } }, 'ci')).toBe('vorab rot (Ausgang 2)')
+    for (const p of ['bilder', 'pixel', 'modul']) expect(vorabSperrt(rot, p)).toBeTruthy()
+    expect(vorabSperrt(rot, 'test')).toBeNull()
+  })
+  it('vorab grün, entfallen oder nicht gelaufen: nichts entfällt', () => {
+    expect(vorabSperrt({ vorab: { ausgang: 0 } }, 'ci')).toBeNull()
+    expect(vorabSperrt({ vorab: { ausgang: null, entfallen: 'x' } }, 'ci')).toBeNull()
+    expect(vorabSperrt({}, 'ci')).toBeNull()
+  })
+})
+
+describe('vorabNoetig', () => {
+  it('nur wenn eine schwere Stufe gewählt ist und die Einstellung vorab nicht false ist', () => {
+    expect(vorabNoetig(['test'], {})).toBe(false)
+    expect(vorabNoetig(['test', 'ci'], {})).toBe(true)
+    expect(vorabNoetig(['test', 'pixel'], {})).toBe(true)
+    expect(vorabNoetig(['test', 'ci'], { vorab: false })).toBe(false)
   })
 })

@@ -11,6 +11,8 @@
 // Fliesstext-Link. Eine globale `a`-Regel wuerde die Navigation unterstreichen.
 // ==========================================================================
 
+@use '../01-tools' as *;
+
 .neo-light-theme,
 .neo-dark-theme,
 .neo-mono-light,
@@ -43,13 +45,16 @@
     // Unterlaengen nicht durchstreichen. Ohne das schneidet der Strich
     // durch jedes g, j und p.
     text-decoration-skip-ink: auto;
-    transition: text-decoration-thickness 120ms ease;
+    @include transition-quick((color, background-color));
   }
 
   a:not([class]):hover {
-    // Dicker statt bunter: Ein Farbwechsel beim Ueberfahren wuerde die
-    // Unterscheidung wieder allein der Farbe ueberlassen.
-    text-decoration-thickness: calc(var(--fnd-underline-thickness) + 1px);
+    // Flaeche statt dickerem Strich (I27, 29.11.2026, Variante B „Flaeche
+    // antwortet“): Der Strich bleibt gleich fein, dahinter legt sich der
+    // Akzent zu 20 %. Die Schrift wechselt die Farbe nicht — sonst laege die
+    // Unterscheidung wieder allein an der Farbe (WCAG 1.4.1). Vorher wurde
+    // der Strich 1px dicker; das las sich bei 2px kaum und bei 1,5px gar nicht.
+    background-color: var(--fnd-color-link-hover-bg);
   }
 
   a:not([class]):active { color: var(--fnd-color-text-secondary); }

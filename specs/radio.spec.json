@@ -1,7 +1,7 @@
 {
   "$schema": "../data/component-spec-schema.json",
   "component": "radio",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "status": "stable",
   "layer": "atom",
   "tags": [
@@ -47,7 +47,7 @@
   "variants": {
     "size": {
       "label": "Size",
-      "description": "3 Groessenabstufungen — sm (16px) / md (20px, Standard) / lg (24px)",
+      "description": "3 Groessenabstufungen — sm (16px) / md (18px, Standard) / lg (24px)",
       "values": [
         {
           "value": "sm",
@@ -196,6 +196,15 @@
         },
         {
           "token": "--nc-radio-label-color"
+        },
+        {
+          "token": "--nc-radio-font-size"
+        },
+        {
+          "token": "--nc-radio-line-height"
+        },
+        {
+          "token": "--nc-radio-min-height"
         }
       ],
       "Interaction": [
@@ -242,6 +251,9 @@
       "--mod-radio-border-error",
       "--mod-radio-label-gap",
       "--mod-radio-label-color",
+      "--mod-radio-font-size",
+      "--mod-radio-line-height",
+      "--mod-radio-min-height",
       "--mod-radio-transition-duration",
       "--mod-radio-card-bg",
       "--mod-radio-card-bg-checked",

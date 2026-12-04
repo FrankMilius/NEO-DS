@@ -1,5 +1,5 @@
 # bento-grid Component Spec
-> Version 1.5.1 | Status: stable | Layer: organism
+> Version 1.6.0 | Status: stable | Layer: organism
 
 Tags: `display`, `content`, `grid`, `interactive`
 
@@ -19,7 +19,7 @@ Root element: `.nc-bento-grid`
 ### DOM Notes
 - Root .nc-bento-grid: CSS Grid, repeat(--nc-bento-grid-columns, 1fr), grid-auto-rows minmax(--nc-bento-grid-cell-min, auto).
 - Feature-Zelle: .nc-bento-grid__cell--lg mit grid-column:span 2 und grid-row:span 2.
-- Hover/Focus-visible: Zelle hebt sich (translateY -6px), Border auf --nc-bento-grid-accent, radialer Glow (::after) fadet ein, Icon rotiert.
+- Hover/Focus-visible (seit I27, 29.11.2026): Fläche antwortet wie bei der Karte — Rahmen --nc-bento-grid-border-hover (border-control), Fläche um 4 % Textfarbe getönt; Hub und Glow (::after) folgen --nc-card-hover-lift / --nc-card-hover-glow-opacity (Standard 0); Icon rotiert.
 - Mesh-Layer (.nc-bento-grid__mesh): position:absolute, conic-gradient, blur, dauerhafte Rotation; rein dekorativ (aria-hidden).
 - Verlinkte Zelle: a.nc-bento-grid__cell, text-decoration:none.
 - Scroll-Reveal: data-animation='reveal' am Root; ausgeblendet nur, solange neo-behaviors einblenden gebunden ist (data-neo-behavior~="einblenden"), .is-revealed schaltet sichtbar (Plan v4, Phase 6b).

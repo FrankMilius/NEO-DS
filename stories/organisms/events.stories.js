@@ -1,6 +1,6 @@
 // ============================================================
 // Events — Auto-generated from events-recipe.json
-// Version: 1.3.1 | Status: stable
+// Version: 1.4.0 | Status: stable
 // DO NOT EDIT DIRECTLY — run: npm run generate:stories
 // ============================================================
 
@@ -10,7 +10,7 @@ export default {
   parameters: {
     docs: {
       description: {
-        component: `**Events** v1.3.1 (stable)
+        component: `**Events** v1.4.0 (stable)
 
 Website: block--block-content/inline-block--neo-events-listing.html.twig (identisch) und die Canvas-Komponente neo-events-listing geben <section class="nc-section"><div class="nc-container" data-neo-events-listing …> mit Filterleiste, Trefferzahl, leerem Raster, Leerzustand und „Mehr laden" aus. Eine Wurzel .nc-events gibt es dort nicht; die Arena setzt sie als Recipe-Wurzel.
 

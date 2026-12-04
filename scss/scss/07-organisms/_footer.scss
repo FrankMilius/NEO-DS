@@ -876,13 +876,19 @@ footer {
   transition: opacity 0.15s ease;
 }
 
+// Die Hover-Flaeche der Themenregel (I27, 29.11.2026: Fliesstext-Links
+// antworten mit Akzent 20 %) gilt in der Fusszeile nicht — Fusszeilen-Links
+// sind Steuerung (Rolle 4); ihr eigenes Signal bleibt Farbwechsel plus
+// Unterstrich. Ohne `background-color` hier griffe die Flaeche durch.
 .nc-footer .nc-footer__legal-links a:not([class]):hover {
   color: var(--nc-footer-link-hover-color);
+  background-color: transparent;
   text-decoration: underline;
 }
 
 .nc-footer .nc-footer__column a:not([class]):hover {
   color: var(--nc-footer-link-hover-color);
+  background-color: transparent;
   opacity: var(--fnd-opacity-high);
   text-decoration: underline;
 }
