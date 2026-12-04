@@ -60,7 +60,21 @@ roten Prüfung unter test/ci/bilder entfallen die folgenden davon;
   (`/produkte/workplace`). Erzwingen: `--pixel-erzwingen`.
 - **`--gleichzeitig`** lässt den Pixelvergleich neben test/ci/bilder laufen.
   Im Probelauf vom 21.10.2026 war das nicht schneller: CI brauchte unter der
-  Last 761 s statt ~263 s (gesamt ~15 min).
+  Last 761 s statt ~263 s (gesamt ~15 min). Im leichten Gate (I33 Phase 4,
+  04.12.2026, Probe in `_story-gallery.scss`, gleicher Vergleichsstand,
+  `--ohne-cache`, abwechselnd, Last der letzten Minute beim Start unter 8):
+  gleichzeitig 565 und 649 s, nacheinander 759 und 768 s — 20,5 % schneller.
+  Der Pixelvergleich brauchte neben ci 467 und 541 s statt 328 und 340 s, und
+  beide gleichzeitigen Läufe endeten rot durch Rauschen auf
+  `/produkte/workplace` (0 von 98, „unklar“). Nacheinander kam das am selben
+  Tag einmal in fünf Läufen vor — bei so wenigen Läufen ein Hinweis, kein
+  Beleg für eine Ursache. Ein rotes Gate merkt keinen Stand für das nächste
+  leichte. Darum bleibt nacheinander Standard (Entscheidung Frank
+  04.12.2026); `"leichtGleichzeitig": true` in `einstellungen.lokal.json`
+  schaltet es für das leichte Gate ein (`gleichzeitig` in `lib/auswahl.mjs`).
+  Die Einstellungen gehen in die Schlüssel von pixel und modul ein: Wer den
+  Wert setzt, lässt beide einmal neu laufen — in `einstellungen.json` stünde
+  das für alle Arbeitsplätze zugleich an.
 - **Dauer (I05, 03.11.2026, nacheinander, alle fünf grün):** test 16 s,
   ci 563 s (25 Schritte, vorher 27 in 794–1013 s), bilder 35 s, pixel 236 s,
   modul 58 s — gesamt 910 s. Schläft der Rechner während des Laufs (Akku,

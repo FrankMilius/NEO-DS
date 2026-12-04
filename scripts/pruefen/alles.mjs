@@ -29,6 +29,8 @@
 // nur Rauschen, z. B. /produkte/workplace) — erzwingen mit --pixel-erzwingen.
 // --gleichzeitig lässt den Pixelvergleich neben test/ci/bilder laufen; im
 // Probelauf vom 21.10.2026 war das langsamer (CI 761 s statt ~263 s unter Last).
+// Im leichten Gate auch mit leichtGleichzeitig: true in den Einstellungen
+// (lib/auswahl.mjs gleichzeitig, Messung I33 Phase 4 im README).
 // Schlägt npm test, CI oder Bilder fehl, entfallen die folgenden davon;
 // pruefen:modul entfällt, wenn npm test oder CI rot sind.
 // CI bekommt je Lauf freie Ports ab 3100 für Docs-Server und Drupal-Attrappe
@@ -58,7 +60,7 @@ import { copyFileSync, createWriteStream, existsSync, mkdirSync, readFileSync, w
 import path from 'node:path'
 import { parseArgs } from 'node:util'
 import { lade } from './lib/einstellungen.mjs'
-import { waehle, kennzahl, urteil, PRUEFUNGEN } from './lib/auswahl.mjs'
+import { waehle, kennzahl, urteil, gleichzeitig, PRUEFUNGEN } from './lib/auswahl.mjs'
 import { freiePorts } from './lib/ports.mjs'
 import { nimm as nimmSperre, SPERRDATEI } from './lib/sperre.mjs'
 import { wiederholeCi as wiederholeCiAblauf, wiederholePixel as wiederholePixelAblauf } from './lib/wiederholung.mjs'
@@ -429,7 +431,7 @@ if (bau.ausgang !== 0) {
   // modul vor pixel (I32 Phase 4): pruefen:modul leert den Drupal-Cache
   // (drush cr), danach liefert Drupal die Seiten neu aus. Liefe pixel davor,
   // passte sein gemerkter HTML-Fingerabdruck im nächsten Lauf nicht mehr.
-  if (a.gleichzeitig) { await Promise.all([lokal(), website()]); await modulLauf() }
+  if (gleichzeitig(a, einst)) { await Promise.all([lokal(), website()]); await modulLauf() }
   else { await lokal(); await modulLauf(); await website() }
 }
 

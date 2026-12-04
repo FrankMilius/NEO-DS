@@ -1,7 +1,7 @@
 // Fertig-Gate (E4): Auswahl der Prüfungen nach geänderten Dateien, Kennzahlen
 // aus den Ausgaben, Gesamturteil mit Haltepunkt „Website-Unterschiede“.
 import { describe, it, expect } from 'vitest'
-import { waehle, kennzahl, urteil, PRUEFUNGEN } from '../../scripts/pruefen/lib/auswahl.mjs'
+import { waehle, kennzahl, urteil, gleichzeitig, PRUEFUNGEN } from '../../scripts/pruefen/lib/auswahl.mjs'
 
 describe('waehle', () => {
   it('nur Text (.claude, docs, md): nur npm test', () => {
@@ -70,5 +70,23 @@ describe('urteil', () => {
     expect(urteil({ pixel: { ausgang: 1, kennzahl: 'Seiten mit Unterschied 1280: 0 von 71 · unklar 1' } }).haltepunkt).toBe(true)
     expect(urteil({ pixel: { ausgang: 2, kennzahl: 'Seiten mit Unterschied 1280: 0 von 71' } }).haltepunkt).toBe(false)
     expect(urteil({ pixel: { ausgang: 0, kennzahl: 'styles.css byte-gleich mit neo_fe — kein Unterschied möglich, nicht gemessen' } }).haltepunkt).toBe(false)
+  })
+})
+
+// I33 Phase 4: Pixel neben ci — im leichten Gate nur mit leichtGleichzeitig
+// (Messung 04.12.2026: 20,5 % schneller, aber 2 von 2 rot durch Rauschen;
+// Entscheidung Frank: nacheinander bleibt Standard)
+describe('gleichzeitig', () => {
+  it('--gleichzeitig gilt immer', () => {
+    expect(gleichzeitig({ gleichzeitig: true, leicht: false }, {})).toBe(true)
+    expect(gleichzeitig({ gleichzeitig: true, leicht: true }, { leichtGleichzeitig: false })).toBe(true)
+  })
+  it('leicht ohne Einstellung oder mit false: nacheinander', () => {
+    expect(gleichzeitig({ gleichzeitig: false, leicht: true }, {})).toBe(false)
+    expect(gleichzeitig({ gleichzeitig: false, leicht: true }, { leichtGleichzeitig: false })).toBe(false)
+  })
+  it('leichtGleichzeitig: true wirkt nur im leichten Gate', () => {
+    expect(gleichzeitig({ gleichzeitig: false, leicht: true }, { leichtGleichzeitig: true })).toBe(true)
+    expect(gleichzeitig({ gleichzeitig: false, leicht: false }, { leichtGleichzeitig: true })).toBe(false)
   })
 })

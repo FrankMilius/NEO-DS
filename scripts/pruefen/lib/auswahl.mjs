@@ -86,6 +86,20 @@ export function kennzahl (pruefung, text) {
 }
 
 /**
+ * Läuft der Pixelvergleich neben test/ci/bilder? --gleichzeitig immer; im
+ * leichten Gate auch mit der Einstellung leichtGleichzeitig: true (I33 Phase 4).
+ * Standard nacheinander: gleichzeitig war am 04.12.2026 20,5 % schneller
+ * (607 statt 764 s), endete aber 2 von 2 rot durch Rauschen auf
+ * /produkte/workplace — ein rotes Gate merkt keinen Stand für das nächste
+ * leichte (Entscheidung Frank 04.12.2026).
+ * @param {{ gleichzeitig: boolean, leicht: boolean }} a  Aufrufschalter
+ * @param {{ leichtGleichzeitig?: boolean }} einst
+ */
+export function gleichzeitig (a, einst) {
+  return Boolean(a.gleichzeitig || (a.leicht && einst.leichtGleichzeitig === true))
+}
+
+/**
  * Gesamturteil aus den Ausgängen. pixel mit Ausgang 1 ist der Haltepunkt
  * „Website-Unterschiede“ (E6), nicht bloß ein Fehler.
  * @param {Record<string, { ausgang: number|null }>} ergebnisse
