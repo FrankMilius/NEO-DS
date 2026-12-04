@@ -46,7 +46,9 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
-  workers: process.env.CI ? 2 : undefined,
+  // E2E_WORKERS (I33 Phase 1): ci:lokal setzt die lokale Workerzahl aus
+  // scripts/pruefen/einstellungen.json; GitHub setzt sie nicht und bleibt bei 2
+  workers: process.env.E2E_WORKERS ? Number(process.env.E2E_WORKERS) : process.env.CI ? 2 : undefined,
   timeout: 30_000,
   expect: {
     timeout: 10_000,

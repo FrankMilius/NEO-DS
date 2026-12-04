@@ -3,7 +3,7 @@
 // in GitHub). Anlass: 05.10.2026, typecheck und Docs-Pruefung liefen lokal nie.
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
-import { schritte, lokalerPlan } from '../scripts/ci-lokal.mjs'
+import { schritte, lokalerPlan, schrittUmgebung } from '../scripts/ci-lokal.mjs'
 
 const text = readFileSync(new URL('../.github/workflows/theme-configurator.yml', import.meta.url), 'utf8')
 
@@ -49,5 +49,22 @@ describe('ci-lokal: Schritte aus theme-configurator.yml', () => {
   it('mit --mit-ci: npm ci bleibt wie in GitHub', () => {
     const plan = lokalerPlan(text, ['tokens', 'app', 'e2e'], { mitCi: true })
     expect(plan.filter((s) => !s.weg).some((s) => /^npm ci/.test(s.run))).toBe(true)
+  })
+
+  // I33 Phase 1 (04.12.2026): Lokal setzt ci:lokal CI=1, und playwright.config.js
+  // gab dann fest 2 Worker vor (GitHub-Rechner). Der Rechner hat 8 Kerne:
+  // E2E_WORKERS kommt aus scripts/pruefen/einstellungen.json (e2eWorker) und
+  // bleibt per Umgebung überschreibbar; GitHub ruft ci:lokal nicht auf.
+  describe('Schrittumgebung: CI und Playwright-Worker', () => {
+    it('setzt CI=1 und E2E_WORKERS aus den Einstellungen', () => {
+      const env = schrittUmgebung({ PATH: '/bin' }, { e2eWorker: 4 })
+      expect(env).toMatchObject({ PATH: '/bin', CI: '1', E2E_WORKERS: '4' })
+    })
+    it('E2E_WORKERS aus der Umgebung gewinnt', () => {
+      expect(schrittUmgebung({ E2E_WORKERS: '6' }, { e2eWorker: 4 }).E2E_WORKERS).toBe('6')
+    })
+    it('ohne Einstellung bleibt es bei 2 wie in GitHub', () => {
+      expect(schrittUmgebung({}, {}).E2E_WORKERS).toBe('2')
+    })
   })
 })

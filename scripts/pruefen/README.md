@@ -370,6 +370,7 @@ feldweise überschreibend, `~` wird aufgelöst.
 | `dockerAbbild`, `dockerEinhaengen`, `dockerVolumes` | Bildvergleich: Abbild, eingehängter Ordner, Volumes für Linux-`node_modules` |
 | `breiten` | Breiten des Pixelvergleichs |
 | `seitenAusschluss` | Muster für Seiten, die nicht geprüft werden |
+| `e2eWorker` | Playwright-Worker für Smoke und Wirkung in `ci:lokal` (ohne Feld 2 wie in GitHub; `E2E_WORKERS` in der Umgebung gewinnt). Gemessen 04.12.2026 (I33): 4 ist am schnellsten, 6 überlastet den Rechner |
 
 ## Aufbau
 
