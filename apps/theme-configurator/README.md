@@ -1517,7 +1517,7 @@ Story Gallery: volle Breite ab 1920 px und Text über die ganze Karte (I22, 26.1
   breit. Prüfung: `npm run pruefen:sg-rand -- --voll` und
   `npm run pruefen:sg-kante -- --voll`.
 
-Hauptnavigation: Variante „Auswahl“ (I28 Phase 6, 03.12.2026, ohne App-Version — Daten und Arena-Vorlage):
+App 1.2.40 (I28 Phase 6: Hauptnavigation, Variante „Auswahl“, 03.12.2026 — Daten, Arena-Vorlage und Build-Plugin `fassungen-plugin.js`):
 
 - Komponente Navigation Tab Mega: 31 Werte „Auswahl …“ (`nc-nav-auswahl-*`,
   Gruppe `nav` in `data/design-tokens.json`) — Kopfhöhe, Knopfhöhe, Radien,
