@@ -25,7 +25,8 @@ steht in der letzten Ausgabe.
 npm run pruefen:alles -- --nur-zeigen   # Auswahl ansehen
 npm run pruefen:alles                   # laufen lassen
 #   [--alle] [--ohne modul --ohne bilder] [--basis main] [--ausgabe <ordner>]
-#   [--gleichzeitig] [--pixel-erzwingen] [--ohne-cache] [--nur ci]
+#   [--gleichzeitig] [--pixel-erzwingen] [--ohne-cache] [--nur ci] [--leicht]
+npm run pruefen:alles -- --leicht       # je Phase: nur, was sich seit dem letzten Grün geändert hat
 npm run pruefen:alles -- --ohne-cache   # vor dem Merge: alles frisch
 ```
 
@@ -109,6 +110,34 @@ nie gemerkt. Speicher: `.pruefen/cache.json` im Worktree (`lib/cache.mjs`).
   `NODE_OPTIONS` oder `TZ`, die installierten Playwright-Browser und den
   Inhalt hinter einem Verweis auf ein Verzeichnis. Darum vor dem Merge
   `--ohne-cache`.
+
+### Stufe leicht (I33 Phase 3, 04.12.2026)
+
+`--leicht` wählt die Dateien **seit dem letzten ganz grünen Gate dieses
+Worktrees** statt gegen die Basis. Jeder ganz grüne Lauf (leicht oder voll,
+ohne `--ohne`, Baum während des Laufs unverändert) merkt seinen Stand in
+`.pruefen/letztes-gruen/` (`lib/stand.mjs`): Pfade mit Inhalts-Hash, die
+geprüfte `styles.css` und `design-tokens.json`. Kein Stand, älter als 24 h
+oder anderer Zweig: volle Auswahl gegen die Basis, der Grund steht im Bericht.
+
+Leicht heißt: `npm test`, Bau, tokens- und app-Job und Smoke laufen **voll**;
+die **Wirkungsprüfung** misst nur die betroffenen Komponenten
+(`lib/wirkung-auswahl.mjs`, alte gegen neue `styles.css`;
+`WIRKUNG_KOMPONENTEN=a,b`, `keine` = keine). `bilder`, `modul` und `pixel`
+wählen nach den Dateien seit dem grünen Gate; der Pixelvergleich kommt wie
+immer dazu, sobald `styles.css` von der ausgelieferten abweicht. Ergibt die
+Auswahl „alle“, ist der ci-Lauf derselbe wie voll und zählt im Cache auch so;
+sonst hat ci im leichten Lauf einen eigenen Cache-Schlüssel (Stufe und
+Wirkungsliste) — ein leichtes Grün gilt nie als volles. Der Bericht nennt
+Stufe, Vergleichsstand und „Wirkung n von N“. Vor dem Push immer voll mit
+`--ohne-cache`.
+
+Ebenfalls Rückfall: losgelöster Kopf (kein Zweig), Stand-Zeit in der Zukunft,
+unbrauchbares `stand.json`. Bewusst so (Widersacher 04.12.2026): Jeder ganz
+grüne Lauf erneuert die 24 h, auch ein leichter — eine Kette leichter Läufe
+vergleicht immer mit dem letzten Grün, nie mit der Basis; das fängt das volle
+Gate vor dem Push. `--nur-zeigen --leicht` baut `styles.css`, um die Wirkung
+zeigen zu können.
 
 ### Umgebungsfehler: einmal wiederholen (I32, 03.12.2026)
 
@@ -379,7 +408,7 @@ feldweise überschreibend, `~` wird aufgelöst.
 `browser` (Playwright aus `apps/theme-configurator`, keine zweite Fassung in
 der Wurzel) · `aufnahme` · `vergleich` (Canvas, in Streifen) · `messung` ·
 `pixel-bericht` · `gegenprobe` · `bilder` · `modul` · `medien-ton` · `ports` · `sperre` ·
-`umgebung` · `wiederholung` · `cache` · `wirkung-auswahl`.
+`umgebung` · `wiederholung` · `cache` · `wirkung-auswahl` · `stand`.
 
 `wirkung-auswahl` (I33 Phase 2) ordnet eine Änderung den Komponenten zu,
 deren Wirkungsprüfung sie braucht (`WIRKUNG_KOMPONENTEN=a,b npm run

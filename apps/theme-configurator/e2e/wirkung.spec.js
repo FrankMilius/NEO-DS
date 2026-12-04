@@ -180,9 +180,11 @@ async function aufHandy (page) {
   return true
 }
 
-// Teillauf (I33 Phase 2): WIRKUNG_KOMPONENTEN=a,b misst nur diese Bühnen
+// Teillauf (I33 Phase 2): WIRKUNG_KOMPONENTEN=a,b misst nur diese Bühnen, „keine“ keine
 const teil = teilAusUmgebung(process.env.WIRKUNG_KOMPONENTEN)
 const gruppen = componentTokenGroups.filter((g) => SEKTIONEN.includes(`component-${g.id}`) && (!teil || teil.has(g.id)))
+// „keine“ (I33 Phase 3): ein übersprungener Test statt „No tests found“ (Ausgang 1)
+if (teil && !teil.size) test.skip('Wirkung: keine Komponente betroffen (WIRKUNG_KOMPONENTEN=keine)', () => {})
 
 for (const g of gruppen) {
   test(`Wirkung ${g.id}`, async ({ page }) => {

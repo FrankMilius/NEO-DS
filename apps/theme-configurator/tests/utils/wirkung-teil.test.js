@@ -16,6 +16,9 @@ describe('teilAusUmgebung', () => {
   it('Liste mit Komma, Leerzeichen erlaubt', () => {
     expect([...teilAusUmgebung('card, button', gruppen)].sort()).toEqual(['button', 'card'])
   })
+  it('„keine“: leere Menge — keine Komponente betroffen (leer hieße alle)', () => {
+    expect(teilAusUmgebung('keine', gruppen)).toEqual(new Set())
+  })
   it('unbekannte Komponente ist ein Fehler (Tippfehler mäße still nichts)', () => {
     expect(() => teilAusUmgebung('card,karte', gruppen)).toThrow(/karte/)
   })

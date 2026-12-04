@@ -23,8 +23,8 @@
 // Teillauf (I33 Phase 2, 04.12.2026): WIRKUNG_KOMPONENTEN=a,b misst nur diese
 // Bühnen (e2e/wirkung.spec.js) und vergleicht hier nur deren Tokens — sonst
 // gälten alle ungemessenen als „ohne-buehne“. --setzen verweigert einen
-// Teilstand. Leer oder nicht gesetzt = alle. Das Fertig-Gate wählt die Liste
-// (scripts/pruefen/lib/wirkung-auswahl.mjs).
+// Teilstand. Leer oder nicht gesetzt = alle, „keine“ = nichts (I33 Phase 3).
+// Das Fertig-Gate wählt die Liste (scripts/pruefen/lib/wirkung-auswahl.mjs).
 // ==========================================================================
 import fs from 'node:fs'
 import process from 'node:process'
@@ -92,13 +92,16 @@ export function auswerten (ergebnisse, gruppen = componentTokenGroups) {
 }
 
 /**
- * Komponenten aus WIRKUNG_KOMPONENTEN; null = alle. Unbekannte IDs sind ein
- * Fehler: ein Tippfehler mäße sonst still nichts.
+ * Komponenten aus WIRKUNG_KOMPONENTEN; null = alle, „keine“ = leere Menge.
+ * Unbekannte IDs sind ein Fehler: ein Tippfehler mäße sonst still nichts.
  * @param {string|undefined} wert
  * @param {{ id: string }[]} gruppen
  * @returns {Set<string>|null}
  */
 export function teilAusUmgebung (wert, gruppen = componentTokenGroups) {
+  // „keine“ (I33 Phase 3): das leichte Gate fand keine betroffene Komponente;
+  // leer hieße alle
+  if (String(wert ?? '').trim() === 'keine') return new Set()
   const ids = String(wert ?? '').split(',').map((x) => x.trim()).filter(Boolean)
   if (!ids.length) return null
   const bekannt = new Set(gruppen.map((g) => g.id))
@@ -130,6 +133,13 @@ if (process.argv[1] && alsSkript()) hauptprogramm()
 function hauptprogramm () {
   const modus = process.argv[2]
   if (modus === '--leeren') { fs.rmSync(ERGEBNIS, { recursive: true, force: true }); process.exit(0) }
+  let teil
+  try { teil = teilAusUmgebung(process.env.WIRKUNG_KOMPONENTEN) } catch (f) { console.error(`✗ ${f.message}`); process.exit(1) }
+  if (teil && !teil.size) {
+    if (modus === '--setzen') { console.error('✗ --setzen nur nach einem vollen Lauf (WIRKUNG_KOMPONENTEN=keine)'); process.exit(1) }
+    console.log('Wirkungsprüfung: keine Komponente betroffen (WIRKUNG_KOMPONENTEN=keine) — nichts gemessen, nichts verglichen')
+    process.exit(0)
+  }
 
   function zaehle (art) {
     const z = {}
@@ -145,8 +155,6 @@ function hauptprogramm () {
     if (!d.elemente) { console.error(`✗ ${f}: Bühne ohne Elemente — Messung ungültig`); process.exit(1) }
     ergebnisse[f.slice(0, -5)] = d
   }
-  let teil
-  try { teil = teilAusUmgebung(process.env.WIRKUNG_KOMPONENTEN) } catch (f) { console.error(`✗ ${f.message}`); process.exit(1) }
   const jetzt = auswerten(ergebnisse, teil ? componentTokenGroups.filter((g) => teil.has(g.id)) : componentTokenGroups)
   const z = zaehle(jetzt)
   const zeile = Object.entries(z).map(([a, n]) => `${a} ${n}`).join(', ')
