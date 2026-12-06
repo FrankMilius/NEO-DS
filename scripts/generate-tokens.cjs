@@ -145,7 +145,8 @@ const generateTypography = () => {
 
   out += `$token-font-body: ${scssValue(typo.fonts.body)};\n`;
   out += `$token-font-heading: ${scssValue(typo.fonts.heading)};\n`;
-  out += `$token-font-mono: ${scssValue(typo.fonts.mono)};\n\n`;
+  out += `$token-font-mono: ${scssValue(typo.fonts.mono)};\n`;
+  out += `$token-font-editorial: ${scssValue(typo.fonts.editorial)};\n\n`;
 
   out += `$token-fluid-base-min-px: ${typo.fluid.base_min_px}px;\n`;
   out += `$token-fluid-base-max-px: ${typo.fluid.base_max_px}px;\n`;

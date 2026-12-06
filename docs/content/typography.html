@@ -68,21 +68,23 @@
     <!-- 1. FONT FAMILIES                                                 -->
     <!-- ================================================================ -->
     <!--
-      Drei Schriftfamilien:
+      Vier Schriftfamilien:
         --font-body:    'Manrope'       — für Fließtext, Paragraphen, UI-Elemente
         --font-heading: 'Space Grotesk' — für Überschriften und Display-Text
         --font-mono:    'JetBrains Mono'       — für Code, Token-Namen, Monospace-Elemente
+        --font-editorial: 'Newsreader'         — für das Magazin (Journal-Gesicht)
 
       Alle mit umfangreichen Fallbacks. Alle per Theme überschreibbar.
     -->
     <section class="docs__section" id="families">
       <h2 class="docs__section-title">Font Families</h2>
       <p class="docs__section-desc">
-        Drei Schriftfamilien bilden die typografische Basis.
+        Drei Schriftfamilien bilden die typografische Basis, eine vierte ist dem Magazin vorbehalten.
         Body-Text nutzt Manrope f&uuml;r optimale Lesbarkeit,
         &Uuml;berschriften nutzen Space Grotesk f&uuml;r visuelle Pr&auml;gnanz,
         Monospace markiert die Meta-Ebene: alles, was &uuml;ber den Inhalt spricht statt Inhalt zu sein &mdash; Dachzeilen, Spaltenk&ouml;pfe, K&uuml;rzel, Z&auml;hler, Code. JetBrains Mono liegt als Variable Font mit wght&nbsp;100&ndash;800 und echtem Kursivschnitt vor.
-        Alle drei sind per Theme &uuml;berschreibbar.
+        Newsreader gibt redaktionellen Texten im Magazin eine eigene Stimme.
+        Alle vier sind per Theme &uuml;berschreibbar.
       </p>
 
       <div class="docs__type-sample">
@@ -118,9 +120,28 @@
         </div>
       </div>
 
+      <div class="docs__type-sample">
+        <div style="font-family: var(--font-editorial); font-size: var(--fnd-typography-heading-l-font-size); line-height: 1.15; margin-block-end: var(--fnd-spacing-04);">
+          Newsreader &mdash; <em>Geschichten aus dem Unternehmen</em>
+        </div>
+        <div class="docs__type-meta">
+          <span class="docs__type-meta-item"><code class="docs__token">--font-editorial</code></span>
+          <span class="docs__type-meta-item">Gewichte: 200&ndash;800, echte Kursive</span>
+          <span class="docs__type-meta-item">Verwendung: Magazin im Journal-Gesicht</span>
+        </div>
+      </div>
+
+      <p class="docs__section-desc">
+        <strong>Wof&uuml;r <code class="docs__token">--font-editorial</code> gedacht ist:</strong>
+        &Uuml;berschriften, Vorspann, Zitate und Lesetext der Artikel im Journal-Gesicht des Magazins sowie die Titel der Magazin-Sektion auf der Intranet-Startseite.
+        <strong>Wof&uuml;r nicht:</strong>
+        Flie&szlig;text au&szlig;erhalb des Journal-Gesichts (<code class="docs__token">--font-body</code>), &uuml;brige &Uuml;berschriften (<code class="docs__token">--font-heading</code>) und Bedienelemente wie Buttons, Formulare und Navigation (<code class="docs__token">--font-ui</code>).
+      </p>
+
       <div class="docs__code-block">--font-body: 'Manrope', 'Helvetica Neue', Arial, sans-serif;
 --font-heading: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
---font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;</div>
+--font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+--font-editorial: 'Newsreader', Georgia, 'Times New Roman', serif;</div>
     </section>
 
     <!-- ================================================================ -->
