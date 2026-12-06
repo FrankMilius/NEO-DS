@@ -304,7 +304,11 @@ describe('CSS Output Quality', () => {
     // zusammen mit gzip oben). Stand 1225,6 KB auf main; Byline,
     // Teilen-Leiste und t-article--blog (Phase 1) bringen +7,1 KB, die
     // Magazin-Startseite (Phase 2) folgt.
-    expect(sizeKB, `CSS zu groß: ${sizeKB.toFixed(0)}KB`).toBeLessThan(1260);
+    //
+    // 06.12.2026: 1260 → 1265 KB (Entscheidung Frank, Newsreader). Stand
+    // 1259,9 KB auf main; vier @font-face-Regeln und --font-editorial
+    // bringen +1,4 KB auf 1261,3 KB.
+    expect(sizeKB, `CSS zu groß: ${sizeKB.toFixed(0)}KB`).toBeLessThan(1265);
   });
 
   it('CSS Build hat keine Fehler', () => {

@@ -285,6 +285,8 @@ const SCHRIFTEN = [
   ['manrope',        'manrope-var-latin.woff2',        'Manrope',        '200 800'],
   ['spacegrotesk',   'spacegrotesk-var-latin.woff2',   'Space Grotesk',  '300 700'],
   ['jetbrainsmono',  'jetbrainsmono-var-latin.woff2',  'JetBrains Mono', '100 800'],
+  ['newsreader',     'newsreader-var-latin.woff2',     'Newsreader',     '200 800'],
+  ['newsreader-italic', 'newsreader-var-italic-latin.woff2', 'Newsreader kursiv', '200 800'],
 ];
 
 // Latin-1 Kernbereich + deutsche Umlaute + typografische Zeichen. Reicht fuer
@@ -331,9 +333,9 @@ Artefakte duerfen keine externen Requests stellen — Schriften muessen als
 }
 \`\`\`
 
-NUR einbetten, was das Artefakt wirklich braucht: jede Familie kostet rund
-20 KB base64 im Dokument. Fuer Layout-, Farb- und Abstandsvergleiche genuegen
-die Systemschriften aus dem Fallback-Stack.
+NUR einbetten, was das Artefakt wirklich braucht: Groesse je Familie siehe
+Liste unten (Newsreader ist wegen der zweiten Achse deutlich groesser).
+Fuer Layout-, Farb- und Abstandsvergleiche genuegen die Systemschriften aus dem Fallback-Stack.
 
 ${bericht.map((z) => '- ' + z).join('\n')}
 `);

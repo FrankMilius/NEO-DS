@@ -43,19 +43,25 @@ Stylesheets, Skripte, Schriften oder Bilder. Alles muss inline oder als
 
 ## Schriften
 
-Drei Familien, alle selbst gehostet, alle variabel:
+Vier Familien, alle selbst gehostet, alle variabel:
 
 | Rolle | Token | Familie | Gewichte |
 |---|---|---|---|
 | Fließtext | `--font-body` | Manrope | 200–800 |
 | Überschriften | `--font-heading` | Space Grotesk | 300–700 |
 | Metaebene | `--font-mono` | JetBrains Mono | 100–800, echte Kursive |
+| Redaktion (nur Magazin) | `--font-editorial` | Newsreader | 200–800, echte Kursive |
+
+`--font-editorial` gilt für das Magazin im Journal-Gesicht (Überschriften,
+Vorspann, Zitate, Lesetext der Artikel) und für die Titel der Magazin-Sektion
+auf der Intranet-Startseite. Nie für Bedienelemente, nie für Fließtext oder
+Überschriften außerhalb davon.
 
 Es gibt **kein** `--font-sans` und **kein** `--font-display`. Wer diese Namen
 verwendet, erfindet Tokens.
 
 **Schriften im Artefakt.** Weil die CSP externe Requests blockiert, liegen die
-drei Familien subgesetzt und base64-kodiert unter `assets/fonts/`. Einbetten:
+vier Familien subgesetzt und base64-kodiert unter `assets/fonts/`. Einbetten:
 
 ```css
 @font-face {
@@ -67,8 +73,8 @@ drei Familien subgesetzt und base64-kodiert unter `assets/fonts/`. Einbetten:
 ```
 
 Nur einbetten, was das Artefakt wirklich braucht — je Familie 17–41 KB im
-Dokument. **Für Schriftfragen ist das Pflicht**: ohne Einbettung rendert das
-Artefakt in Systemschriften und zeigt genau das nicht, worum es geht. Für
+Dokument, Newsreader 112 KB (kursiv weitere 127 KB).
+**Für Schriftfragen ist das Pflicht**: ohne Einbettung rendert das Artefakt in Systemschriften und zeigt genau das nicht, worum es geht. Für
 Layout-, Farb- und Abstandsvergleiche genügt der Fallback-Stack.
 
 ## Feste Prinzipien des Systems

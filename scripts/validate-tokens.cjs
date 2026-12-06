@@ -303,8 +303,8 @@ if (missingFoundation.length > 0) {
 
 // Typography
 if (fnd.typography) {
-  if (!fnd.typography.fonts || !fnd.typography.fonts.body || !fnd.typography.fonts.heading || !fnd.typography.fonts.mono) {
-    error('foundation.typography.fonts missing body/heading/mono');
+  if (!fnd.typography.fonts || !fnd.typography.fonts.body || !fnd.typography.fonts.heading || !fnd.typography.fonts.mono || !fnd.typography.fonts.editorial) {
+    error('foundation.typography.fonts missing body/heading/mono/editorial');
   }
   if (!fnd.typography.fluid) {
     error('foundation.typography.fluid missing');
