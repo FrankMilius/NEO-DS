@@ -1517,6 +1517,92 @@ Story Gallery: volle Breite ab 1920 px und Text über die ganze Karte (I22, 26.1
   breit. Prüfung: `npm run pruefen:sg-rand -- --voll` und
   `npm run pruefen:sg-kante -- --voll`.
 
+Lightbox (I29 Phase 1, 02.12.2026, ohne App-Version — Daten und Arena-Vorlage, wie I11 Phase 1):
+
+- Neue Gruppe „Lightbox“ (`lightbox`, Bildansicht der Story Gallery) mit den
+  Untergruppen „Fläche“ (`nc-lightbox-bg`, `-color`, `-color-muted`,
+  `-accent`, `-on-accent`, `-divider`, `-bar-padding`,
+  `-caption-title-size`, `-caption-text-size`), „Knöpfe“ (`-button-size`,
+  `-button-bg`, `-button-bg-hover`, `-button-gap`), „Bild und Bewegung“
+  (`-image-radius`, `-motion-duration`, `-motion-ease`), „Detailpunkte“
+  (`-punkt-size`, `-punkt-ring`, `-hint-bg`), „Minikarte“ (`-minimap-width`,
+  `-minimap-border`) und „Theatermodus“ (`-aside-width`, `-aside-title-size`,
+  `-thumb-height`, `-progress-height`). Die Fläche ist in jedem Farbmodus dunkel.
+- Arena aus `data/lightbox-recipe.json` (Specimens eingepasst, Detailpunkt
+  gezoomt, Theatermodus) über `src/arena-templates/lightbox.js`; das Markup
+  kommt aus `_lightbox.js`, derselben Quelle wie `data/markup/lightbox.html`
+  und die Doku-Seite. Die Vorschau ist eingebettet (`--inline`), ohne Verhalten.
+- „Übergang — Dauer“ und „Übergang — Kurve“ wirken erst mit dem Verhalten
+  (Phase 2 bis 4); in der statischen Vorschau zeigen sie keine Wirkung.
+- Auf der Website noch ohne Träger; die Story Gallery bindet die Lightbox in
+  Phase 5 an.
+
+Lightbox (I29 Phase 2, 02.12.2026, ohne App-Version — Verhalten aus
+neo-behaviors 0.26.0):
+
+- „Ausprobieren“ in der Arena zeigt sechs Knöpfe „Bild 1 öffnen“ … und den
+  echten Dialog; Blättern, Zoom, Gesten und Schließen kommen aus dem Behavior
+  `lightbox`. „Übergang — Dauer“ und „— Kurve“ wirken hier beim Zoom über die
+  Knöpfe.
+- Ohne Direktlink (`data-lightbox-anker=""`): die Navigation der App hängt
+  selbst am Anker der Adresse.
+
+Lightbox (I29 Phase 3, 02.12.2026, ohne App-Version — Verhalten aus
+neo-behaviors 0.26.0): In „Ausprobieren“ fliegt das Bild vom Knopf in die
+Mitte und zurück, beim Zoomen erscheint die Minikarte. Detailpunkte zeigt die
+Arena erst mit der Story Gallery (Phase 5), weil die Knöpfe keine Punkte tragen.
+
+Lightbox (I29 Phase 4, 02.12.2026, ohne App-Version — Verhalten aus
+neo-behaviors 0.26.0): „Ausprobieren“ hat zusätzlich den Knopf „Ganze Galerie
+im Vollbild“; er öffnet das Theater mit Filmstreifen und Autoplay. Der Dialog
+startet dort immer eingepasst, die Ansicht wählt der Auslöser.
+
+Story Gallery (I29 Phase 5, 02.12.2026, ohne App-Version — Daten, Arena-
+Vorlage und Verhalten aus neo-behaviors 0.26.0): zwei neue Schalter
+„Vergrößern“ und „Vollbild“ (Vorgabe an) und die Untergruppe „Lupe“ mit fünf
+Tokens `--nc-story-gallery-zoom-*`. Jede Karte trägt oben rechts im Medium die
+Lupe „Bild vergrößern: Titel“; ohne Endlos-Modus öffnet auch ein Klick auf die
+ganze Karte. „Galerie im Vollbild“ steht in der Fußleiste vor den Pfeilen (bei
+Pfeilen über den Karten in einer eigenen Fußleiste) und öffnet den
+Theatermodus. Neues Beispiel „Bildansicht“ (Vergrößern an gegen aus).
+
+Lightbox und Story Gallery (I29 Nachbesserung, 04.12.2026, Befund Frank, ohne
+App-Version — CSS und neo-behaviors 0.26.1): Die Lupe ist schwarz mit weißem
+Symbol (Tokens „Lupe Fläche“ und „Lupe Symbolfarbe“ stehen jetzt auf immer
+dunkel und immer hell). Lupe, „Galerie im Vollbild“ und die Knöpfe der
+Lightbox zeigen ihren Namen als Tooltip; zwei neue Tokens in „Lightbox ›
+Knöpfe“: „Tooltip Fläche“ (immer hell) und „Tooltip Schriftfarbe“ (immer
+dunkel). Im Theatermodus trennt eine Linie Bild und Filmstreifen.
+
+App 1.2.40 (I28 Phase 6: Hauptnavigation, Variante „Auswahl“, 03.12.2026 — Daten, Arena-Vorlage und Build-Plugin `fassungen-plugin.js`):
+
+- Komponente Navigation Tab Mega: 31 Werte „Auswahl …“ (`nc-nav-auswahl-*`,
+  Gruppe `nav` in `data/design-tokens.json`) — Kopfhöhe, Knopfhöhe, Radien,
+  Deckkraft Hover/offen, je Ton hell und dunkel Schrift, Grund, Panel,
+  Karte, Linie, Nebentext und Zustand, Aktionsknopf, Abdunkeln, Schatten,
+  Such-Palette. Beschriftungen nach BEGRIFFE.md: „Aktionsknopf“ statt „CTA“,
+  „Nebentext“ statt „Schrift leise“.
+- Recipe 1.6.0: Achse `variante` mit dem Wert `auswahl`
+  (`data-nav-variante="auswahl"`, tokenGroups `auswahl`), Tasten „Mod+K“
+  und „/“ öffnen die Such-Palette, Drawer-Ereignis mit `reason: 'resize'`.
+- Bühne: neue Vorschau „auswahl-desktop“ (geschlossen, Mega-Panel offen,
+  Karte offen). Die Arena-Vorlage baut für `auswahl` kein eigenes Markup,
+  sondern nimmt die Fassung aus `data/markup/navigation-tab-mega.html`
+  (Import mit `?fassungen=Name|Name`, `fassungen-plugin.js` für Vite und
+  Vitest: nur die drei benutzten Fassungen, ohne Einrückung — mit `?raw`
+  käme die ganze Datei, 622 kB, ins Bundle und risse das Bundle-Budget von
+  7 MB; jetzt 6,94 MB)
+  und setzt vor jede id einen Vorsatz je Zelle, damit
+  ids und aria-Verweise auf der Bühne eindeutig bleiben. Die Such-Palette
+  (fest über der Seite) ist nicht Teil der Vorschau.
+- Wirkung auf der Bühne (Desktop, Vorschau auswahl-desktop): 25 von 31
+  Werten ändern sie; Kopfhöhe niedrig, Deckkraft Hover, Grund hell/dunkel,
+  gewählter Treffer und Markierung wirken nur in Zuständen
+  (`.pruefen/arena-p6/messung.log`).
+- Prüfung: `tests/arena/navigation-tab-mega.test.js` (Fassungen, ids,
+  aria-controls, `fassungenAus`), Tasten in
+  `tests/behaviors/navigation-tab-mega.test.js`.
+
 ## Bekannte Grenzen
 
 - **Speichern in Drupal:** Vertrag, App und Server stehen — Drupal-Modul

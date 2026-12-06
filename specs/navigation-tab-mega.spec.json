@@ -1,7 +1,7 @@
 {
   "$schema": "../data/component-spec-schema.json",
   "component": "navigation-tab-mega",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "status": "stable",
   "layer": "organism",
   "tags": [
@@ -653,7 +653,7 @@
     },
     "variante": {
       "label": "Variante",
-      "description": "Aufbau der Navigation, am Drupal-Block gewaehlt. Standard: Menuepunkte links, Mega-Panel mit vertikalen Tabs. Zentriert: Menuepunkte mittig, Mega-Panel mit Gruppen und Eyebrow, Eintraege mit optionalem Icon und Erklaersatz (Panel und mobil).",
+      "description": "Aufbau der Navigation, am Drupal-Block gewaehlt. Standard: Menuepunkte links, Mega-Panel mit vertikalen Tabs. Zentriert: Menuepunkte mittig, Mega-Panel mit Gruppen und Eyebrow, Eintraege mit optionalem Icon und Erklaersatz (Panel und mobil). Auswahl: nach dem digitalen Zwilling R7 (eigene Vorlage neo-nav--auswahl), Kopf im Ton des Heros, Gleiter, Karten fuer einfache Menues, Such-Palette; Werte nc-nav-auswahl-*.",
       "values": [
         {
           "value": "standard",
@@ -666,6 +666,12 @@
           "cssModifier": null,
           "default": false,
           "label": "zentriert"
+        },
+        {
+          "value": "auswahl",
+          "cssModifier": null,
+          "default": false,
+          "label": "auswahl"
         }
       ]
     }
@@ -873,6 +879,101 @@
         {
           "token": "--nn-eintrag-einzug"
         }
+      ],
+      "Variante auswahl": [
+        {
+          "token": "--nc-nav-auswahl-abdunkeln"
+        },
+        {
+          "token": "--nc-nav-auswahl-cta-bg"
+        },
+        {
+          "token": "--nc-nav-auswahl-cta-fg"
+        },
+        {
+          "token": "--nc-nav-auswahl-dunkel-fg"
+        },
+        {
+          "token": "--nc-nav-auswahl-dunkel-fg2"
+        },
+        {
+          "token": "--nc-nav-auswahl-dunkel-grund"
+        },
+        {
+          "token": "--nc-nav-auswahl-dunkel-karte"
+        },
+        {
+          "token": "--nc-nav-auswahl-dunkel-linie"
+        },
+        {
+          "token": "--nc-nav-auswahl-dunkel-panel"
+        },
+        {
+          "token": "--nc-nav-auswahl-dunkel-zustand"
+        },
+        {
+          "token": "--nc-nav-auswahl-hell-fg"
+        },
+        {
+          "token": "--nc-nav-auswahl-hell-fg2"
+        },
+        {
+          "token": "--nc-nav-auswahl-hell-grund"
+        },
+        {
+          "token": "--nc-nav-auswahl-hell-karte"
+        },
+        {
+          "token": "--nc-nav-auswahl-hell-linie"
+        },
+        {
+          "token": "--nc-nav-auswahl-hell-mark"
+        },
+        {
+          "token": "--nc-nav-auswahl-hell-panel"
+        },
+        {
+          "token": "--nc-nav-auswahl-hell-zustand"
+        },
+        {
+          "token": "--nc-nav-auswahl-hoehe"
+        },
+        {
+          "token": "--nc-nav-auswahl-hoehe-niedrig"
+        },
+        {
+          "token": "--nc-nav-auswahl-hover"
+        },
+        {
+          "token": "--nc-nav-auswahl-karte-schatten"
+        },
+        {
+          "token": "--nc-nav-auswahl-knopf"
+        },
+        {
+          "token": "--nc-nav-auswahl-offen"
+        },
+        {
+          "token": "--nc-nav-auswahl-palette-abdunkeln"
+        },
+        {
+          "token": "--nc-nav-auswahl-palette-gewaehlt"
+        },
+        {
+          "token": "--nc-nav-auswahl-palette-radius"
+        },
+        {
+          "token": "--nc-nav-auswahl-palette-schatten"
+        },
+        {
+          "token": "--nc-nav-auswahl-palette-z"
+        },
+        {
+          "token": "--nc-nav-auswahl-radius"
+        },
+        {
+          "token": "--nc-nav-auswahl-radius-karte"
+        }
       ]
     },
     "modTokens": []
@@ -888,7 +989,7 @@
     },
     "ArrowDown": {
       "action": "next-tab-or-option",
-      "note": "Im Mega-Panel auf einem Tab: naechster Tab, aktiviert ihn sofort (rundum). Im Sprach-/Erscheinungsbild-Menue: naechste Option (rundum)."
+      "note": "Im Mega-Panel auf einem Tab: naechster Tab, aktiviert ihn sofort (rundum). Im Sprach-/Erscheinungsbild-Menue: naechste Option (rundum). Variante auswahl, Such-Palette: naechster Treffer (rundum), der Fokus bleibt im Feld."
     },
     "ArrowUp": {
       "action": "prev-tab-or-option",
@@ -896,7 +997,15 @@
     },
     "Escape": {
       "action": "close",
-      "note": "Schliesst in dieser Reihenfolge: Kopfleisten-Menue, Such-Band, Panel, Drawer — Fokus zurueck auf den Ausloeser (beim Drawer nur, wenn der Fokus im Drawer lag: der geschlossene Drawer ist inert)."
+      "note": "Schliesst in dieser Reihenfolge: Kopfleisten-Menue, Such-Band, Panel, Drawer — Fokus zurueck auf den Ausloeser (beim Drawer nur, wenn der Fokus im Drawer lag: der geschlossene Drawer ist inert). Variante auswahl: schliesst die Such-Palette, Fokus zurueck an die Lupe."
+    },
+    "Mod+K": {
+      "action": "open-search",
+      "note": "Nur Variante auswahl: ⌘K (macOS) bzw. Strg+K oeffnet die Such-Palette, Fokus ins Feld, Seite gesperrt. Nicht bei offener Palette."
+    },
+    "/": {
+      "action": "open-search",
+      "note": "Nur Variante auswahl: wie Mod+K, aber nicht aus Eingabefeldern, Auswahllisten, editierbaren Bereichen und der Drupal-Werkzeugleiste."
     }
   },
   "testSelectors": null,
@@ -922,7 +1031,7 @@
       "detail": {
         "open": "boolean"
       },
-      "note": "Such-Band geoeffnet/geschlossen."
+      "note": "Such-Band geoeffnet/geschlossen; in der Variante auswahl die Such-Palette."
     },
     "navigation-tab-mega-menu": {
       "bubbles": true,
@@ -953,7 +1062,7 @@
         "open": "boolean",
         "reason": "string"
       },
-      "note": "Mobiler Drawer geoeffnet/geschlossen. reason: 'trigger' | 'escape'."
+      "note": "Mobiler Drawer geoeffnet/geschlossen. reason: 'trigger' | 'escape' | 'resize' (nur Variante auswahl: der Kopf verlaesst den mobilen Zustand)."
     },
     "navigation-tab-mega-screen": {
       "bubbles": true,
@@ -1019,6 +1128,7 @@
   ],
   "pipeline": {
     "scss": [
+      "scss/scss/07-organisms/_navigation-tab-mega-auswahl.scss",
       "scss/scss/07-organisms/_navigation-tab-mega.scss"
     ],
     "story": "stories/organisms/navigation-tab-mega.stories.js",

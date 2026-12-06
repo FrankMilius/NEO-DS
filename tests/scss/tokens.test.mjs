@@ -230,7 +230,20 @@ describe('CSS Output Quality', () => {
     // 22.11.2026: 147 → 152 KB (Entscheidung Frank, I15 Innovation Blog).
     // Stand 146,2 KB auf main; Byline, Teilen-Leiste und t-article--blog
     // (Phase 1) bringen +1,2 KB, die Magazin-Startseite (Phase 2) folgt.
-    expect(gz, `CSS gzip zu groß: ${gz.toFixed(0)}KB`).toBeLessThan(152);
+    //
+    // 02.12.2026: 152 → 157 KB (Entscheidung Frank, I28 Hauptnavigation wie
+    // der digitale Zwilling). Stand 151,6 KB auf main; der geschlossene Kopf
+    // der Variante „auswahl“ (Phase 2) bringt +1,4 KB, Panels, Such-Palette
+    // und Drawer (Phasen 3–5) folgen — Grenze einmal für den ganzen Punkt.
+    //
+    // 02.12.2026: 152 → 156 KB (Entscheidung Frank, I29 Lightbox). Stand
+    // 151,9 KB auf main nach I27; die Lightbox (Phase 1) bringt +1,5 KB, Morph,
+    // Minikarte, Theatermodus und die Anbindung an die Story Gallery folgen.
+    //
+    // 04.12.2026: 157 → 160 KB (Entscheidung Frank, I28 und I29 zusammen).
+    // Gemessen 158,3 KB mit Hauptnavigation „auswahl“ (I28) und Lightbox
+    // (I29) auf main b497f387; Summe beider Freigaben plus Puffer.
+    expect(gz, `CSS gzip zu groß: ${gz.toFixed(0)}KB`).toBeLessThan(160);
   });
 
   it('Rohgröße bleibt im Rahmen', () => {
@@ -305,10 +318,24 @@ describe('CSS Output Quality', () => {
     // Teilen-Leiste und t-article--blog (Phase 1) bringen +7,1 KB, die
     // Magazin-Startseite (Phase 2) folgt.
     //
-    // 06.12.2026: 1260 → 1265 KB (Entscheidung Frank, Newsreader). Stand
-    // 1259,9 KB auf main; vier @font-face-Regeln und --font-editorial
-    // bringen +1,4 KB auf 1261,3 KB.
-    expect(sizeKB, `CSS zu groß: ${sizeKB.toFixed(0)}KB`).toBeLessThan(1265);
+    // 02.12.2026: 1260 → 1300 KB (Entscheidung Frank, I28 Hauptnavigation wie
+    // der digitale Zwilling). Stand 1258,1 KB auf main; der geschlossene Kopf
+    // der Variante „auswahl“ (Phase 2, 41 Regeln plus 18 Tokens) bringt
+    // +8,0 KB, Panels, Such-Palette und Drawer (Phasen 3–5) folgen — Grenze
+    // einmal für den ganzen Punkt.
+    //
+    // 02.12.2026: 1260 → 1285 KB (Entscheidung Frank, I29 Lightbox,
+    // zusammen mit gzip oben). Stand 1260,7 KB auf main nach I27 (dort
+    // schon über der alten Grenze); die Lightbox (Phase 1) bringt +10,4 KB,
+    // die Phasen 3 bis 5 folgen.
+    //
+    // 04.12.2026: 1300 → 1320 KB (Entscheidung Frank, I28 und I29 zusammen,
+    // mit gzip oben). Gemessen 1310,8 KB auf main b497f387.
+    //
+    // 06.12.2026: Newsreader (Entscheidung Frank, auf main 1260 → 1265 KB):
+    // vier @font-face-Regeln und --font-editorial bringen +1,4 KB. Mit I28
+    // und I29 zusammen gilt die Grenze 1320 KB von oben weiter.
+    expect(sizeKB, `CSS zu groß: ${sizeKB.toFixed(0)}KB`).toBeLessThan(1320);
   });
 
   it('CSS Build hat keine Fehler', () => {

@@ -1,0 +1,780 @@
+// ==========================================================================
+// organisms: navigation-tab-mega, Variante „auswahl“ (I28)
+// ==========================================================================
+// Hauptnavigation nach dem digitalen Zwilling, Entwurf R7 „Deine Auswahl“
+// (DRUPAL11 web/sites/default/files/navi-zwilling, nz.css und
+// build/logic.js). Markup: neo_fe templates/navigation/neo-nav--auswahl.html.twig,
+// Muster: data/markup/navigation-tab-mega.html, Fassungen „Auswahl — …“.
+//
+// ALLES hängt an data-nav-variante="auswahl" — Standard und zentriert bleiben
+// unberührt. Die Regeln stehen nach _navigation-tab-mega.scss (siehe
+// _index.scss) und gewinnen über die Reihenfolge. Wo der Standard eine
+// Klasse mit hoher Spezifität gestaltet (.site-header[data-neo-nav] .nav-btn,
+// .hdr-btn), setzt die Variante seine Variablen um oder trägt selbst
+// .site-header + Attribut (0,3,0) — kein !important.
+//
+// Hier: der geschlossene Kopf (Phase 2), Panels und kleine Menüs (Phase 3),
+// die Such-Palette (Phase 4) und der Drawer (Phase 5). Das Behavior
+// navigation-tab-mega setzt am Kopf data-nav-ton (hell | dunkel), .is-solid,
+// .is-offen, .is-drawer, .is-ohne-cta, .is-mobil, --nav-auswahl-kante und
+// --nav-auswahl-txt-dy und führt den Gleiter; am Drawer data-nav-ton und
+// .is-mobil. Ohne Skript gilt: Ton hell, Kante wie der Container ab 1200 px.
+// Tokens: --nc-nav-auswahl-* in _component-tokens.scss.
+// ==========================================================================
+
+$_a: '[data-nav-variante="auswahl"]';
+$_k: '.site-header#{$_a}';
+// Teile mit Zustandsebene (Fläche als ::before) und Fokusring
+$_st: '.nav-auswahl__logo, .nav-auswahl__punkt, .nav-auswahl__symbol, .nav-auswahl__cta';
+
+// Such-Palette: eigene Überlagerung neben dem Kopf, trägt dessen Ton
+// (data-nav-ton setzt das Behavior beim Öffnen)
+$_p: '.nav-auswahl-palette#{$_a}';
+// Drawer: Geschwister des Kopfes, trägt dessen Ton und Platzregel (Behavior)
+$_d: '.m-drawer#{$_a}';
+
+// Masse und heller Ton, am Kopf und an der Palette
+@mixin _ton-hell {
+  --a-hh: var(--nc-nav-auswahl-hoehe);
+  --a-ih: var(--nc-nav-auswahl-knopf);
+  --a-r: var(--nc-nav-auswahl-radius);
+  --a-fg: var(--nc-nav-auswahl-hell-fg);
+  --a-grund: color-mix(in srgb, var(--nc-nav-auswahl-hell-grund) 86%, transparent);
+  --a-panel: var(--nc-nav-auswahl-hell-panel);
+  --a-linie: var(--nc-nav-auswahl-hell-linie);
+  --a-st: var(--nc-nav-auswahl-hell-zustand);
+  --a-fg2: var(--nc-nav-auswahl-hell-fg2);
+  --a-karte: var(--nc-nav-auswahl-hell-karte);
+  --a-mark: var(--nc-nav-auswahl-hell-mark);
+}
+
+/* Ton und Masse am Kopf. Hell ist der Ausgang (Seite ohne dunklen Hero). */
+#{$_k} {
+  @include _ton-hell;
+  // Variablen des Standards, die in die Variante greifen
+  --nav-l1-weight-rest: var(--fnd-font-weight-medium);
+  --nav-l1-weight-active: var(--fnd-font-weight-medium);
+  --nav-hit-height: var(--a-ih);
+  --nn-radius-sm: var(--a-r);
+  --nn-surface-2: transparent;
+  --nav-focus-width: 2px;
+  --nav-focus-ring: var(--a-st);
+  --nav-focus-offset: 2px;
+
+  // Das Theme legt den Inhalt 64 px unter den Kopf; der Kopf ist höher und
+  // liegt über dem Hero (wie im Zwilling)
+  margin-block-end: calc(var(--nc-nav-height) - var(--a-hh));
+  background: none;
+  border-block-end: 0;
+  color: var(--a-fg);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+#{$_d} { @include _ton-hell; }
+#{$_k}[data-nav-ton="dunkel"],
+#{$_p}[data-nav-ton="dunkel"],
+#{$_d}[data-nav-ton="dunkel"] {
+  --a-fg: var(--nc-nav-auswahl-dunkel-fg);
+  --a-grund: color-mix(in srgb, var(--nc-nav-auswahl-dunkel-grund) 78%, transparent);
+  --a-panel: var(--nc-nav-auswahl-dunkel-panel);
+  --a-linie: var(--nc-nav-auswahl-dunkel-linie);
+  --a-st: var(--nc-nav-auswahl-dunkel-zustand);
+  --a-fg2: var(--nc-nav-auswahl-dunkel-fg2);
+  --a-karte: var(--nc-nav-auswahl-dunkel-karte);
+  --a-mark: color-mix(in srgb, var(--a-st) 28%, transparent);
+}
+// Niedriger Bildschirm: Kopf 56 statt 72 px
+@media (max-height: 759.98px) {
+  #{$_k}, #{$_d} { --a-hh: var(--nc-nav-auswahl-hoehe-niedrig); }
+}
+
+/* Leiste: Logo | Menü | Aktionen, Logo und Aktionen an der Inhaltskante */
+#{$_a} .nav-auswahl__leiste {
+  position: relative;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: 24px;
+  block-size: var(--a-hh);
+  padding-inline: var(--nav-auswahl-kante, max(var(--nc-container-padding-inline-constrained, 24px), (100% - var(--nn-content-max)) / 2));
+  border-block-end: 1px solid transparent;
+  transition: background-color .28s var(--fnd-motion-ease-expressive), border-color .28s var(--fnd-motion-ease-expressive);
+}
+// Gescrollt oder offen: Fläche, Linie, Unschärfe; mit Panel deckend
+#{$_k}.is-solid .nav-auswahl__leiste {
+  background: var(--a-grund);
+  border-block-end-color: var(--a-linie);
+  backdrop-filter: blur(16px) saturate(1.4);
+}
+#{$_k}:is(.is-offen, .is-drawer) .nav-auswahl__leiste { background: var(--a-panel); backdrop-filter: none; }
+
+/* Zustandsebene: eine Fläche in der Zustandsfarbe. Menüpunkte und Symbole
+   zeigt der Gleiter, Logo und CTA ihre eigene. */
+#{$_a} :is(#{$_st}) { position: relative; border-radius: var(--a-r); -webkit-tap-highlight-color: transparent; }
+#{$_a} :is(.nav-auswahl__logo, .nav-auswahl__cta)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--a-st);
+  opacity: 0;
+  transition: opacity .18s;
+  pointer-events: none;
+}
+#{$_a} :is(.nav-auswahl__logo, .nav-auswahl__cta):hover::before { opacity: var(--nc-nav-auswahl-hover); }
+#{$_a} :is(#{$_st}):focus-visible { outline: 2px solid var(--a-st); outline-offset: 2px; }
+// Im dunklen Ton nimmt die Schrift beim Zeigen und Öffnen die Zustandsfarbe an
+#{$_k}[data-nav-ton="dunkel"] :is(.nav-auswahl__logo, .nav-auswahl__punkt, .nav-auswahl__symbol):is(:hover, [aria-expanded="true"]) { color: var(--a-st); }
+
+/* Symbole: 20 px, Strich 1,5 (der Winkel weiter unten kleiner). Auch das
+   Symbol, das neo-theme-switch.js beim Laden in [data-theme-icon] schreibt
+   (ohne Klasse). */
+#{$_a} :is(.nav-auswahl__ic, .nav-auswahl__symbol svg) { inline-size: 20px; block-size: 20px; flex: none; stroke-width: 1.5; }
+#{$_a} .nav-auswahl__symbol-bild { display: flex; }
+
+/* Logo: Signet 137 × 15 px */
+#{$_a} .nav-auswahl__logo { display: inline-flex; align-items: center; color: var(--a-fg); }
+#{$_a} .nav-auswahl__logo-svg { display: block; inline-size: 137px; block-size: 15px; fill: currentColor; }
+
+/* Menü links neben dem Logo */
+#{$_a} .nav-auswahl__menue { grid-column: 2; grid-row: 1; justify-self: start; margin: 0 0 0 12px; }
+#{$_a} .nav-auswahl__liste { gap: 4px; }
+#{$_k} .nav-auswahl__punkt {
+  z-index: 1;
+  gap: 6px;
+  block-size: var(--a-ih);
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: var(--a-fg);
+  line-height: inherit;
+  white-space: nowrap;
+}
+// Beschriftung auf die Mitte der Leiste (Versalmitte, vom Behavior gemessen)
+#{$_a} :is(.nav-auswahl__label, .nav-auswahl__code) { transform: translateY(var(--nav-auswahl-txt-dy, 0px)); }
+#{$_a} .nav-auswahl__pm { display: none; }
+#{$_a} .nav-auswahl__punkt .nav-auswahl__winkel {
+  display: block;
+  inline-size: 12px;
+  block-size: 12px;
+  stroke-width: 1.75;
+  opacity: .7;
+  transition: transform .24s;
+}
+#{$_a} [aria-expanded="true"] > .nav-auswahl__winkel { transform: rotate(180deg); }
+// Aktuelle Rubrik: Strich in der Zustandsfarbe (WCAG 1.4.11), die Fläche
+// darunter legt der Gleiter. Ersetzt die Kante des Standards.
+#{$_k} .nav-auswahl__punkt::after { content: none; }
+#{$_k} .nav-auswahl__punkt[aria-current]::after {
+  content: "";
+  inset: auto 12px 4px;
+  block-size: 2px;
+  border-radius: 1px;
+  background: var(--a-st);
+  transform: none;
+}
+
+/* Symbole */
+#{$_a} .nav-auswahl__aktionen { grid-column: 3; justify-self: end; gap: 4px; margin: 0; }
+#{$_a} .nav-auswahl__aktionen .hdr-menu { display: flex; }
+#{$_k} .nav-auswahl__symbol {
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  block-size: var(--a-ih);
+  min-block-size: 0;
+  min-inline-size: var(--a-ih);
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: var(--a-fg);
+  font-size: .9375rem;
+  font-weight: var(--fnd-font-weight-medium);
+}
+#{$_k} .nav-auswahl__symbol--sprache { padding: 0 10px 0 8px; gap: 6px; }
+#{$_k} .nav-auswahl__symbol--menue { display: none; }
+#{$_a} .nav-auswahl__offen,
+#{$_a} [aria-expanded="true"] > .nav-auswahl__zu { display: none; }
+#{$_a} [aria-expanded="true"] > .nav-auswahl__offen { display: block; }
+
+/* Trenner und CTA */
+#{$_a} .nav-auswahl__trenner { display: block; inline-size: 1px; block-size: 20px; margin: 0 8px; background: var(--a-linie); }
+#{$_a} .nav-auswahl__cta {
+  display: inline-flex;
+  align-items: center;
+  max-inline-size: 240px;
+  block-size: var(--a-ih);
+  padding: 0 16px;
+  overflow: hidden;
+  background: var(--nc-nav-auswahl-cta-bg);
+  color: var(--nc-nav-auswahl-cta-fg);
+  font-size: .9375rem;
+  font-weight: var(--fnd-font-weight-semibold);
+  white-space: nowrap;
+}
+#{$_a} .nav-auswahl__cta::before { background: var(--fnd-primitive-black-100); }
+
+/* Gleiter: eine Fläche wandert zum Ziel (Behavior) */
+#{$_a} .nav-auswahl__gleiter {
+  position: absolute;
+  inset: 0 auto auto 0;
+  z-index: 0;
+  inline-size: 0;
+  block-size: var(--a-ih);
+  border-radius: var(--a-r);
+  background: var(--a-st);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform .34s var(--fnd-motion-ease-expressive), width .34s var(--fnd-motion-ease-expressive), opacity .2s;
+}
+#{$_a} .nav-auswahl__gleiter.is-an { opacity: var(--nc-nav-auswahl-hover); }
+#{$_a} .nav-auswahl__gleiter.is-offen { opacity: var(--nc-nav-auswahl-offen); }
+
+/* Platzregel (Behavior): zu eng → ohne CTA, dann mobil (Menü weg, Burger da,
+   Sprache, Erscheinungsbild, Trenner und CTA weg) */
+#{$_k}:is(.is-ohne-cta, .is-mobil) :is(.nav-auswahl__trenner, .nav-auswahl__cta),
+#{$_k}.is-mobil :is(.nav-auswahl__menue, .hdr-menu) { display: none; }
+#{$_k}:is(.is-ohne-cta, .is-mobil) .nav-auswahl__aktionen { margin-inline-end: -8px; }
+#{$_k}.is-mobil .nav-auswahl__symbol--menue { display: inline-flex; }
+#{$_k}.is-mobil .nav-auswahl__leiste { grid-template-columns: 1fr auto; }
+#{$_k}.is-mobil .nav-auswahl__aktionen { grid-column: 2; }
+
+/* ==========================================================================
+   Panels und kleine Menüs (Phase 3)
+   Mega-Panel „Spalten verteilt“: Fläche vollbreit unter der Leiste, Inhalt an
+   der Inhaltskante, die Gruppen teilen sich --n Spalten (--k je Gruppe,
+   --rows Zeilen; berechnet im Theme), daneben der Teaser. Einfache Menüs
+   (Community, Unternehmen) sowie Sprache und Erscheinungsbild als Karte unter
+   ihrem Knopf; die Lage --nav-auswahl-x setzt das Behavior.
+   ========================================================================== */
+$_karte: '.nav-auswahl__panel--karte';
+$_mega: '.nav-auswahl__panel:not(#{$_karte})';
+
+/* Eyebrow: Mono-Versalien in der leisen Schrift (auch in der Palette) */
+:is(#{$_k}, #{$_p}) .nav-auswahl__eyebrow {
+  margin: 0;
+  color: var(--a-fg2);
+  font-family: var(--font-mono);
+  font-size: .75rem;
+  font-weight: var(--fnd-font-weight-medium);
+  line-height: 2.4;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+/* Einträge, Übersicht, Teaser-Link und Optionen: Zustandsebene wie im Kopf */
+#{$_k} :is(.nav-auswahl__eintrag, .nav-auswahl__uebersicht, .nav-auswahl__teaser-link, .nav-auswahl__option) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border: 0;
+  border-radius: var(--a-r);
+  background: none;
+  color: var(--a-fg);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#{$_k} :is(.nav-auswahl__eintrag, .nav-auswahl__uebersicht, .nav-auswahl__teaser-link, .nav-auswahl__option)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--a-st);
+  opacity: 0;
+  transition: opacity .18s;
+  pointer-events: none;
+}
+#{$_k} :is(.nav-auswahl__eintrag, .nav-auswahl__uebersicht, .nav-auswahl__teaser-link, .nav-auswahl__option):hover {
+  background: none;
+  text-decoration: none;
+}
+#{$_k} :is(.nav-auswahl__eintrag, .nav-auswahl__uebersicht, .nav-auswahl__teaser-link, .nav-auswahl__option):hover::before { opacity: var(--nc-nav-auswahl-hover); }
+#{$_k} :is(.nav-auswahl__eintrag, .nav-auswahl__uebersicht, .nav-auswahl__teaser-link, .nav-auswahl__option):focus-visible {
+  outline: 2px solid var(--a-st);
+  outline-offset: 2px;
+}
+#{$_k}[data-nav-ton="dunkel"] :is(.nav-auswahl__eintrag, .nav-auswahl__uebersicht, .nav-auswahl__teaser-link, .nav-auswahl__option):hover { color: var(--a-st); }
+
+/* Übersicht und Teaser-Link: 15/600 mit Pfeil 16 px, der beim Zeigen nachrückt */
+#{$_k} :is(.nav-auswahl__uebersicht, .nav-auswahl__teaser-link) {
+  display: inline-flex;
+  gap: 8px;
+  inline-size: auto;
+  block-size: var(--a-ih);
+  min-block-size: 0;
+  padding: 0 12px;
+  font-size: .9375rem;
+  font-weight: var(--fnd-font-weight-semibold);
+  letter-spacing: normal;
+}
+#{$_k} :is(.nav-auswahl__uebersicht, .nav-auswahl__teaser-link) :is(.nav-arrow, svg) {
+  inline-size: 16px;
+  block-size: 16px;
+  margin: 0;
+  transition: transform .2s var(--fnd-motion-ease-expressive);
+}
+#{$_k} :is(.nav-auswahl__uebersicht, .nav-auswahl__teaser-link):hover :is(.nav-arrow, svg) { transform: translateX(3px); }
+
+/* --- Mega-Panel ----------------------------------------------------------- */
+#{$_k} #{$_mega} {
+  max-block-size: calc(100dvh - var(--a-hh) - 16px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  border-block: 0;
+  border-block-end: 1px solid var(--a-linie);
+  background: var(--a-panel);
+  color: var(--a-fg);
+  box-shadow: none;
+  clip-path: none;
+}
+#{$_a} .nav-auswahl__panel-inhalt {
+  display: grid;
+  gap: 12px;
+  padding: 24px var(--nav-auswahl-kante, 16px) 20px;
+}
+#{$_a} .nav-auswahl__panel-koerper {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 32px;
+  align-items: start;
+}
+#{$_a} .nav-auswahl__panel-koerper:has(.nav-auswahl__teaser--bild) { grid-template-columns: minmax(0, 1fr) 420px; }
+#{$_a} .nav-auswahl__spalten {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
+  column-gap: 24px;
+}
+#{$_a} .nav-auswahl__gruppe { grid-column: span var(--k, 1); min-inline-size: 0; }
+#{$_a} .nav-auswahl__gruppe .nav-auswahl__eyebrow { margin-block-end: 8px; }
+#{$_a} .nav-auswahl__eintraege {
+  display: grid;
+  grid-template-columns: repeat(var(--k, 1), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--rows, 1), auto);
+  grid-auto-flow: column;
+  column-gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#{$_a} .nav-auswahl__eintraege > li { margin: 0; }
+#{$_k} .nav-auswahl__eintrag {
+  min-block-size: 34px;
+  padding: 7px 12px;
+  margin-inline: -12px;
+  font-size: .9375rem;
+  font-weight: var(--fnd-font-weight-regular);
+  line-height: 1.3;
+}
+// Aktueller Eintrag: Strich links in der Zustandsfarbe (Zwilling „strich“)
+#{$_k} .nav-auswahl__eintrag[aria-current]::after {
+  content: "";
+  position: absolute;
+  inset: 8px auto 8px 0;
+  inline-size: 2px;
+  border-radius: 1px;
+  background: var(--a-st);
+  pointer-events: none;
+}
+#{$_a} .nav-auswahl__panel-fuss { display: flex; }
+#{$_k} .nav-auswahl__uebersicht { margin: 0 -12px; }
+
+/* Teaser quer: Karte, mit Bild 136 px links */
+#{$_a} .nav-auswahl__teaser {
+  display: grid;
+  align-content: start;
+  overflow: hidden;
+  border-radius: var(--nc-nav-auswahl-radius-karte);
+  background: var(--a-karte);
+}
+#{$_a} .nav-auswahl__teaser--bild { grid-template-columns: 136px minmax(0, 1fr); align-items: stretch; }
+#{$_a} .nav-auswahl__teaser-bild { display: block; inline-size: 100%; block-size: 100%; min-block-size: 148px; object-fit: cover; }
+#{$_a} .nav-auswahl__teaser-text { display: grid; gap: 8px; align-content: start; min-inline-size: 0; padding: 20px; }
+#{$_a} .nav-auswahl__teaser-titel {
+  margin: 0;
+  color: var(--a-fg);
+  font-size: 1.125rem;
+  font-weight: var(--fnd-font-weight-semibold);
+  line-height: 1.3;
+  letter-spacing: -.01em;
+}
+#{$_a} .nav-auswahl__teaser-satz { margin: 0; color: var(--a-fg2); font-size: .9375rem; line-height: 1.5; }
+#{$_k} .nav-auswahl__teaser-link { justify-self: start; margin: 4px -12px 0; }
+
+/* Unter 1360 px: Teaser unter die Spalten, mit Bild halb so breit */
+@media (max-width: 1360px) {
+  #{$_a} :is(.nav-auswahl__panel-koerper, .nav-auswahl__panel-koerper:has(.nav-auswahl__teaser--bild)) { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  // Halb breit auch ohne Bild (der Zwilling kennt nur Teaser mit Bild):
+  // ein Text-Teaser über die ganze Inhaltsbreite läse sich wie ein Banner.
+  #{$_a} .nav-auswahl__teaser { inline-size: 50%; justify-self: start; }
+  #{$_a} .nav-auswahl__teaser--bild { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  #{$_a} .nav-auswahl__teaser--bild .nav-auswahl__teaser-bild { min-block-size: 0; }
+}
+/* Niedriges Fenster: Teasertext entfällt, das Panel bleibt im Fenster */
+@media (max-height: 759.98px) {
+  #{$_a} #{$_mega} .nav-auswahl__teaser-satz { display: none; }
+}
+
+/* Abdunkeln: die Seite unter einem offenen Mega-Panel (nicht unter Karten).
+   Ein Klick darauf trifft den Kopf selbst und schließt das Panel (Behavior). */
+#{$_k}::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  z-index: -1;
+  block-size: 100dvh;
+  background: var(--nc-nav-auswahl-abdunkeln);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s var(--fnd-motion-ease-expressive);
+}
+#{$_k}:has(#{$_mega}.is-open)::after { opacity: 1; pointer-events: auto; }
+
+/* --- Karten: einfache Menüs und Kopfmenüs --------------------------------- */
+#{$_a} .nav-auswahl__aktionen .hdr-menu { position: static; }
+#{$_k} :is(#{$_karte}, .nav-auswahl__pop) {
+  inset: calc(100% + 6px) auto auto var(--nav-auswahl-x, 8px);
+  inline-size: 240px;
+  min-inline-size: 0;
+  max-block-size: none;
+  overflow: visible;
+  padding: 0;
+  border: 1px solid var(--a-linie);
+  border-radius: var(--nc-nav-auswahl-radius-karte);
+  background: var(--a-panel);
+  color: var(--a-fg);
+  box-shadow: var(--nc-nav-auswahl-karte-schatten);
+  clip-path: none;
+}
+// Kopfmenüs hängen an der Leiste, deren Innenmaß 1 px Rahmen kürzer ist als
+// der Kopf: deshalb die Kopfhöhe statt 100 %.
+#{$_k} .nav-auswahl__pop { inset-block-start: calc(var(--a-hh) + 6px); padding: 12px; }
+#{$_a} .nav-auswahl__karte { padding: 12px; }
+#{$_k} :is(.nav-auswahl__karte, .nav-auswahl__pop) .nav-auswahl__eyebrow { margin: 0; padding: 4px 8px 8px; }
+#{$_a} .nav-auswahl__karte .nav-auswahl__eintraege { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; }
+#{$_k} :is(.nav-auswahl__karte .nav-auswahl__eintrag, .nav-auswahl__karte .nav-auswahl__uebersicht, .nav-auswahl__option) {
+  min-block-size: var(--a-ih);
+  padding: 0 8px;
+  margin: 0;
+  font-size: .9375rem;
+  font-weight: var(--fnd-font-weight-regular);
+  line-height: 1.3;
+}
+#{$_a} .nav-auswahl__pop .hdr-pop__list { margin: 0; padding: 0; list-style: none; }
+#{$_a} .nav-auswahl__pop .hdr-pop__list > li { margin: 0; }
+#{$_k} .nav-auswahl__option {
+  justify-content: space-between;
+  gap: 8px;
+  inline-size: 100%;
+  block-size: var(--a-ih);
+  letter-spacing: normal;
+  text-align: start;
+}
+#{$_k} .nav-auswahl__option[aria-checked="true"] { font-weight: var(--fnd-font-weight-regular); }
+#{$_k} .nav-auswahl__option .hdr-opt__code {
+  margin-inline-start: auto;
+  color: var(--a-fg2);
+  font-family: var(--font-mono);
+  font-size: .75rem;
+  font-weight: var(--fnd-font-weight-regular);
+  letter-spacing: normal;
+}
+#{$_k} .nav-auswahl__option .hdr-opt__check { inline-size: 16px; block-size: 16px; color: var(--a-st); }
+
+/* ==========================================================================
+   Such-Palette (Phase 4): Dialog über allem, oben bei Kopfhöhe + 24 px,
+   Abdunkeln ohne Unschärfe, die Seite scrollt nicht. Werte nach nz.css
+   (.pal, .pal-box, .pal-head, .hit, .chip, .empty, .s-foot). Das Behavior
+   such-palette.js (aus navigation-tab-mega) öffnet, sucht und setzt
+   data-nav-ton, .is-aktiv und html.nav-auswahl-gesperrt.
+   ========================================================================== */
+html.nav-auswahl-gesperrt { overflow: hidden; }
+
+#{$_p} {
+  @include _ton-hell;
+  position: fixed;
+  inset: 0;
+  z-index: var(--nc-nav-auswahl-palette-z);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-block-start: calc(var(--a-hh) + 24px);
+  background: var(--nc-nav-auswahl-palette-abdunkeln);
+  color: var(--a-fg);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  animation: fnd-fade-in .2s var(--fnd-motion-ease-expressive) both;
+}
+// Niedriges Fenster: Kopf 56 px, die Palette rückt mit (nach dem Block oben,
+// der --a-hh für die Palette setzt)
+@media (max-height: 759.98px) {
+  #{$_p} { --a-hh: var(--nc-nav-auswahl-hoehe-niedrig); }
+}
+#{$_p}[hidden] { display: none; }
+#{$_p} :is(p, ul) { margin: 0; }
+#{$_p} ul { padding: 0; list-style: none; }
+#{$_p} li { margin: 0; padding: 0; }
+
+#{$_p} .nav-auswahl-palette__box {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  inline-size: min(640px, 92%);
+  max-block-size: min(560px, calc(100dvh - var(--a-hh) - 48px));
+  overflow: hidden;
+  border: 1px solid var(--a-linie);
+  border-radius: var(--nc-nav-auswahl-palette-radius);
+  background: var(--a-panel);
+  color: var(--a-fg);
+  box-shadow: var(--nc-nav-auswahl-palette-schatten);
+  animation: nav-auswahl-palette-ein .26s var(--fnd-motion-ease-expressive) both;
+}
+@keyframes nav-auswahl-palette-ein {
+  from { opacity: 0; transform: translateY(-8px) scale(.98); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Kopf: Lupe 20 px, Feld 18 px ohne Rahmen, Löschen 28 px, Esc */
+#{$_p} .nav-auswahl-palette__kopf {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  block-size: 60px;
+  margin: 0;
+  padding: 0 16px;
+  border-block-end: 1px solid var(--a-linie);
+}
+#{$_p} .nav-auswahl-palette__lupe { color: var(--a-fg2); }
+// Das Theme gestaltet input[type=search] (Rahmen, Höhe, Fokus); hier gilt
+// das Feld des Zwillings. Der Fokus zeigt sich am Text-Cursor im Dialog.
+#{$_p} .nav-auswahl-palette__feld {
+  flex: 1;
+  min-inline-size: 0;
+  block-size: auto;
+  min-block-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--a-fg);
+  font-family: inherit;
+  font-size: 1.125rem;
+  font-weight: var(--fnd-font-weight-regular);
+  line-height: 1.4;
+  appearance: none;
+}
+#{$_p} .nav-auswahl-palette__feld::placeholder { color: var(--a-fg2); opacity: 1; }
+#{$_p} .nav-auswahl-palette__feld::-webkit-search-cancel-button { display: none; }
+#{$_p} :is(.nav-auswahl-palette__loeschen, .nav-auswahl-palette__esc) {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--a-fg2);
+  cursor: pointer;
+}
+#{$_p} .nav-auswahl-palette__loeschen { inline-size: 28px; block-size: 28px; border-radius: 6px; }
+#{$_p} .nav-auswahl-palette__loeschen[hidden] { display: none; }
+#{$_p} .nav-auswahl-palette__loeschen .nav-auswahl__ic { inline-size: 16px; block-size: 16px; }
+#{$_p} .nav-auswahl-palette__loeschen:hover { color: var(--a-fg); }
+#{$_p} :is(.nav-auswahl-palette__loeschen, .nav-auswahl-palette__esc):focus-visible { outline: 2px solid var(--a-st); outline-offset: 2px; }
+#{$_p} .nav-auswahl-palette__esc { border-radius: 5px; }
+#{$_p} .nav-auswahl-palette__esc:hover .nc-kbd { border-color: var(--a-fg2); color: var(--a-fg); }
+
+/* Tastenkappen wie im Zwilling: Mono 12 px, leise, Rahmen in der Linie */
+#{$_p} .nc-kbd {
+  --mod-kbd-padding-y: 1px;
+  --mod-kbd-padding-x: 6px;
+  --mod-kbd-font-size: .75rem;
+  --mod-kbd-font-weight: var(--fnd-font-weight-regular);
+  --mod-kbd-line-height: 1.5;
+  --mod-kbd-color: var(--a-fg2);
+  --mod-kbd-bg: transparent;
+  --mod-kbd-border: var(--a-linie);
+  --mod-kbd-radius: 5px;
+  --mod-kbd-shadow: none;
+  min-inline-size: 0;
+}
+
+/* Inhalt: scrollt, Vorschläge in einer Spalte */
+#{$_p} .nav-auswahl-palette__inhalt {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  overflow-y: auto;
+  padding: 14px 20px;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+#{$_p} :is(.nav-auswahl-palette__vorschlaege, .nav-auswahl-palette__ergebnisse, .nav-auswahl-palette__leer)[hidden] { display: none; }
+#{$_p} .nav-auswahl-palette__vorschlaege { display: grid; gap: 16px; }
+// Zeilenhöhe wie Absätze der Website (der Zwilling erbt sie dort, fließend
+// 27,6–28,8 px); die Panels behalten ihre feste aus dem Abschnitt oben
+#{$_p} :is(.nav-auswahl-palette__spalte, .nav-auswahl-palette__ergebnisse) > .nav-auswahl__eyebrow {
+  margin-block-end: 6px;
+  line-height: var(--fnd-typography-paragraph-l-line-height);
+}
+#{$_p} .nav-auswahl-palette__treffer-liste { display: grid; }
+
+/* Treffer: Zeile 40 px, Ort in Mono rechts, Enter-Zeichen beim gewählten */
+#{$_p} .nav-auswahl-palette__treffer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-block-size: 40px;
+  margin-inline: -12px;
+  padding: 4px 12px;
+  border-radius: var(--a-r);
+  color: var(--a-fg);
+  font-size: .9375rem;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#{$_p} :is(.nav-auswahl-palette__treffer, .nav-auswahl-palette__chip)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--a-st);
+  opacity: 0;
+  transition: opacity .18s;
+  pointer-events: none;
+}
+#{$_p} :is(.nav-auswahl-palette__treffer, .nav-auswahl-palette__chip):hover { color: var(--a-fg); text-decoration: none; }
+#{$_p} :is(.nav-auswahl-palette__treffer, .nav-auswahl-palette__chip):hover::before { opacity: var(--nc-nav-auswahl-hover); }
+#{$_p} .nav-auswahl-palette__treffer.is-aktiv::before { opacity: var(--nc-nav-auswahl-palette-gewaehlt); }
+#{$_p} :is(.nav-auswahl-palette__treffer, .nav-auswahl-palette__chip):focus-visible { outline: 2px solid var(--a-st); outline-offset: 2px; }
+#{$_p} :is(.nav-auswahl-palette__treffer-label, .nav-auswahl-palette__treffer-meta) { position: relative; }
+#{$_p} .nav-auswahl-palette__treffer-meta { display: flex; flex: none; align-items: center; gap: 10px; }
+#{$_p} .nav-auswahl-palette__ort {
+  color: var(--a-fg2);
+  font-family: var(--font-mono);
+  font-size: .75rem;
+  line-height: 2;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+// Wie im Zwilling als Textzeile (21 px), das Zeichen sitzt oben darin
+#{$_p} .nav-auswahl-palette__enter { color: var(--a-fg2); opacity: 0; }
+#{$_p} .nav-auswahl-palette__treffer.is-aktiv .nav-auswahl-palette__enter { opacity: 1; }
+#{$_p} .nav-auswahl-palette__enter .nav-auswahl__ic { inline-size: 16px; block-size: 16px; }
+#{$_p} mark {
+  padding: 0 1px;
+  border-radius: 3px;
+  background: var(--a-mark);
+  color: inherit;
+}
+
+/* Chips: Themen und Auswege, 32 px hoch */
+#{$_p} .nav-auswahl-palette__chips { display: flex; flex-wrap: wrap; gap: 6px; }
+#{$_p} .nav-auswahl-palette__chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  block-size: 32px;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid var(--a-linie);
+  border-radius: var(--a-r);
+  background: none;
+  color: var(--a-fg);
+  font: inherit;
+  font-size: .9375rem;
+  line-height: 1.4;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Ohne Treffer: Hinweis in der leisen Schrift, Begriff hervorgehoben */
+#{$_p} .nav-auswahl-palette__leer { display: grid; gap: 10px; padding: 8px 0; }
+#{$_p} .nav-auswahl-palette__leer p { color: var(--a-fg2); font-size: .9375rem; }
+#{$_p} .nav-auswahl-palette__leer b { color: var(--a-fg); font-weight: var(--fnd-font-weight-semibold); }
+
+/* Fuß: Tastenhinweise */
+#{$_p} .nav-auswahl-palette__fuss {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 20px;
+  border-block-start: 1px solid var(--a-linie);
+  color: var(--a-fg2);
+  font-family: var(--font-mono);
+  font-size: .75rem;
+}
+#{$_p} .nav-auswahl-palette__fuss > span { display: inline-flex; align-items: center; gap: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  #{$_p}, #{$_p} .nav-auswahl-palette__box { animation: none; }
+}
+
+/* ==========================================================================
+   Drawer (Phase 5)
+   ========================================================================== */
+// Die heutige mobile Navigation bleibt (Antwort Frank A): Bildschirme,
+// Zurück, Suche, Sprache und CTA wie im Standard. Sie schaltet mit der
+// Platzregel des Kopfes um (.is-mobil, unter 1200 px oder zu eng), liegt
+// direkt unter ihm und trägt seinen Ton. Zustände in Medien-Grün (Zustand
+// des Tons), CTA in Akzentgrün wie im Kopf. Der Zwilling zeigt mobil nur
+// einen Platzhalter; Maß für den Drawer sind Ton und Farben, nicht Bild.
+#{$_d} {
+  // Variablen des Standards, die in die Variante greifen
+  --nn-header-h: var(--a-hh);
+  --nn-surface: var(--a-panel);
+  --nn-surface-2: color-mix(in srgb, var(--a-st) calc(var(--nc-nav-auswahl-hover) * 100%), transparent);
+  --nn-text: var(--a-fg);
+  --nn-muted: var(--a-fg2);
+  --nn-line: var(--a-linie);
+  --nn-accent: var(--nc-nav-auswahl-cta-bg);
+  --nn-on-accent: var(--nc-nav-auswahl-cta-fg);
+  --nn-radius-sm: var(--a-r);
+  --nav-search-bg: var(--a-karte);
+  --nav-search-bg-focus: var(--a-karte);
+  --nav-search-border: var(--a-linie);
+  --nav-search-radius: var(--a-r);
+  --nav-focus-width: 2px;
+  --nav-focus-ring: var(--a-st);
+  --nav-focus-offset: 2px;
+  // Die Linie darunter trägt der Kopf (.is-solid)
+  display: none;
+  -webkit-font-smoothing: antialiased;
+}
+#{$_d}.is-mobil { display: block; }
+
+// Zeilen, Links und Zurück: Fläche in Medien-Grün beim Zeigen
+// Links tragen die Schrift des Tons (sonst greift die Linkfarbe der Seite)
+#{$_d} .m-link { color: var(--a-fg); }
+#{$_d} :is(.m-row, .m-back) { cursor: pointer; transition: background-color .18s; }
+#{$_d} :is(.m-row, .m-link, .m-back):hover { background: var(--nn-surface-2); }
+#{$_d} :is(.m-row, .m-link, .m-back, .lang-switch button, .m-cta):focus-visible {
+  outline: var(--nav-focus-width) solid var(--nav-focus-ring);
+  outline-offset: calc(var(--nav-focus-offset) * -1);
+}
+#{$_d} .m-back { border-radius: var(--a-r); }
+
+// Sprache: gewählte in Medien-Grün (Fläche wie ein offener Punkt) und kräftiger
+#{$_d} .lang-switch { border-color: var(--a-linie); border-radius: var(--a-r); }
+#{$_d} .lang-switch button { border-radius: calc(var(--a-r) - 2px); color: var(--a-fg2); }
+#{$_d} .lang-switch button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--a-st) calc(var(--nc-nav-auswahl-offen) * 100%), transparent);
+  color: var(--a-fg);
+}
+
+// CTA: Akzentgrün wie im Kopf, beim Zeigen leicht abgedunkelt
+#{$_d} .m-cta { font-weight: var(--fnd-font-weight-semibold); transition: background-color .18s; }
+#{$_d} .m-cta:hover { background: color-mix(in srgb, var(--nc-nav-auswahl-cta-bg), var(--fnd-primitive-black-100) calc(var(--nc-nav-auswahl-hover) * 100%)); }
+
+@media (prefers-reduced-motion: reduce) {
+  #{$_d} :is(.m-row, .m-back, .m-cta) { transition: none; }
+}

@@ -12,10 +12,14 @@ import { anbinden, abbinden } from 'neo-behaviors'
 import { lebendigesMarkup, zellenMarkup, buehne, taste, tastenAus, deckeTastenAb, sammle, passtZumRecipe } from './_helfer.js'
 import { vorlageFuer } from '../../src/arena-templates/index.js'
 import { normalisiereRecipe, specimenAnsicht } from '../../src/lib/recipe-arena.js'
-import { rohesRecipe } from '../arena/_recipes.js'
+import { rohesRecipe, WURZEL } from '../arena/_recipes.js'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 
 const ID = 'navigation-tab-mega'
-afterEach(() => { document.body.innerHTML = ''; vi.useRealTimers() })
+// Erst loesen, dann leeren: sonst haengen Klick-Lauscher alter Instanzen am
+// Dokument und greifen nach Panels, die es nicht mehr gibt (I28 Phase 2).
+afterEach(() => { abbinden(document.body); document.body.innerHTML = ''; vi.useRealTimers() })
 const aktiv = () => document.activeElement
 
 /** Desktop- (Standard) oder Mobil-Instanz, gebunden. */
@@ -26,7 +30,7 @@ function aufbau ({ specimen = 'desktop-geschlossen', vorBinden, markup } = {}) {
   anbinden(b)
   const $ = (s) => b.querySelector(s)
   const $$ = (s) => [...b.querySelectorAll(s)]
-  const ziel = (el) => document.getElementById(el.getAttribute('aria-controls'))
+  const ziel = (el) => (el ? document.getElementById(el.getAttribute('aria-controls')) : null)
   const knoepfe = $$('.nav-btn')
   const menue = (art) => {
     const knopf = $(`.hdr-btn[id$="${art === 'sprache' ? 'langToggle' : 'themeToggle'}"]`)
@@ -428,6 +432,13 @@ describe('navigation-tab-mega: Auto-Hide', () => {
 })
 
 describe('navigation-tab-mega: Tasten aus dem Recipe', () => {
+  const kurz = (init, ziel = document.body) => { const e = new KeyboardEvent('keydown', { bubbles: true, cancelable: true, ...init }); ziel.dispatchEvent(e); return e }
+  /** Variante auswahl aus dem Muster-Markup (Fassung „Auswahl — geschlossen“). */
+  const aufbauAuswahl = () => {
+    const markup = readFileSync(resolve(WURZEL, 'data/markup/navigation-tab-mega.html'), 'utf8').split(/<!--\s*@fassung:[^>]*-->/)[10]
+    const d = aufbau({ markup })
+    return { d, palette: d.$('#suchPalette'), feld: d.$('#suchPaletteFeld') }
+  }
   const pruefungen = {
     Enter: () => {
       const d = aufbau()
@@ -504,6 +515,28 @@ describe('navigation-tab-mega: Tasten aus dem Recipe', () => {
       expect(aktiv()).toBe(m.burger) // Fokus lag im Drawer, der jetzt inert ist
       expect(m.$('.m-screen[data-screen="root"]').classList.contains('is-active')).toBe(true)
       expect(ev.at(-1).detail).toEqual({ open: false, reason: 'escape' })
+    },
+    // Variante auswahl (I28): Kürzel öffnen die Such-Palette am Dokument
+    'Mod+K': () => {
+      const a = aufbauAuswahl()
+      for (const mod of [{ metaKey: true }, { ctrlKey: true }]) {
+        const e = kurz({ key: 'k', ...mod })
+        expect(e.defaultPrevented).toBe(true)
+        expect(a.palette.hidden).toBe(false)
+        expect(aktiv()).toBe(a.feld)
+        taste(a.feld, 'Escape')
+        expect(a.palette.hidden).toBe(true)
+      }
+    },
+    '/': () => {
+      const a = aufbauAuswahl()
+      const eingabe = document.createElement('input')
+      a.d.b.append(eingabe)
+      expect(kurz({ key: '/' }, eingabe).defaultPrevented).toBe(false)
+      expect(a.palette.hidden).toBe(true)
+      expect(kurz({ key: '/' }).defaultPrevented).toBe(true)
+      expect(a.palette.hidden).toBe(false)
+      expect(aktiv()).toBe(a.feld)
     }
   }
   it('jede Taste hat eine Pruefung', () => deckeTastenAb(ID, pruefungen))
@@ -570,5 +603,422 @@ describe('navigation-tab-mega: Variante zentriert', () => {
     const saetze = d.$$('.m-drawer .nav-eintrag__desc')
     expect(saetze.length).toBeGreaterThan(0)
     expect(saetze.every((s) => s.closest('a.m-link--eintrag'))).toBe(true)
+  })
+})
+
+// ---------------------------------------------------------------------------
+// Variante „auswahl“ (I28 Phase 2): geschlossener Kopf wie der digitale
+// Zwilling R7. jsdom rechnet kein Layout — die Masse, die das Behavior liest,
+// werden je Element gesetzt (Rechteck, Breite der Liste, Fensterbreite).
+// ---------------------------------------------------------------------------
+describe('navigation-tab-mega: Variante auswahl, geschlossener Kopf', () => {
+  const muster = () => readFileSync(resolve(WURZEL, 'data/markup/navigation-tab-mega.html'), 'utf8').split(/<!--\s*@fassung:[^>]*-->/)[10]
+  const rechteck = (el, r) => { el.getBoundingClientRect = () => ({ x: r.left, y: r.top, right: r.left + r.width, bottom: r.top + r.height, ...r }) }
+  const fenster = (w, h = 1080) => {
+    Object.defineProperty(window, 'innerWidth', { value: w, configurable: true })
+    Object.defineProperty(window, 'innerHeight', { value: h, configurable: true })
+  }
+  const scrolle = (y) => { Object.defineProperty(window, 'scrollY', { value: y, configurable: true }); window.dispatchEvent(new Event('scroll')) }
+  afterEach(() => { fenster(1024, 768); Object.defineProperty(window, 'scrollY', { value: 0, configurable: true }) })
+
+  /**
+   * Bühne mit Hero danach und Massen wie im Zwilling bei 1920 px: Leiste so
+   * breit wie das Fenster, Logo 137, Menü 648, Aktionen 315 mit CTA bzw. 151
+   * ohne. jsdom kennt keinen Container → Kante 16 px (Mindestwert). Voll
+   * passt ab 137 + 648 + 315 + 48 + 64 = 1212 px Innenbreite, also ab
+   * 1244 px Fensterbreite; ohne CTA ab 1048 px Innenbreite.
+   */
+  function aufbauA ({ w = 1920, hero = 'dunkel', heroUnten = 700, vorBinden } = {}) {
+    fenster(w)
+    window.requestAnimationFrame = (fn) => { fn(0); return 0 }
+    const heroHtml = hero ? `<section class="nc-hero${hero === 'dunkel' ? ' nc-hero--surface-dark' : ''}"></section>` : ''
+    return aufbau({
+      markup: muster() + heroHtml,
+      vorBinden: (kopf, b) => {
+        kopf.setAttribute('data-neo-nav-autohide', 'aus')
+        const leiste = kopf.querySelector('.nav-auswahl__leiste')
+        Object.defineProperty(leiste, 'clientWidth', { get: () => window.innerWidth, configurable: true })
+        rechteck(leiste, { left: 0, top: 0, width: window.innerWidth, height: 72 })
+        rechteck(kopf.querySelector('.nav-auswahl__logo'), { left: 192, top: 28, width: 137, height: 15 })
+        Object.defineProperty(kopf.querySelector('.nav-auswahl__liste'), 'scrollWidth', { get: () => 648, configurable: true })
+        const akt = kopf.querySelector('.nav-auswahl__aktionen')
+        const schmal = () => kopf.classList.contains('is-ohne-cta') || kopf.classList.contains('is-mobil')
+        akt.getBoundingClientRect = () => ({ left: 0, top: 18, height: 36, width: schmal() ? 151 : 315 })
+        const h = b.querySelector('.nc-hero')
+        if (h) rechteck(h, { left: 0, top: 0, width: window.innerWidth, height: heroUnten })
+        vorBinden?.(kopf, b)
+      }
+    })
+  }
+
+  it('Ton vom Hero: dunkler Hero unter dem halben Kopf → dunkel, sonst hell; ohne oder mit hellem Hero hell', () => {
+    expect(aufbauA().kopf.dataset.navTon).toBe('dunkel')
+    document.body.innerHTML = ''
+    expect(aufbauA({ heroUnten: 30 }).kopf.dataset.navTon).toBe('hell')
+    document.body.innerHTML = ''
+    expect(aufbauA({ hero: null }).kopf.dataset.navTon).toBe('hell')
+    document.body.innerHTML = ''
+    expect(aufbauA({ hero: 'hell' }).kopf.dataset.navTon).toBe('hell')
+  })
+
+  it('Ton folgt dem Scrollen: Hero aus dem Kopf → hell; ab 5 px Scroll is-solid', () => {
+    const d = aufbauA()
+    expect(d.kopf.classList.contains('is-solid')).toBe(false)
+    rechteck(d.b.querySelector('.nc-hero'), { left: 0, top: -680, width: 1920, height: 700 })
+    scrolle(680)
+    expect(d.kopf.dataset.navTon).toBe('hell')
+    expect(d.kopf.classList.contains('is-solid')).toBe(true)
+    rechteck(d.b.querySelector('.nc-hero'), { left: 0, top: -4, width: 1920, height: 700 })
+    scrolle(4)
+    expect(d.kopf.dataset.navTon).toBe('dunkel')
+    expect(d.kopf.classList.contains('is-solid')).toBe(false)
+  })
+
+  it('offenes Panel macht den Kopf fest (is-solid, is-offen)', () => {
+    const d = aufbauA()
+    d.mega.click()
+    expect(d.kopf.classList.contains('is-solid')).toBe(true)
+    expect(d.kopf.classList.contains('is-offen')).toBe(true)
+    d.mega.click()
+    expect(d.kopf.classList.contains('is-offen')).toBe(false)
+    expect(d.kopf.classList.contains('is-solid')).toBe(false)
+  })
+
+  it('Platzregel: unter 1200 px mobil; zu eng erst ohne CTA, dann mobil; sonst voll', () => {
+    const zustand = (d) => (d.kopf.classList.contains('is-mobil') ? 'mobil' : d.kopf.classList.contains('is-ohne-cta') ? 'ohne-cta' : 'voll')
+    const fall = (w, menue = 648) => {
+      const d = aufbauA({ w, vorBinden: (k) => Object.defineProperty(k.querySelector('.nav-auswahl__liste'), 'scrollWidth', { get: () => menue, configurable: true }) })
+      const z = zustand(d)
+      document.body.innerHTML = ''
+      return z
+    }
+    expect(fall(1199)).toBe('mobil')
+    expect(fall(1200)).toBe('ohne-cta')
+    expect(fall(1243)).toBe('ohne-cta')
+    expect(fall(1244)).toBe('voll')
+    expect(fall(1920)).toBe('voll')
+    // auch ohne CTA zu eng → mobil
+    expect(fall(1300, 1100)).toBe('mobil')
+    // Fenster wird breiter: Klassen folgen
+    const d = aufbauA({ w: 1200 })
+    expect(zustand(d)).toBe('ohne-cta')
+    fenster(1600)
+    window.dispatchEvent(new Event('resize'))
+    expect(zustand(d)).toBe('voll')
+  })
+
+  it('Inhaltskante: --nav-auswahl-kante aus dem Inhalts-Container, mindestens 16 px', () => {
+    const d = aufbauA()
+    expect(d.kopf.style.getPropertyValue('--nav-auswahl-kante')).toBe('16px')
+  })
+
+  it('Gleiter liegt auf der aktuellen Rubrik, wandert beim Zeigen und kehrt zurück', () => {
+    const d = aufbauA({ vorBinden: (k) => { k.dataset.neoNavPfad = '/produkte/ai' } })
+    const g = d.$('.nav-auswahl__gleiter')
+    const punkte = d.$$('.nav-auswahl__punkt')
+    punkte.forEach((p, i) => rechteck(p, { left: 365 + i * 120, top: 18, width: 108, height: 36 }))
+    const aktuell = d.$('.nav-auswahl__punkt[aria-current]')
+    expect(aktuell).not.toBeNull()
+    window.dispatchEvent(new Event('resize'))
+    const i = punkte.indexOf(aktuell)
+    expect(g.classList.contains('is-an')).toBe(true)
+    expect(g.classList.contains('is-offen')).toBe(false)
+    expect(g.style.transform).toBe(`translate(${365 + i * 120}px, 18px)`)
+    expect(g.style.width).toBe('108px')
+    const anderer = punkte[(i + 1) % punkte.length]
+    anderer.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }))
+    expect(g.style.transform).toBe(`translate(${365 + punkte.indexOf(anderer) * 120}px, 18px)`)
+    d.$('.nav-auswahl__leiste').dispatchEvent(new MouseEvent('mouseleave'))
+    expect(g.style.transform).toBe(`translate(${365 + i * 120}px, 18px)`)
+  })
+
+  it('ohne aktuelle Rubrik und ohne Zeiger ist der Gleiter aus; offenes Panel → is-an und is-offen', () => {
+    const d = aufbauA({ vorBinden: (k) => { k.dataset.neoNavPfad = '/gibt-es-nicht' } })
+    const g = d.$('.nav-auswahl__gleiter')
+    expect(g.classList.contains('is-an')).toBe(false)
+    d.mega.click()
+    expect(g.classList.contains('is-an') && g.classList.contains('is-offen')).toBe(true)
+  })
+
+  it('kein Auto-Hide: der Kopf bleibt beim Scrollen stehen wie im Zwilling', () => {
+    const d = aufbauA({ vorBinden: (k) => k.removeAttribute('data-neo-nav-autohide') })
+    scrolle(0); scrolle(300); scrolle(900)
+    expect(d.kopf.classList.contains('is-nav-hidden')).toBe(false)
+    expect(d.kopf.classList.contains('is-solid')).toBe(true)
+  })
+
+  it('Standard bleibt unberührt (kein Ton, keine Platzklassen, keine Kante)', () => {
+    const d = aufbau()
+    expect(d.kopf.dataset.navTon).toBeUndefined()
+    expect(['is-solid', 'is-mobil', 'is-ohne-cta'].some((k) => d.kopf.classList.contains(k))).toBe(false)
+    expect(d.kopf.style.getPropertyValue('--nav-auswahl-kante')).toBe('')
+  })
+
+  // I28 Phase 3: Karten und Kopfmenüs liegen unter ihrem Knopf, 8 px nach
+  // links versetzt, mindestens 8 px vom Rand (Zwilling: --drop-x, --pop-x).
+  it('Karte und Kopfmenü: --nav-auswahl-x = Knopf links − Leiste links − 8, mindestens 8 px', () => {
+    const d = aufbauA()
+    const karteKnopf = d.$('#trigger-nav213')
+    rechteck(karteKnopf, { left: 747.3, top: 18, width: 120, height: 36 })
+    karteKnopf.click()
+    expect(d.ziel(karteKnopf).style.getPropertyValue('--nav-auswahl-x')).toBe('739.3px')
+    const sprache = d.sprache
+    rechteck(sprache.knopf, { left: 4, top: 18, width: 36, height: 36 })
+    sprache.knopf.click()
+    expect(sprache.pop.style.getPropertyValue('--nav-auswahl-x')).toBe('8px')
+  })
+
+  it('aktueller Eintrag im Panel bekommt aria-current="page", auch wenn der Server den Menüpunkt schon markiert hat', () => {
+    const d = aufbauA({
+      vorBinden: (k) => {
+        const a = k.querySelector('a.nav-auswahl__eintrag')
+        k.dataset.neoNavPfad = a.getAttribute('href') + '/'
+        k.querySelector('.nav-auswahl__punkt').setAttribute('aria-current', 'true')
+      }
+    })
+    const eintraege = d.$$('a.nav-auswahl__eintrag[aria-current]')
+    expect(eintraege).toHaveLength(1)
+    expect(eintraege[0]).toBe(d.$('a.nav-auswahl__eintrag'))
+    expect(eintraege[0].getAttribute('aria-current')).toBe('page')
+  })
+
+  // I28 Phase 4: Such-Palette (Zwilling R7, G7–G9). Dialog außerhalb des
+  // Kopfes; Index aus den Links der Panels, Vorschläge aus der Block-Einstellung.
+  describe('Such-Palette', () => {
+    const teile = (d) => {
+      const palette = d.$('#suchPalette')
+      return {
+        palette,
+        lupe: d.$('#suchToggle'),
+        feld: /** @type {HTMLInputElement} */ (d.$('#suchPaletteFeld')),
+        vorschlaege: palette.querySelector('.nav-auswahl-palette__vorschlaege'),
+        ergebnisse: palette.querySelector('.nav-auswahl-palette__ergebnisse'),
+        leer: palette.querySelector('.nav-auswahl-palette__leer'),
+        loeschen: palette.querySelector('.nav-auswahl-palette__loeschen'),
+        sichtbareTreffer: () => [...palette.querySelectorAll('.nav-auswahl-palette__treffer')].filter((a) => !a.closest('[hidden]'))
+      }
+    }
+    const tippe = (feld, text) => { feld.value = text; feld.dispatchEvent(new Event('input', { bubbles: true })) }
+
+    it('Lupe öffnet: Palette sichtbar, Fokus im Feld, Ton vom Kopf, Seite gesperrt, Vorschläge, Ereignis search', () => {
+      const d = aufbauA()
+      const ev = alleEreignisse(d.kopf)
+      const p = teile(d)
+      expect(p.palette.hidden).toBe(true)
+      p.lupe.click()
+      expect(p.palette.hidden).toBe(false)
+      expect(p.lupe.getAttribute('aria-expanded')).toBe('true')
+      expect(aktiv()).toBe(p.feld)
+      expect(p.palette.dataset.navTon).toBe('dunkel')
+      expect(document.documentElement.classList.contains('nav-auswahl-gesperrt')).toBe(true)
+      // Wie im Zwilling direkt an body: eine Drupal-Region (sticky, z-index)
+      // würde sonst eine eigene Ebene unter dem Kopf bilden
+      expect(p.palette.parentElement).toBe(document.body)
+      // Wie im Zwilling wird der Kopf bei offener Suche deckend, auch oben auf der Seite
+      expect(d.kopf.classList.contains('is-solid')).toBe(true)
+      expect(p.vorschlaege.hidden).toBe(false)
+      expect(p.ergebnisse.hidden).toBe(true)
+      expect(p.leer.hidden).toBe(true)
+      expect(ev.filter((e) => e.type === 'navigation-tab-mega-search').map((e) => e.detail.open)).toEqual([true])
+      // Wie im Zwilling: Öffnen der Suche gibt den Zeiger frei, der Gleiter
+      // verlässt die Lupe (Klick bringt ein mouseover mit)
+      p.lupe.click()
+      const g = d.$('.nav-auswahl__gleiter')
+      // Ohne aktuelle Rubrik im Muster ruht der Gleiter (nicht is-an)
+      expect(g.classList.contains('is-an')).toBe(false)
+      p.lupe.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }))
+      expect(g.classList.contains('is-an'), 'Zeiger setzt den Gleiter auf die Lupe').toBe(true)
+      p.lupe.click()
+      expect(g.classList.contains('is-an'), 'Suche offen: Gleiter verlässt die Lupe').toBe(false)
+    })
+
+    it('Esc, Esc-Knopf und Klick auf die Abdunklung schließen; Fokus zurück auf die Lupe', () => {
+      const d = aufbauA()
+      const p = teile(d)
+      const ev = alleEreignisse(d.kopf)
+      p.lupe.click()
+      taste(p.feld, 'Escape')
+      expect(p.palette.hidden).toBe(true)
+      expect(p.lupe.getAttribute('aria-expanded')).toBe('false')
+      expect(aktiv()).toBe(p.lupe)
+      expect(document.documentElement.classList.contains('nav-auswahl-gesperrt')).toBe(false)
+      expect(d.kopf.classList.contains('is-solid'), 'oben auf der Seite wieder durchsichtig').toBe(false)
+      p.lupe.click()
+      p.palette.querySelector('[data-such-palette-schliessen]').click()
+      expect(p.palette.hidden).toBe(true)
+      p.lupe.click()
+      p.palette.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+      expect(p.palette.hidden).toBe(true)
+      p.lupe.click()
+      p.palette.querySelector('.nav-auswahl-palette__box').dispatchEvent(new MouseEvent('click', { bubbles: true }))
+      expect(p.palette.hidden, 'Klick in die Box schließt nicht').toBe(false)
+      expect(ev.filter((e) => e.type === 'navigation-tab-mega-search').map((e) => e.detail.open)).toEqual([true, false, true, false, true, false, true])
+    })
+
+    it('⌘K, Strg+K und / öffnen — nicht aus einem Eingabefeld heraus', () => {
+      const d = aufbauA()
+      const p = teile(d)
+      const kurz = (init, ziel = document.body) => { const e = new KeyboardEvent('keydown', { bubbles: true, cancelable: true, ...init }); ziel.dispatchEvent(e); return e }
+      expect(kurz({ key: 'k', metaKey: true }).defaultPrevented).toBe(true)
+      expect(p.palette.hidden).toBe(false)
+      taste(p.feld, 'Escape')
+      kurz({ key: 'k', ctrlKey: true })
+      expect(p.palette.hidden).toBe(false)
+      taste(p.feld, 'Escape')
+      kurz({ key: '/' })
+      expect(p.palette.hidden).toBe(false)
+      taste(p.feld, 'Escape')
+      const eingabe = document.createElement('input')
+      d.b.append(eingabe)
+      const e = kurz({ key: '/' }, eingabe)
+      expect(e.defaultPrevented).toBe(false)
+      expect(p.palette.hidden).toBe(true)
+      kurz({ key: 'k', metaKey: true }, eingabe)
+      expect(p.palette.hidden).toBe(true)
+    })
+
+    it('Treffer aus den Panel-Links: ohne Akzente, markiert, mit Ort „Menüpunkt › Gruppe“, höchstens 8', () => {
+      const d = aufbauA()
+      const p = teile(d)
+      const eintrag = d.$('.nav-auswahl__gruppe a.nav-auswahl__eintrag')
+      const gruppe = eintrag.closest('.nav-auswahl__gruppe').querySelector('.nav-auswahl__eyebrow').textContent.trim()
+      const punkt = d.$(`[aria-controls="${eintrag.closest('.nav-auswahl__panel').id}"] .nav-auswahl__label`).textContent.trim()
+      const label = eintrag.textContent.trim()
+      p.lupe.click()
+      // Großschreibung und Akzente spielen keine Rolle
+      const roh = label.split(' ')[0].slice(0, 4)
+      const begriff = roh.toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+      tippe(p.feld, begriff)
+      expect(p.vorschlaege.hidden).toBe(true)
+      expect(p.ergebnisse.hidden).toBe(false)
+      expect(p.leer.hidden).toBe(true)
+      const treffer = p.sichtbareTreffer()
+      expect(treffer.length).toBeGreaterThan(0)
+      expect(treffer.length).toBeLessThanOrEqual(8)
+      const t = treffer.find((a) => a.getAttribute('href') === eintrag.getAttribute('href'))
+      expect(t, 'Eintrag gefunden').toBeTruthy()
+      expect(t.querySelector('.nav-auswahl-palette__treffer-label mark').textContent).toBe(roh)
+      expect(t.querySelector('.nav-auswahl-palette__ort').textContent).toBe(`${punkt} › ${gruppe}`)
+      expect(p.palette.querySelector('[data-such-palette-zahl]').textContent).toBe(String(treffer.length))
+      expect(p.loeschen.hidden).toBe(false)
+    })
+
+    it('Kein Treffer: Hinweis mit dem Begriff, Ergebnisse verborgen', () => {
+      const d = aufbauA()
+      const p = teile(d)
+      p.lupe.click()
+      tippe(p.feld, 'xqzvw')
+      expect(p.leer.hidden).toBe(false)
+      expect(p.ergebnisse.hidden).toBe(true)
+      expect(p.vorschlaege.hidden).toBe(true)
+      expect(p.palette.querySelector('[data-such-palette-begriff]').textContent).toBe('xqzvw')
+    })
+
+    it('Pfeiltasten wandern umlaufend, Enter öffnet den gewählten Treffer, ohne Wahl schickt das Formular', () => {
+      const d = aufbauA()
+      const p = teile(d)
+      p.lupe.click()
+      const liste = p.sichtbareTreffer()
+      expect(liste.length).toBeGreaterThan(1)
+      const gewaehlt = () => p.sichtbareTreffer().findIndex((a) => a.classList.contains('is-aktiv'))
+      // ohne Wahl: Enter bleibt dem Formular (/?search=)
+      expect(taste(p.feld, 'Enter').defaultPrevented).toBe(false)
+      taste(p.feld, 'ArrowDown')
+      expect(gewaehlt()).toBe(0)
+      taste(p.feld, 'ArrowUp')
+      expect(gewaehlt()).toBe(liste.length - 1)
+      taste(p.feld, 'ArrowDown')
+      expect(gewaehlt()).toBe(0)
+      const klick = vi.fn((e) => e.preventDefault())
+      liste[0].addEventListener('click', klick)
+      expect(taste(p.feld, 'Enter').defaultPrevented).toBe(true)
+      expect(klick).toHaveBeenCalledTimes(1)
+    })
+
+    it('Löschen-Knopf und Themen-Chip; Tab bleibt in der Palette', () => {
+      const d = aufbauA()
+      const p = teile(d)
+      p.lupe.click()
+      expect(p.loeschen.hidden).toBe(true)
+      tippe(p.feld, 'xqzvw')
+      p.loeschen.click()
+      expect(p.feld.value).toBe('')
+      expect(p.vorschlaege.hidden).toBe(false)
+      expect(p.loeschen.hidden).toBe(true)
+      expect(aktiv()).toBe(p.feld)
+      const chip = p.palette.querySelector('[data-such-palette-thema]')
+      chip.click()
+      expect(p.feld.value).toBe(chip.textContent.trim())
+      expect(aktiv()).toBe(p.feld)
+      // Fokus-Falle: vom letzten Bedienbaren weiter zum ersten
+      const box = p.palette.querySelector('.nav-auswahl-palette__box')
+      const bedienbar = [...box.querySelectorAll('a[href], button:not([disabled]), input')].filter((el) => !el.closest('[hidden]') && !el.hidden)
+      bedienbar.at(-1).focus()
+      taste(bedienbar.at(-1), 'Tab')
+      expect(aktiv()).toBe(bedienbar[0])
+    })
+  })
+
+  // I28 Phase 5: Der heutige Drawer bleibt (Antwort Frank A), schaltet mit
+  // der Platzregel des Kopfes um und trägt dessen Ton.
+  describe('Drawer', () => {
+    const striche = (burger) => [...burger.querySelectorAll('svg')].map((s) => s.innerHTML)
+
+    it('Burger behält seine zwei Symbole: Öffnen und Schließen schreiben die Striche nicht um', () => {
+      const d = aufbauA({ w: 1000 })
+      const vorher = striche(d.burger)
+      expect(vorher).toHaveLength(2)
+      d.burger.click()
+      expect(d.drawer.classList.contains('is-open')).toBe(true)
+      expect(striche(d.burger)).toEqual(vorher)
+      d.burger.click()
+      expect(d.drawer.classList.contains('is-open')).toBe(false)
+      expect(striche(d.burger)).toEqual(vorher)
+    })
+
+    it('Drawer trägt Ton und Platzregel des Kopfes (data-nav-ton, is-mobil)', () => {
+      const d = aufbauA({ w: 1000 })
+      expect(d.drawer.dataset.navTon).toBe('dunkel')
+      expect(d.drawer.classList.contains('is-mobil')).toBe(true)
+      rechteck(d.b.querySelector('.nc-hero'), { left: 0, top: -680, width: 1000, height: 700 })
+      scrolle(680)
+      expect(d.drawer.dataset.navTon).toBe('hell')
+      abbinden(document.body)
+      document.body.innerHTML = ''
+      const breit = aufbauA({ w: 1920 })
+      expect(breit.drawer.classList.contains('is-mobil')).toBe(false)
+    })
+
+    it('offener Drawer macht den Kopf deckend (is-solid, is-drawer)', () => {
+      const d = aufbauA({ w: 1000 })
+      d.burger.click()
+      expect(d.kopf.classList.contains('is-solid')).toBe(true)
+      expect(d.kopf.classList.contains('is-drawer')).toBe(true)
+      d.burger.click()
+      expect(d.kopf.classList.contains('is-drawer')).toBe(false)
+      expect(d.kopf.classList.contains('is-solid')).toBe(false)
+    })
+
+    it('verlässt der Kopf den mobilen Zustand, schließt der Drawer (Ereignis drawer, reason resize)', () => {
+      const d = aufbauA({ w: 1000 })
+      d.burger.click()
+      const ev = sammle(d.kopf, 'navigation-tab-mega-drawer')
+      fenster(1920)
+      window.dispatchEvent(new Event('resize'))
+      expect(d.drawer.classList.contains('is-open')).toBe(false)
+      expect(d.burger.getAttribute('aria-expanded')).toBe('false')
+      expect(d.kopf.classList.contains('is-drawer')).toBe(false)
+      expect(ev.map((e) => e.detail)).toEqual([{ open: false, reason: 'resize' }])
+      passtZumRecipe(ID, ev[0])
+    })
+  })
+
+  it('Klick auf die Abdunklung (den Kopf selbst) schließt das Mega-Panel', () => {
+    const d = aufbauA()
+    d.mega.click()
+    expect(istOffen(d.panel(d.mega))).toBe(true)
+    d.kopf.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+    expect(d.panel(d.mega).classList.contains('is-open')).toBe(false)
+    expect(d.mega.getAttribute('aria-expanded')).toBe('false')
   })
 })

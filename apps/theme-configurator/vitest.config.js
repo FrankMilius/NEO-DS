@@ -2,9 +2,10 @@ import { defineConfig, configDefaults } from 'vitest/config'
 import vue from '@vitejs/plugin-vue'
 import { resolve } from 'node:path'
 import { buildDefine } from './build-info.js'
+import { fassungenPlugin } from './fassungen-plugin.js'
 
 export default defineConfig({
-  plugins: [vue()],
+  plugins: [vue(), fassungenPlugin()],
   // Wie vite.config.js: Versionsanzeige im Header (Plan v2, 4.5)
   define: buildDefine(),
   // Gleicher Alias wie in vite.config.js — sonst lassen sich Komponenten,

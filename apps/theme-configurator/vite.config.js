@@ -3,6 +3,7 @@ import vue from '@vitejs/plugin-vue'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { buildDefine } from './build-info.js'
+import { fassungenPlugin } from './fassungen-plugin.js'
 
 /**
  * Sync-Plugin: Nach dem Build werden die Asset-Hashes aus dem generierten
@@ -66,7 +67,7 @@ function syncThemeConfigHtml() {
 }
 
 export default defineConfig({
-  plugins: [vue(), syncThemeConfigHtml()],
+  plugins: [vue(), syncThemeConfigHtml(), fassungenPlugin()],
   // App-Version, Git-Kurz-Hash, Build-Datum fuer den Header (Plan v2, 4.5)
   define: buildDefine(),
   base: BASIS,

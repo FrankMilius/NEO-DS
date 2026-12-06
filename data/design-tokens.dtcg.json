@@ -30027,6 +30027,51 @@
             "cssType": "color"
           }
         }
+      },
+      "nc-story-gallery-zoom-size": {
+        "$value": "{components.story-gallery.nc-story-gallery-paddle-size}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Lupe Größe",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-story-gallery-zoom-offset": {
+        "$value": "{foundation._configurator.spacing.03}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Lupe Abstand zur Kante",
+            "cssType": "spacing"
+          }
+        }
+      },
+      "nc-story-gallery-zoom-bg": {
+        "$value": "{primitives.foundation.black.shades.100}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Lupe Fläche",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-story-gallery-zoom-color": {
+        "$value": "{primitives.foundation.white.shades.100}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Lupe Symbolfarbe",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-story-gallery-zoom-shadow": {
+        "$value": "{components.story-gallery.nc-story-gallery-paddle-shadow}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Lupe Schatten",
+            "cssType": "color"
+          }
+        }
       }
     },
     "switch": {
@@ -35383,6 +35428,297 @@
           }
         }
       },
+      "nc-nav-auswahl-hoehe": {
+        "$type": "dimension",
+        "$value": {
+          "value": 72,
+          "unit": "px"
+        },
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl: Kopfhöhe",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-nav-auswahl-hoehe-niedrig": {
+        "$type": "dimension",
+        "$value": {
+          "value": 56,
+          "unit": "px"
+        },
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl: Kopfhöhe niedrig",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-nav-auswahl-knopf": {
+        "$type": "dimension",
+        "$value": {
+          "value": 36,
+          "unit": "px"
+        },
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl: Knopfhöhe",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-nav-auswahl-radius": {
+        "$value": "{foundation._configurator.radius.lg}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl: Radius",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-nav-auswahl-hover": {
+        "$value": "0.22",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl: Deckkraft Hover",
+            "cssType": "opacity"
+          }
+        }
+      },
+      "nc-nav-auswahl-offen": {
+        "$value": "0.28",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl: Deckkraft offen",
+            "cssType": "opacity"
+          }
+        }
+      },
+      "nc-nav-auswahl-dunkel-fg": {
+        "$value": "{primitives.neutralleitern.graphit.shades.100}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl dunkel: Schrift",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-nav-auswahl-dunkel-grund": {
+        "$value": "color-mix(in srgb, var(--fnd-primitive-graphit-950) 35%, var(--fnd-primitive-black-100))",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl dunkel: Grund",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-nav-auswahl-dunkel-panel": {
+        "$value": "color-mix(in srgb, var(--fnd-primitive-graphit-950) 65%, var(--fnd-primitive-black-100))",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl dunkel: Panel",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-nav-auswahl-dunkel-linie": {
+        "$value": "color-mix(in srgb, var(--fnd-color-always-light) 9%, transparent)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl dunkel: Linie",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-nav-auswahl-dunkel-zustand": {
+        "$value": "{primitives.supporting.medien-gruen.shades.500}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl dunkel: Zustand",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-nav-auswahl-hell-fg": {
+        "$value": "color-mix(in srgb, var(--fnd-primitive-graphit-950) 75%, var(--fnd-primitive-black-100))",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl hell: Schrift",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-nav-auswahl-hell-grund": {
+        "$value": "{primitives.foundation.white.shades.100}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl hell: Grund",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-nav-auswahl-hell-panel": {
+        "$value": "{primitives.foundation.white.shades.100}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl hell: Panel",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-nav-auswahl-hell-linie": {
+        "$value": "color-mix(in srgb, var(--nc-nav-auswahl-hell-fg) 9%, transparent)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl hell: Linie",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-nav-auswahl-hell-zustand": {
+        "$value": "color-mix(in srgb, var(--fnd-primitive-medien-gruen-500) 40%, var(--fnd-primitive-black-100))",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl hell: Zustand",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-nav-auswahl-cta-bg": {
+        "$value": "{primitives.brand.accent.shades.500}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl: Aktionsknopf Fläche",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-nav-auswahl-cta-fg": {
+        "$value": "color-mix(in srgb, var(--fnd-primitive-graphit-950) 45%, var(--fnd-primitive-black-100))",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl: Aktionsknopf Schrift",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-nav-auswahl-radius-karte": {
+        "$value": "{foundation._configurator.radius.2xl}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl: Radius Karte",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-nav-auswahl-dunkel-fg2": {
+        "$value": "color-mix(in srgb, var(--nc-nav-auswahl-dunkel-fg) 62%, transparent)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl dunkel: Nebentext",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-nav-auswahl-dunkel-karte": {
+        "$value": "{primitives.neutralleitern.graphit.shades.950}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl dunkel: Karte",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-nav-auswahl-hell-fg2": {
+        "$value": "{primitives.neutralleitern.graphit.shades.700}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl hell: Nebentext",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-nav-auswahl-hell-karte": {
+        "$value": "{primitives.neutralleitern.graphit.shades.100}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl hell: Karte",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-nav-auswahl-abdunkeln": {
+        "$value": "color-mix(in srgb, var(--fnd-color-always-dark) 45%, transparent)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl: Abdunkeln unter dem Panel",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-nav-auswahl-karte-schatten": {
+        "$value": "0 20px 40px -16px color-mix(in srgb, var(--fnd-color-always-dark) 45%, transparent)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl: Schatten Karte",
+            "cssType": "shadow"
+          }
+        }
+      },
+      "nc-nav-auswahl-palette-z": {
+        "$value": "{foundation._configurator.zindex.modal}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl: Ebene der Such-Palette",
+            "cssType": "generic"
+          }
+        }
+      },
+      "nc-nav-auswahl-palette-abdunkeln": {
+        "$value": "color-mix(in srgb, var(--fnd-color-always-dark) 50%, transparent)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl: Abdunkeln unter der Such-Palette",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-nav-auswahl-palette-radius": {
+        "$value": "{foundation._configurator.radius.4xl}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl: Radius Such-Palette",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-nav-auswahl-palette-schatten": {
+        "$value": "0 40px 80px -24px color-mix(in srgb, var(--fnd-color-always-dark) 70%, transparent)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl: Schatten Such-Palette",
+            "cssType": "shadow"
+          }
+        }
+      },
+      "nc-nav-auswahl-palette-gewaehlt": {
+        "$value": "0.1",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl: Deckkraft gewählter Treffer",
+            "cssType": "opacity"
+          }
+        }
+      },
+      "nc-nav-auswahl-hell-mark": {
+        "$value": "{primitives.neutralleitern.lime.shades.100}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Auswahl hell: Markierung im Treffer",
+            "cssType": "color"
+          }
+        }
+      },
       "nc-nav-menu-item-gap": {
         "$type": "dimension",
         "$value": {
@@ -36569,6 +36905,286 @@
             "label": "Toc Number Color",
             "cssType": "color",
             "ref": "text-tertiary"
+          }
+        }
+      }
+    },
+    "lightbox": {
+      "$description": "Lightbox",
+      "$extensions": {
+        "de.neocosmo": {
+          "label": "Lightbox",
+          "icon": "zoom-in"
+        }
+      },
+      "nc-lightbox-bg": {
+        "$value": "{primitives.foundation.black.shades.100}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Fläche",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-lightbox-color": {
+        "$value": "{primitives.foundation.white.shades.100}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Text und Symbole",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-lightbox-color-muted": {
+        "$value": "color-mix(in srgb, var(--fnd-color-always-light) 72%, transparent)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Text gedämpft (Zähler, Bildtext)",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-lightbox-accent": {
+        "$value": "{semantic.background-accent}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Akzent (gedrückte Knöpfe, Detailpunkte, Rahmen)",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-lightbox-on-accent": {
+        "$value": "{semantic.on-accent}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Symbol auf Akzent",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-lightbox-divider": {
+        "$value": "color-mix(in srgb, var(--fnd-color-always-light) 12%, transparent)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Trennlinie",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-lightbox-bar-padding": {
+        "$value": "var(--fnd-spacing-03) var(--fnd-spacing-04)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Innenabstand der Leiste",
+            "cssType": "spacing"
+          }
+        }
+      },
+      "nc-lightbox-caption-title-size": {
+        "$value": "var(--fs-lg)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Bildunterschrift — Größe Titel",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-lightbox-caption-text-size": {
+        "$value": "var(--fs-sm)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Bildunterschrift — Größe Text",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-lightbox-button-size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2.75,
+          "unit": "rem"
+        },
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Knopfgröße",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-lightbox-button-bg": {
+        "$value": "color-mix(in srgb, var(--fnd-color-always-light) 10%, transparent)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Knopf — Fläche",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-lightbox-button-bg-hover": {
+        "$value": "color-mix(in srgb, var(--fnd-color-always-light) 20%, transparent)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Knopf — Fläche beim Überfahren",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-lightbox-button-gap": {
+        "$value": "{foundation._configurator.spacing.02}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Abstand der Knöpfe",
+            "cssType": "spacing"
+          }
+        }
+      },
+      "nc-lightbox-tooltip-bg": {
+        "$value": "{primitives.foundation.white.shades.100}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Tooltip Fläche",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-lightbox-tooltip-color": {
+        "$value": "{primitives.foundation.black.shades.100}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Tooltip Schriftfarbe",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-lightbox-image-radius": {
+        "$value": "{foundation._configurator.radius.xs}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Bild — Radius",
+            "cssType": "radius"
+          }
+        }
+      },
+      "nc-lightbox-motion-duration": {
+        "$type": "duration",
+        "$value": {
+          "value": 0.5,
+          "unit": "s"
+        },
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Übergang — Dauer",
+            "cssType": "duration"
+          }
+        }
+      },
+      "nc-lightbox-motion-ease": {
+        "$value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Übergang — Kurve",
+            "cssType": "generic"
+          }
+        }
+      },
+      "nc-lightbox-punkt-size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2.75,
+          "unit": "rem"
+        },
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Detailpunkt — Trefferfläche",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-lightbox-punkt-ring": {
+        "$value": "color-mix(in srgb, var(--fnd-color-always-light) 90%, transparent)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Detailpunkt — Ring",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-lightbox-hint-bg": {
+        "$value": "color-mix(in srgb, var(--fnd-color-always-dark) 86%, transparent)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Hinweis — Fläche",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-lightbox-minimap-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
+          "unit": "rem"
+        },
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Minikarte — Breite",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-lightbox-minimap-border": {
+        "$value": "color-mix(in srgb, var(--fnd-color-always-light) 30%, transparent)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Minikarte — Rahmen",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-lightbox-aside-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 21.25,
+          "unit": "rem"
+        },
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Theater — Breite der Textspalte",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-lightbox-aside-title-size": {
+        "$value": "var(--fs-2xl)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Theater — Größe Titel",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-lightbox-thumb-height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 4,
+          "unit": "rem"
+        },
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Theater — Höhe Filmstreifen",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-lightbox-progress-height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 3,
+          "unit": "px"
+        },
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Theater — Höhe Fortschrittsbalken",
+            "cssType": "size"
           }
         }
       }

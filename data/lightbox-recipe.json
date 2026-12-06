@@ -1,0 +1,501 @@
+{
+  "$schema": "./recipe-schema.json",
+  "meta": {
+    "schemaVersion": "3.1.0",
+    "component": "lightbox",
+    "version": "1.4.0",
+    "status": "stable",
+    "label": "Lightbox",
+    "description": "Bildansicht im Vollbild auf dunkler Fläche: ein Bild groß mit Detailzoom, Blättern, Minikarte und Detailpunkten; als Theatermodus die ganze Strecke mit Text daneben, Filmstreifen und Präsentation mit Autoplay. Natives <dialog>.",
+    "whenToUse": "Wenn Bilder einer Strecke (Story Gallery, später Galerie oder Card-Grid) groß und mit lesbaren Details gezeigt werden sollen. Für Inhalte mit Formular oder Text bleibt das Modal (modal).",
+    "tags": [
+      "organisms",
+      "overlay",
+      "media",
+      "gallery",
+      "website"
+    ],
+    "links": {
+      "figma": "",
+      "storybook": "",
+      "docs": "/docs/lightbox-docs"
+    },
+    "layer": "organism",
+    "pipeline": {
+      "scss": [
+        "scss/scss/07-organisms/_lightbox.scss"
+      ],
+      "story": "stories/organisms/lightbox.stories.js",
+      "arena": "apps/theme-configurator/src/components/laboratory/RecipeArena.vue",
+      "drupal": [],
+      "docs": "docs/content/lightbox.html"
+    },
+    "changelog": [
+      {
+        "version": "1.0.0",
+        "changes": [
+          "I29 Phase 1 (02.12.2026, Freigabe ausstehend): neu. Organismus .nc-lightbox (07-organisms/_lightbox.scss) nach dem Entwurf „Story Gallery: Bilder vergrößern und Vollbild“ (Auswahl Frank 02.12.2026: V1, V2, V3, V4, V6, V7, G1–G7). Leiste mit Zähler, Zoomstufe und Knöpfen, Bühne mit Bildebene, Blätterknöpfen, Minikarte, Detailpunkten und Hinweis „Nächster Punkt“, Bildunterschrift; Theatermodus (--theater) mit Text daneben, Filmstreifen und Fortschrittsbalken; eingebettete Vorschau (--inline) für Doku und Konfig-App. Immer dunkle Fläche in jedem Farbmodus. Tokens --nc-lightbox-*, Konfig-App-Gruppe „Lightbox“. Noch ohne Verhalten (Phase 2 bis 4) und ohne Träger auf der Website (Story Gallery ab Phase 5)."
+        ]
+      },
+      {
+        "version": "1.1.0",
+        "changes": [
+          "I29 Phase 2 (02.12.2026, Freigabe ausstehend): Verhalten lightbox in neo-behaviors 0.26.0 (lightbox.js, Zoomrechnung _zoom.js), nurAusdruecklich. Auslöser mit aria-controls und data-lightbox-src/-srcset/-breite/-hoehe/-titel/-text/-alt/-video; Öffnen über _dialog.js, Blättern rundum, Zoom (Knöpfe, Tasten, Doppelklick/-tipp, Mausrad, zwei Finger, Ziehen), Wischen und Ziehen nach unten, Direktlink #<data-lightbox-anker>-<n>, Video mit Ton, reduzierte Bewegung. Arena „Ausprobieren“ mit sechs Auslösern."
+        ]
+      },
+      {
+        "version": "1.2.0",
+        "changes": [
+          "I29 Phase 3 (02.12.2026, Freigabe ausstehend): Verhalten lightbox ergänzt. Morph (V2): ist die Karte des Bildes sichtbar und keine reduzierte Bewegung eingestellt, fliegt das Bild von ihr in die Mitte und beim Schließen zurück (0,52 s, .is-opening/.is-closing, Kartenbild solange versteckt; _dialog.js mit Anschluss vorSchliessen), sonst blendet es ein (.is-pop). Minikarte (V4) ab 1,05-fach mit Rahmen = Ausschnitt in Prozent, Klick zentriert dorthin. Detailpunkte (V3) aus data-lightbox-punkte (JSON [{ x, y, text }], x/y 0–100, höchstens drei, sonst verworfen): Knopf „Detail 1: …“, Klick zoomt 2,6-fach darauf, Hinweis „2/3 · Satz“ mit „Nächster Punkt“, Ereignis lightbox-punkt; Leistenknopf gesperrt bei einem Bild ohne Punkte."
+        ]
+      },
+      {
+        "version": "1.3.0",
+        "changes": [
+          "I29 Phase 4 (02.12.2026, Freigabe ausstehend): Verhalten lightbox ergänzt. Theatermodus (V6): ein Auslöser mit data-lightbox-ansicht=\"theater\" (ohne -src) öffnet die ganze Strecke beim ersten Bild; der Knopf „Ganze Galerie im Vollbild“ (data-lightbox-action=\"theater\") wechselt aus der Lightbox dorthin und heißt im Theater „Browser-Vollbild“ (requestFullscreen am Dialog, aria-pressed; ohne API ausgeblendet). Text daneben (.nc-lightbox__aside mit Nummer „3 / 6“), Filmstreifen aus den Auslösern (Knopf „Bild 2: Titel“, aria-current). Autoplay (V7) nur auf Knopfdruck oder Leertaste: alle 6 s weiter, Fortschrittsbalken über --_lightbox-progress (bei reduzierter Bewegung steht er, das Weiterblättern bleibt), Knopf „Automatisch weiterblättern“ ↔ „Anhalten“ mit wechselndem Symbol, Ereignis lightbox-play; jeder Zeigerdruck, jede andere Taste und das Schließen halten an. Im Theater bekommt Autoplay beim Öffnen den Fokus; außerhalb des Theaters sind Autoplay-Knopf und Filmstreifen, im Theater die Zoomknöpfe per hidden aus dem Tab-Weg genommen. Beim Abbinden hält das Autoplay still an. Der Dialog-Markup trägt Bildunterschrift, Text daneben, Filmstreifen und Fortschrittsbalken für beide Ansichten."
+        ]
+      },
+      {
+        "version": "1.4.0",
+        "changes": [
+          "I29 Nachbesserung (04.12.2026, Befund Frank, Freigabe ausstehend): Linie zwischen Bühne und Filmstreifen im Theatermodus (border-block-start mit --nc-lightbox-divider, wie die Linie zum Text daneben). Tooltips aus dem Namen an den Knöpfen der Leiste (unter dem Knopf, rechtsbündig) und an den Blätterknöpfen (zur Bildmitte), Mixin tooltip-aus-label (01-tools): Text per attr(aria-label), folgt den wechselnden Namen; erscheint bei Überfahren (nur Zeigegerät) und Tastaturfokus nach 300 ms, überfahrbar, Esc blendet an Auslösern aus (WCAG 1.4.13), auch an gesperrten Knöpfen beim Überfahren. Beim Fokus, den das Verhalten beim Öffnen und Schließen setzt, kein Tooltip ([data-tooltip-aus] bis Zeiger und Fokus gehen). Tokens --nc-lightbox-tooltip-bg (immer hell) und --nc-lightbox-tooltip-color (immer dunkel), gesetzt als --mod-tooltip-bg/-color. neo-behaviors 0.26.1."
+        ]
+      }
+    ]
+  },
+  "anatomy": {
+    "root": {
+      "element": ".nc-lightbox"
+    },
+    "slots": [
+      {
+        "name": "inner",
+        "element": ".nc-lightbox__inner",
+        "optional": false,
+        "description": "Raster aus Leiste, Bühne, Text und Filmstreifen; hält die Ränder des Geräts frei (safe-area)."
+      },
+      {
+        "name": "bar",
+        "element": ".nc-lightbox__bar",
+        "optional": false,
+        "description": "Obere Leiste: Zähler „Bild 3 von 6“ (.nc-lightbox__count, aria-live=\"polite\"), Zoomknöpfe mit Zoomstufe (.nc-lightbox__zoom, nur Lightbox), Detailpunkte, Autoplay (nur Theater), Vollbild und Schließen."
+      },
+      {
+        "name": "button",
+        "element": ".nc-lightbox__button",
+        "optional": false,
+        "description": "Runder Knopf mit Tabler-Symbol (aria-hidden) und aria-label. Umschalter tragen aria-pressed; gedrückt in Akzentfarbe. data-lightbox-action nennt die Aktion: zoom-out, zoom-in, fit, punkte, play, theater, close."
+      },
+      {
+        "name": "zoom-level",
+        "element": ".nc-lightbox__zoom-level",
+        "optional": true,
+        "description": "<output> mit der Zoomstufe in Prozent der eingepassten Größe („100 %“)."
+      },
+      {
+        "name": "stage",
+        "element": ".nc-lightbox__stage",
+        "optional": false,
+        "description": "Bühne: nimmt Zeiger, Rad und Gesten auf (touch-action: none). Eingepasst Zeiger „zoom-in“, gezoomt „grab“ (.is-zoomed)."
+      },
+      {
+        "name": "layer",
+        "element": ".nc-lightbox__layer",
+        "optional": false,
+        "description": "Bildebene in Originalmaßen (Breite/Höhe des Bildes in px), verschoben und skaliert per transform (Ursprung oben links). Darin das Bild (.nc-lightbox__image) oder das Video (.nc-lightbox__video) und die Detailpunkte."
+      },
+      {
+        "name": "punkt",
+        "element": ".nc-lightbox__punkt",
+        "optional": true,
+        "description": "Detailpunkt als Knopf (aria-label „Detail 1: …“), Lage in Prozent der Bildgröße (left/top). Bleibt beim Zoomen gleich groß (Kehrwert der Skalierung in --_lightbox-inv). Sichtbar nur mit .is-punkte an der Bühne; der gewählte trägt .is-active. Pulsiert nicht bei reduzierter Bewegung."
+      },
+      {
+        "name": "nav",
+        "element": ".nc-lightbox__nav",
+        "optional": true,
+        "description": "Blätterknöpfe links und rechts auf der Bühne (--prev, --next), zusammen mit .nc-lightbox__button."
+      },
+      {
+        "name": "minimap",
+        "element": ".nc-lightbox__minimap",
+        "optional": true,
+        "description": "Minikarte unten rechts, sichtbar mit .is-visible (ab 1,05-facher eingepasster Größe): verkleinertes Bild und Rahmen des sichtbaren Ausschnitts (.nc-lightbox__minimap-frame). Ein Klick springt dorthin; ein Knopf mit aria-label."
+      },
+      {
+        "name": "hint",
+        "element": ".nc-lightbox__hint",
+        "optional": true,
+        "description": "Hinweis unten mittig zu einem Detailpunkt (aria-live=\"polite\"): „1/3 · Satz“ (.nc-lightbox__hint-text) und Knopf „Nächster Punkt“ (.nc-lightbox__hint-next). Sichtbar mit .is-visible."
+      },
+      {
+        "name": "progress",
+        "element": ".nc-lightbox__progress",
+        "optional": true,
+        "description": "Nur Theater: Fortschrittsbalken des Autoplay oben auf der Bühne; die Länge setzt das Verhalten als --_lightbox-progress (0 bis 1)."
+      },
+      {
+        "name": "caption",
+        "element": ".nc-lightbox__caption",
+        "optional": true,
+        "description": "Nur Lightbox: Titel (.nc-lightbox__heading, bewusst nicht __title: die Blockstufen-Regel h2[class*=__title] gewaenne) und Text (.nc-lightbox__text) der Karte unter dem Bild."
+      },
+      {
+        "name": "aside",
+        "element": ".nc-lightbox__aside",
+        "optional": true,
+        "description": "Nur Theater: Nummer („3 / 6“, .nc-lightbox__number), Titel und Text neben dem Bild; unter 860px Fensterbreite darunter."
+      },
+      {
+        "name": "filmstrip",
+        "element": ".nc-lightbox__filmstrip",
+        "optional": true,
+        "description": "Nur Theater: Vorschaubilder als Knöpfe (.nc-lightbox__thumb, aria-label „Bild 2: Titel“), das gezeigte mit aria-current=\"true\"."
+      }
+    ],
+    "convenience": [],
+    "domNotes": [
+      "Wurzel ist ein natives <dialog class=\"nc-lightbox\" aria-label=\"Bildansicht\">, geöffnet mit showModal(). Fokus beim Öffnen auf „Schließen“, beim Schließen zurück auf den Auslöser.",
+      "Die Fläche ist in jedem Farbmodus dunkel (Fotobetrachter); Text, Knöpfe und Fokusring sind hell. Im Dialog gilt --fnd-focus-ring-color = --nc-lightbox-color.",
+      "Übergänge: .is-opening und .is-closing blenden Leiste, Text und Filmstreifen aus, während das Bild von der Karte fliegt (Morph); .is-animated an der Bildebene schaltet den Übergang von transform ein. Bei prefers-reduced-motion keine Übergänge und kein Puls.",
+      "Eingebettete Vorschau .nc-lightbox--inline (kein Dialog, feste Höhe im Fluss) für Doku-Seite, Konfig-App und Storybook; auf der Website nicht verwenden."
+    ]
+  },
+  "axes": {
+    "view": {
+      "label": "Ansicht",
+      "description": "Lightbox (ein Bild mit Zoom, Bildunterschrift darunter) oder Theater (ganze Galerie im Vollbild: Text daneben, Filmstreifen, Autoplay).",
+      "values": {
+        "lightbox": {
+          "modifier": null,
+          "tokenGroups": [
+            "flaeche",
+            "knoepfe",
+            "bild",
+            "detailpunkte",
+            "minikarte"
+          ],
+          "renderHint": "lightbox"
+        },
+        "theater": {
+          "modifier": "nc-lightbox--theater",
+          "tokenGroups": [
+            "flaeche",
+            "knoepfe",
+            "bild",
+            "theater"
+          ],
+          "renderHint": "lightbox-theater"
+        }
+      }
+    }
+  },
+  "states": {
+    "supported": [
+      "default",
+      "hover",
+      "focus"
+    ],
+    "precedence": [
+      "focus",
+      "hover",
+      "default"
+    ],
+    "rules": [],
+    "interactive": true
+  },
+  "a11y": {
+    "base": {
+      "interactive": true,
+      "contrastTarget": "WCAG AA normal text (4.5:1)",
+      "assertions": [
+        "Natives <dialog> mit aria-label, Fokus-Falle, Esc schließt, Fokus kehrt zum Auslöser zurück",
+        "Zähler „Bild 3 von 6“ in aria-live=\"polite\"",
+        "Jeder Knopf mit aria-label, Symbole aria-hidden; Umschalter mit aria-pressed",
+        "Knöpfe mindestens 44 × 44 px (WCAG 2.5.5), Detailpunkte ebenso als Trefferfläche",
+        "Autoplay startet nur auf Knopfdruck und hält bei jeder Berührung an (WCAG 2.2.2)",
+        "Filmstreifen: gezeigtes Bild mit aria-current=\"true\"",
+          "Symbolknöpfe zeigen ihren Namen als Tooltip bei Überfahren und Tastaturfokus; überfahrbar, Esc blendet aus (WCAG 1.4.13); nicht beim Fokus, den das Öffnen setzt"
+      ],
+      "note": "Kontrast Text und Knöpfe hell auf immer dunkler Fläche."
+    },
+    "overrides": []
+  },
+  "constraints": {
+    "rules": [],
+    "copy": {
+      "count": {
+        "maxChars": 20,
+        "note": "Zähler „Bild 3 von 6“ (englisch „Image 3 of 6“)."
+      },
+      "next": {
+        "maxChars": 20,
+        "note": "Hinweis-Knopf „Nächster Punkt“ (englisch „Next point“)."
+      },
+      "punkt": {
+        "maxChars": 120,
+        "note": "Satz zu einem Detailpunkt, bis drei Punkte je Bild."
+      }
+    }
+  },
+  "keyboard": {
+    "Escape": {
+      "action": "close",
+      "note": "Schließt die Ansicht, Fokus zurück auf den Auslöser."
+    },
+    "ArrowRight": {
+      "action": "next",
+      "note": "Nächstes Bild, nach dem letzten wieder das erste."
+    },
+    "ArrowLeft": {
+      "action": "previous",
+      "note": "Vorheriges Bild, vor dem ersten das letzte."
+    },
+    "+": {
+      "action": "zoom-in",
+      "note": "Vergrößert um das 1,5-Fache zur Bildmitte (auch =)."
+    },
+    "-": {
+      "action": "zoom-out",
+      "note": "Verkleinert um das 1,5-Fache, nicht unter die eingepasste Größe."
+    },
+    "0": {
+      "action": "fit",
+      "note": "Zurück auf die eingepasste Größe."
+    },
+    "h": {
+      "action": "toggle-punkte",
+      "note": "Detailpunkte ein- und ausblenden (auch H)."
+    },
+    " ": {
+      "action": "toggle-play",
+      "note": "Nur Theater: Autoplay starten oder anhalten."
+    },
+    "Tab": {
+      "action": "focus-next",
+      "note": "Bleibt im Dialog (Fokus-Falle)."
+    }
+  },
+  "events": {
+    "lightbox-open": {
+      "bubbles": true,
+      "detail": {
+        "index": "number",
+        "view": "string"
+      },
+      "note": "Nach dem Öffnen; view = lightbox oder theater."
+    },
+    "lightbox-close": {
+      "bubbles": true,
+      "detail": {
+        "reason": "string"
+      },
+      "note": "Nach dem Schließen; reason = escape, close-button, swipe, programmatic."
+    },
+    "lightbox-change": {
+      "bubbles": true,
+      "detail": {
+        "index": "number"
+      },
+      "note": "Nach dem Blättern auf ein anderes Bild."
+    },
+    "lightbox-zoom": {
+      "bubbles": true,
+      "detail": {
+        "stufe": "number"
+      },
+      "note": "Nach einer Zoomänderung; stufe = Faktor zur eingepassten Größe (1 = eingepasst)."
+    },
+    "lightbox-play": {
+      "bubbles": true,
+      "detail": {
+        "laeuft": "boolean"
+      },
+      "note": "Nur Theater: Autoplay gestartet (true) oder angehalten (false)."
+    },
+    "lightbox-punkt": {
+      "bubbles": true,
+      "detail": {
+        "index": "number"
+      },
+      "note": "Ein Detailpunkt wurde angesteuert (Klick, „Nächster Punkt“)."
+    }
+  },
+  "styling": {
+    "baseClasses": [
+      "nc-lightbox"
+    ],
+    "baseTokenGroups": [
+      "flaeche",
+      "knoepfe",
+      "bild"
+    ],
+    "tokenGroups": {
+      "flaeche": {
+        "label": "Fläche",
+        "tokens": [
+          "nc-lightbox-bg",
+          "nc-lightbox-color",
+          "nc-lightbox-color-muted",
+          "nc-lightbox-accent",
+          "nc-lightbox-on-accent",
+          "nc-lightbox-divider",
+          "nc-lightbox-bar-padding",
+          "nc-lightbox-caption-title-size",
+          "nc-lightbox-caption-text-size"
+        ]
+      },
+      "knoepfe": {
+        "label": "Knöpfe",
+        "tokens": [
+          "nc-lightbox-button-size",
+          "nc-lightbox-button-bg",
+          "nc-lightbox-button-bg-hover",
+          "nc-lightbox-button-gap",
+          "nc-lightbox-tooltip-bg",
+          "nc-lightbox-tooltip-color"
+        ]
+      },
+      "bild": {
+        "label": "Bild und Bewegung",
+        "tokens": [
+          "nc-lightbox-image-radius",
+          "nc-lightbox-motion-duration",
+          "nc-lightbox-motion-ease"
+        ]
+      },
+      "detailpunkte": {
+        "label": "Detailpunkte",
+        "tokens": [
+          "nc-lightbox-punkt-size",
+          "nc-lightbox-punkt-ring",
+          "nc-lightbox-hint-bg"
+        ]
+      },
+      "minikarte": {
+        "label": "Minikarte",
+        "tokens": [
+          "nc-lightbox-minimap-width",
+          "nc-lightbox-minimap-border"
+        ]
+      },
+      "theater": {
+        "label": "Theatermodus",
+        "tokens": [
+          "nc-lightbox-aside-width",
+          "nc-lightbox-aside-title-size",
+          "nc-lightbox-thumb-height",
+          "nc-lightbox-progress-height"
+        ]
+      }
+    }
+  },
+  "recipes": {
+    "mode": "derived",
+    "derive": {
+      "from": [
+        "axes",
+        "states",
+        "styling.tokenGroups"
+      ],
+      "output": [
+        "classList",
+        "resolvedTokens"
+      ]
+    },
+    "resolution": {
+      "classList": [
+        "styling.baseClasses"
+      ],
+      "tokenGroups": [
+        "styling.baseTokenGroups"
+      ]
+    }
+  },
+  "komposition": [],
+  "specimens": [
+    {
+      "id": "eingepasst",
+      "label": "Lightbox, eingepasst",
+      "description": "Ein Bild eingepasst mit Bildunterschrift, Zähler, Zoomknöpfen und Blätterknöpfen.",
+      "matrix": {
+        "axes": {
+          "view": [
+            "lightbox"
+          ]
+        },
+        "states": [
+          "default"
+        ]
+      },
+      "focusTokenGroups": [
+        "flaeche",
+        "knoepfe"
+      ],
+      "layout": "single",
+      "render": {
+        "compositionType": "lightbox",
+        "label": "eingepasst"
+      },
+      "a11y": {
+        "contrastTarget": "WCAG AA normal text (4.5:1)",
+        "note": "Knöpfe mit aria-label."
+      }
+    },
+    {
+      "id": "detailpunkt",
+      "label": "Lightbox, Detailpunkt gezoomt",
+      "description": "Auf einen Detailpunkt gezoomt: Punkte sichtbar, der gewählte hervorgehoben, Hinweis mit „Nächster Punkt“, Minikarte mit Ausschnitt.",
+      "matrix": {
+        "axes": {
+          "view": [
+            "lightbox"
+          ]
+        },
+        "states": [
+          "default"
+        ]
+      },
+      "focusTokenGroups": [
+        "detailpunkte",
+        "minikarte"
+      ],
+      "layout": "single",
+      "render": {
+        "compositionType": "lightbox-detail",
+        "label": "detailpunkt"
+      },
+      "a11y": {
+        "contrastTarget": "WCAG AA normal text (4.5:1)",
+        "note": "Detailpunkte als Knöpfe mit aria-label; Hinweis aria-live."
+      }
+    },
+    {
+      "id": "theater",
+      "label": "Theatermodus mit Autoplay",
+      "description": "Ganze Galerie im Vollbild: Text daneben, Filmstreifen, Fortschrittsbalken des Autoplay.",
+      "matrix": {
+        "axes": {
+          "view": [
+            "theater"
+          ]
+        },
+        "states": [
+          "default"
+        ]
+      },
+      "focusTokenGroups": [
+        "theater"
+      ],
+      "layout": "single",
+      "render": {
+        "compositionType": "lightbox-theater",
+        "label": "theater"
+      },
+      "a11y": {
+        "contrastTarget": "WCAG AA normal text (4.5:1)",
+        "note": "Autoplay nur auf Knopfdruck; Filmstreifen mit aria-current."
+      }
+    }
+  ]
+}

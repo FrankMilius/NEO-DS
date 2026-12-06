@@ -63,9 +63,11 @@
       <div class="docs__hero">
         <h1 class="docs__title">Hauptnavigation</h1>
         <p class="docs__subtitle">
-          Website-Navigation in zwei Varianten, gewählt am Drupal-Block: <strong>Standard</strong>
+          Website-Navigation in drei Varianten, gewählt am Drupal-Block: <strong>Standard</strong>
           mit Menüpunkten links und vertikalen Tabs im Mega-Panel, <strong>zentriert</strong> mit
-          Menüpunkten in der Mitte, Gruppen mit Eyebrow, Icon und Erklärsatz je Eintrag.
+          Menüpunkten in der Mitte, Gruppen mit Eyebrow, Icon und Erklärsatz je Eintrag, und
+          <strong>auswahl</strong> nach dem digitalen Zwilling (Entwurf R7 „Deine Auswahl“): Kopf im
+          Ton des Heros, Gleiter, Karten für einfache Menüs und Such-Palette.
           Wurzeln: <code class="docs__token">.site-header[data-neo-nav]</code> und
           <code class="docs__token">.m-drawer</code>.
         </p>
@@ -89,10 +91,31 @@
             <h2 class="docs__section-title">Varianten</h2>
             <p class="docs__section-desc">
               Die Variante hängt am Attribut <code class="docs__token">data-nav-variante="zentriert"</code>
-              an Header und Drawer. Ohne Attribut gilt Standard. Die Beispiele zeigen die
+              bzw. <code class="docs__token">data-nav-variante="auswahl"</code> an Header und Drawer
+              (bei auswahl auch an der Such-Palette). Ohne Attribut gilt Standard. Die Beispiele zeigen die
               Referenz-Fassungen aus <code class="docs__token">data/markup/navigation-tab-mega.html</code>,
               je in einem eigenen Rahmen.
             </p>
+            <h3 class="docs__section-title" style="font-size: var(--fnd-typography-heading-s-font-size);">Auswahl, Mega-Panel offen</h3>
+            <p class="docs__section-desc">
+              Eigene Vorlage <code class="docs__token">neo-nav--auswahl.html.twig</code>, Werte
+              <code class="docs__token">--nc-nav-auswahl-*</code> (Konfig-App, Gruppe Nav). Der Kopf liegt über
+              dem Hero und nimmt dessen Ton an (<code class="docs__token">data-nav-ton="hell"</code> oder
+              <code class="docs__token">"dunkel"</code>); Zustände (Gleiter, aktuelle Rubrik mit Fläche und
+              Strich, Fokus) in Medien-Grün, der Aktionsknopf in Akzentgrün. Passt die Leiste nicht, entfällt
+              erst der Aktionsknopf, dann gilt mobil (unter 1200&nbsp;px immer). Die Beispiele zeigen den
+              hellen Ton.
+            </p>
+            <iframe class="docs-nav-beispiel" data-nav-fassung="Auswahl — Mega-Panel offen (Plattform)" data-nav-thema="neo-light-theme" data-nav-breite="1440" height="560" style="width: 100%; border: 0; transform-origin: top left;" title="Variante auswahl, Mega-Panel offen"></iframe>
+            <h3 class="docs__section-title" style="font-size: var(--fnd-typography-heading-s-font-size);">Auswahl, Karte offen</h3>
+            <iframe class="docs-nav-beispiel" data-nav-fassung="Auswahl — Karte offen (Community)" data-nav-thema="neo-light-theme" data-nav-breite="1440" height="360" style="width: 100%; border: 0; transform-origin: top left;" title="Variante auswahl, Karte offen"></iframe>
+            <h3 class="docs__section-title" style="font-size: var(--fnd-typography-heading-s-font-size);">Auswahl, Such-Palette</h3>
+            <p class="docs__section-desc">
+              Lupe, ⌘K bzw. Strg+K und / (nicht aus Eingabefeldern) öffnen die Such-Palette über der Seite.
+              Treffer kommen aus den Links der Panels, höchstens acht, mit Markierung im Treffer; Pfeiltasten
+              wählen rundum, Enter öffnet, Esc schließt und gibt den Fokus an die Lupe zurück.
+            </p>
+            <iframe class="docs-nav-beispiel" data-nav-fassung="Auswahl — Such-Palette offen" data-nav-thema="neo-light-theme" data-nav-breite="1440" height="560" style="width: 100%; border: 0; transform-origin: top left;" title="Variante auswahl, Such-Palette offen"></iframe>
             <h3 class="docs__section-title" style="font-size: var(--fnd-typography-heading-s-font-size);">Zentriert, hell</h3>
             <iframe class="docs-nav-beispiel" data-nav-fassung="Zentriert — Mega-Panel offen (Lösungen)" data-nav-thema="neo-light-theme" data-nav-breite="1280" height="560" style="width: 100%; border: 0; transform-origin: top left;" title="Variante zentriert, Mega-Panel offen, hell"></iframe>
             <h3 class="docs__section-title" style="font-size: var(--fnd-typography-heading-s-font-size);">Zentriert, dunkel</h3>
@@ -108,6 +131,11 @@
             <p class="docs__section-desc">
               Unter 1025&nbsp;px steht der Burger statt der Leiste. In der Variante zentriert stehen die
               Gruppen als Abschnittstitel auf einem Bildschirm; Icon und Erklärsatz liegen im Link.
+              Die Variante auswahl schaltet mit ihrer Platzregel um (unter 1200&nbsp;px oder wenn die Leiste
+              nicht passt); der Drawer liegt direkt unter dem Kopf, trägt dessen Ton, Zustände in Medien-Grün
+              und den Aktionsknopf in Akzentgrün, und schließt, sobald der Kopf wieder Platz hat (Ereignis
+              <code class="docs__token">navigation-tab-mega-drawer</code> mit <code class="docs__token">reason: 'resize'</code>).
+              Bei offenem Drawer trägt der Kopf <code class="docs__token">.is-drawer</code> und wird deckend.
             </p>
             <iframe class="docs-nav-beispiel" data-nav-fassung="Zentriert — Mobil" data-nav-thema="neo-light-theme" height="640" style="width: 390px; max-width: 100%; border: 0;" title="Variante zentriert, mobil, hell"></iframe>
             <iframe class="docs-nav-beispiel" data-nav-fassung="Zentriert — Mobil" data-nav-thema="neo-dark-theme" height="640" style="width: 390px; max-width: 100%; border: 0;" title="Variante zentriert, mobil, dunkel"></iframe>
@@ -268,6 +296,45 @@
       <tr><td><code class="docs__token">--nav-ico-size</code></td><td>—</td><td></td></tr>
       <tr><td><code class="docs__token">--nn-gruppen-min</code></td><td>—</td><td></td></tr>
       <tr><td><code class="docs__token">--nn-eintrag-einzug</code></td><td>—</td><td></td></tr>
+    </tbody>
+    </table>
+  </div>
+  <h3 class="docs__section-title" style="font-size: var(--fnd-typography-heading-s-font-size);">Variante auswahl</h3>
+  <div class="nc-data-table nc-data-table--static nc-data-table--striped">
+    <table class="nc-data-table__table">
+    <thead><tr><th>Token</th><th>Wert</th><th>Beschreibung</th></tr></thead>
+    <tbody>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-abdunkeln</code></td><td>color-mix(in srgb, var(--fnd-color-always-dark) 45%, transparent)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-cta-bg</code></td><td>var(--fnd-primitive-accent-500)</td><td>Akzentgrün in beiden Tönen</td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-cta-fg</code></td><td>color-mix(in srgb, var(--fnd-primitive-graphit-950) 45%, var(--fnd-primitive-black-100))</td><td>12,1:1 auf Akzentgrün</td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-dunkel-fg</code></td><td>var(--fnd-primitive-graphit-100)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-dunkel-fg2</code></td><td>color-mix(in srgb, var(--nc-nav-auswahl-dunkel-fg) 62%, transparent)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-dunkel-grund</code></td><td>color-mix(in srgb, var(--fnd-primitive-graphit-950) 35%, var(--fnd-primitive-black-100))</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-dunkel-karte</code></td><td>var(--fnd-primitive-graphit-950)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-dunkel-linie</code></td><td>color-mix(in srgb, var(--fnd-color-always-light) 9%, transparent)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-dunkel-panel</code></td><td>color-mix(in srgb, var(--fnd-primitive-graphit-950) 65%, var(--fnd-primitive-black-100))</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-dunkel-zustand</code></td><td>var(--fnd-primitive-medien-gruen-500)</td><td>9,0:1 auf der Gleiter-Fläche (22 %)</td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-hell-fg</code></td><td>color-mix(in srgb, var(--fnd-primitive-graphit-950) 75%, var(--fnd-primitive-black-100))</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-hell-fg2</code></td><td>var(--fnd-primitive-graphit-700)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-hell-grund</code></td><td>var(--fnd-color-always-light)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-hell-karte</code></td><td>var(--fnd-primitive-graphit-100)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-hell-linie</code></td><td>color-mix(in srgb, var(--nc-nav-auswahl-hell-fg) 9%, transparent)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-hell-mark</code></td><td>var(--fnd-accent-100)</td><td>Markierung im Treffer (dunkel: Zustandsfarbe 28 %)</td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-hell-panel</code></td><td>var(--fnd-color-always-light)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-hell-zustand</code></td><td>color-mix(in srgb, var(--fnd-primitive-medien-gruen-500) 40%, var(--fnd-primitive-black-100))</td><td>= Stufe 800 (Sass-Leiter), 4,9:1 auf der Gleiter-Fläche (22 %)</td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-hoehe</code></td><td>72px</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-hoehe-niedrig</code></td><td>56px</td><td>Fenster unter 760 px hoch</td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-hover</code></td><td>0.22</td><td>Deckkraft Gleiter/Hover</td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-karte-schatten</code></td><td>0 20px 40px -16px color-mix(in srgb, var(--fnd-color-always-dark) 45%, transparent)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-knopf</code></td><td>36px</td><td>Menüpunkte, Symbole, CTA</td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-offen</code></td><td>0.28</td><td>Deckkraft bei offenem Panel</td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-palette-abdunkeln</code></td><td>color-mix(in srgb, var(--fnd-color-always-dark) 50%, transparent)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-palette-gewaehlt</code></td><td>0.1</td><td>Deckkraft am gewählten Treffer</td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-palette-radius</code></td><td>16px</td><td>var(--fnd-radius-4xl)</td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-palette-schatten</code></td><td>0 40px 80px -24px color-mix(in srgb, var(--fnd-color-always-dark) 70%, transparent)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-palette-z</code></td><td>var(--fnd-z-modal)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-radius</code></td><td>8px</td><td>var(--fnd-radius-lg)</td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-radius-karte</code></td><td>12px</td><td>var(--fnd-radius-2xl)</td></tr>
     </tbody>
     </table>
   </div>
@@ -468,8 +535,9 @@
     <table class="nc-data-table__table">
     <thead><tr><th>Klasse</th><th>Wert</th><th>Beschreibung</th></tr></thead>
     <tbody>
-      <tr><td><em>(kein Modifier)</em></td><td>standard</td><td>Aufbau der Navigation, am Drupal-Block gewaehlt. Standard: Menuepunkte links, Mega-Panel mit vertikalen Tabs. Zentriert: Menuepunkte mittig, Mega-Panel mit Gruppen und Eyebrow, Eintraege mit optionalem Icon und Erklaersatz (Panel und mobil).</td></tr>
-      <tr><td><em>(kein Modifier)</em></td><td>zentriert</td><td>Aufbau der Navigation, am Drupal-Block gewaehlt. Standard: Menuepunkte links, Mega-Panel mit vertikalen Tabs. Zentriert: Menuepunkte mittig, Mega-Panel mit Gruppen und Eyebrow, Eintraege mit optionalem Icon und Erklaersatz (Panel und mobil).</td></tr>
+      <tr><td><em>(kein Modifier)</em></td><td>standard</td><td>Aufbau der Navigation, am Drupal-Block gewaehlt. Standard: Menuepunkte links, Mega-Panel mit vertikalen Tabs. Zentriert: Menuepunkte mittig, Mega-Panel mit Gruppen und Eyebrow, Eintraege mit optionalem Icon und Erklaersatz (Panel und mobil). Auswahl: nach dem digitalen Zwilling R7 (eigene Vorlage neo-nav--auswahl), Kopf im Ton des Heros, Gleiter, Karten fuer einfache Menues, Such-Palette; Werte nc-nav-auswahl-*.</td></tr>
+      <tr><td><em>(kein Modifier)</em></td><td>zentriert</td><td>Aufbau der Navigation, am Drupal-Block gewaehlt. Standard: Menuepunkte links, Mega-Panel mit vertikalen Tabs. Zentriert: Menuepunkte mittig, Mega-Panel mit Gruppen und Eyebrow, Eintraege mit optionalem Icon und Erklaersatz (Panel und mobil). Auswahl: nach dem digitalen Zwilling R7 (eigene Vorlage neo-nav--auswahl), Kopf im Ton des Heros, Gleiter, Karten fuer einfache Menues, Such-Palette; Werte nc-nav-auswahl-*.</td></tr>
+      <tr><td><em>(kein Modifier)</em></td><td>auswahl</td><td>Aufbau der Navigation, am Drupal-Block gewaehlt. Standard: Menuepunkte links, Mega-Panel mit vertikalen Tabs. Zentriert: Menuepunkte mittig, Mega-Panel mit Gruppen und Eyebrow, Eintraege mit optionalem Icon und Erklaersatz (Panel und mobil). Auswahl: nach dem digitalen Zwilling R7 (eigene Vorlage neo-nav--auswahl), Kopf im Ton des Heros, Gleiter, Karten fuer einfache Menues, Such-Palette; Werte nc-nav-auswahl-*.</td></tr>
     </tbody>
     </table>
   </div>
@@ -545,6 +613,38 @@
       <tr><td><code class="docs__token">--nav-ico-size</code></td><td>—</td><td>&mdash;</td></tr>
       <tr><td><code class="docs__token">--nn-gruppen-min</code></td><td>—</td><td>&mdash;</td></tr>
       <tr><td><code class="docs__token">--nn-eintrag-einzug</code></td><td>—</td><td>&mdash;</td></tr>
+      <tr><td colspan="3" style="padding: var(--fnd-spacing-02); background: var(--fnd-color-background-secondary); font-weight: 600;">Variante auswahl</td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-abdunkeln</code></td><td>color-mix(in srgb, var(--fnd-color-always-dark) 45%, transparent)</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-cta-bg</code></td><td>var(--fnd-primitive-accent-500)</td><td>var(--fnd-primitive-accent-500)</td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-cta-fg</code></td><td>color-mix(in srgb, var(--fnd-primitive-graphit-950) 45%, var(--fnd-primitive-black-100))</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-dunkel-fg</code></td><td>var(--fnd-primitive-graphit-100)</td><td>var(--fnd-primitive-graphit-100)</td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-dunkel-fg2</code></td><td>color-mix(in srgb, var(--nc-nav-auswahl-dunkel-fg) 62%, transparent)</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-dunkel-grund</code></td><td>color-mix(in srgb, var(--fnd-primitive-graphit-950) 35%, var(--fnd-primitive-black-100))</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-dunkel-karte</code></td><td>var(--fnd-primitive-graphit-950)</td><td>var(--fnd-primitive-graphit-950)</td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-dunkel-linie</code></td><td>color-mix(in srgb, var(--fnd-color-always-light) 9%, transparent)</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-dunkel-panel</code></td><td>color-mix(in srgb, var(--fnd-primitive-graphit-950) 65%, var(--fnd-primitive-black-100))</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-dunkel-zustand</code></td><td>var(--fnd-primitive-medien-gruen-500)</td><td>var(--fnd-primitive-medien-gruen-500)</td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-hell-fg</code></td><td>color-mix(in srgb, var(--fnd-primitive-graphit-950) 75%, var(--fnd-primitive-black-100))</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-hell-fg2</code></td><td>var(--fnd-primitive-graphit-700)</td><td>var(--fnd-primitive-graphit-700)</td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-hell-grund</code></td><td>var(--fnd-color-always-light)</td><td>var(--fnd-color-always-light)</td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-hell-karte</code></td><td>var(--fnd-primitive-graphit-100)</td><td>var(--fnd-primitive-graphit-100)</td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-hell-linie</code></td><td>color-mix(in srgb, var(--nc-nav-auswahl-hell-fg) 9%, transparent)</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-hell-mark</code></td><td>var(--fnd-accent-100)</td><td>var(--fnd-accent-100)</td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-hell-panel</code></td><td>var(--fnd-color-always-light)</td><td>var(--fnd-color-always-light)</td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-hell-zustand</code></td><td>color-mix(in srgb, var(--fnd-primitive-medien-gruen-500) 40%, var(--fnd-primitive-black-100))</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-hoehe</code></td><td>72px</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-hoehe-niedrig</code></td><td>56px</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-hover</code></td><td>0.22</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-karte-schatten</code></td><td>0 20px 40px -16px color-mix(in srgb, var(--fnd-color-always-dark) 45%, transparent)</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-knopf</code></td><td>36px</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-offen</code></td><td>0.28</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-palette-abdunkeln</code></td><td>color-mix(in srgb, var(--fnd-color-always-dark) 50%, transparent)</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-palette-gewaehlt</code></td><td>0.1</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-palette-radius</code></td><td>16px</td><td>var(--fnd-radius-4xl)</td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-palette-schatten</code></td><td>0 40px 80px -24px color-mix(in srgb, var(--fnd-color-always-dark) 70%, transparent)</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-palette-z</code></td><td>var(--fnd-z-modal)</td><td>var(--fnd-z-modal)</td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-radius</code></td><td>8px</td><td>var(--fnd-radius-lg)</td></tr>
+      <tr><td><code class="docs__token">--nc-nav-auswahl-radius-karte</code></td><td>12px</td><td>var(--fnd-radius-2xl)</td></tr>
     </tbody>
     </table>
   </div>
