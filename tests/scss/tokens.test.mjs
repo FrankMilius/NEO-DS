@@ -331,6 +331,10 @@ describe('CSS Output Quality', () => {
     //
     // 04.12.2026: 1300 → 1320 KB (Entscheidung Frank, I28 und I29 zusammen,
     // mit gzip oben). Gemessen 1310,8 KB auf main b497f387.
+    //
+    // 06.12.2026: Newsreader (Entscheidung Frank, auf main 1260 → 1265 KB):
+    // vier @font-face-Regeln und --font-editorial bringen +1,4 KB. Mit I28
+    // und I29 zusammen gilt die Grenze 1320 KB von oben weiter.
     expect(sizeKB, `CSS zu groß: ${sizeKB.toFixed(0)}KB`).toBeLessThan(1320);
   });
 

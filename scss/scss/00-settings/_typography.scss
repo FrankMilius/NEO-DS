@@ -193,6 +193,10 @@ $type-min-floor: 12px !default;
   --font-body: 'Manrope', 'Manrope Fallback', 'Helvetica Neue', Arial, sans-serif;
   --font-heading: 'Space Grotesk', 'Space Grotesk Fallback', 'Helvetica Neue', Arial, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+  // Redaktion (06.12.2026): Magazin im Journal-Gesicht und Magazin-Sektion der
+  // Intranet-Startseite. Nicht fuer Bedienelemente, nicht fuer Fliesstext
+  // ausserhalb des Journal-Gesichts.
+  --font-editorial: 'Newsreader', Georgia, 'Times New Roman', serif;
 
   // --- Font weight scale ---
   --fnd-font-weight-light: 300;

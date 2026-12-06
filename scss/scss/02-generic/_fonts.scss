@@ -4,7 +4,8 @@
 // Ersetzt das render-blockierende Google-Fonts-@import (IP-Transfer in die USA,
 // nach LG Muenchen 2022 abmahnungsrelevant). Manrope (Body) + Space Grotesk
 // (Heading) als Variable Fonts (volle wght-Achse -> kein Faux-Bold), ebenso
-// JetBrains Mono (wght 100-800, mit echtem Kursivschnitt).
+// JetBrains Mono (wght 100-800, mit echtem Kursivschnitt) und Newsreader
+// (Redaktion, wght 200-800, mit echtem Kursivschnitt).
 // latin + latin-ext via Unicode-Range-Subsetting.
 //
 // Pfad: relativ zur kompilierten styles.css (Build: `sass main.scss:styles.css`
@@ -104,6 +105,55 @@
   font-weight: 100 800;
   font-display: swap;
   src: url('fonts/jetbrainsmono-var-italic-latinext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+// ── Newsreader (Redaktion: --font-editorial) — Variable Font, wght 200–800 ──
+// Serifenschrift fuer das Magazin im Journal-Gesicht und die Magazin-Sektion
+// der Intranet-Startseite (Entscheidung Frank 06.12.2026, O-M4). Keine
+// Komponente der Website nutzt sie; der Browser laedt die Dateien erst, wenn
+// Text in dieser Schrift auf der Seite steht.
+//
+// Zweite Achse „optische Groesse“ (opsz 6–72): Browser waehlen sie ueber
+// font-optical-sizing: auto selbst nach dem Schriftgrad — grosse Titel
+// fein, Lesetext kraeftiger. Kursivschnitt ist ECHT (Vorspann, Zitate).
+//
+// Kein metrik-angepasster Fallback wie bei Manrope und Space Grotesk: Durch
+// opsz aendert sich die Breite mit dem Grad (93–103 % von Georgia), ein
+// fester size-adjust traefe nie alle Groessen. Ersatz ist Georgia.
+//
+// Bezogen von Google Fonts (v26), selbst gehostet. SIL Open Font License 1.1,
+// Lizenztext: fonts/OFL-Newsreader.txt. ──
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('fonts/newsreader-var-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('fonts/newsreader-var-latinext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('fonts/newsreader-var-italic-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('fonts/newsreader-var-italic-latinext.woff2') format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
