@@ -3,7 +3,7 @@
   "meta": {
     "schemaVersion": "3.1.0",
     "component": "navigation-tab-mega",
-    "version": "1.6.0",
+    "version": "1.6.1",
     "status": "stable",
     "tags": [
       "navigation",
@@ -21,6 +21,12 @@
     "description": "Hauptnavigation der Website: Kopfleiste mit Menuepunkten, Mega-Panel mit vertikalen Tabs, Dropdown-Panels, optionaler Teaser-Karte, Such-Band, Sprach- und Erscheinungsbild-Menue sowie mobiler Push-Navigation. Aus dem Drupal-Theme aufgenommen (Modul neo_nav, Theme neo_fe, neo-nav.css).",
     "whenToUse": "Fuer die Hauptnavigation der Website. Die Struktur kommt aus dem Drupal-Menue \"main\" (bis zu drei Ebenen) und bestimmt den Panel-Typ selbst: Ebene 1 ohne Kinder = Link, mit Kindern = Dropdown, mit Enkeln = Mega-Panel. Fuer App-Kopfzeilen im DS ist navigation (.nc-header/.nc-nav) das Bauteil.",
     "changelog": [
+      {
+        "version": "1.6.1",
+        "changes": [
+          "08.12.2026: Variante „auswahl“: Unterstrich an der aktuellen Rubrik in der Kopfleiste entfernt; die Fläche des Gleiters markiert sie allein. Der Strich links am aktuellen Eintrag im Panel bleibt."
+        ]
+      },
       {
         "version": "1.6.0",
         "changes": [
@@ -926,7 +932,7 @@
       "render": { "label": "{offen}" },
       "a11y": {
         "contrastTarget": "WCAG AA normal text (4.5:1), Zustände ≥ 3:1",
-        "note": "Aktuelle Rubrik mit Fläche und Strich (WCAG 1.4.11). Karten sind region mit aria-label; die Such-Palette ist role=dialog mit Fokus-Falle."
+        "note": "Aktuelle Rubrik nur als Fläche, ohne Unterstrich (Entscheidung 08.12.2026); die Fläche allein liegt unter 3:1 (WCAG 1.4.11), aria-current bleibt. Karten sind region mit aria-label; die Such-Palette ist role=dialog mit Fokus-Falle."
       }
     }
   ]
