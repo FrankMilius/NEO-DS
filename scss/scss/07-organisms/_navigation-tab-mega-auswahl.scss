@@ -162,17 +162,9 @@ $_d: '.m-drawer#{$_a}';
   transition: transform .24s;
 }
 #{$_a} [aria-expanded="true"] > .nav-auswahl__winkel { transform: rotate(180deg); }
-// Aktuelle Rubrik: Strich in der Zustandsfarbe (WCAG 1.4.11), die Fläche
-// darunter legt der Gleiter. Ersetzt die Kante des Standards.
+// Aktuelle Rubrik: nur die Fläche, die der Gleiter legt — kein Unterstrich
+// (Entscheidung Frank, 08.12.2026). Nimmt auch die Kante des Standards weg.
 #{$_k} .nav-auswahl__punkt::after { content: none; }
-#{$_k} .nav-auswahl__punkt[aria-current]::after {
-  content: "";
-  inset: auto 12px 4px;
-  block-size: 2px;
-  border-radius: 1px;
-  background: var(--a-st);
-  transform: none;
-}
 
 /* Symbole */
 #{$_a} .nav-auswahl__aktionen { grid-column: 3; justify-self: end; gap: 4px; margin: 0; }
