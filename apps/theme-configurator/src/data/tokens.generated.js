@@ -1,6 +1,6 @@
 // AUTO-GENERATED from data/design-tokens.json — DO NOT EDIT DIRECTLY.
 // Token Contract v2.0.0 — Theme Configurator App Data Model
-// Generated: 2026-12-06
+// Generated: 2026-12-08
 
 // ==========================================================================
 // NEO Theme Configurator — Token Data Model (Generated)
@@ -19766,6 +19766,7 @@ export const componentTokenGroups = [
           "nc-story-gallery-desc-size",
           "nc-story-gallery-paddle-size",
           "nc-story-gallery-fade-width",
+          "nc-story-gallery-edge-width",
           "nc-story-gallery-card-height-min",
           "nc-story-gallery-card-height-sm",
           "nc-story-gallery-card-height-md",
@@ -19833,17 +19834,6 @@ export const componentTokenGroups = [
           "nc-story-gallery-progress-height",
           "nc-story-gallery-progress-track",
           "nc-story-gallery-progress-bar"
-        ]
-      },
-      {
-        "id": "zoom",
-        "label": "Lupe",
-        "tokenIds": [
-          "nc-story-gallery-zoom-size",
-          "nc-story-gallery-zoom-offset",
-          "nc-story-gallery-zoom-bg",
-          "nc-story-gallery-zoom-color",
-          "nc-story-gallery-zoom-shadow"
         ]
       }
     ],
@@ -19955,6 +19945,12 @@ export const componentTokenGroups = [
         "label": "Sanfter Rand – Breite",
         "type": "size",
         "default": "clamp(24px, 4vw, 64px)"
+      },
+      {
+        "id": "nc-story-gallery-edge-width",
+        "label": "Randfläche zum Blättern – Breite (Endlos-Modus)",
+        "type": "size",
+        "default": "clamp(4.5rem, 8vw, 10rem)"
       },
       {
         "id": "nc-story-gallery-card-height-min",
@@ -20171,36 +20167,6 @@ export const componentTokenGroups = [
         "label": "Fortschritt – Balken",
         "type": "color",
         "default": "var(--fnd-color-text-primary)"
-      },
-      {
-        "id": "nc-story-gallery-zoom-size",
-        "label": "Lupe Größe",
-        "type": "size",
-        "default": "var(--nc-story-gallery-paddle-size)"
-      },
-      {
-        "id": "nc-story-gallery-zoom-offset",
-        "label": "Lupe Abstand zur Kante",
-        "type": "spacing",
-        "default": "var(--fnd-spacing-03)"
-      },
-      {
-        "id": "nc-story-gallery-zoom-bg",
-        "label": "Lupe Fläche",
-        "type": "color",
-        "default": "var(--fnd-color-always-dark)"
-      },
-      {
-        "id": "nc-story-gallery-zoom-color",
-        "label": "Lupe Symbolfarbe",
-        "type": "color",
-        "default": "var(--fnd-color-always-light)"
-      },
-      {
-        "id": "nc-story-gallery-zoom-shadow",
-        "label": "Lupe Schatten",
-        "type": "color",
-        "default": "var(--nc-story-gallery-paddle-shadow)"
       }
     ]
   },

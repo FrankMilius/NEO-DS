@@ -10,6 +10,7 @@
 //   .is-opening / .is-closing   Wurzel, während das Bild von der Karte fliegt
 //   .is-pop                     Wurzel, Einblenden ohne Flug
 //   .is-zoomed                  Bühne, Bild größer als eingepasst
+//   .is-dragging                Bühne, gezoomtes Bild wird gezogen
 //   .is-punkte                  Bühne, Detailpunkte sichtbar
 //   .is-animated                Bildebene, transform mit Übergang
 //   .is-active                  Detailpunkt, gerade angesteuert
@@ -185,10 +186,24 @@ body:has(.nc-lightbox[open]) {
   position: relative;
   overflow: hidden;
   touch-action: none;
+}
+
+// Zeiger nur über dem Bild (08.12.2026, Wunsch Frank): ein Klick vergrößert,
+// gezoomt passt er wieder ein; Ziehen verschiebt
+.nc-lightbox__layer {
   cursor: zoom-in;
 
-  &.is-zoomed {
-    cursor: grab;
+  .is-zoomed > & {
+    cursor: zoom-out;
+  }
+
+  .is-dragging > & {
+    cursor: grabbing;
+  }
+
+  // Video: ein Klick zoomt nicht
+  &:has(> .nc-lightbox__video:not([hidden])) {
+    cursor: auto;
   }
 }
 

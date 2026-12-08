@@ -14,7 +14,7 @@
 // Achse navigation: below = Paddles unter der Galerie (__footer >
 // __paddles--below), overlay = Paddles ueber den Karten (__paddles--overlay
 // in der Galerie). Achse loop: on = .nc-story-gallery--loop (Spur ohne
-// Einzug, Cursor-Paddle statt Mauszeiger); das Cursor-Paddle (position:
+// Einzug, Cursor-Paddle statt Mauszeiger in den Randflaechen); das Cursor-Paddle (position:
 // fixed, folgt der Maus) zeigt die Zelle im Rahmen ra-bildschirm sichtbar
 // (.is-visible, Richtung next) an fester Stelle.
 //
@@ -29,8 +29,9 @@
 //
 // Bildansicht (I29 Phase 5, 02.12.2026): Achse vergroessern (Vorgabe on) =
 // Lupe .nc-story-gallery__zoom im Medium jeder Karte, Ausloeser der Lightbox
-// (nc-lightbox, Verhalten lightbox); ohne Endlos-Modus traegt die Karte
-// data-lightbox-flaeche, dann oeffnet die ganze Karte. Achse vollbild
+// (nc-lightbox, Verhalten lightbox); die Karte traegt data-lightbox-flaeche,
+// dann oeffnet ein Klick auf das Bild (im Endlos-Modus seit 08.12.2026; dort
+// blaettert nur die Randflaeche links und rechts). Achse vollbild
 // (Vorgabe on) = Knopf .nc-story-gallery__fullscreen in der Fussleiste vor
 // den Pfeilen (Theatermodus). Die Lightbox steht einmal je Galerie hinter
 // der Fussleiste, ohne Direktlink (data-lightbox-anker=""), weil die
@@ -53,9 +54,6 @@ const KARTEN = [
 // statisch bei einem Viertel; die Lage setzt auf der Website das Skript.
 const FORTSCHRITT = '<div class="nc-story-gallery__progress" aria-hidden="true"><span class="nc-story-gallery__progress-bar" style="--sg-fortschritt-breite: 0.25; --sg-fortschritt-lage: 0;"></span></div>'
 
-// Tabler zoom-in, Strichstaerke 1.5
-const LUPE = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M7 10l6 0"/><path d="M10 7l0 6"/><path d="M21 21l-6 -6"/></svg>'
-
 const attr = (t) => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;')
 
 const paddles = (art) => `<div class="nc-story-gallery__paddles nc-story-gallery__paddles--${art}">
@@ -74,9 +72,9 @@ export default (zelle, m) => {
   const vollbild = m.wert('vollbild') !== 'off'
   const lbId = `${m.uid}-lightbox`
   const lupe = (titel, text, i) => gross
-    ? `<button type="button" class="nc-story-gallery__zoom" aria-haspopup="dialog" aria-controls="${lbId}" aria-label="Bild vergrößern: ${attr(titel)}" data-lightbox-src="${LIGHTBOX_BILD}" data-lightbox-breite="1400" data-lightbox-hoehe="1050" data-lightbox-titel="${attr(titel)}" data-lightbox-text="${attr(text)}"${i === 0 ? ` data-lightbox-punkte="${attr(JSON.stringify(LIGHTBOX_PUNKTE))}"` : ''}>${LUPE}</button>`
+    ? `<button type="button" class="nc-story-gallery__zoom" aria-haspopup="dialog" aria-controls="${lbId}" aria-label="Bild vergrößern: ${attr(titel)}" data-lightbox-src="${LIGHTBOX_BILD}" data-lightbox-breite="1400" data-lightbox-hoehe="1050" data-lightbox-titel="${attr(titel)}" data-lightbox-text="${attr(text)}"${i === 0 ? ` data-lightbox-punkte="${attr(JSON.stringify(LIGHTBOX_PUNKTE))}"` : ''}></button>`
     : ''
-  const flaeche = gross && !schleife ? ' data-lightbox-flaeche' : ''
+  const flaeche = gross ? ' data-lightbox-flaeche' : ''
   const karten = KARTEN.map(([titel, text, w, h], i) => `<li class="nc-story-gallery__card${kartenKlasse}"${flaeche} style="--sg-card-ratio-w: ${w}; --sg-card-ratio-h: ${h};">
 <div class="nc-story-gallery__media"><img src="${BILD_SRC}" alt="${titel}" decoding="async">${lupe(titel, text, i)}</div>
 <div class="nc-story-gallery__caption"><h3 class="nc-story-gallery__title">${titel}</h3><p class="nc-story-gallery__desc">${text}</p></div>

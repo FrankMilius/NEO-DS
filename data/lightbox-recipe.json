@@ -3,7 +3,7 @@
   "meta": {
     "schemaVersion": "3.1.0",
     "component": "lightbox",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "status": "stable",
     "label": "Lightbox",
     "description": "Bildansicht im Vollbild auf dunkler Fläche: ein Bild groß mit Detailzoom, Blättern, Minikarte und Detailpunkten; als Theatermodus die ganze Strecke mit Text daneben, Filmstreifen und Präsentation mit Autoplay. Natives <dialog>.",
@@ -60,6 +60,12 @@
         "changes": [
           "I29 Nachbesserung (04.12.2026, Befund Frank, Freigabe ausstehend): Linie zwischen Bühne und Filmstreifen im Theatermodus (border-block-start mit --nc-lightbox-divider, wie die Linie zum Text daneben). Tooltips aus dem Namen an den Knöpfen der Leiste (unter dem Knopf, rechtsbündig) und an den Blätterknöpfen (zur Bildmitte), Mixin tooltip-aus-label (01-tools): Text per attr(aria-label), folgt den wechselnden Namen; erscheint bei Überfahren (nur Zeigegerät) und Tastaturfokus nach 300 ms, überfahrbar, Esc blendet an Auslösern aus (WCAG 1.4.13), auch an gesperrten Knöpfen beim Überfahren. Beim Fokus, den das Verhalten beim Öffnen und Schließen setzt, kein Tooltip ([data-tooltip-aus] bis Zeiger und Fokus gehen). Tokens --nc-lightbox-tooltip-bg (immer hell) und --nc-lightbox-tooltip-color (immer dunkel), gesetzt als --mod-tooltip-bg/-color. neo-behaviors 0.26.1."
         ]
+      },
+      {
+        "version": "1.5.0",
+        "changes": [
+          "08.12.2026, Wunsch Frank, Freigabe ausstehend: Mausklick auf das Bild vergrößert 2,5-fach (zoom-in), ein weiterer passt ein (zoom-out), beim Ziehen grabbing; Zeiger nur über dem Bild. neo-behaviors 0.31.0."
+        ]
       }
     ]
   },
@@ -96,7 +102,7 @@
         "name": "stage",
         "element": ".nc-lightbox__stage",
         "optional": false,
-        "description": "Bühne: nimmt Zeiger, Rad und Gesten auf (touch-action: none). Eingepasst Zeiger „zoom-in“, gezoomt „grab“ (.is-zoomed)."
+        "description": "Bühne: nimmt Zeiger, Rad und Gesten auf (touch-action: none). Zeiger über dem Bild: „zoom-in“, gezoomt „zoom-out“ (.is-zoomed), beim Ziehen „grabbing“ (.is-dragging)."
       },
       {
         "name": "layer",

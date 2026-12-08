@@ -1,4 +1,4 @@
-/*! neo-behaviors 0.30.0 — NEO Design System. Gebaut aus packages/neo-behaviors (scripts/baue-behaviors.mjs). Nicht von Hand aendern. */
+/*! neo-behaviors 0.31.0 — NEO Design System. Gebaut aus packages/neo-behaviors (scripts/baue-behaviors.mjs). Nicht von Hand aendern. */
 (() => {
   // packages/neo-behaviors/kern.js
   var GEBUNDEN = /* @__PURE__ */ new WeakMap();
@@ -8559,6 +8559,15 @@
             break;
         }
       }, { signal });
+      const oeffneStill = (aus) => {
+        aus.setAttribute("data-lightbox-still", "");
+        steuer == null ? void 0 : steuer.oeffne(aus);
+        d.addEventListener("close", () => {
+          const frei = () => aus.removeAttribute("data-lightbox-still");
+          if (aus === dok.activeElement) aus.addEventListener("blur", frei, { once: true, signal });
+          else frei();
+        }, { once: true, signal });
+      };
       dok.addEventListener("click", (e) => {
         var _a2;
         const ziel = (
@@ -8566,13 +8575,14 @@
           e.target
         );
         const f = (_a2 = ziel.closest) == null ? void 0 : _a2.call(ziel, "[data-lightbox-flaeche]");
-        const bedien = ziel.closest("a, button, input, select, textarea, label, video, [tabindex]");
-        if (!f || d.open || bedien && f.contains(bedien)) return;
+        const bedien = ziel.closest("a, button, input, select, textarea, label, video[controls], [tabindex]");
+        if (!f || d.open || !ziel.closest("img, video") || bedien && f.contains(bedien)) return;
         const aus = (
           /** @type {HTMLElement|undefined} */
           [...f.querySelectorAll("[data-lightbox-src][aria-controls]")].find((x) => x.getAttribute("aria-controls") === d.id)
         );
-        if (aus) steuer == null ? void 0 : steuer.oeffne(aus);
+        if (!aus) return;
+        oeffneStill(aus);
       }, { signal });
       const punktIn = (e) => {
         const f = flaeche();
@@ -8589,8 +8599,12 @@
         zoomeAuf(z.k * Math.exp(-e.deltaY * RAD), p.x, p.y);
       }, { signal, passive: false });
       let zeigerArt = "mouse";
-      buehne.addEventListener("dblclick", (e) => {
-        if (aufKnopf(e.target) || zeigerArt !== "mouse") return;
+      let gezogen = false;
+      buehne.addEventListener("click", (e) => {
+        if (!ebene.contains(
+          /** @type {Node} */
+          e.target
+        ) || aufKnopf(e.target) || zeigerArt !== "mouse" || gezogen || e.detail > 1 || film && !film.hidden) return;
         const p = punktIn(e);
         doppel(p.x, p.y);
       }, { signal });
@@ -8608,12 +8622,16 @@
         return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
       };
       buehne.addEventListener("pointerdown", (e) => {
-        var _a2;
+        var _a2, _b;
         zeigerArt = e.pointerType || "mouse";
+        gezogen = false;
         if (aufKnopf(e.target) || e.pointerType === "mouse" && e.button !== 0) return;
         zeiger.set(e.pointerId, punktIn(e));
         try {
-          (_a2 = buehne.setPointerCapture) == null ? void 0 : _a2.call(buehne, e.pointerId);
+          (_b = (_a2 = ebene.contains(
+            /** @type {Node} */
+            e.target
+          ) ? ebene : buehne).setPointerCapture) == null ? void 0 : _b.call(_a2, e.pointerId);
         } catch {
         }
         if (zeiger.size === 1) {
@@ -8637,7 +8655,11 @@
         if (!start || warKneifen) return;
         const dx = p.x - start.x;
         const dy = p.y - start.y;
-        if (Math.hypot(dx, dy) > TIPP_PX) start.bewegt = true;
+        if (Math.hypot(dx, dy) > TIPP_PX) {
+          start.bewegt = true;
+          gezogen = true;
+        }
+        buehne.classList.toggle("is-dragging", start.gezoomt && start.bewegt);
         if (start.gezoomt) setze({ k: z.k, x: start.zx + dx, y: start.zy + dy });
       }, { signal });
       const ende = (e) => {
@@ -8646,6 +8668,7 @@
         zeiger.delete(e.pointerId);
         if (zeiger.size < 2) kneifen = null;
         if (zeiger.size || !start) return;
+        buehne.classList.remove("is-dragging");
         const s = start;
         start = null;
         if (warKneifen || e.type === "pointercancel") return;
@@ -8671,7 +8694,7 @@
       const treffer = anker && ansicht.location.hash.match(new RegExp(`^#${anker.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}-(\\d+)$`));
       if (treffer) {
         const ziel = ausloeser()[Number(treffer[1]) - 1];
-        if (ziel) steuer == null ? void 0 : steuer.oeffne(ziel);
+        if (ziel) oeffneStill(ziel);
       }
     }
   };
@@ -8804,7 +8827,7 @@
   // packages/neo-behaviors/package.json
   var package_default = {
     name: "neo-behaviors",
-    version: "0.30.0",
+    version: "0.31.0",
     private: true,
     description: "Verhalten der NEO-Bauteile (Tabs, Akkordeon, Select, Suche, Formular-Bauteile, Overlays, Navigation) — eine Quelle fuer Drupal, Doku und Theme-Konfigurator",
     type: "module",

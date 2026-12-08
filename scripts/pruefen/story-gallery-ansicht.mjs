@@ -24,7 +24,12 @@
 // Fälle je Breite (390 px als Handy: Touch, kein Überfahren):
 //   karte       Klick auf die Medienfläche öffnet das Bild der Karte
 //   bedienbar   Klick auf Bedienbares in der Karte (Video-Pause) öffnet nicht
-//   lupe        Lupe sichtbar (Maus: bei Fokus; Touch: immer), Enter öffnet
+//   lupe        ohne Symbol, Rahmen nur bei Tastaturfokus, Enter öffnet; Touch:
+//               Tipp auf das Bild
+//   nach-zeiger  mit Maus oder Touch geöffnet, mit Esc oder Knopf geschlossen:
+//               auf dem Bild bleibt weder Symbol noch Rahmen
+//   lupen-zeiger  ab 601 px: Klick vergrößert und passt ein, Zeiger
+//               zoom-in, zoom-out, beim Ziehen grabbing
 //   zoom        Doppelklick, Plus, Minus, Mausrad ändern die Stufe; Einpassen
 //   touch       390 px: Doppeltipp und zwei Finger zoomen (Touch-Ereignisse)
 //   blaettern   Pfeil „Nächstes Bild“, Pfeiltaste, Wischen nach links
@@ -38,8 +43,9 @@
 //   theater     Vollbild-Knopf: Theater, Filmstreifen je Bild, Vorschaubild
 //               blättert, Autoplay blättert nach 6 s weiter, Esc schließt,
 //               Fokus zurück zum Vollbild-Knopf
-//   endlos      Endlos-Modus: Klick auf die Karte öffnet nicht, die Lupe
-//               schon; die Lupe einer Kopie (Karte 2) öffnet das Original
+//   endlos      Endlos-Modus: Klick auf die Karte (außerhalb der Randflächen,
+//               seit 08.12.2026) und die Lupe öffnen; die Lupe einer Kopie
+//               (Karte 2) öffnet das Original. Randflächen: pruefen:sg-klick
 //   varianten   Pfeile über den Karten, Anordnung rechts/links/ganz: Lupe
 //               trifft (elementFromPoint) und öffnet; overlay: Vollbild-Knopf
 //               öffnet das Theater; Schalter aus: keine Lupe, kein Dialog,
@@ -125,15 +131,36 @@ const tipp = (loc) => loc.evaluate((e) => {
   return { text: s.content, label: e.getAttribute('aria-label') || '', sichtbar: s.visibility === 'visible' && s.opacity === '1' }
 })
 const tippOk = (t) => t.sichtbar && t.text === JSON.stringify(t.label)
+// Lupe ohne Symbol (08.12.2026): leer heißt kein Inhalt, keine Fläche
+const aussehen = (loc) => loc.evaluate((e) => {
+  const s = getComputedStyle(e)
+  const leer = e.childElementCount === 0 && s.backgroundColor === 'rgba(0, 0, 0, 0)' && ['none', 'normal'].includes(getComputedStyle(e, '::after').content)
+  const rahmen = s.outlineStyle !== 'none' || s.boxShadow !== 'none'
+  return { leer, rahmen, text: `${leer ? 'kein Symbol' : 'Symbol oder Fläche sichtbar'}, ${rahmen ? 'Rahmen' : 'kein Rahmen'}` }
+})
+// Mit Maus oder Touch geöffnet und geschlossen: auf dem Bild bleibt nichts stehen
+async function pruefeNachZeiger (p, wo, lupeLoc, dSel, handy) {
+  for (const weg of ['Esc', 'Knopf']) {
+    await p.evaluate(() => document.activeElement?.blur())
+    const b = lupeLoc.locator('xpath=..').locator('img, video').first()
+    await b.scrollIntoViewIfNeeded(); await warte(p, 400)
+    if (handy) await b.tap(); else await b.click()
+    await warte(p, RUHE)
+    const auf = await p.locator(`${dSel}[open]`).count() === 1
+    if (weg === 'Esc') await p.keyboard.press('Escape'); else await p.locator(`${dSel} [data-lightbox-action="close"]`).click()
+    await warte(p, RUHE + 300)
+    const t = await aussehen(lupeLoc)
+    const zu = await p.locator(`${dSel}[open]`).count() === 0
+    melde(wo, `nach-zeiger-${weg.toLowerCase()}`, auf && zu && t.leer && !t.rahmen, `geöffnet ${auf}, geschlossen ${zu}, ${t.text}`)
+  }
+}
 async function pruefeLupeUndTipp (p, wo, lupeLoc, vollLoc) {
   await lupeLoc.scrollIntoViewIfNeeded()
-  const farbe = await lupeLoc.evaluate((e) => { const s = getComputedStyle(e); const i = e.querySelector('svg'); return { bg: s.backgroundColor, fg: s.color, strich: i ? getComputedStyle(i).stroke : '' } })
-  melde(wo, 'lupe-farbe', farbe.bg === 'rgb(0, 0, 0)' && farbe.fg === 'rgb(255, 255, 255)', `Fläche ${farbe.bg}, Lupe ${farbe.fg}`)
+  const ruhe = await aussehen(lupeLoc)
+  melde(wo, 'lupe-unsichtbar', ruhe.leer && !ruhe.rahmen, ruhe.text)
   await tastaturFokus(p, lupeLoc)
-  const an = await tipp(lupeLoc)
-  await p.keyboard.press('Escape'); await warte(p, 150)
-  const nachEsc = await tipp(lupeLoc)
-  melde(wo, 'tooltip-lupe', tippOk(an) && !nachEsc.sichtbar, `Fokus: ${an.sichtbar ? 'sichtbar' : 'unsichtbar'} ${an.text}; nach Esc ${nachEsc.sichtbar ? 'sichtbar' : 'weg'}`)
+  const fokus = await aussehen(lupeLoc)
+  melde(wo, 'lupe-fokusrahmen', fokus.leer && fokus.rahmen, fokus.text)
   if (vollLoc && await vollLoc.count()) {
     await vollLoc.scrollIntoViewIfNeeded()
     await tastaturFokus(p, vollLoc)
@@ -269,6 +296,17 @@ for (const breite of a.breiten.split(',').map(Number).filter(Boolean)) {
 
     // --- zoom --------------------------------------------------------------
     const m0 = await mitte()
+    if (breite > 600) {
+      const lage = async () => ({ st: stufeZahl((await zustand()).stufe), c: await p.evaluate(() => getComputedStyle(document.querySelector('dialog.nc-lightbox[open] .nc-lightbox__image')).cursor) })
+      const a = await lage()
+      await p.mouse.click(m0.x, m0.y); await warte(p, RUHE); const b = await lage()
+      await p.mouse.down(); await p.mouse.move(m0.x - 60, m0.y, { steps: 4 }); const z = await lage()
+      await p.mouse.up(); await warte(p, RUHE); const n = await lage()
+      await p.mouse.click(m0.x, m0.y); await warte(p, RUHE); const c = await lage()
+      melde(breite, 'lupen-zeiger', a.c === 'zoom-in' && b.st > 100 && b.c === 'zoom-out' && z.c === 'grabbing' && n.st === b.st && n.c === 'zoom-out' && c.st === 100 && c.c === 'zoom-in',
+        `eingepasst ${a.c}, Klick ${b.st} % ${b.c}, Ziehen ${z.c}, danach ${n.st} % ${n.c}, Klick ${c.st} % ${c.c}`)
+      await warte(p, 600)
+    }
     await p.mouse.dblclick(m0.x, m0.y); await warte(p, RUHE)
     const nachDoppel = stufeZahl((await zustand()).stufe)
     await p.locator('dialog.nc-lightbox [data-lightbox-action="fit"]').click(); await warte(p, RUHE)
@@ -328,15 +366,12 @@ for (const breite of a.breiten.split(',').map(Number).filter(Boolean)) {
     melde(breite, 'bedienbar', !s.offen, `offen ${s.offen}`)
     await zu()
 
-    // --- lupe: sichtbar und per Enter --------------------------------------
+    await pruefeNachZeiger(p, breite, lupe(0), 'dialog.nc-lightbox', handy)
+    // --- lupe: Tipp auf das Bild bzw. Enter ---------------------------------
     if (handy) {
-      const deckkraft = await lupe(0).evaluate((e) => getComputedStyle(e).opacity)
-      melde(breite, 'lupe-touch-sichtbar', deckkraft === '1', `opacity ${deckkraft}`)
-      await lupe(0).tap(); await warte(p, RUHE)
+      await lupe(0).locator('xpath=..').locator('img').tap(); await warte(p, RUHE)
     } else {
-      await lupe(0).focus(); await warte(p, 300)
-      const deckkraft = await lupe(0).evaluate((e) => getComputedStyle(e).opacity)
-      melde(breite, 'lupe-fokus-sichtbar', deckkraft === '1', `opacity ${deckkraft}`)
+      await tastaturFokus(p, lupe(0))
       await p.keyboard.press('Enter'); await warte(p, RUHE)
     }
     s = await zustand()
@@ -383,11 +418,12 @@ for (const breite of a.breiten.split(',').map(Number).filter(Boolean)) {
     const b2 = await m2.boundingBox()
     await p.mouse.click(b2.x + b2.width * 0.3, b2.y + b2.height * 0.7); await warte(p, RUHE)
     const nachKarte = (await zustand()).offen
+    await zu()
     const kopie = p.locator('.nc-story-gallery__card--clone .nc-story-gallery__zoom')
     await kopie.scrollIntoViewIfNeeded()
-    await kopie.click(); await warte(p, RUHE)
+    await kopie.evaluate((x) => x.click()); await warte(p, RUHE)
     s = await zustand()
-    melde(breite, 'endlos', !nachKarte && s.offen && s.zaehler === 'Bild 2 von 4', `Karte öffnet ${nachKarte}, Kopie von Karte 2 öffnet „${s.zaehler}“`)
+    melde(breite, 'endlos', nachKarte && s.offen && s.zaehler === 'Bild 2 von 4', `Karte öffnet ${nachKarte}, Kopie von Karte 2 öffnet „${s.zaehler}“`)
     await zu()
 
     // --- varianten ---------------------------------------------------------------
@@ -396,12 +432,12 @@ for (const breite of a.breiten.split(',').map(Number).filter(Boolean)) {
       await p.setContent(seite(false, mehr), { waitUntil: 'load' })
       await warte(p, 300)
       await lupe(0).scrollIntoViewIfNeeded()
-      await lupe(0).hover().catch(() => {})
       await warte(p, 300)
-      const trifft = await lupe(0).evaluate((e) => { const r = e.getBoundingClientRect(); const t = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return !!t && e.contains(t) })
-      await lupe(0).click(); await warte(p, RUHE)
+      const bild0 = lupe(0).locator('xpath=..').locator('img')
+      const trifft = await bild0.evaluate((e) => { const r = e.getBoundingClientRect(); return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) === e && getComputedStyle(e).cursor === 'zoom-in' })
+      await bild0.click(); await warte(p, RUHE)
       s = await zustand()
-      let info = `Lupe trifft ${trifft}, „${s.zaehler}“`
+      let info = `Bild trifft ${trifft}, „${s.zaehler}“`
       let ok = trifft && s.offen && s.zaehler === 'Bild 1 von 4'
       await zu()
       if (mehr.navigation === 'overlay') {
@@ -501,13 +537,13 @@ async function pruefeGalerie (p, kontext, wo, g, handy) {
       dialog: id ? sek.querySelectorAll(`dialog.nc-lightbox#${CSS.escape(id)}`).length : 0,
       vollbild: sek.querySelectorAll('.nc-story-gallery__fullscreen').length,
       loop: el.dataset.loop === 'on',
-      flaeche: el.querySelectorAll('[data-lightbox-flaeche]').length,
+      flaeche: orig.filter((k) => k.matches('[data-lightbox-flaeche]')).length,
       punkte: lupen.findIndex((l) => l.dataset.lightboxPunkte),
       titel: lupen.map((l) => l.getAttribute('aria-label')),
     }
   })
   const n = daten.lupen
-  melde(wo, 'markup', n > 0 && n === daten.mitMedium && daten.dialog === 1 && (!daten.loop || (kopie.anzahl > 0 && kopie.anzahl === kopie.ausTab)) && (daten.loop ? daten.flaeche === 0 : daten.flaeche === n),
+  melde(wo, 'markup', n > 0 && n === daten.mitMedium && daten.dialog === 1 && (!daten.loop || (kopie.anzahl > 0 && kopie.anzahl === kopie.ausTab)) && daten.flaeche === n,
     `Karten ${daten.karten}, mit Bild/Video ${daten.mitMedium}, Lupen ${n}, Dialog ${daten.dialog}, Vollbild ${daten.vollbild}, Endlos ${daten.loop}, Fläche ${daten.flaeche}, Kopien ${kopie.ausTab}/${kopie.anzahl} aus der Tab-Folge`)
   if (!n || daten.dialog !== 1) return
   const dSel = `dialog.nc-lightbox#${daten.id}`
@@ -593,6 +629,8 @@ async function pruefeGalerie (p, kontext, wo, g, handy) {
   s = await zustand()
   melde(wo, 'schliessen-esc', !s.offen && s.fokusLabel === daten.titel[0], `offen ${s.offen}, Fokus „${s.fokusLabel}“`)
 
+  await pruefeNachZeiger(p, wo, lupe(0), dSel, handy)
+
   // --- endlos bzw. ganze Karte -------------------------------------------
   if (n > 1) {
     const medium = gal.locator('.nc-story-gallery__card:not(.nc-story-gallery__card--clone)').nth(1).locator('.nc-story-gallery__media')
@@ -606,7 +644,7 @@ async function pruefeGalerie (p, kontext, wo, g, handy) {
     const karteZaehler = s.zaehler
     await zu()
     if (daten.loop) {
-      const ok = !karteOeffnet && kopie.anzahl > 0 && kopie.zaehler === `Bild ${kopie.erwartet} von ${n}`
+      const ok = karteOeffnet && karteZaehler === `Bild 2 von ${n}` && kopie.anzahl > 0 && kopie.zaehler === `Bild ${kopie.erwartet} von ${n}`
       const kopieOk = `letzte Kopie öffnet „${kopie.zaehler}“ (Original mit derselben Quelle: ${kopie.erwartet})`
       melde(wo, 'endlos', ok, `Klick auf Karte öffnet ${karteOeffnet}, ${kopieOk}`)
     } else {

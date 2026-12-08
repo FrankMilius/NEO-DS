@@ -249,7 +249,7 @@ describe('Bewegung-Block: Zustände und Aufbau', () => {
     expect(unten.querySelector('.nc-story-gallery__paddle--prev').disabled).toBe(true)
   })
 
-  it('story-gallery: Lupe je Karte, ganze Karte ohne Endlos-Modus, Vollbild vor den Pfeilen, eine Lightbox (I29 Phase 5)', () => {
+  it('story-gallery: Lupe je Karte, ganze Karte oeffnet, Vollbild vor den Pfeilen, eine Lightbox (I29 Phase 5)', () => {
     const [unten] = alle('story-gallery', 'navigation')
     const dialog = unten.querySelector('dialog.nc-lightbox')
     expect(dialog).not.toBeNull()
@@ -268,10 +268,11 @@ describe('Bewegung-Block: Zustände und Aufbau', () => {
     const knopfVoll = unten.querySelector('.nc-story-gallery__fullscreen')
     expect(knopfVoll.getAttribute('aria-controls')).toBe(dialog.id)
     expect(knopfVoll.dataset.lightboxAnsicht).toBe('theater')
-    // Endlos-Modus: nur die Lupe oeffnet, der Klick in die Karte blaettert
+    // Endlos-Modus: auch dort oeffnet die ganze Karte, geblaettert wird nur
+    // in den Randflaechen (08.12.2026)
     const [schleife] = alle('story-gallery', 'loop')
     expect(schleife.querySelector('.nc-story-gallery__zoom')).not.toBeNull()
-    expect(schleife.querySelector('[data-lightbox-flaeche]')).toBeNull()
+    expect(schleife.querySelectorAll('.nc-story-gallery__card[data-lightbox-flaeche]')).toHaveLength(schleife.querySelectorAll('.nc-story-gallery__card').length)
     // Schalter aus: weder Lupe noch Vollbild noch Lightbox
     const [an, aus] = alle('story-gallery', 'bildansicht')
     expect(an.querySelector('.nc-story-gallery__zoom')).not.toBeNull()

@@ -1,5 +1,5 @@
 # lightbox Component Spec
-> Version 1.4.0 | Status: stable | Layer: organism
+> Version 1.5.0 | Status: stable | Layer: organism
 
 Tags: `organisms`, `overlay`, `media`, `gallery`, `website`
 
@@ -12,7 +12,7 @@ Root element: `.nc-lightbox`
 | bar | `.nc-lightbox__bar` | Yes | Obere Leiste: Zähler „Bild 3 von 6“ (.nc-lightbox__count, aria-live="polite"), Zoomknöpfe mit Zoomstufe (.nc-lightbox__zoom, nur Lightbox), Detailpunkte, Autoplay (nur Theater), Vollbild und Schließen. |
 | button | `.nc-lightbox__button` | Yes | Runder Knopf mit Tabler-Symbol (aria-hidden) und aria-label. Umschalter tragen aria-pressed; gedrückt in Akzentfarbe. data-lightbox-action nennt die Aktion: zoom-out, zoom-in, fit, punkte, play, theater, close. |
 | zoom-level | `.nc-lightbox__zoom-level` | No | <output> mit der Zoomstufe in Prozent der eingepassten Größe („100 %“). |
-| stage | `.nc-lightbox__stage` | Yes | Bühne: nimmt Zeiger, Rad und Gesten auf (touch-action: none). Eingepasst Zeiger „zoom-in“, gezoomt „grab“ (.is-zoomed). |
+| stage | `.nc-lightbox__stage` | Yes | Bühne: nimmt Zeiger, Rad und Gesten auf (touch-action: none). Zeiger über dem Bild: „zoom-in“, gezoomt „zoom-out“ (.is-zoomed), beim Ziehen „grabbing“ (.is-dragging). |
 | layer | `.nc-lightbox__layer` | Yes | Bildebene in Originalmaßen (Breite/Höhe des Bildes in px), verschoben und skaliert per transform (Ursprung oben links). Darin das Bild (.nc-lightbox__image) oder das Video (.nc-lightbox__video) und die Detailpunkte. |
 | punkt | `.nc-lightbox__punkt` | No | Detailpunkt als Knopf (aria-label „Detail 1: …“), Lage in Prozent der Bildgröße (left/top). Bleibt beim Zoomen gleich groß (Kehrwert der Skalierung in --_lightbox-inv). Sichtbar nur mit .is-punkte an der Bühne; der gewählte trägt .is-active. Pulsiert nicht bei reduzierter Bewegung. |
 | nav | `.nc-lightbox__nav` | No | Blätterknöpfe links und rechts auf der Bühne (--prev, --next), zusammen mit .nc-lightbox__button. |

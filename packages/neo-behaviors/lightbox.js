@@ -22,7 +22,8 @@
 //
 // Zoom (Rechnung in _zoom.js): eingepasst mit Rand, bis 4-fach davon
 // (mindestens 1,6-fach des Originals). Knoepfe und Tasten × 1,5 zur Mitte,
-// Doppelklick/-tipp 2,5-fach am Zeiger, Mausrad exp(−deltaY × 0,0018),
+// Mausklick und Doppeltipp 2,5-fach am Zeiger, noch einmal passt ein
+// (Systemzeiger zoom-in/zoom-out, beim Ziehen grabbing), Mausrad exp(−deltaY × 0,0018),
 // zwei Finger, Ziehen bei Zoom. Eingepasst: Wischen ab 60 px blaettert,
 // nach unten ziehen ab 100 px schliesst (reason swipe).
 // Knopf-Zoom gleitet (.is-animated), bei reduzierter Bewegung nie (G3).
@@ -47,8 +48,8 @@
 //
 // Story Gallery (Phase 5): Ausloeser in [aria-hidden="true"] (Kopien im
 // Endlos-Modus) zaehlen nicht, oeffnen aber das Original mit derselben
-// Quelle. Ein Klick in [data-lightbox-flaeche] (ganze Karte) oeffnet ueber
-// den Ausloeser darin, nicht auf Bedienbarem.
+// Quelle. Ein Klick auf das Bild (oder Video ohne Bedienleiste) in
+// [data-lightbox-flaeche] oeffnet ueber den Ausloeser darin.
 //
 // Ereignisse: lightbox-open { index, view }, lightbox-close { reason },
 // lightbox-change { index }, lightbox-zoom { stufe }, lightbox-punkt
@@ -588,17 +589,33 @@ export const lightbox = {
       }
     }, { signal })
 
-    // --- Karte als Flaeche (Story Gallery, Einstieg A) ------------------------
-    // Klick in [data-lightbox-flaeche] oeffnet ueber den Ausloeser darin,
-    // ausser auf Bedienbarem (Hotspot, Regler, Video, Lupe selbst)
+    // Ohne Tastatur geoeffnet (Maus, Touch, Direktlink): Der Browser wertet den
+    // Fokus, der beim Schliessen zurueckkehrt, als Tastaturfokus.
+    // [data-lightbox-still] nimmt dem Ausloeser den Rahmen, bis der Fokus ihn
+    // wieder verlaesst (08.12.2026, Befund Frank).
+    const oeffneStill = (/** @type {HTMLElement} */ aus) => {
+      aus.setAttribute('data-lightbox-still', '')
+      steuer?.oeffne(aus)
+      d.addEventListener('close', () => {
+        const frei = () => aus.removeAttribute('data-lightbox-still')
+        if (aus === dok.activeElement) aus.addEventListener('blur', frei, { once: true, signal })
+        else frei()
+      }, { once: true, signal })
+    }
+
+    // --- Bild als Flaeche (Story Gallery, Feature List) -----------------------
+    // Klick auf das Bild in [data-lightbox-flaeche] oeffnet ueber den Ausloeser
+    // darin (bis 08.12.2026 die ganze Karte), ausser in Bedienbarem (Hotspot,
+    // Regler, Video mit Bedienleiste)
     dok.addEventListener('click', (e) => {
       const ziel = /** @type {Element} */ (e.target)
       const f = ziel.closest?.('[data-lightbox-flaeche]')
       // Bedienbares nur innerhalb der Karte: die Spur selbst traegt tabindex
-      const bedien = ziel.closest('a, button, input, select, textarea, label, video, [tabindex]')
-      if (!f || d.open || (bedien && f.contains(bedien))) return
+      const bedien = ziel.closest('a, button, input, select, textarea, label, video[controls], [tabindex]')
+      if (!f || d.open || !ziel.closest('img, video') || (bedien && f.contains(bedien))) return
       const aus = /** @type {HTMLElement|undefined} */ ([...f.querySelectorAll('[data-lightbox-src][aria-controls]')].find((x) => x.getAttribute('aria-controls') === d.id))
-      if (aus) steuer?.oeffne(aus)
+      if (!aus) return
+      oeffneStill(aus)
     }, { signal })
 
     // --- Zeiger und Gesten ------------------------------------------------
@@ -613,11 +630,15 @@ export const lightbox = {
       zoomeAuf(z.k * Math.exp(-e.deltaY * RAD), p.x, p.y)
     }, { signal, passive: false })
 
-    // Touch zoomt ueber den Doppeltipp (unten); den dblclick, den Chromium
-    // danach feuert, nicht noch einmal (sonst wieder eingepasst)
+    // Touch zoomt ueber den Doppeltipp (unten); die Klicks, die der Browser
+    // danach feuert, zaehlen nicht (sonst wieder eingepasst)
     let zeigerArt = 'mouse'
-    buehne.addEventListener('dblclick', (e) => {
-      if (aufKnopf(e.target) || zeigerArt !== 'mouse') return
+    // Maus: ein Klick vergroessert bzw. passt ein, wie der Zeiger es zeigt
+    // (08.12.2026). Der zweite Klick eines Doppelklicks zaehlt nicht, sonst
+    // hoebe er den ersten auf; nach dem Ziehen ebenfalls nicht.
+    let gezogen = false
+    buehne.addEventListener('click', (e) => {
+      if (!ebene.contains(/** @type {Node} */ (e.target)) || aufKnopf(e.target) || zeigerArt !== 'mouse' || gezogen || e.detail > 1 || (film && !film.hidden)) return
       const p = punktIn(e)
       doppel(p.x, p.y)
     }, { signal })
@@ -635,9 +656,11 @@ export const lightbox = {
 
     buehne.addEventListener('pointerdown', (e) => {
       zeigerArt = e.pointerType || 'mouse'
+      gezogen = false
       if (aufKnopf(e.target) || (e.pointerType === 'mouse' && e.button !== 0)) return
       zeiger.set(e.pointerId, punktIn(e))
-      try { buehne.setPointerCapture?.(e.pointerId) } catch { /* nicht jeder Zeiger laesst sich fangen */ }
+      // Am Bild gefangen, wenn der Druck dort beginnt: Zeiger und Klick gehoeren ihm
+      try { (ebene.contains(/** @type {Node} */ (e.target)) ? ebene : buehne).setPointerCapture?.(e.pointerId) } catch { /* nicht jeder Zeiger laesst sich fangen */ }
       if (zeiger.size === 1) {
         const p = punktIn(e)
         start = { x: p.x, y: p.y, zx: z.x, zy: z.y, gezoomt: stufe() > 1.001, bewegt: false, typ: e.pointerType }
@@ -660,7 +683,8 @@ export const lightbox = {
       if (!start || warKneifen) return
       const dx = p.x - start.x
       const dy = p.y - start.y
-      if (Math.hypot(dx, dy) > TIPP_PX) start.bewegt = true
+      if (Math.hypot(dx, dy) > TIPP_PX) { start.bewegt = true; gezogen = true }
+      buehne.classList.toggle('is-dragging', start.gezoomt && start.bewegt)
       if (start.gezoomt) setze({ k: z.k, x: start.zx + dx, y: start.zy + dy })
     }, { signal })
 
@@ -671,6 +695,7 @@ export const lightbox = {
       zeiger.delete(e.pointerId)
       if (zeiger.size < 2) kneifen = null
       if (zeiger.size || !start) return
+      buehne.classList.remove('is-dragging')
       const s = start
       start = null
       if (warKneifen || e.type === 'pointercancel') return
@@ -692,7 +717,7 @@ export const lightbox = {
     const treffer = anker && ansicht.location.hash.match(new RegExp(`^#${anker.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}-(\\d+)$`))
     if (treffer) {
       const ziel = ausloeser()[Number(treffer[1]) - 1]
-      if (ziel) steuer?.oeffne(ziel)
+      if (ziel) oeffneStill(ziel)
     }
   }
 }

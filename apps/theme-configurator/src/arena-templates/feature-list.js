@@ -15,7 +15,13 @@
 // Rahmen frame (.nc-media-frame) und als nc-shot: NeoBehaviors.shotAufbauen
 // macht den Medienbereich selbst zu .nc-shot[data-nc-shot] mit
 // img.nc-shot__img.
+//
+// Achse vergroessern (08.12.2026, Vorgabe off): on = Lupe
+// .nc-feature-list__zoom im Medienbereich, der mit data-lightbox-flaeche als
+// Ganzes die Lightbox oeffnet; der Dialog steht am Ende der Section, ohne
+// Direktlink (wie story-gallery).
 import { BILD_SRC, HAKEN_KREIS } from './_helfer.js'
+import { lightbox, LIGHTBOX_BILD } from './_lightbox.js'
 import { vorgabe, SCREEN_SRC, desktop } from './_bloecke-1.js'
 
 const PUNKTE = [
@@ -36,12 +42,18 @@ const vorlage = (zelle, m) => {
       if (!klassen.includes(k)) klassen.push(k)
     }
   }
+  const gross = medium && m.wert('vergroessern') === 'on'
+  const lbId = `${m.uid}-lightbox`
+  const flaeche = gross ? ' data-lightbox-flaeche' : ''
+  const lupe = gross
+    ? `<button type="button" class="nc-feature-list__zoom" aria-haspopup="dialog" aria-controls="${lbId}" aria-label="Bild vergrößern: Anmeldemaske" data-lightbox-src="${LIGHTBOX_BILD}" data-lightbox-breite="1400" data-lightbox-hoehe="1050" data-lightbox-titel="Anmeldemaske"></button>`
+    : ''
   return `
 <section class="nc-section ${klassen.join(' ')}"${m.attrs}>
 <div class="nc-container nc-feature-list__inner">
 ${medium ? (vorgabe(m, 'medium', 'geraet') === 'bild'
-    ? `<div class="nc-feature-list__media nc-media-frame nc-shot" data-nc-shot="none"><img src="${BILD_SRC}" alt="Anmeldemaske" loading="lazy" decoding="async" class="nc-shot__img"></div>`
-    : `<div class="nc-feature-list__media nc-feature-list__media--device"><div class="nc-device"><div class="nc-device__screen"><img src="${SCREEN_SRC}" alt="Login" loading="lazy" decoding="async"></div></div></div>`) : ''}
+    ? `<div class="nc-feature-list__media nc-media-frame nc-shot" data-nc-shot="none"${flaeche}><img src="${BILD_SRC}" alt="Anmeldemaske" loading="lazy" decoding="async" class="nc-shot__img">${lupe}</div>`
+    : `<div class="nc-feature-list__media nc-feature-list__media--device"${flaeche}><div class="nc-device"><div class="nc-device__screen"><img src="${SCREEN_SRC}" alt="Login" loading="lazy" decoding="async"></div></div>${lupe}</div>`) : ''}
 <div class="nc-feature-list__content">
 <div class="nc-section-header nc-section-header--flush">
 <span class="nc-section-header__label">Authentifizierung und Login</span>
@@ -56,7 +68,7 @@ ${PUNKTE.map((p) => `<li class="nc-feature-list__item"><span class="nc-feature-l
 <div class="nc-feature-list__cta"><a class="nc-button nc-button--accent nc-button--lg" href="#" onclick="return false"><span>Mehr zur Sicherheit</span></a></div>
 </div>
 </div>
-</section>`
+${gross ? lightbox({ attrs: ` id="${lbId}" data-lightbox-anker=""`, inline: false }) + '\n' : ''}</section>`
 }
 
 // Rahmen ra-desktop: fuer die Seitenbreite gebaut (Plan v3, Phase 4)

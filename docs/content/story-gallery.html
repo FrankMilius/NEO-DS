@@ -7,7 +7,7 @@
         <p class="docs__subtitle">
         Horizontale Scroll-Galerie mit Bildkarten: jedes Medium steht auf einer get&ouml;nten Medienfl&auml;che, darunter Titel
         und Text; davor ein linksb&uuml;ndiger Kopf, darunter eine Fu&szlig;leiste mit Fortschritt und Pfeilen. Seit Version
-        1.14.0 &ouml;ffnet eine Lupe das Bild der Karte in der <a href="./lightbox-docs.html">Lightbox</a>, der Knopf
+        1.14.0 &ouml;ffnet ein Klick auf das Bild der Karte die <a href="./lightbox-docs.html">Lightbox</a>, der Knopf
         &bdquo;Galerie im Vollbild&ldquo; den Theatermodus. Kanonische Klasse: <code class="docs__token">.nc-story-gallery</code>.
       </p>
       </div>
@@ -54,8 +54,9 @@
                   <code>ganz</code>, sonst <code>unten</code>.</td></tr>
                 <tr><td>Endlos (<code>loop</code>)</td><td><code>off</code>, <code>on</code></td><td>
                   <code class="docs__token">.nc-story-gallery--loop</code>: endlose Spur aus Kopien, Fu&szlig;leiste mit Fortschritt
-                  je Runde und zus&auml;tzlich das Cursor-Paddle, das der Maus folgt; ein Linksklick bl&auml;ttert, au&szlig;er auf
-                  bedienbaren Teilen.</td></tr>
+                  je Runde und zus&auml;tzlich das Cursor-Paddle. Es folgt der Maus nur in den Randfl&auml;chen links und rechts auf H&ouml;he der Bilder
+                  (<code class="docs__token">--nc-story-gallery-edge-width</code>, ab 769&nbsp;px); ein Linksklick dort bl&auml;ttert,
+                  au&szlig;er auf bedienbaren Teilen.</td></tr>
                 <tr><td>Vergr&ouml;&szlig;ern (<code>vergroessern</code>)</td><td><code>on</code> (Vorgabe), <code>off</code></td><td>
                   Lupe je Originalkarte und eine Lightbox je Galerie. Ausgeschaltet keine Lupe und keine Lightbox.</td></tr>
                 <tr><td>Vollbild (<code>vollbild</code>)</td><td><code>on</code> (Vorgabe), <code>off</code></td><td>
@@ -98,15 +99,12 @@
           <section class="docs__section" id="sg-bildansicht">
             <h2 class="docs__section-title">Einstieg in die Bildansicht</h2>
             <ul>
-              <li>Die Lupe <code class="docs__token">.nc-story-gallery__zoom</code> sitzt oben rechts auf der Medienfl&auml;che
-                (Innenabstand der B&uuml;hne plus <code class="docs__token">--nc-story-gallery-zoom-offset</code>) und &ouml;ffnet
-                die Lightbox mit dem Bild der Karte.</li>
-              <li>Mit der Maus erscheint sie beim &Uuml;berfahren der Karte und bei Tastaturfokus in der Karte; auf
-                Touch-Ger&auml;ten (<code>@media (hover: none)</code>) ist sie immer sichtbar.</li>
-              <li>Ohne Endlos-Modus tr&auml;gt die Karte <code>data-lightbox-flaeche</code>: ein Klick auf die ganze Karte
-                &ouml;ffnet &uuml;ber die Lupe darin, au&szlig;er auf Bedienbarem (Hotspot, Regler, Video, Lupe selbst). Das Medium
-                zeigt dann den Zeiger <code>zoom-in</code>.</li>
-              <li>Im Endlos-Modus bl&auml;ttert der Klick auf die Karte; dort &ouml;ffnet nur die Lupe.</li>
+              <li>Die Lupe <code class="docs__token">.nc-story-gallery__zoom</code> ist ein unsichtbarer Knopf &uuml;ber der
+                Medienfl&auml;che und &ouml;ffnet die Lightbox mit dem Bild der Karte.</li>
+              <li>Tastaturfokus zeigt einen Rahmen um das Bild. Ein eigenes Symbol hat sie nicht mehr (seit Version 1.16.0); haben Maus oder Touch ge&ouml;ffnet, erscheint nach dem Schlie&szlig;en auch kein Rahmen (<code>data-lightbox-still</code>).</li>
+              <li>Die Karte tr&auml;gt <code>data-lightbox-flaeche</code>: ein Klick oder Tipp auf das Bild &ouml;ffnet &uuml;ber die
+                Lupe. Nur &uuml;ber dem Bild ist der Zeiger <code>zoom-in</code>, nicht &uuml;ber Rand, Titel und Text.</li>
+              <li>Im Endlos-Modus gilt das zwischen den Randfl&auml;chen; in einer Randfl&auml;che bl&auml;ttert der Klick (seit Version 1.16.0).</li>
               <li>Kopien im Endlos-Modus tragen <code>aria-hidden</code> und z&auml;hlen nicht als eigene Bilder; ihre Lupe
                 &ouml;ffnet das Original mit derselben Quelle.</li>
               <li>Die Lupe tr&auml;gt die Angaben f&uuml;r die Lightbox: <code>data-lightbox-src</code>, <code>-srcset</code>,
@@ -280,6 +278,7 @@
       <tr><td><code class="docs__token">--nc-story-gallery-paddle-shadow</code></td><td>var(--fnd-shadow-md)</td><td></td></tr>
       <tr><td><code class="docs__token">--nc-story-gallery-paddle-disabled-opacity</code></td><td>—</td><td></td></tr>
       <tr><td><code class="docs__token">--nc-story-gallery-cursor-paddle-is-visible-opacity</code></td><td>—</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-edge-width</code></td><td>clamp(4.5rem, 8vw, 10rem)</td><td></td></tr>
     </tbody>
     </table>
   </div>
@@ -321,19 +320,6 @@
       <tr><td><code class="docs__token">--nc-story-gallery-progress-track</code></td><td>color-mix(in oklab, var(--fnd-color-text-primary) 15%, transparent)</td><td></td></tr>
       <tr><td><code class="docs__token">--nc-story-gallery-progress-bar</code></td><td>var(--fnd-color-text-primary)</td><td></td></tr>
       <tr><td><code class="docs__token">--nc-story-gallery-footer-spacing-min</code></td><td>12px</td><td></td></tr>
-    </tbody>
-    </table>
-  </div>
-  <h3 class="docs__section-title" style="font-size: var(--fnd-typography-heading-s-font-size);">Lupe</h3>
-  <div class="nc-data-table nc-data-table--static nc-data-table--striped">
-    <table class="nc-data-table__table">
-    <thead><tr><th>Token</th><th>Wert</th><th>Beschreibung</th></tr></thead>
-    <tbody>
-      <tr><td><code class="docs__token">--nc-story-gallery-zoom-size</code></td><td>var(--nc-story-gallery-paddle-size)</td><td></td></tr>
-      <tr><td><code class="docs__token">--nc-story-gallery-zoom-offset</code></td><td>var(--fnd-spacing-03)</td><td></td></tr>
-      <tr><td><code class="docs__token">--nc-story-gallery-zoom-bg</code></td><td>var(--fnd-color-always-dark)</td><td></td></tr>
-      <tr><td><code class="docs__token">--nc-story-gallery-zoom-color</code></td><td>var(--fnd-color-always-light)</td><td></td></tr>
-      <tr><td><code class="docs__token">--nc-story-gallery-zoom-shadow</code></td><td>var(--nc-story-gallery-paddle-shadow)</td><td></td></tr>
     </tbody>
     </table>
   </div>
@@ -498,6 +484,7 @@
       <tr><td><code class="docs__token">--nc-story-gallery-paddle-shadow</code></td><td>var(--fnd-shadow-md)</td><td>var(--fnd-shadow-md)</td></tr>
       <tr><td><code class="docs__token">--nc-story-gallery-paddle-disabled-opacity</code></td><td>—</td><td>&mdash;</td></tr>
       <tr><td><code class="docs__token">--nc-story-gallery-cursor-paddle-is-visible-opacity</code></td><td>—</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-story-gallery-edge-width</code></td><td>clamp(4.5rem, 8vw, 10rem)</td><td>&mdash;</td></tr>
       <tr><td colspan="3" style="padding: var(--fnd-spacing-02); background: var(--fnd-color-background-secondary); font-weight: 600;">Medienflaeche</td></tr>
       <tr><td><code class="docs__token">--nc-story-gallery-stage-bg</code></td><td>var(--nc-story-gallery-stage-bg-akzent)</td><td>&mdash;</td></tr>
       <tr><td><code class="docs__token">--nc-story-gallery-stage-bg-akzent</code></td><td>color-mix(in oklab, var(--fnd-color-background-accent) 12%, var(--fnd-color-background-tertiary))</td><td>&mdash;</td></tr>
@@ -518,12 +505,6 @@
       <tr><td><code class="docs__token">--nc-story-gallery-progress-track</code></td><td>color-mix(in oklab, var(--fnd-color-text-primary) 15%, transparent)</td><td>&mdash;</td></tr>
       <tr><td><code class="docs__token">--nc-story-gallery-progress-bar</code></td><td>var(--fnd-color-text-primary)</td><td>var(--fnd-color-text-primary)</td></tr>
       <tr><td><code class="docs__token">--nc-story-gallery-footer-spacing-min</code></td><td>12px</td><td>&mdash;</td></tr>
-      <tr><td colspan="3" style="padding: var(--fnd-spacing-02); background: var(--fnd-color-background-secondary); font-weight: 600;">Lupe</td></tr>
-      <tr><td><code class="docs__token">--nc-story-gallery-zoom-size</code></td><td>var(--nc-story-gallery-paddle-size)</td><td>&mdash;</td></tr>
-      <tr><td><code class="docs__token">--nc-story-gallery-zoom-offset</code></td><td>var(--fnd-spacing-03)</td><td>var(--fnd-spacing-03)</td></tr>
-      <tr><td><code class="docs__token">--nc-story-gallery-zoom-bg</code></td><td>var(--fnd-color-always-dark)</td><td>var(--fnd-color-always-dark)</td></tr>
-      <tr><td><code class="docs__token">--nc-story-gallery-zoom-color</code></td><td>var(--fnd-color-always-light)</td><td>var(--fnd-color-always-light)</td></tr>
-      <tr><td><code class="docs__token">--nc-story-gallery-zoom-shadow</code></td><td>var(--nc-story-gallery-paddle-shadow)</td><td>&mdash;</td></tr>
     </tbody>
     </table>
   </div>
@@ -543,6 +524,7 @@
     <li>Kartenfläche (I18 Phase 11, 24.11.2026): neo_fe includes/neo_story_gallery.inc (_neo_fe_sg_flaeche) prüft Block-Feld und Kartenschlüssel und gibt nur var(--nc-story-gallery-stage-bg-*), var(--fnd-primitive-&lt;palette&gt;-&lt;stufe&gt;), transparent oder #hex aus; die Vorlage setzt den Wert als --nc-story-gallery-stage-bg im style der Galerie bzw. Karte. Farbfelder im Karten-Editor (js/neo-shot-editor.js) lesen die Paletten aus css/neo-shot-vorschau.css (scripts/baue-shot-vorschau.mjs, kartenflaechenTokens).</li>
     <li>Bildgrößen (I18 Phase 12, 24.11.2026): Für Bilder unter /sites/default/files/ ergänzt _neo_fe_sg_bildgroessen() srcset (nur Stufen kleiner als das Original, größte Stufe neo_sg_original) und _neo_fe_sg_sizes() sizes; eine Karte mit eigenem srcset behält es. Ohne Drupal (lokales PHP) bleibt nur src.</li>
     <li>Bildansicht (I29 Phase 5): Lupe .nc-story-gallery__zoom als letztes Kind von __media; die Lightbox (dialog.nc-lightbox, Recipe lightbox) steht einmal je Galerie hinter dem Footer, ihre id nennen Lupen und __fullscreen in aria-controls. Kartenschlüssel punkte → data-lightbox-punkte (JSON).</li>
+    <li>Randflächen (08.12.2026): neo-story-gallery.js liest die Breite am Cursor-Paddle (max-inline-size) und stoppt den Klick nach dem Blättern, damit die Lightbox nicht aufgeht.</li>
   </ul>
 </section>
 <!-- AUTO:API:END -->
@@ -556,7 +538,7 @@
             <ul>
               <li>Die Lupe ist ein Knopf mit <code>aria-label</code> &bdquo;Bild vergr&ouml;&szlig;ern: Titel&ldquo;,
                 <code>aria-haspopup="dialog"</code> und <code>aria-controls</code> (<code>id</code> der Lightbox); per Tab
-                erreichbar und bei Fokus sichtbar.</li>
+                erreichbar, der Fokus zeigt einen Rahmen um das Bild.</li>
               <li>Der Vollbild-Knopf hat das <code>aria-label</code> &bdquo;Galerie im Vollbild&ldquo;, ebenfalls
                 <code>aria-haspopup="dialog"</code> und <code>aria-controls</code>.</li>
               <li>Die Lightbox bringt Fokus-Falle und <kbd>Esc</kbd>; beim Schlie&szlig;en kehrt der Fokus zum Ausl&ouml;ser

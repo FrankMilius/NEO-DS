@@ -1,5 +1,5 @@
 # story-gallery Component Spec
-> Version 1.15.0 | Status: stable | Layer: organism
+> Version 1.16.0 | Status: stable | Layer: organism
 
 Tags: `display`, `gallery`, `scroll`, `cards`
 
@@ -38,6 +38,7 @@ Root element: `.nc-story-gallery`
 - Kartenfläche (I18 Phase 11, 24.11.2026): neo_fe includes/neo_story_gallery.inc (_neo_fe_sg_flaeche) prüft Block-Feld und Kartenschlüssel und gibt nur var(--nc-story-gallery-stage-bg-*), var(--fnd-primitive-<palette>-<stufe>), transparent oder #hex aus; die Vorlage setzt den Wert als --nc-story-gallery-stage-bg im style der Galerie bzw. Karte. Farbfelder im Karten-Editor (js/neo-shot-editor.js) lesen die Paletten aus css/neo-shot-vorschau.css (scripts/baue-shot-vorschau.mjs, kartenflaechenTokens).
 - Bildgrößen (I18 Phase 12, 24.11.2026): Für Bilder unter /sites/default/files/ ergänzt _neo_fe_sg_bildgroessen() srcset (nur Stufen kleiner als das Original, größte Stufe neo_sg_original) und _neo_fe_sg_sizes() sizes; eine Karte mit eigenem srcset behält es. Ohne Drupal (lokales PHP) bleibt nur src.
 - Bildansicht (I29 Phase 5): Lupe .nc-story-gallery__zoom als letztes Kind von __media; die Lightbox (dialog.nc-lightbox, Recipe lightbox) steht einmal je Galerie hinter dem Footer, ihre id nennen Lupen und __fullscreen in aria-controls. Kartenschlüssel punkte → data-lightbox-punkte (JSON).
+- Randflächen (08.12.2026): neo-story-gallery.js liest die Breite am Cursor-Paddle (max-inline-size) und stoppt den Klick nach dem Blättern, damit die Lightbox nicht aufgeht.
 
 ## Variants
 ### Variant (`variant`)
@@ -147,6 +148,7 @@ Base classes: `nc-story-gallery`
 | `--nc-story-gallery-paddle-shadow` | — | — |
 | `--nc-story-gallery-paddle-disabled-opacity` | — | — |
 | `--nc-story-gallery-cursor-paddle-is-visible-opacity` | — | — |
+| `--nc-story-gallery-edge-width` | — | — |
 
 ### Medienflaeche
 | Token | CSS Property | Override |
@@ -177,21 +179,12 @@ Base classes: `nc-story-gallery`
 | `--nc-story-gallery-progress-bar` | — | — |
 | `--nc-story-gallery-footer-spacing-min` | — | — |
 
-### Lupe
-| Token | CSS Property | Override |
-| --- | --- | --- |
-| `--nc-story-gallery-zoom-size` | — | — |
-| `--nc-story-gallery-zoom-offset` | — | — |
-| `--nc-story-gallery-zoom-bg` | — | — |
-| `--nc-story-gallery-zoom-color` | — | — |
-| `--nc-story-gallery-zoom-shadow` | — | — |
-
 ## Accessibility
 Contrast Target: WCAG AA normal text (4.5:1)
 
 - 2.2.2: Karten-Videos mit eigenem Pause-Knopf (.nc-video-pause, Recipe video); ausser Sicht (auch seitlich aus der Spur) pausiert.
-- Lupe als Knopf mit aria-label „Bild vergrößern: Titel“ und aria-haspopup="dialog", per Tab erreichbar und bei Fokus sichtbar; die Lightbox bringt Fokus-Falle, Esc und Fokus zurück (Recipe lightbox).
-- Lupe und Vollbild-Knopf zeigen ihren Namen als Tooltip bei Überfahren und Tastaturfokus; Esc blendet aus (WCAG 1.4.13). Lupe weiß auf Schwarz (21:1).
+- Lupe als Knopf mit aria-label „Bild vergrößern: Titel“ und aria-haspopup="dialog", per Tab erreichbar, Fokus als Rahmen um das Bild; die Lightbox bringt Fokus-Falle, Esc und Fokus zurück (Recipe lightbox).
+- Der Vollbild-Knopf zeigt seinen Namen als Tooltip; Esc blendet aus (WCAG 1.4.13).
 
 ## Web Components Mapping
 Derived from anatomy for potential `<nc-story-gallery>` custom element:
