@@ -290,16 +290,47 @@ describe('Lightbox: Tastatur (keyboard im Recipe)', () => {
 })
 
 describe('Lightbox: Zeiger und Gesten', () => {
-  it('Doppelklick zoomt auf 250 % am Zeiger, ein zweiter zurueck auf 100 %', () => {
+  const klick = (el, detail = 1) => (el.querySelector('.nc-lightbox__layer') || el).dispatchEvent(new MouseEvent('click', { bubbles: true, detail, clientX: 500, clientY: 400 }))
+
+  it('Mausklick zoomt auf 250 % am Zeiger, ein zweiter zurueck auf 100 % (08.12.2026)', () => {
     const { d, karten, buehneEl } = aufbau()
     karten[0].click()
-    buehneEl.dispatchEvent(new MouseEvent('dblclick', { bubbles: true, clientX: 500, clientY: 400 }))
+    klick(buehneEl)
     expect(stufe(d)).toBe('250 %')
-    buehneEl.dispatchEvent(new MouseEvent('dblclick', { bubbles: true, clientX: 500, clientY: 400 }))
+    expect(buehneEl.classList.contains('is-zoomed')).toBe(true)
+    klick(buehneEl)
     expect(stufe(d)).toBe('100 %')
   })
 
-  it('Doppeltipp (zweimal tippen innerhalb 300 ms) zoomt wie der Doppelklick', () => {
+  it('Mausklick neben das Bild (Buehne) zoomt nicht', () => {
+    const { d, karten, buehneEl } = aufbau()
+    karten[0].click()
+    buehneEl.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1, clientX: 5, clientY: 5 }))
+    expect(stufe(d)).toBe('100 %')
+  })
+
+  it('Doppelklick zaehlt als ein Klick', () => {
+    const { d, karten, buehneEl } = aufbau()
+    karten[0].click()
+    klick(buehneEl, 1); klick(buehneEl, 2)
+    expect(stufe(d)).toBe('250 %')
+    klick(buehneEl, 1); klick(buehneEl, 2)
+    expect(stufe(d)).toBe('100 %')
+  })
+
+  it('Ziehen im gezoomten Bild traegt is-dragging und passt danach nicht ein', () => {
+    const { d, karten, buehneEl } = aufbau()
+    karten[0].click()
+    klick(buehneEl)
+    const maus = (typ, x) => buehneEl.dispatchEvent(new PointerEvent(typ, { bubbles: true, pointerId: 1, pointerType: 'mouse', button: 0, clientX: x, clientY: 400 }))
+    maus('pointerdown', 500); maus('pointermove', 440)
+    expect(buehneEl.classList.contains('is-dragging')).toBe(true)
+    maus('pointerup', 440); klick(buehneEl)
+    expect(buehneEl.classList.contains('is-dragging')).toBe(false)
+    expect(stufe(d)).toBe('250 %')
+  })
+
+  it('Doppeltipp (zweimal tippen innerhalb 300 ms) zoomt wie der Mausklick', () => {
     const { d, karten, buehneEl } = aufbau()
     karten[0].click()
     zeiger(buehneEl, 'pointerdown', 500, 400); zeiger(buehneEl, 'pointerup', 500, 400)
@@ -307,13 +338,13 @@ describe('Lightbox: Zeiger und Gesten', () => {
     expect(stufe(d)).toBe('250 %')
   })
 
-  it('Doppeltipp mit nachfolgendem dblclick des Browsers zoomt nur einmal (I29 Phase 5)', () => {
+  it('Doppeltipp mit nachfolgendem Klick des Browsers zoomt nur einmal (I29 Phase 5)', () => {
     const { d, karten, buehneEl } = aufbau()
     karten[0].click()
     zeiger(buehneEl, 'pointerdown', 500, 400); zeiger(buehneEl, 'pointerup', 500, 400)
     zeiger(buehneEl, 'pointerdown', 502, 401); zeiger(buehneEl, 'pointerup', 502, 401)
-    // Chromium feuert nach einem Doppeltipp zusaetzlich dblclick
-    buehneEl.dispatchEvent(new MouseEvent('dblclick', { bubbles: true, clientX: 502, clientY: 401 }))
+    // Der Browser feuert nach dem Tippen zusaetzlich click
+    klick(buehneEl)
     expect(stufe(d)).toBe('250 %')
   })
 
@@ -874,9 +905,12 @@ describe('Lightbox: Karte als Flaeche, Kopien (I29 Phase 5)', () => {
     return { b, d, karten: [...b.querySelectorAll('.karte')] }
   }
 
-  it('Klick auf die Karte (nicht auf Bedienbares) oeffnet ihr Bild', () => {
+  it('Klick auf das Bild oeffnet, auf Text und Rand nicht (08.12.2026)', () => {
     const { d, karten } = bau(karte(1) + karte(2))
     karten[1].querySelector('.text').click()
+    karten[1].click()
+    expect(d.open).toBe(false)
+    karten[1].querySelector('img').click()
     expect(d.open).toBe(true)
     expect(zaehler(d)).toBe('Bild 2 von 2')
     knopf(d, 'close').click()
@@ -884,11 +918,28 @@ describe('Lightbox: Karte als Flaeche, Kopien (I29 Phase 5)', () => {
     expect(document.activeElement).toBe(karten[1].querySelector('.lupe'))
   })
 
+  it('Nach dem Klick auf das Bild bleibt die Lupe ohne Rahmen, bis der Fokus sie verlaesst (08.12.2026)', () => {
+    const { d, karten } = bau(karte(1) + karte(2))
+    const lupe = karten[0].querySelector('.lupe')
+    karten[0].querySelector('img').click()
+    knopf(d, 'close').click()
+    expect(document.activeElement).toBe(lupe)
+    expect(lupe.hasAttribute('data-lightbox-still')).toBe(true)
+    lupe.blur()
+    expect(lupe.hasAttribute('data-lightbox-still')).toBe(false)
+    // Ueber die Lupe selbst (Enter) geoeffnet: der Rahmen bleibt
+    lupe.focus()
+    lupe.click()
+    knopf(d, 'close').click()
+    expect(document.activeElement).toBe(lupe)
+    expect(lupe.hasAttribute('data-lightbox-still')).toBe(false)
+  })
+
   it('Bedienbares in der Karte und Karten ohne Flaeche oeffnen nicht', () => {
     const { d, karten } = bau(karte(1) + karte(2, { flaeche: false }))
     karten[0].querySelector('input').click()
     expect(d.open).toBe(false)
-    karten[1].querySelector('.text').click()
+    karten[1].querySelector('img').click()
     expect(d.open).toBe(false)
     karten[1].querySelector('.lupe').click()
     expect(d.open).toBe(true)
@@ -898,7 +949,7 @@ describe('Lightbox: Karte als Flaeche, Kopien (I29 Phase 5)', () => {
     const b = buehne(`<div class="spur" tabindex="0"><ul>${karte(1)}</ul></div>${lightboxMarkup({ inline: false, attrs: ' id="lb"' })}`)
     const d = b.querySelector('dialog.nc-lightbox')
     anbinden(b)
-    b.querySelector('.text').click()
+    b.querySelector('img').click()
     expect(d.open).toBe(true)
   })
 

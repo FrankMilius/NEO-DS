@@ -245,8 +245,8 @@
                 <code>data-lightbox-video</code> (Video mit Bedienelementen und Ton).</li>
               <li>Bl&auml;ttern rundum mit den Pfeilkn&ouml;pfen, &larr;/&rarr; und Wischen ab 60&nbsp;px; der Z&auml;hler sagt
                 &bdquo;Bild 3 von 6&ldquo; an.</li>
-              <li>Zoom mit +/&minus;/0 und den Kn&ouml;pfen (&times;&nbsp;1,5), Doppelklick oder Doppeltipp (2,5-fach am Zeiger),
-                Mausrad und zwei Fingern; gezoomt l&auml;sst sich das Bild ziehen. Eingepasst schlie&szlig;t Ziehen nach unten
+              <li>Zoom mit +/&minus;/0 und den Kn&ouml;pfen (&times;&nbsp;1,5), Mausklick oder Doppeltipp (2,5-fach am Zeiger, noch einmal passt ein),
+                Mausrad und zwei Fingern; gezoomt l&auml;sst sich das Bild ziehen. &Uuml;ber dem Bild zeigt der Mauszeiger, was ein Klick tut: <code>zoom-in</code>, vergr&ouml;&szlig;ert <code>zoom-out</code>, beim Ziehen <code>grabbing</code>. Eingepasst schlie&szlig;t Ziehen nach unten
                 ab 100&nbsp;px.</li>
               <li>Direktlink <code>#story-3</code> beim &Ouml;ffnen und Bl&auml;ttern, beim Schlie&szlig;en entfernt; mehrere
                 Galerien auf einer Seite bekommen je eigenen <code>data-lightbox-anker</code>, leer schaltet ihn ab.</li>
@@ -271,7 +271,8 @@
                 Autoplay-Knopf.</li>
               <li>Story Gallery: Ausl&ouml;ser in <code>[aria-hidden="true"]</code> (Kopien im Endlos-Modus) z&auml;hlen
                 nicht mit und &ouml;ffnen das Original mit derselben Quelle. Ein Klick in <code>[data-lightbox-flaeche]</code>
-                (die ganze Karte) &ouml;ffnet &uuml;ber den Ausl&ouml;ser darin, nicht auf Bedienbarem in der Karte
+                (Karte, Medienbereich) auf das Bild &ouml;ffnet &uuml;ber den Ausl&ouml;ser darin, nicht auf Rand, Text und Bedienbarem;
+                nach dem Schlie&szlig;en tr&auml;gt der Ausl&ouml;ser <code>data-lightbox-still</code>, bis der Fokus ihn verl&auml;sst (kein Fokusrahmen)
                 (<a href="./story-gallery-docs.html">Story Gallery</a>).</li>
               <li>Ereignisse <code>lightbox-open</code>, <code>-close</code>, <code>-change</code>, <code>-zoom</code>,
                 <code>-punkt</code>, <code>-play</code>.</li>

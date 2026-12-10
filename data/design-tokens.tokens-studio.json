@@ -14247,6 +14247,11 @@
           "type": "other",
           "description": "Sanfter Rand – Breite"
         },
+        "nc-story-gallery-edge-width": {
+          "value": "clamp(4.5rem, 8vw, 10rem)",
+          "type": "other",
+          "description": "Randfläche zum Blättern – Breite (Endlos-Modus)"
+        },
         "nc-story-gallery-card-height-min": {
           "value": "300px",
           "type": "sizing",
@@ -14426,31 +14431,6 @@
           "value": "{semantic.text-primary}",
           "type": "color",
           "description": "Fortschritt – Balken"
-        },
-        "nc-story-gallery-zoom-size": {
-          "value": "{components.story-gallery.nc-story-gallery-paddle-size}",
-          "type": "sizing",
-          "description": "Lupe Größe"
-        },
-        "nc-story-gallery-zoom-offset": {
-          "value": "{foundation.spacing.03}",
-          "type": "spacing",
-          "description": "Lupe Abstand zur Kante"
-        },
-        "nc-story-gallery-zoom-bg": {
-          "value": "{primitives.foundation.black.shades.100}",
-          "type": "color",
-          "description": "Lupe Fläche"
-        },
-        "nc-story-gallery-zoom-color": {
-          "value": "{primitives.foundation.white.shades.100}",
-          "type": "color",
-          "description": "Lupe Symbolfarbe"
-        },
-        "nc-story-gallery-zoom-shadow": {
-          "value": "{components.story-gallery.nc-story-gallery-paddle-shadow}",
-          "type": "color",
-          "description": "Lupe Schatten"
         }
       },
       "switch": {

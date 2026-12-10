@@ -3,7 +3,7 @@
   "meta": {
     "schemaVersion": "3.1.0",
     "component": "story-gallery",
-    "version": "1.15.0",
+    "version": "1.16.0",
     "status": "stable",
     "tags": [
       "display",
@@ -17,6 +17,12 @@
       "docs": "/docs/story-gallery-docs"
     },
     "changelog": [
+      {
+        "version": "1.16.0",
+        "changes": [
+          "08.12.2026, Wunsch Frank, Freigabe ausstehend: Im Endlos-Modus blättert die Maus nur in Randflächen links und rechts auf Höhe der Bilder (--nc-story-gallery-edge-width). Sonst öffnet ein Klick auf das Bild die Bildansicht; Zeiger zoom-in nur über dem Bild. Lupe ohne Symbol, nur Fokusrahmen; Tokens --nc-story-gallery-zoom-* entfallen."
+        ]
+      },
       {
         "version": "1.15.0",
         "changes": [
@@ -248,7 +254,8 @@
       "Anordnung (I18 Phase 9, 24.11.2026): includes/neo_story_gallery.inc liest den Kartenschlüssel „anordnung“ (unten|rechts|links|ganz), Vorgabe ohne Wahl: Hochformat (Breite < Höhe) „ganz“, sonst keine Klasse; bei „ganz“ setzt sie Zoom 1 und Fokus Mitte im data-sg-shot. Der Editor (neo_fe/js/neo-shot-editor.js) bietet vier Knöpfe mit Bildchen und rückt bei „rechts“/„links“ einen mittigen Fokus an die sichtbare Kante.",
       "Kartenfläche (I18 Phase 11, 24.11.2026): neo_fe includes/neo_story_gallery.inc (_neo_fe_sg_flaeche) prüft Block-Feld und Kartenschlüssel und gibt nur var(--nc-story-gallery-stage-bg-*), var(--fnd-primitive-<palette>-<stufe>), transparent oder #hex aus; die Vorlage setzt den Wert als --nc-story-gallery-stage-bg im style der Galerie bzw. Karte. Farbfelder im Karten-Editor (js/neo-shot-editor.js) lesen die Paletten aus css/neo-shot-vorschau.css (scripts/baue-shot-vorschau.mjs, kartenflaechenTokens).",
       "Bildgrößen (I18 Phase 12, 24.11.2026): Für Bilder unter /sites/default/files/ ergänzt _neo_fe_sg_bildgroessen() srcset (nur Stufen kleiner als das Original, größte Stufe neo_sg_original) und _neo_fe_sg_sizes() sizes; eine Karte mit eigenem srcset behält es. Ohne Drupal (lokales PHP) bleibt nur src.",
-      "Bildansicht (I29 Phase 5): Lupe .nc-story-gallery__zoom als letztes Kind von __media; die Lightbox (dialog.nc-lightbox, Recipe lightbox) steht einmal je Galerie hinter dem Footer, ihre id nennen Lupen und __fullscreen in aria-controls. Kartenschlüssel punkte → data-lightbox-punkte (JSON)."
+      "Bildansicht (I29 Phase 5): Lupe .nc-story-gallery__zoom als letztes Kind von __media; die Lightbox (dialog.nc-lightbox, Recipe lightbox) steht einmal je Galerie hinter dem Footer, ihre id nennen Lupen und __fullscreen in aria-controls. Kartenschlüssel punkte → data-lightbox-punkte (JSON).",
+      "Randflächen (08.12.2026): neo-story-gallery.js liest die Breite am Cursor-Paddle (max-inline-size) und stoppt den Klick nach dem Blättern, damit die Lightbox nicht aufgeht."
     ]
   },
   "axes": {
@@ -340,7 +347,7 @@
             "paddles",
             "footer"
           ],
-          "description": "Cursor-Paddle (.nc-story-gallery__cursor-paddle.is-visible) folgt der Maus (nur pointerType mouse); ein Linksklick blaettert, ausser auf bedienbaren Teilen (dort tritt es zurueck)."
+          "description": "Cursor-Paddle (.is-visible) folgt der Maus nur in den Randflächen auf Höhe der Bilder (--nc-story-gallery-edge-width, ab 769 px; links erst nach dem Blättern); ein Linksklick dort blättert, außer auf bedienbaren Teilen. Solange trägt die Galerie data-sg-edge."
         }
       }
     },
@@ -350,10 +357,8 @@
       "values": {
         "on": {
           "modifier": null,
-          "tokenGroups": [
-            "zoom"
-          ],
-          "description": "Lupe .nc-story-gallery__zoom je Originalkarte mit aria-controls (id der Lightbox) und data-lightbox-src/-breite/-hoehe/-titel/-text/-punkte (auf der Website zusätzlich -srcset und -alt); ohne Endlos-Modus trägt die Karte data-lightbox-flaeche (ganze Karte öffnet). Kopien im Endlos-Modus (aria-hidden) zählen nicht, ihre Lupe öffnet das Original und trägt tabindex=\"-1\" (wie der Video-Pause-Knopf der Kopie; setzt das Theme-Skript)."
+          "tokenGroups": [],
+          "description": "Lupe .nc-story-gallery__zoom je Originalkarte mit aria-controls (id der Lightbox) und data-lightbox-src/-breite/-hoehe/-titel/-text/-punkte (auf der Website zusätzlich -srcset und -alt); die Karte trägt data-lightbox-flaeche (Klick auf das Bild öffnet, Zeiger zoom-in). Kopien im Endlos-Modus (aria-hidden) zählen nicht, ihre Lupe öffnet das Original und trägt tabindex=\"-1\" (wie der Video-Pause-Knopf der Kopie; setzt das Theme-Skript)."
         },
         "off": {
           "modifier": null,
@@ -395,8 +400,8 @@
       "contrastTarget": "WCAG AA normal text (4.5:1)",
       "assertions": [
         "2.2.2: Karten-Videos mit eigenem Pause-Knopf (.nc-video-pause, Recipe video); ausser Sicht (auch seitlich aus der Spur) pausiert.",
-        "Lupe als Knopf mit aria-label „Bild vergrößern: Titel“ und aria-haspopup=\"dialog\", per Tab erreichbar und bei Fokus sichtbar; die Lightbox bringt Fokus-Falle, Esc und Fokus zurück (Recipe lightbox).",
-        "Lupe und Vollbild-Knopf zeigen ihren Namen als Tooltip bei Überfahren und Tastaturfokus; Esc blendet aus (WCAG 1.4.13). Lupe weiß auf Schwarz (21:1)."
+        "Lupe als Knopf mit aria-label „Bild vergrößern: Titel“ und aria-haspopup=\"dialog\", per Tab erreichbar, Fokus als Rahmen um das Bild; die Lightbox bringt Fokus-Falle, Esc und Fokus zurück (Recipe lightbox).",
+        "Der Vollbild-Knopf zeigt seinen Namen als Tooltip; Esc blendet aus (WCAG 1.4.13)."
       ],
       "note": ""
     },
@@ -474,7 +479,8 @@
           "nc-story-gallery-paddle-bg",
           "nc-story-gallery-paddle-shadow",
           "nc-story-gallery-paddle-disabled-opacity",
-          "nc-story-gallery-cursor-paddle-is-visible-opacity"
+          "nc-story-gallery-cursor-paddle-is-visible-opacity",
+          "nc-story-gallery-edge-width"
         ]
       },
       "stage": {
@@ -507,16 +513,6 @@
           "nc-story-gallery-progress-track",
           "nc-story-gallery-progress-bar",
           "nc-story-gallery-footer-spacing-min"
-        ]
-      },
-      "zoom": {
-        "label": "Lupe",
-        "tokens": [
-          "nc-story-gallery-zoom-size",
-          "nc-story-gallery-zoom-offset",
-          "nc-story-gallery-zoom-bg",
-          "nc-story-gallery-zoom-color",
-          "nc-story-gallery-zoom-shadow"
         ]
       }
     }
@@ -658,7 +654,7 @@
     {
       "id": "bildansicht",
       "label": "Bildansicht",
-      "description": "Schalter Vergrößern an gegen aus: an trägt jede Karte die Lupe (mit der Maus bei Überfahren und Fokus sichtbar, auf Touch immer) und die Fußleiste den Knopf „Galerie im Vollbild“; „Ausprobieren“ öffnet die Lightbox.",
+      "description": "Schalter Vergrößern an gegen aus: an trägt jede Karte die Lupe (unsichtbar, für die Tastatur) und die Fußleiste den Knopf „Galerie im Vollbild“; „Ausprobieren“ öffnet die Lightbox.",
       "matrix": {
         "axes": {
           "variant": [
@@ -684,7 +680,6 @@
         "label": "{vergroessern}"
       },
       "focusTokenGroups": [
-        "zoom",
         "paddles"
       ],
       "a11y": {

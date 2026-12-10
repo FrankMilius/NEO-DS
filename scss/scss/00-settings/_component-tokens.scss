@@ -5121,15 +5121,10 @@
   --nc-story-gallery-paddle-color:   var(--fnd-color-text-primary);
   --nc-story-gallery-paddle-bg:      var(--fnd-color-surface-elevated);
   --nc-story-gallery-paddle-shadow:  var(--fnd-shadow-md);
-  // Lupe auf der Medienfläche (I29 Phase 5, 02.12.2026): Größe wie die
-  // Pfeile, Abstand zur Innenkante der Bühne. Invertiert (Vorgabe Frank
-  // 04.12.2026): schwarze Fläche, weiße Lupe — in jedem Farbmodus, damit sie
-  // auf hellen Bildschirmfotos steht
-  --nc-story-gallery-zoom-size:      var(--nc-story-gallery-paddle-size);
-  --nc-story-gallery-zoom-offset:    var(--fnd-spacing-03);
-  --nc-story-gallery-zoom-bg:        var(--fnd-color-always-dark);
-  --nc-story-gallery-zoom-color:     var(--fnd-color-always-light);
-  --nc-story-gallery-zoom-shadow:    var(--nc-story-gallery-paddle-shadow);
+  // Randfläche im Endlos-Modus (08.12.2026): so breit ist der Streifen am
+  // linken und rechten Fensterrand, in dem der Mauszeiger zum Pfeil wird und
+  // ein Klick blättert. Dazwischen vergrößert der Klick.
+  --nc-story-gallery-edge-width:     clamp(4.5rem, 8vw, 10rem);
 }
 
 // ---------------------------------------------------------------------------

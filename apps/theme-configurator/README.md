@@ -1574,6 +1574,16 @@ Lightbox zeigen ihren Namen als Tooltip; zwei neue Tokens in „Lightbox ›
 Knöpfe“: „Tooltip Fläche“ (immer hell) und „Tooltip Schriftfarbe“ (immer
 dunkel). Im Theatermodus trennt eine Linie Bild und Filmstreifen.
 
+Story Gallery und Feature List (08.12.2026, Wunsch Frank, ohne App-Version —
+Daten und Arena-Vorlagen): neues Token „Randfläche zum Blättern – Breite
+(Endlos-Modus)“ (`nc-story-gallery-edge-width`); im Endlos-Modus blättert die
+Maus nur noch in diesen Streifen, dazwischen öffnet ein Klick auf das Bild die
+Lightbox. Die Lupe hat kein Symbol mehr, Tastaturfokus zeigt einen Rahmen um das
+Bild; die Untergruppe „Story Gallery › Lupe“ mit ihren fünf Tokens entfällt. Die Breite wirkt auf der Website (Theme-Skript), auf der Bühne nicht
+sichtbar. Feature List: neuer Schalter „Vergrößern“ (Vorgabe aus) und Beispiel
+„Bild vergrößern“. Lightbox (neo-behaviors 0.31.0): ein Mausklick vergrößert und passt
+wieder ein, der Zeiger zeigt Lupe mit Plus oder Minus.
+
 App 1.2.40 (I28 Phase 6: Hauptnavigation, Variante „Auswahl“, 03.12.2026 — Daten, Arena-Vorlage und Build-Plugin `fassungen-plugin.js`):
 
 - Komponente Navigation Tab Mega: 31 Werte „Auswahl …“ (`nc-nav-auswahl-*`,

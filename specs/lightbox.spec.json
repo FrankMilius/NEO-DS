@@ -1,7 +1,7 @@
 {
   "$schema": "../data/component-spec-schema.json",
   "component": "lightbox",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "status": "stable",
   "layer": "organism",
   "tags": [
@@ -42,7 +42,7 @@
         "name": "stage",
         "selector": ".nc-lightbox__stage",
         "required": true,
-        "description": "Bühne: nimmt Zeiger, Rad und Gesten auf (touch-action: none). Eingepasst Zeiger „zoom-in“, gezoomt „grab“ (.is-zoomed)."
+        "description": "Bühne: nimmt Zeiger, Rad und Gesten auf (touch-action: none). Zeiger über dem Bild: „zoom-in“, gezoomt „zoom-out“ (.is-zoomed), beim Ziehen „grabbing“ (.is-dragging)."
       },
       {
         "name": "layer",

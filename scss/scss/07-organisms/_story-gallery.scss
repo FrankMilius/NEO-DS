@@ -109,7 +109,6 @@
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
-  cursor: grab;
   margin-inline: calc(-1 * var(--_sg-rand-l, 0px)) calc(-1 * var(--_sg-rand-r, 0px));
   mask-image: linear-gradient(to right,
     transparent calc(var(--_sg-deckend-l) - var(--_sg-fade-l)),
@@ -120,10 +119,6 @@
 
 .nc-story-gallery__scroll::-webkit-scrollbar {
   display: none;
-}
-
-.nc-story-gallery__scroll:active {
-  cursor: grabbing;
 }
 
 .nc-story-gallery__track {
@@ -446,7 +441,12 @@
   }
 }
 
-.nc-story-gallery--loop .nc-story-gallery__scroll {
+// Endlos-Modus (08.12.2026, Wunsch Frank): Der Pfeil am Mauszeiger erscheint
+// nur noch in den Randflächen links und rechts (--nc-story-gallery-edge-width),
+// vorher teilten sich zwei Hälften die ganze Galerie. Das Theme-Skript setzt
+// data-sg-edge (prev/next), solange die Maus dort auf Höhe der Bilder steht;
+// sonst gilt der normale Zeiger, über dem Bild die Lupe.
+.nc-story-gallery--loop[data-sg-edge] :is(.nc-story-gallery__scroll, .nc-story-gallery__media :is(img, video)) {
   cursor: none;
 }
 
@@ -454,6 +454,9 @@
   position: fixed;
   z-index: var(--fnd-z-dropdown);
   width: 56px;
+  // Nie breiter als die Randfläche; das Theme-Skript liest hier deren Breite
+  // in px (ein Token mit clamp() bekäme es nur als Text).
+  max-inline-size: var(--nc-story-gallery-edge-width);
   height: 56px;
   border-radius: var(--fnd-radius-full);
   background-color: var(--fnd-color-background-base);
@@ -497,12 +500,6 @@
 }
 
 @media (max-width: 768px) {
-  .nc-story-gallery--loop .nc-story-gallery__scroll {
-    cursor: grab;
-  }
-}
-
-@media (max-width: 768px) {
   .nc-story-gallery__cursor-paddle {
     display: none;
   }
@@ -512,62 +509,19 @@
 // ---------------------------------------------------------------------------
 // Bildansicht (I29 Phase 5, 02.12.2026, Entscheidung Frank: Einstieg A)
 // ---------------------------------------------------------------------------
-// Lupe oben rechts auf der Medienfläche: öffnet die Lightbox (nc-lightbox)
-// mit dem Bild der Karte. Auf Touch-Geräten immer sichtbar, mit der Maus
-// beim Überfahren der Karte und bei Tastaturfokus. Ohne Endlos-Modus öffnet
-// zusätzlich ein Klick auf die ganze Karte ([data-lightbox-flaeche], Verhalten
-// lightbox); im Endlos-Modus blättert der Klick, dort öffnet nur die Lupe.
+// Ein Klick auf das Bild öffnet die Lightbox ([data-lightbox-flaeche],
+// Verhalten lightbox), im Endlos-Modus außerhalb der Randflächen. Die Lupe
+// ist ein unsichtbarer Knopf für die Tastatur, ihr Fokus zeigt einen Rahmen
+// (08.12.2026, vorher ein rundes Symbol oben rechts).
 .nc-story-gallery__zoom {
-  position: absolute;
-  inset-block-start: calc(var(--nc-story-gallery-stage-padding) + var(--nc-story-gallery-zoom-offset));
-  inset-inline-end: calc(var(--nc-story-gallery-stage-padding) + var(--nc-story-gallery-zoom-offset));
-  z-index: var(--fnd-z-base);
-  display: grid;
-  place-items: center;
-  inline-size: var(--nc-story-gallery-zoom-size);
-  block-size: var(--nc-story-gallery-zoom-size);
-  padding: 0;
-  border: 0;
-  border-radius: var(--fnd-radius-full);
-  background: var(--nc-story-gallery-zoom-bg);
-  color: var(--nc-story-gallery-zoom-color);
-  box-shadow: var(--nc-story-gallery-zoom-shadow);
-  cursor: zoom-in;
-  opacity: 0;
-  @include transition-quick((opacity, box-shadow));
-
-  svg {
-    inline-size: 1.25rem;
-    block-size: 1.25rem;
-  }
-
-  &:hover {
-    box-shadow: var(--fnd-shadow-lg);
-  }
-
-  &:focus-visible {
-    @include focus-ring;
-  }
-
-  // Tooltip aus dem Namen (04.12.2026): unter der Lupe, rechtsbündig, damit
-  // er auf der Medienfläche bleibt
-  @include tooltip-aus-label(unten, ende);
+  @include bild-lupe;
+  inline-size: 100%;
+  block-size: 100%;
 }
 
-.nc-story-gallery__card:hover .nc-story-gallery__zoom,
-.nc-story-gallery__card:focus-within .nc-story-gallery__zoom {
-  opacity: 1;
-}
-
-// Touch: kein Überfahren, die Lupe bleibt stehen
-@media (hover: none) {
-  .nc-story-gallery__zoom {
-    opacity: 1;
-  }
-}
-
-// Ohne Endlos-Modus ist die ganze Karte Auslöser
-.nc-story-gallery__card[data-lightbox-flaeche] .nc-story-gallery__media {
+// Lupe des Betriebssystems nur über dem Bild, nicht über Rand und Text.
+// :where hält die Spezifität niedrig, damit die Randfläche (cursor: none) gewinnt.
+:where(.nc-story-gallery__card[data-lightbox-flaeche] .nc-story-gallery__media) :where(img, video:not([controls])) {
   cursor: zoom-in;
 }
 

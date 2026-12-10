@@ -149,6 +149,12 @@ Stufe 1 (Entwürfe A und B) ist umgesetzt; diese Punkte gehören bewusst nicht d
 - **Detailpunkte im Karten-Editor eng (I29 Phase 6, 03.12.2026).** Die drei Zeilen „links %, oben %, Text“ stehen nebeneinander; in der schmalen Seitenleiste des Layout Builders wird das Textfeld kurz. Weg: Text in eine eigene Zeile, wenn Frank das bei der Abnahme so sieht.
 - **CSS-Größengrenze wird zur Daueranfrage.** `tests/scss/tokens.test.mjs` wurde seit dem 22.11.2026 viermal angehoben (zuletzt 156 KB gezippt, 1285 KB roh für I29). Weg: prüfen, ob große, seltene Bauteile (Lightbox, Story Gallery, Magazin) als eigene CSS-Datei nur auf ihren Seiten geladen werden können.
 
+## Bilder vergrößern (Nebenbefunde I34, 08.12.2026)
+
+- **Tab-Navigation: Video-Fassade ohne Vorschaubild aus oEmbed.** Das Modul `text_media` im Reiter der Tab-Navigation (`neo_fe/templates/block/block--block-content--neo-tab-nav.html.twig`) hat eine eigene Fassade; I34 hat nur den Block Media+Text umgestellt. Weg: dieselbe Funktion aus `includes/neo_video_vorschaubild.inc` nutzen.
+- **Bundle-Budget ausgeschöpft.** Das Konfigurator-Bundle ist 7,4991 MB groß, Grenze 7,5 MB (`apps/theme-configurator/bundle-budget.json`); in I34 mussten Recipe-Texte gekürzt werden. Die nächste Ergänzung reißt die Grenze. Weg: große Teile nachladen oder die Grenze mit Frank neu setzen.
+- **`/musterseite-bauteile` fehlt in DDEV (404).** Seit dem Abzug von Produktion gibt es die Seite lokal nicht; `pruefen:sg-klick`, `sg-rand`, `sg-anordnung` und `link-signale` nennen sie als Vorgabe. Weg: Vorgabe auf eine vorhandene Seite umstellen oder die Musterseite lokal wieder anlegen.
+
 ## Hero und Landingpages (Entscheidung Frank 24.11.2026)
 
 - **Schwebende Produkt-Hinweise und Aurora mit KI-Eingabe als eigene Bausteine**: Aus den zehn Hero-Varianten (Artefakt https://claude.ai/artifact/6KfHsfHPAdUMm2KoGbfbBB, Varianten 04 und 08) sollen beide später als Hero-Variante oder als eigenständiger Block auf spezialisierten Landingpages einsetzbar sein, nicht auf der Startseite. 04: großer Screenshot mit drei nacheinander erscheinenden Glas-Karten (KI-Antwort, Kommentar, Benachrichtigung), Texte je Seite pflegbar. 08: wandernde Lichtflecken mit Filmkorn und Eingabefeld, in das sich Beispielfragen selbst tippen. Weg: als Modifier an `nc-hero` bzw. als eigener Block mit Recipe, Tokens statt fester Farben, Pause-Knopf für die Bewegung (WCAG 2.2.2), dann Drupal-Block-Typ.

@@ -1,5 +1,5 @@
 # text-media Component Spec
-> Version 1.2.2 | Status: stable | Layer: organism
+> Version 1.3.0 | Status: stable | Layer: organism
 
 Tags: `display`, `content`, `media`, `split-layout`
 
@@ -18,6 +18,7 @@ Root element: `.nc-text-media`
 - Ohne Medium darf der Medien-Container NICHT gerendert werden - sonst bleibt bei 1fr 1fr eine leere Spalte stehen (gemessen: 487px ungenutzt, Text nur 48% Breite).
 - media-right tauscht per order, nicht per DOM-Reihenfolge - die Vorlesereihenfolge bleibt damit unveraendert.
 - Hintergrund-Animation (Plan v4, Phase 3, E7): .nc-text-media__bg-anim mit data-neo-bg (neo-bg-Bibliothek des Drupal-Themes, Schluessel aus field_tm_bg_animation abgebildet); Pause-Knopf .nc-video-pause (Recipe video) hinter dem Layer.
+- Vorschaubild zum Video (08.12.2026): neo_fe/includes/neo_video_vorschaubild.inc, nur Dateien vom eigenen Server; ohne Bild bleibt die Fläche der Fassade.
 
 ## Variants
 ### Layout (`layout`)

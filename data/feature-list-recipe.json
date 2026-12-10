@@ -3,7 +3,7 @@
   "meta": {
     "schemaVersion": "3.1.0",
     "component": "feature-list",
-    "version": "1.4.2",
+    "version": "1.5.0",
     "status": "stable",
     "tags": [
       "aufgenommen",
@@ -15,6 +15,12 @@
       "docs": ""
     },
     "changelog": [
+      {
+        "version": "1.5.0",
+        "changes": [
+          "08.12.2026, Wunsch Frank, Freigabe ausstehend: Achse vergroessern (Vorgabe off, field_fl_vergroessern): Klick auf das Bild öffnet die Lightbox, Zeiger zoom-in; Lupe .nc-feature-list__zoom für die Tastatur. Nicht beim Video."
+        ]
+      },
       {
         "version": "1.4.2",
         "changes": [
@@ -123,6 +129,12 @@
         "description": "Video im Medienbereich (field_fl_video, Vorrang vor dem Bild): <iframe> fuer YouTube/Vimeo oder <video controls>, vom Skript gebaut; object-fit cover."
       },
       {
+        "name": "zoom",
+        "element": ".nc-feature-list__zoom",
+        "optional": true,
+        "description": "Lupe (field_fl_vergroessern on, nur mit Bild): unsichtbarer Knopf über dem Bild, öffnet die Lightbox. Tastaturfokus zeigt einen Rahmen."
+      },
+      {
         "name": "content",
         "element": ".nc-feature-list__content",
         "optional": false,
@@ -178,7 +190,8 @@
       "Liste: includes/neo_feature_list.inc liest field_fl_items_json (Objekte { text } oder Texte, leere fallen weg), das Twig rendert ul > li > span.__icon + span.__item-text im Dokument. Das Tab-Nav-Modul feature_list baut dasselbe Markup bis Phase 7, Block 10 per NeoFeatureList.renderItems.",
       "Bis 768 px eine Spalte, Medium immer oben (order 0), unabhaengig von der Lage.",
       "Namensvetter: _pricing.scss nennt die Merkmalsliste einer Preiskarte ebenfalls .nc-feature-list (ein <ul>); die Wurzelregel hier setzt ihre Werte deshalb selbst (Umbenennung im BACKLOG).",
-      "Video im Medium (Plan v4, Phase 3): YouTube/Vimeo als Fassade .nc-video-facade (Recipe video), Datei-Video nativ mit Bedienleiste."
+      "Video im Medium (Plan v4, Phase 3): YouTube/Vimeo als Fassade .nc-video-facade (Recipe video), Datei-Video nativ mit Bedienleiste.",
+      "Bildansicht (08.12.2026): neo_fl_lightbox aus neo_fe.theme. Medienbereich mit data-lightbox-flaeche, Lupe mit aria-controls und data-lightbox-*; Lightbox am Ende der Section (nc-lightbox.html.twig, einzeln: ohne Zähler, Blättern, Detailpunkte, Theater). Titel: Kartentitel, sonst Block-Überschrift."
     ]
   },
   "axes": {
@@ -222,6 +235,22 @@
           "description": "Zweispaltiges Raster mit Medium (immer zusammen mit media-* und valign-*)."
         }
       }
+    },
+    "vergroessern": {
+      "label": "Vergrößern",
+      "description": "Bild groß ansehen (Vorgabe off; Drupal-Feld field_fl_vergroessern). Nur mit Bild oder Gerät, nicht mit Video.",
+      "values": {
+        "off": {
+          "modifier": null,
+          "tokenGroups": [],
+          "description": "Keine Lupe, keine Lightbox."
+        },
+        "on": {
+          "modifier": null,
+          "tokenGroups": [],
+          "description": "Lupe und data-lightbox-flaeche am Medienbereich, dazu eine Lightbox für dieses eine Bild."
+        }
+      }
     }
   },
   "states": {
@@ -243,9 +272,10 @@
         "Haken-Icons sind dekorativ (aria-hidden, focusable false); der Sinn steht im Text. Kreis und Strich aus Tokens (background-accent, always-dark; Kontrast Haken auf Kreis 12,89:1 wie .nc-tbl-icon--check).",
         "Eine Ueberschrift (h2 im Block-Kopf); die Liste ist eine echte <ul>.",
         "Kontrast: Eintraege text-primary, Fliesstext text-secondary auf der Abschnittsflaeche.",
-        "Datenschutz: YouTube/Vimeo erst nach Klick auf die Fassade (youtube-nocookie.com)."
+        "Datenschutz: YouTube/Vimeo erst nach Klick auf die Fassade (youtube-nocookie.com).",
+        "Lupe als Knopf mit aria-label „Bild vergrößern: Titel“ und aria-haspopup=\"dialog\", per Tab erreichbar, Fokus als Rahmen um das Bild; Esc schließt die Lightbox, der Fokus kehrt zur Lupe zurück (Recipe lightbox)."
       ],
-      "note": "Nicht interaktiv ausser Knopf und Video."
+      "note": "Nicht interaktiv ausser Knopf, Video und Lupe."
     },
     "overrides": []
   },
@@ -358,6 +388,11 @@
       "art": "enthaelt",
       "recipe": "shot",
       "hinweis": "Bild per NeoBehaviors.shotAufbauen — der Medienbereich wird selbst zu .nc-shot"
+    },
+    {
+      "art": "enthaelt",
+      "recipe": "lightbox",
+      "hinweis": "nur mit field_fl_vergroessern on und Bild; am Ende der Section"
     }
   ],
   "specimens": [
@@ -452,6 +487,28 @@
         "axes": {
           "variante": [
             "media-left"
+          ]
+        },
+        "states": [
+          "default"
+        ]
+      },
+      "layout": "composition",
+      "render": {
+        "medium": "bild"
+      }
+    },
+    {
+      "id": "bildansicht",
+      "label": "Bild vergrößern",
+      "description": "Schalter Vergrößern an: ein Klick auf das Bild öffnet die Lightbox, Tastaturfokus zeigt einen Rahmen.",
+      "matrix": {
+        "axes": {
+          "variante": [
+            "media-left"
+          ],
+          "vergroessern": [
+            "on"
           ]
         },
         "states": [
