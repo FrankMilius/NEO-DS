@@ -29,6 +29,7 @@
 /** Befundliste der Kontrastprüfung (Paare, Werte) — App- und Server-Ergebnis. */
 import { useThemeStore } from '../../stores/theme.js'
 import { semanticTokenGroups } from '../../data/tokens.js'
+import { routeZuHash } from '../../navigation/hash-router.js'
 
 const emit = defineEmits(['korrigieren'])
 defineProps({
@@ -43,16 +44,26 @@ const TOKENS = Object.fromEntries(semanticTokenGroups.flatMap(g => g.tokens.map(
 const label = (id) => TOKENS[id]?.label || id
 const hex = (id, modus) => store.state.themes?.[store.state.activeThemeSet]?.[modus]?.[id] || ''
 const istFarbrolle = (id) => !!TOKENS[id]
+const ZIEL_SEKTION = 'foundation-colors'
 
-/** Zur Farbrolle springen: Farben › Semantic, Kategorie, Token offen, Modus */
+/**
+ * Zur Farbrolle springen: Farben › Semantic, Kategorie, Token offen, Modus.
+ * KLICKPFAD-01: erst die Sektion wechseln, dann den Modus setzen — setActiveSection
+ * stellt den gemerkten Vorschaumodus der Zielsektion her und würde ihn sonst überschreiben.
+ * Der Hash trägt die vollständige Route (mit ?modus=…): So findet der Hash-Router beim
+ * späteren hashchange nichts mehr zu ändern, und es entsteht genau ein Verlaufseintrag.
+ */
 function korrigieren (b) {
   const t = TOKENS[b.vordergrund]
   if (!t) return
+  store.setActiveSection(ZIEL_SEKTION)
   store.state.colorActiveTab = 'semantic'
   store.state.semanticCategory = t.gruppe
   store.selectToken({ id: t.id, label: t.label })
   store.setBearbeitungsModus(b.modus === 'dark' ? 'dark' : 'light')
-  if (typeof location !== 'undefined') location.hash = '#/foundation/colors'
+  if (typeof location !== 'undefined') {
+    location.hash = routeZuHash({ sektion: ZIEL_SEKTION, set: store.state.activeThemeSet, modus: store.state.previewMode })
+  }
   emit('korrigieren', t.id)
 }
 </script>
