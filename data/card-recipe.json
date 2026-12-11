@@ -3,7 +3,7 @@
   "meta": {
     "schemaVersion": "3.1.0",
     "component": "card",
-    "version": "3.6.0",
+    "version": "3.7.0",
     "status": "stable",
     "tags": [
       "container",
@@ -18,9 +18,15 @@
     },
     "changelog": [
       {
-        "version": "3.6.0",
+        "version": "3.7.0",
         "changes": [
           "I30 Success Stories (02.12.2026): Muster story (.nc-card--story) — Bild 16:10 oben buendig, Branche als Dachzeile, Kunde als verlinkter Titel (ganze Karte klickbar), Motto als Beschreibung, Nutzerzahl gross mit Beschriftung in einer Fusszeile mit Haarlinie (.nc-card__metric). Tokens --nc-card-story-*."
+        ]
+      },
+      {
+        "version": "3.6.0",
+        "changes": [
+          "Variante 12 (02.12.2026, Freigabe ausstehend): Hover der navigierenden Karte „Tintenkante mit Textmarker“ (Entscheidung Frank 02.12.2026, Artefakt Card-Hover Alternativen) — Rahmen --fnd-color-border-strong in 2 px (Rahmen plus Outline-Ring mit Abstand −2 × Rahmenbreite, --nc-card-nav-hover-border), keine Tönung der Fläche mehr, Lime-Marker (--nc-card-hover-marker-bg, Schrift --nc-card-hover-marker-color) hinter der Dachzeile oder — ohne Dachzeile — hinter dem Titel. Der Marker ist eine dicke Unterstreichung hinter den Zeichen (--nc-card-hover-marker-thickness/-offset): bricht zeilenweise um, braucht kein Markup und verschiebt den Text nicht. In Forced Colors aus. Bento-Zelle, Events-Karte und Auswahlkarte behalten „Fläche antwortet“ (--nc-card-hover-border/-surface). In Ruhe unverändert."
         ]
       },
       {
@@ -834,6 +840,11 @@
         "label": "Interactive",
         "tokens": [
           "nc-card-hover-border",
+          "nc-card-nav-hover-border",
+          "nc-card-hover-marker-bg",
+          "nc-card-hover-marker-color",
+          "nc-card-hover-marker-thickness",
+          "nc-card-hover-marker-offset",
           "nc-card-link-hover-decoration"
         ]
       },

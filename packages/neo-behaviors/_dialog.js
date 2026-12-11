@@ -25,6 +25,13 @@
 //                         Schliessen-Knoepfe oben
 //   schliessDetail(reason) detail fuer `<praefix>-close` (Standard
 //                         { reason }; Alert-Dialog: { reason, action, open })
+//   vorOeffnen(d, ausloeser) vor showModal() (Lightbox: Bild des Ausloesers)
+//   oeffnenDetail(d)      detail fuer `<praefix>-open` (Standard {};
+//                         Lightbox: { index, view })
+//   verbinde(d, { oeffne, schliesse }) Zugriff auf Oeffnen und Schliessen
+//                         mit eigenem Grund (Lightbox: Anker, Wischen)
+//   vorSchliessen(d, reason) Wartezeit in ms vor close() (Lightbox: Flug
+//                         zurueck zur Karte); 0 = sofort
 // ==========================================================================
 import { sende, fokussierbare, fokusFalle } from './kern.js'
 
@@ -34,7 +41,11 @@ import { sende, fokussierbare, fokusFalle } from './kern.js'
  *   fokusZiel?: (d: HTMLElement) => HTMLElement|null,
  *   aktion?: (ziel: HTMLElement, d: HTMLElement) => string|null,
  *   scroll?: (d: HTMLElement, signal: AbortSignal) => void,
- *   schliessDetail?: (reason: string) => Record<string, unknown> }} art
+ *   schliessDetail?: (reason: string) => Record<string, unknown>,
+ *   vorOeffnen?: (d: HTMLElement, ausloeser: HTMLElement|null) => void,
+ *   oeffnenDetail?: (d: HTMLElement) => Record<string, unknown>,
+ *   verbinde?: (d: HTMLElement, steuer: { oeffne: (ausloeser: HTMLElement|null) => void, schliesse: (warum: string) => void }) => void,
+ *   vorSchliessen?: (d: HTMLElement, reason: string) => number }} art
  */
 export function dialogBehavior (art) {
   return {
@@ -51,6 +62,7 @@ export function dialogBehavior (art) {
       const oeffne = (ausloeser) => {
         if (dialog.open) return
         zurueck = ausloeser
+        art.vorOeffnen?.(dialog, ausloeser)
         dialog.showModal()
         const eigen = art.fokusZiel?.(dialog)
         if (eigen) eigen.focus()
@@ -58,12 +70,19 @@ export function dialogBehavior (art) {
           const ziel = /** @type {HTMLElement|null} */ (dialog.querySelector('[autofocus]')) || fokussierbare(dialog)[0]
           if (ziel && !dialog.contains(dok.activeElement)) ziel.focus()
         }
-        sende(dialog, `${art.praefix}-open`, {})
+        sende(dialog, `${art.praefix}-open`, art.oeffnenDetail ? art.oeffnenDetail(dialog) : {})
       }
+      let schliesstGerade = false
       const schliesse = (warum) => {
-        if (!dialog.open) return
-        grund = warum
-        dialog.close()
+        if (!dialog.open || schliesstGerade) return
+        const zu = () => {
+          schliesstGerade = false
+          if (!dialog.open) return
+          grund = warum
+          dialog.close()
+        }
+        const warte = art.vorSchliessen?.(dialog, warum) || 0
+        if (warte > 0) { schliesstGerade = true; (dok.defaultView || window).setTimeout(zu, warte) } else zu()
       }
 
       dok.addEventListener('click', (e) => {
@@ -105,6 +124,7 @@ export function dialogBehavior (art) {
       }, { signal })
 
       art.scroll?.(dialog, signal)
+      art.verbinde?.(dialog, { oeffne, schliesse })
     }
   }
 }

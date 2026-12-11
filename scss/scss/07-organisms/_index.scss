@@ -59,6 +59,7 @@
 @forward 'news';   // aufgenommen aus dem Drupal-Theme
 @forward 'events';   // aufgenommen aus dem Drupal-Theme
 @forward 'content-feed';   // Content Feed (Aktuelles, I11)
+@forward 'lightbox';   // Lightbox (Bildansicht der Story Gallery, I29)
 @forward 'event';   // aufgenommen aus dem Drupal-Theme
 @forward 'mobile-drawer';   // aufgenommen aus dem Drupal-Theme
 @forward 'table-info-modal';   // aufgenommen aus dem Drupal-Theme
@@ -72,6 +73,8 @@
 // Website-Hauptnavigation V3 Tab-Mega (neo_nav) — aufgenommen aus dem Drupal-Theme
 // (neo-nav.css). Zuletzt, wie auf der Website: neo-nav.css laedt dort nach styles.css.
 @forward 'navigation-tab-mega';
+// Variante „auswahl“ (I28) direkt danach: gewichtet über die Reihenfolge
+@forward 'navigation-tab-mega-auswahl';
 
 // Success Stories (I30, 02.12.2026)
 @forward 'story-feature';

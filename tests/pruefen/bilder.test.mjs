@@ -37,13 +37,19 @@ describe('pruefen: Bildvergleich — Abbild und Aufruf', () => {
   it('baut den docker-Aufruf aus den Einstellungen', () => {
     const w = '/Users/x/Sites/_worktrees/W'
     const a = dockerArgumente({ wurzel: w, einst: { ...einst, dockerEinhaengen: '/Users/x/Sites' } })
-    expect(a.slice(0, 3)).toEqual(['run', '--rm', '--ipc=host'])
+    expect(a.slice(0, 4)).toEqual(['run', '--rm', '--init', '--ipc=host'])
+    expect(a).not.toContain('--name')
     expect(a).toContain('/Users/x/Sites:/Users/x/Sites')
     expect(a).toContain(`${einst.dockerVolumes.wurzel}:${w}/node_modules`)
     expect(a).toContain(`${einst.dockerVolumes.app}:${w}/apps/theme-configurator/node_modules`)
     expect(a[a.indexOf('-w') + 1]).toBe(w)
     expect(a).toContain(einst.dockerAbbild)
     expect(a.at(-1)).toMatch(/npm run e2e:visuell$/)
+  })
+
+  it('gibt dem Container einen Namen, damit ein Abbruch ihn beenden kann (I32)', () => {
+    const a = dockerArgumente({ wurzel: '/w', einst, name: 'neo-bilder-42' })
+    expect(a[a.indexOf('--name') + 1]).toBe('neo-bilder-42')
   })
 
   it('--aktualisieren reicht --update-snapshots=all durch', () => {

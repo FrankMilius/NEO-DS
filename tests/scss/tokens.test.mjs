@@ -231,13 +231,23 @@ describe('CSS Output Quality', () => {
     // Stand 146,2 KB auf main; Byline, Teilen-Leiste und t-article--blog
     // (Phase 1) bringen +1,2 KB, die Magazin-Startseite (Phase 2) folgt.
     //
-    // 02.12.2026: 152 → 154 KB (Entscheidung Frank, I30 Success Stories).
-    // Stand 151,7 KB auf main; Kennzahl-Leiste, Leitgeschichte,
-    // Wirkungs-Raster, Story-Karte und Steckbrief bringen +1,6 KB (153,3 KB).
+    // 02.12.2026: 152 → 157 KB (Entscheidung Frank, I28 Hauptnavigation wie
+    // der digitale Zwilling). Stand 151,6 KB auf main; der geschlossene Kopf
+    // der Variante „auswahl“ (Phase 2) bringt +1,4 KB, Panels, Such-Palette
+    // und Drawer (Phasen 3–5) folgen — Grenze einmal für den ganzen Punkt.
     //
-    // 02.12.2026: 154 → 155 KB (Entscheidung Frank, I30 Phase 3). Die
-    // Vorlage der Story-Seite t-story bringt den Stand auf 154,3 KB.
-    expect(gz, `CSS gzip zu groß: ${gz.toFixed(0)}KB`).toBeLessThan(155);
+    // 02.12.2026: 152 → 156 KB (Entscheidung Frank, I29 Lightbox). Stand
+    // 151,9 KB auf main nach I27; die Lightbox (Phase 1) bringt +1,5 KB, Morph,
+    // Minikarte, Theatermodus und die Anbindung an die Story Gallery folgen.
+    //
+    // 04.12.2026: 157 → 160 KB (Entscheidung Frank, I28 und I29 zusammen).
+    // Gemessen 158,3 KB mit Hauptnavigation „auswahl“ (I28) und Lightbox
+    // (I29) auf main b497f387; Summe beider Freigaben plus Puffer.
+    //
+    // 11.12.2026: 160 → 162 KB (I30 Success Stories, Freigaben Frank vom
+    // 02.12.2026 für Bausteine und Story-Seite, auf den Stand von main
+    // übertragen). main 158,5 KB, mit I30 161,0 KB (+2,6 KB).
+    expect(gz, `CSS gzip zu groß: ${gz.toFixed(0)}KB`).toBeLessThan(162);
   });
 
   it('Rohgröße bleibt im Rahmen', () => {
@@ -312,14 +322,28 @@ describe('CSS Output Quality', () => {
     // Teilen-Leiste und t-article--blog (Phase 1) bringen +7,1 KB, die
     // Magazin-Startseite (Phase 2) folgt.
     //
-    // 02.12.2026: 1260 → 1272 KB (Entscheidung Frank, I30 Success Stories,
-    // zusammen mit gzip oben). Stand 1259,2 KB auf main; die fuenf
-    // Success-Story-Bausteine bringen +11,2 KB (1270,4 KB).
+    // 02.12.2026: 1260 → 1300 KB (Entscheidung Frank, I28 Hauptnavigation wie
+    // der digitale Zwilling). Stand 1258,1 KB auf main; der geschlossene Kopf
+    // der Variante „auswahl“ (Phase 2, 41 Regeln plus 18 Tokens) bringt
+    // +8,0 KB, Panels, Such-Palette und Drawer (Phasen 3–5) folgen — Grenze
+    // einmal für den ganzen Punkt.
     //
-    // 02.12.2026: 1272 → 1285 KB (Entscheidung Frank, I30 Phase 3, zusammen
-    // mit gzip oben). Die Vorlage der Story-Seite t-story (Seitengeruest,
-    // Zitat, Abschluss-Aufruf, 31 Tokens) bringt +7,5 KB auf 1277,9 KB.
-    expect(sizeKB, `CSS zu groß: ${sizeKB.toFixed(0)}KB`).toBeLessThan(1285);
+    // 02.12.2026: 1260 → 1285 KB (Entscheidung Frank, I29 Lightbox,
+    // zusammen mit gzip oben). Stand 1260,7 KB auf main nach I27 (dort
+    // schon über der alten Grenze); die Lightbox (Phase 1) bringt +10,4 KB,
+    // die Phasen 3 bis 5 folgen.
+    //
+    // 04.12.2026: 1300 → 1320 KB (Entscheidung Frank, I28 und I29 zusammen,
+    // mit gzip oben). Gemessen 1310,8 KB auf main b497f387.
+    //
+    // 06.12.2026: Newsreader (Entscheidung Frank, auf main 1260 → 1265 KB):
+    // vier @font-face-Regeln und --font-editorial bringen +1,4 KB. Mit I28
+    // und I29 zusammen gilt die Grenze 1320 KB von oben weiter.
+    //
+    // 11.12.2026: 1320 → 1335 KB (I30 Success Stories, Freigaben Frank vom
+    // 02.12.2026 für Bausteine und Story-Seite, auf den Stand von main
+    // übertragen). main 1310,6 KB, mit I30 1329,3 KB (+18,7 KB).
+    expect(sizeKB, `CSS zu groß: ${sizeKB.toFixed(0)}KB`).toBeLessThan(1335);
   });
 
   it('CSS Build hat keine Fehler', () => {

@@ -1,5 +1,5 @@
 # navigation-tab-mega Component Spec
-> Version 1.5.0 | Status: stable | Layer: organism
+> Version 1.6.1 | Status: stable | Layer: organism
 
 Tags: `navigation`, `header`, `mega-menu`, `interactive`, `website`
 
@@ -169,12 +169,13 @@ Mobiler Drawer: zu, offen auf dem Startbildschirm oder auf einer Unterseite (Pus
 | unterseite | — |  |
 
 ### Variante (`variante`)
-Aufbau der Navigation, am Drupal-Block gewaehlt. Standard: Menuepunkte links, Mega-Panel mit vertikalen Tabs. Zentriert: Menuepunkte mittig, Mega-Panel mit Gruppen und Eyebrow, Eintraege mit optionalem Icon und Erklaersatz (Panel und mobil).
+Aufbau der Navigation, am Drupal-Block gewaehlt. Standard: Menuepunkte links, Mega-Panel mit vertikalen Tabs. Zentriert: Menuepunkte mittig, Mega-Panel mit Gruppen und Eyebrow, Eintraege mit optionalem Icon und Erklaersatz (Panel und mobil). Auswahl: nach dem digitalen Zwilling R7 (eigene Vorlage neo-nav--auswahl), Kopf im Ton des Heros, Gleiter, Karten fuer einfache Menues, Such-Palette; Werte nc-nav-auswahl-*.
 
 | Value | CSS Modifier | Default |
 | --- | --- | --- |
 | standard | — |  |
 | zentriert | — |  |
+| auswahl | — |  |
 
 ## States
 Supported: `default`, `active`, `hidden`
@@ -274,14 +275,51 @@ Base classes: `site-header`
 | `--nn-gruppen-min` | — | — |
 | `--nn-eintrag-einzug` | — | — |
 
+### Variante auswahl
+| Token | CSS Property | Override |
+| --- | --- | --- |
+| `--nc-nav-auswahl-abdunkeln` | — | — |
+| `--nc-nav-auswahl-cta-bg` | — | — |
+| `--nc-nav-auswahl-cta-fg` | — | — |
+| `--nc-nav-auswahl-dunkel-fg` | — | — |
+| `--nc-nav-auswahl-dunkel-fg2` | — | — |
+| `--nc-nav-auswahl-dunkel-grund` | — | — |
+| `--nc-nav-auswahl-dunkel-karte` | — | — |
+| `--nc-nav-auswahl-dunkel-linie` | — | — |
+| `--nc-nav-auswahl-dunkel-panel` | — | — |
+| `--nc-nav-auswahl-dunkel-zustand` | — | — |
+| `--nc-nav-auswahl-hell-fg` | — | — |
+| `--nc-nav-auswahl-hell-fg2` | — | — |
+| `--nc-nav-auswahl-hell-grund` | — | — |
+| `--nc-nav-auswahl-hell-karte` | — | — |
+| `--nc-nav-auswahl-hell-linie` | — | — |
+| `--nc-nav-auswahl-hell-mark` | — | — |
+| `--nc-nav-auswahl-hell-panel` | — | — |
+| `--nc-nav-auswahl-hell-zustand` | — | — |
+| `--nc-nav-auswahl-hoehe` | — | — |
+| `--nc-nav-auswahl-hoehe-niedrig` | — | — |
+| `--nc-nav-auswahl-hover` | — | — |
+| `--nc-nav-auswahl-karte-schatten` | — | — |
+| `--nc-nav-auswahl-knopf` | — | — |
+| `--nc-nav-auswahl-offen` | — | — |
+| `--nc-nav-auswahl-palette-abdunkeln` | — | — |
+| `--nc-nav-auswahl-palette-gewaehlt` | — | — |
+| `--nc-nav-auswahl-palette-radius` | — | — |
+| `--nc-nav-auswahl-palette-schatten` | — | — |
+| `--nc-nav-auswahl-palette-z` | — | — |
+| `--nc-nav-auswahl-radius` | — | — |
+| `--nc-nav-auswahl-radius-karte` | — | — |
+
 ## Keyboard Interactions
 | Key | Action | Notes |
 | --- | --- | --- |
 | `Enter` | toggle-panel | Auf einem Menuepunkt mit Unterpunkten (button.nav-btn): oeffnet bzw. schliesst sein Panel (native Button-Aktivierung). Nur ein Panel gleichzeitig; Oeffnen schliesst Such-Band und Kopfleisten-Menues. Schliessen gibt den Fokus an den Ausloeser. Auf Such-, Menue-, Burger- und Drawer-Knoepfen: deren Aktion (nativ). |
 | `Space` | toggle-panel | Wie Enter. |
-| `ArrowDown` | next-tab-or-option | Im Mega-Panel auf einem Tab: naechster Tab, aktiviert ihn sofort (rundum). Im Sprach-/Erscheinungsbild-Menue: naechste Option (rundum). |
+| `ArrowDown` | next-tab-or-option | Im Mega-Panel auf einem Tab: naechster Tab, aktiviert ihn sofort (rundum). Im Sprach-/Erscheinungsbild-Menue: naechste Option (rundum). Variante auswahl, Such-Palette: naechster Treffer (rundum), der Fokus bleibt im Feld. |
 | `ArrowUp` | prev-tab-or-option | Wie ArrowDown, rueckwaerts. |
-| `Escape` | close | Schliesst in dieser Reihenfolge: Kopfleisten-Menue, Such-Band, Panel, Drawer — Fokus zurueck auf den Ausloeser (beim Drawer nur, wenn der Fokus im Drawer lag: der geschlossene Drawer ist inert). |
+| `Escape` | close | Schliesst in dieser Reihenfolge: Kopfleisten-Menue, Such-Band, Panel, Drawer — Fokus zurueck auf den Ausloeser (beim Drawer nur, wenn der Fokus im Drawer lag: der geschlossene Drawer ist inert). Variante auswahl: schliesst die Such-Palette, Fokus zurueck an die Lupe. |
+| `Mod+K` | open-search | Nur Variante auswahl: ⌘K (macOS) bzw. Strg+K oeffnet die Such-Palette, Fokus ins Feld, Seite gesperrt. Nicht bei offener Palette. |
+| `/` | open-search | Nur Variante auswahl: wie Mod+K, aber nicht aus Eingabefeldern, Auswahllisten, editierbaren Bereichen und der Drupal-Werkzeugleiste. |
 
 ## Events
 | Event | Bubbles | Detail |

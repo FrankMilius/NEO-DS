@@ -58,7 +58,8 @@
 //                8 px), weg beim Hochscrollen; gesperrt, solange etwas offen
 //                ist oder der Fokus im Header liegt; Spruenge mit
 //                [data-neo-sprung] an <html> zaehlen nicht.
-//                data-neo-nav-autohide="aus" schaltet es ab (Arena).
+//                data-neo-nav-autohide="aus" schaltet es ab (Arena), die
+//                Variante auswahl hat es nicht (Kopf bleibt stehen).
 //
 // Ereignisse (alle an der Wurzel, bubbles):
 //   navigation-tab-mega-panel    { value, open }       value = data-panel
@@ -72,6 +73,7 @@
 //   navigation-tab-mega-hidden   { hidden }            Auto-Hide
 // ==========================================================================
 import { sende, nachbar } from './kern.js'
+import { bindeSuchPalette } from './such-palette.js'
 
 const AUSBLENDEN = 200 // ms, Dauer der Ausblende-Transition im SCSS
 const FOKUS_NACH = 130 // ms, zweiter Fokusversuch ins Suchfeld
@@ -303,8 +305,10 @@ export const navigationTabMega = {
       drawer.classList.toggle('is-open', an)
       burger.setAttribute('aria-expanded', String(an))
       burger.setAttribute('aria-label', an ? (burger.dataset.labelOffen || 'Menü schließen') : (burger.dataset.labelZu || 'Menü öffnen'))
+      // Ein Burger mit eigenem Schließen-Symbol (Variante auswahl:
+      // .nav-auswahl__offen) schaltet per CSS um; seine Striche bleiben.
       const svg = burger.querySelector('svg')
-      if (svg) svg.innerHTML = an ? BURGER_OFFEN : BURGER_ZU
+      if (svg && !burger.querySelector('.nav-auswahl__offen')) svg.innerHTML = an ? BURGER_OFFEN : BURGER_ZU
       if (!an) {
         const start = startBild()
         stapel = start ? [start] : []
@@ -419,7 +423,8 @@ export const navigationTabMega = {
     }
 
     // --- Auto-Hide ---------------------------------------------------------
-    if (wurzel.dataset.neoNavAutohide !== 'aus') {
+    // Variante auswahl: der Kopf bleibt stehen und wird beim Scrollen fest (Zwilling R7)
+    if (wurzel.dataset.neoNavAutohide !== 'aus' && wurzel.dataset.navVariante !== 'auswahl') {
       const VERSTECKT = 'is-nav-hidden'
       let zuletzt = fenster.scrollY || 0
       let wartet = false
@@ -447,6 +452,9 @@ export const navigationTabMega = {
       pruefe()
     }
 
+    // --- Variante auswahl: Kopf wie der digitale Zwilling R7 --------------
+    if (wurzel.dataset.navVariante === 'auswahl') bindeAuswahl({ wurzel, dok, fenster, signal, drawer, drawerOffen, schliesseDrawer: () => setzeDrawer(false, 'resize') })
+
     signal.addEventListener('abort', () => {
       for (const u of uhren) fenster.clearTimeout(u)
       uhren.clear()
@@ -454,4 +462,170 @@ export const navigationTabMega = {
       for (const s of bildschirme()) s.removeAttribute('inert')
     })
   }
+}
+
+// ==========================================================================
+// Variante „auswahl“ (I28, Entwurf R7 „Deine Auswahl“ des digitalen
+// Zwillings, navi-zwilling/build/logic.js): Leiste, Panels, Such-Palette und
+// Drawer. Der Drawer (.m-drawer, Geschwister des Kopfes) bekommt Ton
+// (data-nav-ton) und Platzregel (.is-mobil) des Kopfes; verlaesst der Kopf den
+// mobilen Zustand, schliesst er (reason 'resize'). Setzt am Kopf:
+//   data-nav-ton  'dunkel', solange ein dunkler Hero (.nc-hero--surface-dark)
+//                 unter die halbe Kopfhoehe reicht, sonst 'hell'. Der Zwilling
+//                 fragt nur nach einem Hero; alle seine Seiten haben einen
+//                 dunklen — ein heller Hero bekaeme sonst helle Schrift.
+//   .is-solid     ab 5 px Scroll, bei offenem Panel, offener Suche oder Drawer (Flaeche,
+//                 Linie, Unschaerfe)
+//   .is-offen     ein Panel ist offen (Flaeche wie das Panel)
+//   .is-drawer    der Drawer ist offen (Flaeche wie das Panel, Phase 5)
+//   .is-ohne-cta, .is-mobil  Platzregel: unter 1200 px mobil (wie
+//                 --nc-nav-orch-mobile-breakpoint); passt die Leiste nicht
+//                 (Logo + Menue + Aktionen + 2 × 24 Raster + 2 × 32 Luft),
+//                 erst ohne CTA, dann mobil
+//   --nav-auswahl-kante   Inhaltskante: linke Innenkante eines .nc-container,
+//                 mindestens 16 px — Logo und Aktionen stehen daran
+//   --nav-auswahl-txt-dy  verschiebt Beschriftungen, bis die Mitte der
+//                 Versalien auf der Mitte der Leiste liegt (Schriftmass aus
+//                 dem Canvas; nach document.fonts.ready neu)
+// und fuehrt den Gleiter (.nav-auswahl__gleiter): auf dem Ziel des Zeigers,
+// sonst dem geoeffneten Punkt, dem offenen Kopfmenue oder der aktuellen
+// Rubrik; .is-an sichtbar, .is-offen (Ziel aufgeklappt) kraeftiger.
+// ==========================================================================
+const MOBIL_UNTER = 1200 // px
+const KOPF_LUFT = 2 * 24 + 2 * 32 // px
+
+/** @param {{ wurzel: HTMLElement, dok: Document, fenster: any, signal: AbortSignal, drawer: HTMLElement|null, drawerOffen: () => boolean, schliesseDrawer: () => void }} o */
+function bindeAuswahl ({ wurzel, dok, fenster, signal, drawer, drawerOffen, schliesseDrawer }) {
+  const $ = (s) => /** @type {HTMLElement|null} */ (wurzel.querySelector(s))
+  const leiste = $('.nav-auswahl__leiste')
+  if (!leiste) return
+  const logo = $('.nav-auswahl__logo')
+  const liste = $('.nav-auswahl__liste')
+  const aktionen = $('.nav-auswahl__aktionen')
+  const gleiter = $('.nav-auswahl__gleiter')
+  const hero = /** @type {HTMLElement|null} */ (dok.querySelector('.nc-hero'))
+  const rect = (el) => el.getBoundingClientRect()
+  let kante = 16
+  let zeiger = /** @type {HTMLElement|null} */ (null)
+
+  const messeKante = () => {
+    const probe = dok.createElement('div')
+    probe.className = 'nc-container'
+    probe.style.cssText = 'height:0;overflow:hidden;visibility:hidden'
+    wurzel.append(probe)
+    const links = rect(probe).left || 0
+    const innen = parseFloat(fenster.getComputedStyle(probe).paddingLeft) || 0
+    probe.remove()
+    kante = Math.max(16, links + innen)
+    wurzel.style.setProperty('--nav-auswahl-kante', `${Math.round(kante * 100) / 100}px`)
+  }
+
+  const platz = () => {
+    platzRegel()
+    const mobil = wurzel.classList.contains('is-mobil')
+    drawer?.classList.toggle('is-mobil', mobil)
+    if (!mobil && drawerOffen()) schliesseDrawer()
+  }
+  const platzRegel = () => {
+    wurzel.classList.remove('is-ohne-cta', 'is-mobil')
+    if (fenster.innerWidth < MOBIL_UNTER) { wurzel.classList.add('is-mobil'); return }
+    const zuEng = () => (logo ? rect(logo).width : 0) + (liste ? liste.scrollWidth : 0) + (aktionen ? rect(aktionen).width : 0) + KOPF_LUFT > leiste.clientWidth - 2 * kante
+    if (!zuEng()) return
+    if ($('.nav-auswahl__cta')) {
+      wurzel.classList.add('is-ohne-cta')
+      if (!zuEng()) return
+      wurzel.classList.remove('is-ohne-cta')
+    }
+    wurzel.classList.add('is-mobil')
+  }
+
+  const ton = () => {
+    const halb = (rect(leiste).height || 72) / 2
+    const dunkel = !!hero && hero.classList.contains('nc-hero--surface-dark') && rect(hero).bottom > halb
+    wurzel.dataset.navTon = dunkel ? 'dunkel' : 'hell'
+    if (drawer) drawer.dataset.navTon = wurzel.dataset.navTon
+    wurzel.classList.toggle('is-drawer', drawerOffen())
+    const offen = !!$('.nav-auswahl__punkt[aria-expanded="true"]')
+    wurzel.classList.toggle('is-offen', offen)
+    // Offene Such-Palette: Kopf deckend wie im Zwilling (is-search → is-solid)
+    const suche = !!$('[data-such-palette-oeffnen][aria-expanded="true"]')
+    wurzel.classList.toggle('is-solid', (fenster.scrollY || 0) > 4 || offen || suche || drawerOffen())
+  }
+
+  const txtDy = () => {
+    wurzel.style.setProperty('--nav-auswahl-txt-dy', '0px')
+    const lb = $('.nav-auswahl__label')
+    const ctx = lb && fenster.OffscreenCanvas ? new fenster.OffscreenCanvas(1, 1).getContext('2d') : null
+    if (!lb || !ctx) return
+    const cs = fenster.getComputedStyle(lb)
+    ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`
+    const probe = dok.createElement('i')
+    probe.style.cssText = 'display:inline-block;width:0;height:0'
+    lb.append(probe)
+    const grundlinie = rect(probe).bottom
+    probe.remove()
+    const l = rect(leiste)
+    const dy = l.top + l.height / 2 - (grundlinie - ctx.measureText('H').actualBoundingBoxAscent / 2)
+    wurzel.style.setProperty('--nav-auswahl-txt-dy', `${dy.toFixed(2)}px`)
+  }
+
+  const setzeGleiter = (hin = zeiger) => {
+    if (!gleiter) return
+    const ziel = hin || $('.nav-auswahl__punkt[aria-expanded="true"]') || $('.hdr-btn[aria-expanded="true"]') || $('.nav-auswahl__punkt[aria-current]')
+    if (!ziel) { gleiter.classList.remove('is-an', 'is-offen'); return }
+    const l = rect(leiste)
+    const r = rect(ziel)
+    gleiter.style.width = `${r.width}px`
+    gleiter.style.height = `${r.height}px`
+    gleiter.style.transform = `translate(${r.left - l.left}px, ${r.top - l.top}px)`
+    gleiter.classList.add('is-an')
+    gleiter.classList.toggle('is-offen', ziel.getAttribute('aria-expanded') === 'true')
+  }
+
+  // Karten (einfache Menüs) und Kopfmenüs liegen unter ihrem Knopf, 8 px nach
+  // links versetzt und mindestens 8 px vom Rand (Zwilling: --drop-x, --pop-x).
+  const kartenLage = () => {
+    const l = rect(leiste)
+    for (const knopf of wurzel.querySelectorAll('.nav-auswahl__punkt[aria-expanded="true"], .hdr-btn[aria-expanded="true"]')) {
+      const ziel = dok.getElementById(knopf.getAttribute('aria-controls') || '')
+      if (!ziel || !ziel.matches('.nav-auswahl__panel--karte, .nav-auswahl__pop')) continue
+      const x = Math.max(8, rect(/** @type {HTMLElement} */ (knopf)).left - l.left - 8)
+      ziel.style.setProperty('--nav-auswahl-x', `${Math.round(x * 100) / 100}px`)
+    }
+  }
+
+  // Such-Palette (Phase 4): Dialog außerhalb des Kopfes, Lupe zeigt per aria-controls darauf
+  const lupe = $('[data-such-palette-oeffnen]')
+  const palette = lupe ? /** @type {HTMLElement|null} */ (dok.getElementById(lupe.getAttribute('aria-controls') || '')) : null
+  if (lupe && palette) bindeSuchPalette({ palette, lupe, kopf: wurzel, dok, signal })
+
+  // Aktueller Eintrag im Panel (Zwilling: Strich links). Der Server markiert
+  // nur den Menüpunkt; der Eintrag mit genau diesem Pfad bekommt „page“.
+  if (!wurzel.querySelector('a.nav-auswahl__eintrag[aria-current]')) {
+    const norm = (/** @type {string} */ p) => {
+      try { p = decodeURI(p || '') } catch { /* roher Pfad */ }
+      p = p.split('?')[0].split('#')[0]
+      return p.length > 1 ? p.replace(/\/+$/, '') : p
+    }
+    const hier = norm(wurzel.dataset.neoNavPfad || fenster.location?.pathname || '')
+    const treffer = [...wurzel.querySelectorAll('a.nav-auswahl__eintrag')].find((a) => norm(a.getAttribute('href') || '') === hier)
+    treffer?.setAttribute('aria-current', 'page')
+  }
+
+  const alles = () => { messeKante(); platz(); ton(); txtDy(); setzeGleiter(); kartenLage() }
+  alles()
+  fenster.addEventListener('resize', alles, { signal })
+  fenster.addEventListener('load', alles, { signal })
+  dok.fonts?.ready?.then(() => { if (!signal.aborted) alles() })
+  fenster.addEventListener('scroll', ton, { passive: true, signal })
+  // Öffnen und Schließen geben den Zeiger frei (der Klick bringt ein mouseover
+  // mit); bei offener Suche ruht der Gleiter wie im Zwilling auf der Rubrik
+  for (const n of ['panel', 'menu', 'drawer', 'search']) {
+    wurzel.addEventListener(`navigation-tab-mega-${n}`, () => { zeiger = null; ton(); setzeGleiter(); kartenLage() }, { signal })
+  }
+  leiste.addEventListener('mouseover', (e) => {
+    const s = /** @type {HTMLElement|null} */ (/** @type {Element} */ (e.target).closest('.nav-auswahl__punkt, .nav-auswahl__symbol'))
+    if (s && s !== zeiger) { zeiger = s; setzeGleiter() }
+  }, { signal })
+  leiste.addEventListener('mouseleave', () => { zeiger = null; setzeGleiter() }, { signal })
 }

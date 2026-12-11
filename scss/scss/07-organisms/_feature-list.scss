@@ -259,3 +259,18 @@
     object-fit: contain;
   }
 }
+
+// ---------------------------------------------------------------------------
+// Bild vergrößern (08.12.2026, Wunsch Frank; Feld field_fl_vergroessern)
+// ---------------------------------------------------------------------------
+// Wie bei der Story Gallery: ein Klick auf das Bild öffnet die Lightbox
+// ([data-lightbox-flaeche], Verhalten lightbox), nur dort ist der Mauszeiger
+// die Lupe. Der Knopf trägt die Tastatur und ist nur bei Fokus zu sehen.
+.nc-feature-list__media[data-lightbox-flaeche] img {
+  cursor: zoom-in;
+}
+
+// Zwei Klassen: .nc-feature-list__media > * zieht Kinder sonst auf volle Größe
+.nc-feature-list__media > .nc-feature-list__zoom {
+  @include bild-lupe;
+}

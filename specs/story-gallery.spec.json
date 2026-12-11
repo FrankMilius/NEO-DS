@@ -1,7 +1,7 @@
 {
   "$schema": "../data/component-spec-schema.json",
   "component": "story-gallery",
-  "version": "1.13.0",
+  "version": "1.16.0",
   "status": "stable",
   "layer": "organism",
   "tags": [
@@ -96,6 +96,18 @@
         "selector": ".nc-story-gallery__cursor-icon",
         "required": false,
         "description": null
+      },
+      {
+        "name": "zoom",
+        "selector": ".nc-story-gallery__zoom",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "fullscreen",
+        "selector": ".nc-story-gallery__fullscreen",
+        "required": false,
+        "description": null
       }
     ],
     "notes": [
@@ -109,7 +121,9 @@
       "Kartenhöhe (I18, 24.11.2026): Die Vorlage setzt den Blockwert als --sg-card-height-block im Inline-Stil der Galerie; das DS leitet daraus --sg-card-height ab und ersetzt ihn bis 768 px durch --nc-story-gallery-card-height-mobile. Karten sind dort höchstens 100cqi des Scrollers minus --nc-story-gallery-peek-mobile breit.",
       "Anordnung (I18 Phase 9, 24.11.2026): includes/neo_story_gallery.inc liest den Kartenschlüssel „anordnung“ (unten|rechts|links|ganz), Vorgabe ohne Wahl: Hochformat (Breite < Höhe) „ganz“, sonst keine Klasse; bei „ganz“ setzt sie Zoom 1 und Fokus Mitte im data-sg-shot. Der Editor (neo_fe/js/neo-shot-editor.js) bietet vier Knöpfe mit Bildchen und rückt bei „rechts“/„links“ einen mittigen Fokus an die sichtbare Kante.",
       "Kartenfläche (I18 Phase 11, 24.11.2026): neo_fe includes/neo_story_gallery.inc (_neo_fe_sg_flaeche) prüft Block-Feld und Kartenschlüssel und gibt nur var(--nc-story-gallery-stage-bg-*), var(--fnd-primitive-<palette>-<stufe>), transparent oder #hex aus; die Vorlage setzt den Wert als --nc-story-gallery-stage-bg im style der Galerie bzw. Karte. Farbfelder im Karten-Editor (js/neo-shot-editor.js) lesen die Paletten aus css/neo-shot-vorschau.css (scripts/baue-shot-vorschau.mjs, kartenflaechenTokens).",
-      "Bildgrößen (I18 Phase 12, 24.11.2026): Für Bilder unter /sites/default/files/ ergänzt _neo_fe_sg_bildgroessen() srcset (nur Stufen kleiner als das Original, größte Stufe neo_sg_original) und _neo_fe_sg_sizes() sizes; eine Karte mit eigenem srcset behält es. Ohne Drupal (lokales PHP) bleibt nur src."
+      "Bildgrößen (I18 Phase 12, 24.11.2026): Für Bilder unter /sites/default/files/ ergänzt _neo_fe_sg_bildgroessen() srcset (nur Stufen kleiner als das Original, größte Stufe neo_sg_original) und _neo_fe_sg_sizes() sizes; eine Karte mit eigenem srcset behält es. Ohne Drupal (lokales PHP) bleibt nur src.",
+      "Bildansicht (I29 Phase 5): Lupe .nc-story-gallery__zoom als letztes Kind von __media; die Lightbox (dialog.nc-lightbox, Recipe lightbox) steht einmal je Galerie hinter dem Footer, ihre id nennen Lupen und __fullscreen in aria-controls. Kartenschlüssel punkte → data-lightbox-punkte (JSON).",
+      "Randflächen (08.12.2026): neo-story-gallery.js liest die Breite am Cursor-Paddle (max-inline-size) und stoppt den Klick nach dem Blättern, damit die Lightbox nicht aufgeht."
     ]
   },
   "api": null,
@@ -189,6 +203,42 @@
           "cssModifier": "nc-story-gallery--loop",
           "default": false,
           "label": "on"
+        }
+      ]
+    },
+    "vergroessern": {
+      "label": "Vergrößern",
+      "description": "Bildansicht je Galerie (Vorgabe on; Drupal-Feld field_sg_vergroessern, vom Theme seit I29 Phase 6 gelesen, Feld im Block-Formular seit I29 Phase 7). Ausgeschaltet keine Lupe und keine Lightbox.",
+      "values": [
+        {
+          "value": "on",
+          "cssModifier": null,
+          "default": false,
+          "label": "on"
+        },
+        {
+          "value": "off",
+          "cssModifier": null,
+          "default": false,
+          "label": "off"
+        }
+      ]
+    },
+    "vollbild": {
+      "label": "Vollbild",
+      "description": "Knopf „Galerie im Vollbild“ je Galerie (Vorgabe on; Drupal-Feld field_sg_vollbild, vom Theme seit I29 Phase 6 gelesen, Feld im Block-Formular seit I29 Phase 7). Braucht vergroessern on: der Theatermodus liest die Bilder aus den Lupen.",
+      "values": [
+        {
+          "value": "on",
+          "cssModifier": null,
+          "default": false,
+          "label": "on"
+        },
+        {
+          "value": "off",
+          "cssModifier": null,
+          "default": false,
+          "label": "off"
         }
       ]
     }
@@ -322,6 +372,9 @@
         },
         {
           "token": "--nc-story-gallery-cursor-paddle-is-visible-opacity"
+        },
+        {
+          "token": "--nc-story-gallery-edge-width"
         }
       ],
       "Medienflaeche": [
@@ -393,7 +446,9 @@
     "contrastTarget": "WCAG AA normal text (4.5:1)",
     "focusIndicator": null,
     "assertions": [
-      "2.2.2: Karten-Videos mit eigenem Pause-Knopf (.nc-video-pause, Recipe video); ausser Sicht (auch seitlich aus der Spur) pausiert."
+      "2.2.2: Karten-Videos mit eigenem Pause-Knopf (.nc-video-pause, Recipe video); ausser Sicht (auch seitlich aus der Spur) pausiert.",
+      "Lupe als Knopf mit aria-label „Bild vergrößern: Titel“ und aria-haspopup=\"dialog\", per Tab erreichbar, Fokus als Rahmen um das Bild; die Lightbox bringt Fokus-Falle, Esc und Fokus zurück (Recipe lightbox).",
+      "Der Vollbild-Knopf zeigt seinen Namen als Tooltip; Esc blendet aus (WCAG 1.4.13)."
     ],
     "overrides": []
   },
@@ -407,6 +462,6 @@
       "block--inline-block--neo-story-gallery.html.twig",
       "includes/neo_story_gallery.inc (Karten aus field_sg_cards, neo_sg_cards)"
     ],
-    "docs": null
+    "docs": "docs/content/story-gallery.html"
   }
 }

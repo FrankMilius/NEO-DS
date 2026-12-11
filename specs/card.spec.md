@@ -1,5 +1,5 @@
 # card Component Spec
-> Version 3.5.0 | Status: stable | Layer: molecule
+> Version 3.6.0 | Status: stable | Layer: molecule
 
 Tags: `container`, `surface`, `interactive`, `layout`
 
@@ -115,6 +115,11 @@ Base classes: `nc-card`
 | Token | CSS Property | Override |
 | --- | --- | --- |
 | `--nc-card-hover-border` | — | `--mod-card-hover-border` |
+| `--nc-card-nav-hover-border` | — | — |
+| `--nc-card-hover-marker-bg` | — | — |
+| `--nc-card-hover-marker-color` | — | — |
+| `--nc-card-hover-marker-thickness` | — | — |
+| `--nc-card-hover-marker-offset` | — | — |
 | `--nc-card-link-hover-decoration` | — | `--mod-card-link-hover-decoration` |
 
 ### Selectable

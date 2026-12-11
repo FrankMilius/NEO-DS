@@ -86,6 +86,11 @@ function scanLayoutPresets() {
   return map;
 }
 
+// Teildateien einer Komponente (Datei → Komponente). Eine Variante mit
+// eigener Datei ist kein eigenes Bauteil: ihr SCSS zählt zur Komponente.
+// Seit I28 (02.12.2026): Variante „auswahl“ der Hauptnavigation.
+const SCSS_TEILDATEIEN = { 'navigation-tab-mega-auswahl': 'navigation-tab-mega' };
+
 function scanScss() {
   const layers = [
     { dir: '05-atoms', layer: 'atom' },
@@ -97,7 +102,8 @@ function scanScss() {
     const fullDir = join(ROOT, 'scss/scss', dir);
     const files = listFiles(fullDir, /^_[^_].*\.scss$/).filter(f => f !== '_index.scss');
     for (const f of files) {
-      const name = extractName(f, '_', '.scss');
+      const datei = extractName(f, '_', '.scss');
+      const name = SCSS_TEILDATEIEN[datei] ?? datei;
       if (!map[name]) map[name] = [];
       map[name].push({ path: `scss/scss/${dir}/${f}`, layer });
     }

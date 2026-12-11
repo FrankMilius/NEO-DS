@@ -1,0 +1,105 @@
+// ==========================================================================
+// 01-Tools: Tooltip aus dem Namen eines Symbolknopfs
+// ==========================================================================
+// Zeigt den zugänglichen Namen (aria-label) eines Knopfs als Tooltip, ohne
+// zusätzliches Markup (I29, 04.12.2026, Befund Frank: Symbolknöpfe der
+// Bildansicht ohne Tooltip). Der Text kommt per attr(aria-label) und folgt
+// damit von selbst jeder Änderung durch das Verhalten (z. B. „Anhalten“ /
+// „Automatisch weiterblättern“). Für Knöpfe mit sichtbarer Beschriftung
+// oder eigenem Hinweistext bleibt das Bauteil nc-tooltip zuständig.
+//
+// Aussehen über dieselben Tokens wie nc-tooltip (--nc-tooltip-*), je
+// Bereich überschreibbar mit --mod-tooltip-* (z. B. hell in der dunklen
+// Bildansicht).
+//
+// Barrierefreiheit (WCAG 1.4.13):
+//   - erscheint bei Überfahren (nur mit Zeigegerät) und Tastaturfokus
+//   - überfahrbar: das Pseudo-Element gehört zum Knopf, der Zeiger darf
+//     auf den Tooltip wechseln, ohne dass er verschwindet
+//   - wegzunehmen: [data-tooltip-aus] blendet aus; das setzt das Verhalten
+//     lightbox bei Escape, bis Zeiger und Fokus den Knopf verlassen
+//   - Screenreader lesen den Namen schon aus aria-label; das
+//     Pseudo-Element bringt keine zweite Ansage (attr()-Inhalt eines
+//     ::after an einem Knopf mit aria-label ersetzt den Namen nicht)
+//
+// Der Knopf braucht eine Positionierung (relative oder absolute).
+// ==========================================================================
+
+/// Tooltip aus aria-label.
+/// @param {String} $seite    oben | unten | links | rechts
+/// @param {String} $buendig  mitte | ende (nur oben/unten: rechte Kante am Knopf)
+@mixin tooltip-aus-label($seite: unten, $buendig: mitte) {
+  &::after {
+    content: attr(aria-label);
+    position: absolute;
+    z-index: var(--fnd-z-tooltip);
+    inline-size: max-content;
+    max-inline-size: var(--mod-tooltip-max-width, var(--nc-tooltip-max-width));
+    padding: var(--mod-tooltip-padding, var(--nc-tooltip-padding));
+    border-radius: var(--mod-tooltip-radius, var(--nc-tooltip-radius));
+    background: var(--mod-tooltip-bg, var(--nc-tooltip-bg));
+    color: var(--mod-tooltip-color, var(--nc-tooltip-color));
+    box-shadow: var(--mod-tooltip-shadow, var(--nc-tooltip-shadow));
+    font-family: var(--font-body);
+    font-size: var(--mod-tooltip-font-size, var(--nc-tooltip-font-size));
+    font-weight: var(--fnd-font-weight-regular);
+    line-height: var(--lh-normal);
+    letter-spacing: normal;
+    text-align: start;
+    white-space: normal;
+    text-transform: none;
+    opacity: 0;
+    visibility: hidden;
+    // Verschwinden sofort, Sichtbarkeit erst nach dem Ausblenden
+    transition:
+      opacity var(--nc-tooltip-transition-duration) var(--nc-tooltip-transition-timing),
+      visibility 0s linear var(--nc-tooltip-transition-duration);
+
+    @if $seite == oben or $seite == unten {
+      @if $seite == oben {
+        inset-block-end: calc(100% + var(--mod-tooltip-offset, var(--nc-tooltip-offset)));
+      } @else {
+        inset-block-start: calc(100% + var(--mod-tooltip-offset, var(--nc-tooltip-offset)));
+      }
+
+      @if $buendig == ende {
+        inset-inline-end: 0;
+      } @else {
+        inset-inline-start: 50%;
+        translate: -50% 0;
+      }
+    } @else {
+      inset-block-start: 50%;
+      translate: 0 -50%;
+
+      @if $seite == links {
+        inset-inline-end: calc(100% + var(--mod-tooltip-offset, var(--nc-tooltip-offset)));
+      } @else {
+        inset-inline-start: calc(100% + var(--mod-tooltip-offset, var(--nc-tooltip-offset)));
+      }
+    }
+  }
+
+  &:focus-visible::after {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: var(--mod-tooltip-delay, var(--nc-tooltip-delay)), var(--mod-tooltip-delay, var(--nc-tooltip-delay));
+  }
+
+  // Nur echte Zeigegeräte: auf Touch bliebe :hover nach dem Tippen hängen
+  @media (hover: hover) {
+    &:hover::after {
+      opacity: 1;
+      visibility: visible;
+      transition-delay: var(--mod-tooltip-delay, var(--nc-tooltip-delay)), var(--mod-tooltip-delay, var(--nc-tooltip-delay));
+    }
+  }
+
+  // Escape (WCAG 1.4.13). Gesperrte Knöpfe zeigen den Tooltip beim
+  // Überfahren weiter: er erklärt, wofür der Knopf da wäre
+  &[data-tooltip-aus]::after {
+    opacity: 0;
+    visibility: hidden;
+    transition-delay: 0s, 0s;
+  }
+}

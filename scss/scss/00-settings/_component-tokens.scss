@@ -342,6 +342,20 @@
   --nc-card-hover-duration: var(--fnd-motion-duration-300);
   --nc-card-hover-glow-duration: var(--fnd-motion-duration-450);
   --nc-card-hover-ease: var(--fnd-motion-ease-informative);
+  // Navigational cards only — "ink edge + highlighter" (variant 12,
+  // 02.12.2026). The edge turns ink and doubles to 2px (border + outline
+  // ring), the surface is no longer tinted, and a lime highlighter runs
+  // behind the kicker — or behind the title when the card has no kicker.
+  // A separate token on purpose: bento cell, events card and the selectable
+  // card keep reading --nc-card-hover-border/-surface ("surface responds", I27).
+  --nc-card-nav-hover-border: var(--fnd-color-border-strong);
+  // Highlighter: lime is a surface, the text on it is ink (on-accent).
+  // Drawn as a thick underline behind the glyphs: it wraps line by line,
+  // needs no extra markup and never moves the text.
+  --nc-card-hover-marker-bg: var(--fnd-color-background-accent);
+  --nc-card-hover-marker-color: var(--fnd-color-on-accent);
+  --nc-card-hover-marker-thickness: 1.15em;
+  --nc-card-hover-marker-offset: -0.95em;
 
   // -- Card: Navigational --
   --nc-card-link-hover-decoration: none;
@@ -3228,6 +3242,48 @@
 
   // -- Layout: Max-Width ab lg (gleicher Anschnitt wie Container) --
   --nc-nav-max-width:             var(--container-xwide);     // Shell-Breite (NICHT Content): breiter als Lesespalte
+
+  // -- Variante auswahl (I28) --
+  // Hauptnavigation nach dem digitalen Zwilling R7 „Deine Auswahl“
+  // (07-organisms/_navigation-tab-mega-auswahl.scss). Der Kopf hat zwei Töne,
+  // unabhängig vom Theme: dunkel über einem dunklen Hero, sonst hell. Die
+  // Werte des Zwillings (#070908, #0e110f, #111311, #f2f5f2, #0a0c0a) sind aus
+  // Graphit gemischt und liegen je Kanal höchstens 2 Stufen daneben.
+  --nc-nav-auswahl-hoehe:         72px;
+  --nc-nav-auswahl-hoehe-niedrig: 56px;                               // Fenster unter 760 px hoch
+  --nc-nav-auswahl-knopf:         36px;                               // Menüpunkte, Symbole, CTA
+  --nc-nav-auswahl-radius:        var(--fnd-radius-lg);               // 8px
+  --nc-nav-auswahl-hover:         0.22;                               // Deckkraft Gleiter/Hover
+  --nc-nav-auswahl-offen:         0.28;                               // Deckkraft bei offenem Panel
+  --nc-nav-auswahl-dunkel-fg:     var(--fnd-primitive-graphit-100);
+  --nc-nav-auswahl-dunkel-grund:  color-mix(in srgb, var(--fnd-primitive-graphit-950) 35%, var(--fnd-primitive-black-100));
+  --nc-nav-auswahl-dunkel-panel:  color-mix(in srgb, var(--fnd-primitive-graphit-950) 65%, var(--fnd-primitive-black-100));
+  --nc-nav-auswahl-dunkel-linie:  color-mix(in srgb, var(--fnd-color-always-light) 9%, transparent);
+  --nc-nav-auswahl-dunkel-zustand: var(--fnd-primitive-medien-gruen-500); // 9,0:1 auf der Gleiter-Fläche (22 %)
+  --nc-nav-auswahl-hell-fg:       color-mix(in srgb, var(--fnd-primitive-graphit-950) 75%, var(--fnd-primitive-black-100));
+  --nc-nav-auswahl-hell-grund:    var(--fnd-color-always-light);
+  --nc-nav-auswahl-hell-panel:    var(--fnd-color-always-light);
+  --nc-nav-auswahl-hell-linie:    color-mix(in srgb, var(--nc-nav-auswahl-hell-fg) 9%, transparent);
+  --nc-nav-auswahl-hell-zustand:  color-mix(in srgb, var(--fnd-primitive-medien-gruen-500) 40%, var(--fnd-primitive-black-100)); // = Stufe 800 (Sass-Leiter), 4,9:1 auf der Gleiter-Fläche (22 %)
+  --nc-nav-auswahl-cta-bg:        var(--fnd-primitive-accent-500);    // Akzentgrün in beiden Tönen
+  --nc-nav-auswahl-cta-fg:        color-mix(in srgb, var(--fnd-primitive-graphit-950) 45%, var(--fnd-primitive-black-100)); // 12,1:1 auf Akzentgrün
+  // Panels und kleine Menüs (Phase 3): Teaser-Karte, leise Schrift
+  // (Eyebrow, Teasertext), Abdunkeln der Seite unter einem offenen Panel und
+  // die Karte der einfachen Menüs. Zwilling: #171b18 / #f1f4f0, #5a5f5a.
+  --nc-nav-auswahl-radius-karte:  var(--fnd-radius-2xl);              // 12px
+  --nc-nav-auswahl-dunkel-fg2:    color-mix(in srgb, var(--nc-nav-auswahl-dunkel-fg) 62%, transparent);
+  --nc-nav-auswahl-dunkel-karte:  var(--fnd-primitive-graphit-950);
+  --nc-nav-auswahl-hell-fg2:      var(--fnd-primitive-graphit-700);
+  --nc-nav-auswahl-hell-karte:    var(--fnd-primitive-graphit-100);
+  --nc-nav-auswahl-abdunkeln:     color-mix(in srgb, var(--fnd-color-always-dark) 45%, transparent);
+  --nc-nav-auswahl-karte-schatten: 0 20px 40px -16px color-mix(in srgb, var(--fnd-color-always-dark) 45%, transparent);
+  // Such-Palette (I28 Phase 4), Werte nach dem Zwilling (nz.css .pal, .pal-box, .hit)
+  --nc-nav-auswahl-palette-z:         var(--fnd-z-modal);
+  --nc-nav-auswahl-palette-abdunkeln: color-mix(in srgb, var(--fnd-color-always-dark) 50%, transparent);
+  --nc-nav-auswahl-palette-radius:    var(--fnd-radius-4xl);           // 16px
+  --nc-nav-auswahl-palette-schatten:  0 40px 80px -24px color-mix(in srgb, var(--fnd-color-always-dark) 70%, transparent);
+  --nc-nav-auswahl-palette-gewaehlt:  0.1;                               // Deckkraft am gewählten Treffer
+  --nc-nav-auswahl-hell-mark:         var(--fnd-accent-100);             // Markierung im Treffer (dunkel: Zustandsfarbe 28 %)
 }
 
 // ---------------------------------------------------------------------------
@@ -5196,6 +5252,10 @@
   --nc-story-gallery-paddle-color:   var(--fnd-color-text-primary);
   --nc-story-gallery-paddle-bg:      var(--fnd-color-surface-elevated);
   --nc-story-gallery-paddle-shadow:  var(--fnd-shadow-md);
+  // Randfläche im Endlos-Modus (08.12.2026): so breit ist der Streifen am
+  // linken und rechten Fensterrand, in dem der Mauszeiger zum Pfeil wird und
+  // ein Klick blättert. Dazwischen vergrößert der Klick.
+  --nc-story-gallery-edge-width:     clamp(4.5rem, 8vw, 10rem);
 }
 
 // ---------------------------------------------------------------------------
@@ -5730,4 +5790,55 @@
   --nc-blog-article-quote-border-color: var(--fnd-color-text-primary);
   --nc-blog-article-mark-bg:          var(--fnd-color-selection-bg);
   --nc-blog-article-mark-color:       var(--fnd-color-selection-color);
+}
+
+// ---------------------------------------------------------------------------
+// Lightbox Tokens
+// ---------------------------------------------------------------------------
+// Lightbox .nc-lightbox (I29, 02.12.2026): Bildansicht mit Detailzoom und
+// Theatermodus der Story Gallery. Die Fläche ist in jedem Farbmodus dunkel
+// (Fotobetrachter), darum always-dark/always-light statt der Semantik und
+// kein eigener Dunkelblock. Akzent wie die Marke (background-accent).
+
+:root,
+:where(.neo-light-theme, .neo-dark-theme, .customer-light-theme, .customer-dark-theme) {
+  // -- Fläche --
+  --nc-lightbox-bg:                   var(--fnd-color-always-dark);
+  --nc-lightbox-color:                var(--fnd-color-always-light);
+  --nc-lightbox-color-muted:          color-mix(in srgb, var(--fnd-color-always-light) 72%, transparent);
+  --nc-lightbox-accent:               var(--fnd-color-background-accent);
+  --nc-lightbox-on-accent:            var(--fnd-color-on-accent);
+  --nc-lightbox-divider:              color-mix(in srgb, var(--fnd-color-always-light) 12%, transparent);
+  --nc-lightbox-bar-padding:          var(--fnd-spacing-03) var(--fnd-spacing-04);
+  --nc-lightbox-caption-title-size:   var(--fs-lg);
+  --nc-lightbox-caption-text-size:    var(--fs-sm);
+
+  // -- Knöpfe (44 px Trefferfläche, WCAG 2.5.5) --
+  --nc-lightbox-button-size:          2.75rem;
+  --nc-lightbox-button-bg:            color-mix(in srgb, var(--fnd-color-always-light) 10%, transparent);
+  --nc-lightbox-button-bg-hover:      color-mix(in srgb, var(--fnd-color-always-light) 20%, transparent);
+  --nc-lightbox-button-gap:           var(--fnd-spacing-02);
+  // Tooltips der Symbolknöpfe (04.12.2026): hell auf der dunklen Fläche
+  --nc-lightbox-tooltip-bg:           var(--fnd-color-always-light);
+  --nc-lightbox-tooltip-color:        var(--fnd-color-always-dark);
+
+  // -- Bild und Bewegung (Werte aus dem Entwurf, Auswahl Frank 02.12.2026) --
+  --nc-lightbox-image-radius:         var(--fnd-radius-xs);
+  --nc-lightbox-motion-duration:      .5s;
+  --nc-lightbox-motion-ease:          cubic-bezier(0.16, 1, 0.3, 1);
+
+  // -- Detailpunkte und Hinweis --
+  --nc-lightbox-punkt-size:           2.75rem;
+  --nc-lightbox-punkt-ring:           color-mix(in srgb, var(--fnd-color-always-light) 90%, transparent);
+  --nc-lightbox-hint-bg:              color-mix(in srgb, var(--fnd-color-always-dark) 86%, transparent);
+
+  // -- Minikarte --
+  --nc-lightbox-minimap-width:        8rem;
+  --nc-lightbox-minimap-border:       color-mix(in srgb, var(--fnd-color-always-light) 30%, transparent);
+
+  // -- Theatermodus --
+  --nc-lightbox-aside-width:          21.25rem;
+  --nc-lightbox-aside-title-size:     var(--fs-2xl);
+  --nc-lightbox-thumb-height:         4rem;
+  --nc-lightbox-progress-height:      3px;
 }

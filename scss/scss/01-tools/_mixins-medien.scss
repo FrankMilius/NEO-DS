@@ -18,6 +18,9 @@
 // nicht. Ohne einschaltendes Attribut greift keine Regel.
 // ==========================================================================
 
+@use 'mixins-motion' as *;
+@use 'mixins-tooltip' as *;
+
 /// Wählt den Ton eines Bereichs (setzt nur die Fläche). Getrennt von
 /// medien-ton-an, damit die lange Filterkette bei mehreren Tönen nur einmal
 /// im CSS steht (Größenbudget von styles.css).
@@ -69,5 +72,42 @@
   img,
   video {
     @include medien-einfaerben-medium;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Lupe: unsichtbarer Knopf „Bild vergrößern“ über einem Medium
+// ---------------------------------------------------------------------------
+// Für Story Gallery und Feature-Liste. Ohne eigenes Symbol (Wunsch Frank,
+// 08.12.2026): Maus und Touch öffnen über das Bild selbst, der Knopf trägt
+// Tastatur und Screenreader. Bei Tastaturfokus steht ein Rahmen innen an der
+// Kante des Mediums, zweifarbig, damit er auf jedem Bild zu sehen ist.
+// [data-lightbox-still] setzt das Verhalten lightbox, wenn Maus oder Touch
+// geöffnet haben: Nach dem Schließen liegt der Fokus hier ohne Rahmen.
+
+@mixin bild-lupe {
+  position: absolute;
+  inset: 0;
+  z-index: var(--fnd-z-base);
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  pointer-events: none;
+
+  // Seiten aus dem Cache tragen nach der Auslieferung noch das alte Symbol
+  > svg {
+    display: none;
+  }
+
+  &:focus-visible {
+    @include focus-ring-inset;
+    outline-color: var(--fnd-color-always-dark);
+    box-shadow: inset 0 0 0 calc(2 * var(--fnd-focus-ring-width)) var(--fnd-color-always-light);
+  }
+
+  &[data-lightbox-still]:focus-visible {
+    outline: none;
+    box-shadow: none;
   }
 }

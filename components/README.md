@@ -27,6 +27,6 @@ Jeder Ordner enthält ein `README.md` das alle Pipeline-Artefakte verlinkt:
 
 ## Statistik
 
-- **156** Komponenten/Objects/Templates
+- **157** Komponenten/Objects/Templates
 - **19** Foundations
-- **175** READMEs generiert
+- **176** READMEs generiert

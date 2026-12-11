@@ -17,6 +17,12 @@ beforeAll(async () => {
       // Langsames Bild: kommt erst nach 1500 ms — länger als Scroll und Nachlauf
       return setTimeout(() => { res.writeHead(200, { 'content-type': 'image/svg+xml' }); res.end('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="200" height="200" fill="#000"/></svg>') }, 1500)
     }
+    if (req.url === '/bewegt') {
+      // Wie neo-bg-library.js bei reduzierter Bewegung: ein Bild, gezeichnet mit dem
+      // Zeitstempel von requestAnimationFrame und mit Math.random
+      res.writeHead(200, { 'content-type': 'text/html' })
+      return res.end('<link rel="stylesheet" href="/themes/custom/neo_fe/css/styles.css?v=1"><body style="margin:0"><canvas id="c" width="200" height="200" style="display:block"></canvas><p id="z"></p><script>requestAnimationFrame((ms) => { const x = document.getElementById("c").getContext("2d"); x.fillStyle = "rgb(" + (Math.floor(ms) % 256) + "," + Math.floor(Math.random() * 256) + ",0)"; x.fillRect(0, 0, 200, 200); document.getElementById("z").textContent = Math.random() })</script></body>')
+    }
     if (req.url === '/faul') {
       res.writeHead(200, { 'content-type': 'text/html' })
       return res.end('<body style="margin:0;background:#fff"><div style="height:12000px"></div><img loading="lazy" src="/bild.svg" width="200" height="200" style="display:block"></body>')
@@ -65,6 +71,28 @@ describe('pruefen: Aufnahme', () => {
     t.setzeCss('')
     await aufnehmen(t.seite, '/faul')
     expect(await t.seite.evaluate(() => [...document.images].every((i) => i.complete && i.naturalWidth > 0))).toBe(true)
+    await t.schliesse()
+  }, 30000)
+
+  // I32 Phase 5: /loesungen meldete „unklar“, weil die Aurora ihr einziges Bild
+  // mit dem Zeitstempel des ersten Bildaufbaus zeichnet — unter Last jedes Mal anders.
+  it('stellt Skript-Bewegung ruhig: gleicher Zeitstempel und gleicher Zufall in jeder Aufnahme', async () => {
+    const t = await oeffne(browser, { ...lade({ lokal: false }), ddevUrl: basis }, 400)
+    t.setzeCss('')
+    const eins = await aufnehmen(t.seite, '/bewegt')
+    await new Promise((r) => setTimeout(r, 700))
+    const zwei = await aufnehmen(t.seite, '/bewegt')
+    expect(zwei.equals(eins)).toBe(true)
+    await t.schliesse()
+  }, 30000)
+
+  it('verdeckt nichts: eine echte CSS-Änderung bleibt auf der ruhig gestellten Seite sichtbar', async () => {
+    const t = await oeffne(browser, { ...lade({ lokal: false }), ddevUrl: basis }, 400)
+    t.setzeCss('p { color: rgb(0, 0, 0); font-size: 40px }')
+    const a = await aufnehmen(t.seite, '/bewegt')
+    t.setzeCss('p { color: rgb(0, 0, 0); font-size: 40px; padding-left: 4px }')
+    const b = await aufnehmen(t.seite, '/bewegt')
+    expect(b.equals(a)).toBe(false)
     await t.schliesse()
   }, 30000)
 

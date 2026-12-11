@@ -11,6 +11,8 @@
 //   npm run ci:lokal               Jobs „tokens“ und „app“ (ohne Upload)
 //   npm run ci:lokal -- --e2e      zusaetzlich Job „e2e“ (Playwright)
 //   npm run ci:lokal -- --mit-ci   zusaetzlich `npm ci` (wie in GitHub)
+//   node scripts/ci-lokal.mjs --nur-job tokens   nur dieser Job (Stufe vorab
+//                                  des Fertig-Gates, I33 Phase 5)
 //
 // Uebersprungen werden Schritte mit `uses:` (Checkout, Node, Artefakte) und
 // standardmaessig `npm ci` sowie `playwright install` (lokal vorhanden).
@@ -21,17 +23,38 @@
 // to reinstall the root node_modules on every run), and a step identical to
 // one that already ran (same command, same directory) runs only once — in
 // GitHub every job starts on a fresh machine, here nothing was undone.
+//
+// Playwright-Worker (I33 Phase 1, 04.12.2026): Jeder Schritt laeuft mit CI=1,
+// und playwright.config.js gibt bei CI fest 2 Worker vor (GitHub-Rechner).
+// Lokal setzt ci:lokal E2E_WORKERS aus scripts/pruefen/einstellungen.json
+// (Feld e2eWorker, ohne Feld 2); eine gesetzte Umgebungsvariable gewinnt.
 // ==========================================================================
 
 import { readFileSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
+import { lade } from './pruefen/lib/einstellungen.mjs'
 
 const wurzel = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const WORKFLOW = path.join(wurzel, '.github/workflows/theme-configurator.yml')
 const args = new Set(process.argv.slice(2))
-const jobs = ['tokens', 'app', ...(args.has('--e2e') ? ['e2e'] : [])]
+const JOBS = ['tokens', 'app', 'e2e']
+
+/**
+ * Jobs aus den Aufrufschaltern: tokens und app, mit --e2e dazu e2e;
+ * --nur-job <job> nur diesen einen (I33 Phase 5).
+ * @param {string[]} argv
+ */
+export function jobsAus (argv) {
+  const i = argv.indexOf('--nur-job')
+  if (i >= 0) {
+    const job = argv[i + 1]
+    if (!JOBS.includes(job)) throw new Error(`--nur-job braucht einen Job (${JOBS.join(', ')}), bekam „${job ?? ''}“`)
+    return [job]
+  }
+  return ['tokens', 'app', ...(argv.includes('--e2e') ? ['e2e'] : [])]
+}
 
 /**
  * Liest die Schritte eines Jobs aus dem Workflow (nur das Format dieser Datei:
@@ -96,7 +119,23 @@ export function lokalerPlan (text, jobListe, { mitCi }) {
   return plan
 }
 
+/**
+ * Umgebung eines Workflow-Schritts: CI=1 wie in GitHub, dazu die lokale
+ * Workerzahl fuer Playwright (E2E_WORKERS aus der Umgebung gewinnt).
+ * @param {NodeJS.ProcessEnv} env
+ * @param {{ e2eWorker?: number }} einst
+ */
+export function schrittUmgebung (env, einst) {
+  return { ...env, CI: '1', E2E_WORKERS: env.E2E_WORKERS ?? String(einst.e2eWorker ?? 2) }
+}
+
 function ausfuehren () {
+  let jobs
+  try { jobs = jobsAus(process.argv.slice(2)) } catch (f) { console.error(f.message); process.exit(2) }
+  let einst = {}
+  try { einst = lade() } catch (f) { console.error(`Einstellungen nicht lesbar (${f.message}) — Playwright mit 2 Workern`) }
+  const env = schrittUmgebung(process.env, einst)
+  console.log(`Playwright-Worker: ${env.E2E_WORKERS}`)
   const text = readFileSync(WORKFLOW, 'utf8')
   const t0 = Date.now()
   let n = 0
@@ -106,7 +145,7 @@ function ausfuehren () {
       continue
     }
     process.stdout.write(`\n▶ [${s.job}] ${s.name}\n`)
-    const r = spawnSync('bash', ['-eo', 'pipefail', '-c', s.run], { cwd: path.join(wurzel, s.cwd), stdio: 'inherit', env: { ...process.env, CI: '1' } })
+    const r = spawnSync('bash', ['-eo', 'pipefail', '-c', s.run], { cwd: path.join(wurzel, s.cwd), stdio: 'inherit', env })
     n++
     if (r.status !== 0) {
       console.error(`\n✗ [${s.job}] „${s.name}“ fehlgeschlagen (Exit ${r.status}). So scheitert auch GitHub.`)

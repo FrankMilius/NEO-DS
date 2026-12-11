@@ -93,6 +93,9 @@ function stilErlaubt (id, el) {
   if (id === 'card-grid-cta' && el.matches('.nc-card-cta__title')) return /^max-width: \d+%;$/.test(stil)
   if (id === 'card-grid-cta' && el.matches('.nc-card-grid-cta')) return /^--cgc-columns: \d+; --cgc-ratio: [\d/]+;$/.test(stil)
   if (id === 'aspect-ratio' && el.matches('.nc-aspect-ratio')) return /^--nc-aspect-ratio-ratio: [\d\s/]+;$/.test(stil)
+  // Lightbox in feature-list (Vergroessern): eigenes Bauteil mit eigener
+  // Arena, Bildebene per Inline-Stil (wie bei story-gallery)
+  if (id === 'feature-list' && el.closest('dialog.nc-lightbox')) return true
   // cta: Farbangaben aus data/markup/cta.html (Text auf dunkler Flaeche)
   if (id === 'cta') return el.closest('.nc-cta') && /always-light/.test(stil)
   // chapter-nav „Ausprobieren": Instanzwerte am Rahmen der kleinen Seite

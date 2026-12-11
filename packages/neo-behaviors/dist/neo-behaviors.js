@@ -1,4 +1,4 @@
-/*! neo-behaviors 0.26.0 — NEO Design System. Gebaut aus packages/neo-behaviors (scripts/baue-behaviors.mjs). Nicht von Hand aendern. */
+/*! neo-behaviors 0.32.0 — NEO Design System. Gebaut aus packages/neo-behaviors (scripts/baue-behaviors.mjs). Nicht von Hand aendern. */
 (() => {
   // packages/neo-behaviors/kern.js
   var GEBUNDEN = /* @__PURE__ */ new WeakMap();
@@ -723,13 +723,13 @@
             /** @type {HTMLElement} */
             e.querySelector(".nc-search__item-label") || e
           );
-          const text = label.dataset.neoText || "";
-          const pos = q ? text.toLowerCase().indexOf(q) : -1;
+          const text2 = label.dataset.neoText || "";
+          const pos = q ? text2.toLowerCase().indexOf(q) : -1;
           const zeigen = !q || pos >= 0;
           e.hidden = !zeigen;
           if (zeigen) sichtbar++;
-          if (q && pos >= 0) label.innerHTML = escHtml(text.slice(0, pos)) + '<span class="nc-search__highlight">' + escHtml(text.slice(pos, pos + q.length)) + "</span>" + escHtml(text.slice(pos + q.length));
-          else label.textContent = text;
+          if (q && pos >= 0) label.innerHTML = escHtml(text2.slice(0, pos)) + '<span class="nc-search__highlight">' + escHtml(text2.slice(pos, pos + q.length)) + "</span>" + escHtml(text2.slice(pos + q.length));
+          else label.textContent = text2;
         }
         for (const g2 of liste.querySelectorAll(".nc-search__group")) {
           g2.hidden = ![...g2.querySelectorAll(".nc-search__item")].some((e) => !/** @type {HTMLElement} */
@@ -1427,7 +1427,7 @@
       selektor: art2.selektor,
       /** @param {HTMLElement} wurzel @param {AbortSignal} signal */
       binde(wurzel, signal) {
-        var _a;
+        var _a, _b;
         const dialog = (
           /** @type {HTMLDialogElement} */
           wurzel
@@ -1443,11 +1443,12 @@
           null
         );
         const oeffne = (ausloeser) => {
-          var _a2;
+          var _a2, _b2;
           if (dialog.open) return;
           zurueck = ausloeser;
+          (_a2 = art2.vorOeffnen) == null ? void 0 : _a2.call(art2, dialog, ausloeser);
           dialog.showModal();
-          const eigen = (_a2 = art2.fokusZiel) == null ? void 0 : _a2.call(art2, dialog);
+          const eigen = (_b2 = art2.fokusZiel) == null ? void 0 : _b2.call(art2, dialog);
           if (eigen) eigen.focus();
           else {
             const ziel = (
@@ -1456,18 +1457,29 @@
             );
             if (ziel && !dialog.contains(dok.activeElement)) ziel.focus();
           }
-          sende(dialog, `${art2.praefix}-open`, {});
+          sende(dialog, `${art2.praefix}-open`, art2.oeffnenDetail ? art2.oeffnenDetail(dialog) : {});
         };
+        let schliesstGerade = false;
         const schliesse = (warum) => {
-          if (!dialog.open) return;
-          grund = warum;
-          dialog.close();
+          var _a2;
+          if (!dialog.open || schliesstGerade) return;
+          const zu = () => {
+            schliesstGerade = false;
+            if (!dialog.open) return;
+            grund = warum;
+            dialog.close();
+          };
+          const warte = ((_a2 = art2.vorSchliessen) == null ? void 0 : _a2.call(art2, dialog, warum)) || 0;
+          if (warte > 0) {
+            schliesstGerade = true;
+            (dok.defaultView || window).setTimeout(zu, warte);
+          } else zu();
         };
         dok.addEventListener("click", (e) => {
-          var _a2, _b;
+          var _a2, _b2;
           const knopf = (
             /** @type {HTMLElement} */
-            (_b = (_a2 = e.target).closest) == null ? void 0 : _b.call(_a2, "[aria-controls]")
+            (_b2 = (_a2 = e.target).closest) == null ? void 0 : _b2.call(_a2, "[aria-controls]")
           );
           if (!knopf || !dialog.id || knopf.getAttribute("aria-controls") !== dialog.id || dialog.contains(knopf)) return;
           if (knopf.hasAttribute("disabled") || knopf.getAttribute("aria-disabled") === "true") return;
@@ -1509,6 +1521,7 @@
           zurueck = null;
         }, { signal });
         (_a = art2.scroll) == null ? void 0 : _a.call(art2, dialog, signal);
+        (_b = art2.verbinde) == null ? void 0 : _b.call(art2, dialog, { oeffne, schliesse });
       }
     };
   }
@@ -2391,6 +2404,212 @@
     }
   };
 
+  // packages/neo-behaviors/such-palette.js
+  var HOECHSTENS = 8;
+  var HAUPTMENUE = { de: "Hauptmenü", en: "Main menu" };
+  var ENTER = '<svg class="nav-auswahl__ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 10l-4 4 4 4"/><path d="M19 5v5a4 4 0 0 1-4 4H5"/></svg>';
+  var normiere = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  var text = (el) => ((el == null ? void 0 : el.textContent) || "").replace(/\s+/g, " ").trim();
+  function bindeSuchPalette({ palette, lupe, kopf, dok, signal }) {
+    const box = (
+      /** @type {HTMLElement|null} */
+      palette.querySelector('[role="dialog"]')
+    );
+    const feld = (
+      /** @type {HTMLInputElement|null} */
+      palette.querySelector('input[type="search"]')
+    );
+    if (!box || !feld) return;
+    const $ = (s) => (
+      /** @type {HTMLElement|null} */
+      palette.querySelector(s)
+    );
+    const vorschlaege = $(".nav-auswahl-palette__vorschlaege");
+    const ergebnisse = $(".nav-auswahl-palette__ergebnisse");
+    const leer = $(".nav-auswahl-palette__leer");
+    const liste = $("[data-such-palette-treffer]");
+    const zahl = $("[data-such-palette-zahl]");
+    const begriff = $("[data-such-palette-begriff]");
+    const loeschen = $(".nav-auswahl-palette__loeschen");
+    const offen = () => !palette.hidden;
+    const index = () => {
+      const sprache = (kopf.getAttribute("lang") || dok.documentElement.lang || "de").slice(0, 2);
+      const eintraege = [];
+      const gesehen = /* @__PURE__ */ new Set();
+      const dazu = (label, ort, href) => {
+        if (!label || !href || href === "#" || gesehen.has(href)) return;
+        gesehen.add(href);
+        eintraege.push({ label, ort, href });
+      };
+      for (const punkt of kopf.querySelectorAll(".nav-auswahl__punkt")) {
+        const name = text(punkt.querySelector(".nav-auswahl__label") || punkt);
+        if (punkt.tagName === "A") {
+          dazu(name, HAUPTMENUE[sprache] || HAUPTMENUE.de, punkt.getAttribute("href") || "");
+          continue;
+        }
+        const panel = dok.getElementById(punkt.getAttribute("aria-controls") || "");
+        if (!panel) continue;
+        for (const a of panel.querySelectorAll("a.nav-auswahl__eintrag")) {
+          const gruppe = a.closest(".nav-auswahl__gruppe");
+          const eb = gruppe ? text(gruppe.querySelector(".nav-auswahl__eyebrow")) : "";
+          dazu(text(a), eb && eb !== name ? `${name} › ${eb}` : name, a.getAttribute("href") || "");
+        }
+      }
+      for (const a of palette.querySelectorAll(".nav-auswahl-palette__vorschlaege a.nav-auswahl-palette__treffer")) {
+        dazu(text(a.querySelector(".nav-auswahl-palette__treffer-label")), text(a.querySelector(".nav-auswahl-palette__ort")), a.getAttribute("href") || "");
+      }
+      return eintraege;
+    };
+    const trefferHtml = (t, q) => {
+      const a = dok.createElement("a");
+      a.className = "nav-auswahl-palette__treffer";
+      a.href = t.href;
+      const lab = dok.createElement("span");
+      lab.className = "nav-auswahl-palette__treffer-label";
+      const i = normiere(t.label).indexOf(normiere(q));
+      if (q && i >= 0) {
+        const mark = dok.createElement("mark");
+        mark.textContent = t.label.slice(i, i + q.length);
+        lab.append(t.label.slice(0, i), mark, t.label.slice(i + q.length));
+      } else lab.textContent = t.label;
+      const meta = dok.createElement("span");
+      meta.className = "nav-auswahl-palette__treffer-meta";
+      if (t.ort) {
+        const ort = dok.createElement("small");
+        ort.className = "nav-auswahl-palette__ort";
+        ort.textContent = t.ort;
+        meta.append(ort);
+      }
+      const ent = dok.createElement("span");
+      ent.className = "nav-auswahl-palette__enter";
+      ent.innerHTML = ENTER;
+      meta.append(ent);
+      a.append(lab, meta);
+      const li = dok.createElement("li");
+      li.append(a);
+      return li;
+    };
+    const sichtbareTreffer = () => (
+      /** @type {HTMLElement[]} */
+      [...palette.querySelectorAll(".nav-auswahl-palette__treffer")].filter((a) => !a.closest("[hidden]"))
+    );
+    const waehle2 = (i) => {
+      var _a, _b;
+      const t = sichtbareTreffer();
+      t.forEach((a, n) => a.classList.toggle("is-aktiv", n === i));
+      (_b = (_a = t[i]) == null ? void 0 : _a.scrollIntoView) == null ? void 0 : _b.call(_a, { block: "nearest" });
+    };
+    const suche2 = () => {
+      const q = feld.value.trim();
+      if (loeschen) loeschen.hidden = !feld.value;
+      waehle2(-1);
+      if (vorschlaege) vorschlaege.hidden = !!q;
+      if (!q) {
+        if (ergebnisse) ergebnisse.hidden = true;
+        if (leer) leer.hidden = true;
+        return;
+      }
+      const n = normiere(q);
+      const treffer = index().filter((t) => normiere(t.label).includes(n) || normiere(t.ort).includes(n)).slice(0, HOECHSTENS);
+      if (liste) liste.replaceChildren(...treffer.map((t) => trefferHtml(t, q)));
+      if (zahl) zahl.textContent = String(treffer.length);
+      if (begriff) begriff.textContent = q;
+      if (ergebnisse) ergebnisse.hidden = !treffer.length;
+      if (leer) leer.hidden = !!treffer.length;
+    };
+    const heimat = palette.parentNode;
+    const nachbar2 = palette.nextSibling;
+    signal.addEventListener("abort", () => {
+      if (heimat && heimat.isConnected && palette.parentNode === dok.body) heimat.insertBefore(palette, nachbar2 && nachbar2.parentNode === heimat ? nachbar2 : null);
+    });
+    const oeffne = () => {
+      if (offen()) return;
+      if (dok.body && palette.parentNode !== dok.body) dok.body.append(palette);
+      palette.dataset.navTon = kopf.dataset.navTon || "hell";
+      feld.value = "";
+      suche2();
+      palette.hidden = false;
+      lupe.setAttribute("aria-expanded", "true");
+      dok.documentElement.classList.add("nav-auswahl-gesperrt");
+      feld.focus({ preventScroll: true });
+      sende(kopf, "navigation-tab-mega-search", { open: true });
+    };
+    const schliesse = () => {
+      if (!offen()) return;
+      palette.hidden = true;
+      lupe.setAttribute("aria-expanded", "false");
+      dok.documentElement.classList.remove("nav-auswahl-gesperrt");
+      if (lupe.isConnected) lupe.focus({ preventScroll: true });
+      sende(kopf, "navigation-tab-mega-search", { open: false });
+    };
+    lupe.addEventListener("click", (e) => {
+      e.preventDefault();
+      offen() ? schliesse() : oeffne();
+    }, { signal });
+    dok.addEventListener("keydown", (e) => {
+      var _a;
+      if (offen() || e.defaultPrevented || !palette.isConnected) return;
+      const kurz = (e.key === "k" || e.key === "K") && (e.metaKey || e.ctrlKey);
+      if (!kurz && (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey)) return;
+      const ziel = (
+        /** @type {HTMLElement} */
+        e.target
+      );
+      if ((_a = ziel.closest) == null ? void 0 : _a.call(ziel, 'input, textarea, select, [contenteditable=""], [contenteditable="true"], #toolbar-administration')) return;
+      e.preventDefault();
+      oeffne();
+    }, { signal });
+    palette.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopPropagation();
+        schliesse();
+        return;
+      }
+      if (e.target === feld && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
+        e.preventDefault();
+        const t = sichtbareTreffer();
+        if (!t.length) return;
+        const jetzt = t.findIndex((a) => a.classList.contains("is-aktiv"));
+        const schritt = e.key === "ArrowDown" ? 1 : -1;
+        waehle2(jetzt < 0 ? schritt > 0 ? 0 : t.length - 1 : (jetzt + schritt + t.length) % t.length);
+        return;
+      }
+      if (e.target === feld && e.key === "Enter") {
+        const gewaehlt = sichtbareTreffer().find((a) => a.classList.contains("is-aktiv"));
+        if (gewaehlt) {
+          e.preventDefault();
+          gewaehlt.click();
+        }
+        return;
+      }
+      fokusFalle(e, box);
+    }, { signal });
+    feld.addEventListener("input", suche2, { signal });
+    palette.addEventListener("click", (e) => {
+      const ziel = (
+        /** @type {HTMLElement} */
+        e.target
+      );
+      if (ziel === palette || ziel.closest("[data-such-palette-schliessen]")) {
+        schliesse();
+        return;
+      }
+      if (loeschen && ziel.closest(".nav-auswahl-palette__loeschen")) {
+        feld.value = "";
+        suche2();
+        feld.focus();
+        return;
+      }
+      const thema = ziel.closest("[data-such-palette-thema]");
+      if (thema) {
+        feld.value = text(thema);
+        suche2();
+        feld.focus();
+      }
+    }, { signal });
+  }
+
   // packages/neo-behaviors/navigation-tab-mega.js
   var AUSBLENDEN = 200;
   var FOKUS_NACH = 130;
@@ -2700,7 +2919,7 @@
         burger.setAttribute("aria-expanded", String(an));
         burger.setAttribute("aria-label", an ? burger.dataset.labelOffen || "Menü schließen" : burger.dataset.labelZu || "Menü öffnen");
         const svg = burger.querySelector("svg");
-        if (svg) svg.innerHTML = an ? BURGER_OFFEN : BURGER_ZU;
+        if (svg && !burger.querySelector(".nav-auswahl__offen")) svg.innerHTML = an ? BURGER_OFFEN : BURGER_ZU;
         if (!an) {
           const start = startBild();
           stapel = start ? [start] : [];
@@ -2891,7 +3110,7 @@
           bester.classList.add("is-active");
         }
       }
-      if (wurzel.dataset.neoNavAutohide !== "aus") {
+      if (wurzel.dataset.neoNavAutohide !== "aus" && wurzel.dataset.navVariante !== "auswahl") {
         const VERSTECKT = "is-nav-hidden";
         let zuletzt = fenster.scrollY || 0;
         let wartet = false;
@@ -2933,6 +3152,7 @@
         wurzel.addEventListener("click", () => naechsterFrame(pruefe), { signal });
         pruefe();
       }
+      if (wurzel.dataset.navVariante === "auswahl") bindeAuswahl({ wurzel, dok, fenster, signal, drawer: drawer2, drawerOffen, schliesseDrawer: () => setzeDrawer(false, "resize") });
       signal.addEventListener("abort", () => {
         for (const u of uhren) fenster.clearTimeout(u);
         uhren.clear();
@@ -2941,6 +3161,174 @@
       });
     }
   };
+  var MOBIL_UNTER = 1200;
+  var KOPF_LUFT = 2 * 24 + 2 * 32;
+  function bindeAuswahl({ wurzel, dok, fenster, signal, drawer: drawer2, drawerOffen, schliesseDrawer }) {
+    var _a, _b, _c;
+    const $ = (s) => (
+      /** @type {HTMLElement|null} */
+      wurzel.querySelector(s)
+    );
+    const leiste = $(".nav-auswahl__leiste");
+    if (!leiste) return;
+    const logo = $(".nav-auswahl__logo");
+    const liste = $(".nav-auswahl__liste");
+    const aktionen = $(".nav-auswahl__aktionen");
+    const gleiter = $(".nav-auswahl__gleiter");
+    const hero = (
+      /** @type {HTMLElement|null} */
+      dok.querySelector(".nc-hero")
+    );
+    const rect = (el) => el.getBoundingClientRect();
+    let kante = 16;
+    let zeiger = (
+      /** @type {HTMLElement|null} */
+      null
+    );
+    const messeKante = () => {
+      const probe = dok.createElement("div");
+      probe.className = "nc-container";
+      probe.style.cssText = "height:0;overflow:hidden;visibility:hidden";
+      wurzel.append(probe);
+      const links = rect(probe).left || 0;
+      const innen = parseFloat(fenster.getComputedStyle(probe).paddingLeft) || 0;
+      probe.remove();
+      kante = Math.max(16, links + innen);
+      wurzel.style.setProperty("--nav-auswahl-kante", `${Math.round(kante * 100) / 100}px`);
+    };
+    const platz = () => {
+      platzRegel();
+      const mobil = wurzel.classList.contains("is-mobil");
+      drawer2 == null ? void 0 : drawer2.classList.toggle("is-mobil", mobil);
+      if (!mobil && drawerOffen()) schliesseDrawer();
+    };
+    const platzRegel = () => {
+      wurzel.classList.remove("is-ohne-cta", "is-mobil");
+      if (fenster.innerWidth < MOBIL_UNTER) {
+        wurzel.classList.add("is-mobil");
+        return;
+      }
+      const zuEng = () => (logo ? rect(logo).width : 0) + (liste ? liste.scrollWidth : 0) + (aktionen ? rect(aktionen).width : 0) + KOPF_LUFT > leiste.clientWidth - 2 * kante;
+      if (!zuEng()) return;
+      if ($(".nav-auswahl__cta")) {
+        wurzel.classList.add("is-ohne-cta");
+        if (!zuEng()) return;
+        wurzel.classList.remove("is-ohne-cta");
+      }
+      wurzel.classList.add("is-mobil");
+    };
+    const ton = () => {
+      const halb = (rect(leiste).height || 72) / 2;
+      const dunkel = !!hero && hero.classList.contains("nc-hero--surface-dark") && rect(hero).bottom > halb;
+      wurzel.dataset.navTon = dunkel ? "dunkel" : "hell";
+      if (drawer2) drawer2.dataset.navTon = wurzel.dataset.navTon;
+      wurzel.classList.toggle("is-drawer", drawerOffen());
+      const offen = !!$('.nav-auswahl__punkt[aria-expanded="true"]');
+      wurzel.classList.toggle("is-offen", offen);
+      const suche2 = !!$('[data-such-palette-oeffnen][aria-expanded="true"]');
+      wurzel.classList.toggle("is-solid", (fenster.scrollY || 0) > 4 || offen || suche2 || drawerOffen());
+    };
+    const txtDy = () => {
+      wurzel.style.setProperty("--nav-auswahl-txt-dy", "0px");
+      const lb = $(".nav-auswahl__label");
+      const ctx = lb && fenster.OffscreenCanvas ? new fenster.OffscreenCanvas(1, 1).getContext("2d") : null;
+      if (!lb || !ctx) return;
+      const cs = fenster.getComputedStyle(lb);
+      ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+      const probe = dok.createElement("i");
+      probe.style.cssText = "display:inline-block;width:0;height:0";
+      lb.append(probe);
+      const grundlinie = rect(probe).bottom;
+      probe.remove();
+      const l = rect(leiste);
+      const dy = l.top + l.height / 2 - (grundlinie - ctx.measureText("H").actualBoundingBoxAscent / 2);
+      wurzel.style.setProperty("--nav-auswahl-txt-dy", `${dy.toFixed(2)}px`);
+    };
+    const setzeGleiter = (hin = zeiger) => {
+      if (!gleiter) return;
+      const ziel = hin || $('.nav-auswahl__punkt[aria-expanded="true"]') || $('.hdr-btn[aria-expanded="true"]') || $(".nav-auswahl__punkt[aria-current]");
+      if (!ziel) {
+        gleiter.classList.remove("is-an", "is-offen");
+        return;
+      }
+      const l = rect(leiste);
+      const r = rect(ziel);
+      gleiter.style.width = `${r.width}px`;
+      gleiter.style.height = `${r.height}px`;
+      gleiter.style.transform = `translate(${r.left - l.left}px, ${r.top - l.top}px)`;
+      gleiter.classList.add("is-an");
+      gleiter.classList.toggle("is-offen", ziel.getAttribute("aria-expanded") === "true");
+    };
+    const kartenLage = () => {
+      const l = rect(leiste);
+      for (const knopf of wurzel.querySelectorAll('.nav-auswahl__punkt[aria-expanded="true"], .hdr-btn[aria-expanded="true"]')) {
+        const ziel = dok.getElementById(knopf.getAttribute("aria-controls") || "");
+        if (!ziel || !ziel.matches(".nav-auswahl__panel--karte, .nav-auswahl__pop")) continue;
+        const x = Math.max(8, rect(
+          /** @type {HTMLElement} */
+          knopf
+        ).left - l.left - 8);
+        ziel.style.setProperty("--nav-auswahl-x", `${Math.round(x * 100) / 100}px`);
+      }
+    };
+    const lupe = $("[data-such-palette-oeffnen]");
+    const palette = lupe ? (
+      /** @type {HTMLElement|null} */
+      dok.getElementById(lupe.getAttribute("aria-controls") || "")
+    ) : null;
+    if (lupe && palette) bindeSuchPalette({ palette, lupe, kopf: wurzel, dok, signal });
+    if (!wurzel.querySelector("a.nav-auswahl__eintrag[aria-current]")) {
+      const norm = (p) => {
+        try {
+          p = decodeURI(p || "");
+        } catch {
+        }
+        p = p.split("?")[0].split("#")[0];
+        return p.length > 1 ? p.replace(/\/+$/, "") : p;
+      };
+      const hier = norm(wurzel.dataset.neoNavPfad || ((_a = fenster.location) == null ? void 0 : _a.pathname) || "");
+      const treffer = [...wurzel.querySelectorAll("a.nav-auswahl__eintrag")].find((a) => norm(a.getAttribute("href") || "") === hier);
+      treffer == null ? void 0 : treffer.setAttribute("aria-current", "page");
+    }
+    const alles = () => {
+      messeKante();
+      platz();
+      ton();
+      txtDy();
+      setzeGleiter();
+      kartenLage();
+    };
+    alles();
+    fenster.addEventListener("resize", alles, { signal });
+    fenster.addEventListener("load", alles, { signal });
+    (_c = (_b = dok.fonts) == null ? void 0 : _b.ready) == null ? void 0 : _c.then(() => {
+      if (!signal.aborted) alles();
+    });
+    fenster.addEventListener("scroll", ton, { passive: true, signal });
+    for (const n of ["panel", "menu", "drawer", "search"]) {
+      wurzel.addEventListener(`navigation-tab-mega-${n}`, () => {
+        zeiger = null;
+        ton();
+        setzeGleiter();
+        kartenLage();
+      }, { signal });
+    }
+    leiste.addEventListener("mouseover", (e) => {
+      const s = (
+        /** @type {HTMLElement|null} */
+        /** @type {Element} */
+        e.target.closest(".nav-auswahl__punkt, .nav-auswahl__symbol")
+      );
+      if (s && s !== zeiger) {
+        zeiger = s;
+        setzeGleiter();
+      }
+    }, { signal });
+    leiste.addEventListener("mouseleave", () => {
+      zeiger = null;
+      setzeGleiter();
+    }, { signal });
+  }
 
   // packages/neo-behaviors/_meldung.js
   function fokusWeiter(el) {
@@ -3002,8 +3390,8 @@
     signal == null ? void 0 : signal.addEventListener("abort", () => zeile.remove());
     return zeile;
   }
-  function ansagen(zeile, text) {
-    zeile.textContent = zeile.textContent === text ? `${text} ` : text;
+  function ansagen(zeile, text2) {
+    zeile.textContent = zeile.textContent === text2 ? `${text2} ` : text2;
   }
 
   // packages/neo-behaviors/toast.js
@@ -3011,8 +3399,8 @@
   var STANDARD_DAUER = 5e3;
   var STEHEND = ".nc-toast--error, .nc-toast--warning";
   var OFFEN = /* @__PURE__ */ new Set();
-  function zeitwert(text, ersatz) {
-    const t = String(text || "").trim();
+  function zeitwert(text2, ersatz) {
+    const t = String(text2 || "").trim();
     if (!t) return ersatz;
     const zahl = parseFloat(t);
     if (Number.isNaN(zahl)) return ersatz;
@@ -3353,19 +3741,19 @@
   // packages/neo-behaviors/code-snippet.js
   var DAUER = 2e3;
   var NAME = "Code kopieren";
-  async function inZwischenablage(text, doc) {
+  async function inZwischenablage(text2, doc) {
     var _a, _b;
     try {
       const ablage = (_b = (_a = doc.defaultView) == null ? void 0 : _a.navigator) == null ? void 0 : _b.clipboard;
       if (ablage == null ? void 0 : ablage.writeText) {
-        await ablage.writeText(text);
+        await ablage.writeText(text2);
         return true;
       }
     } catch {
     }
     try {
       const feld = doc.createElement("textarea");
-      feld.value = text;
+      feld.value = text2;
       feld.setAttribute("readonly", "");
       feld.style.position = "fixed";
       feld.style.opacity = "0";
@@ -3421,8 +3809,8 @@
         if (mehr2 && eigen(mehr2)) {
           const offen = wurzel.classList.toggle("nc-code-snippet--expanded");
           mehr2.setAttribute("aria-expanded", String(offen));
-          const text = mehr2.querySelector(".nc-code-snippet__show-more-label");
-          if (text) text.textContent = offen ? "Weniger anzeigen" : "Mehr anzeigen";
+          const text2 = mehr2.querySelector(".nc-code-snippet__show-more-label");
+          if (text2) text2.textContent = offen ? "Weniger anzeigen" : "Mehr anzeigen";
           sende(wurzel, "code-snippet-toggle", { expanded: offen });
         }
       }, { signal });
@@ -3787,10 +4175,10 @@
       var _a, _b;
       if (!knopf) return;
       if (!vorherigeNamen.has(panel)) vorherigeNamen.set(panel, panel.getAttribute("aria-label"));
-      const text = knopf.getAttribute("data-info");
+      const text2 = knopf.getAttribute("data-info");
       const body = panel.querySelector(".nc-table-info-modal__body");
-      if (text !== null && body) {
-        body.replaceChildren(...text.split("\n").map((zeile) => {
+      if (text2 !== null && body) {
+        body.replaceChildren(...text2.split("\n").map((zeile) => {
           const p = panel.ownerDocument.createElement("p");
           p.textContent = zeile;
           return p;
@@ -4099,8 +4487,8 @@
           /** @type {HTMLElement} */
           kopf.offsetHeight || 64
         ) : 0;
-        const rand = parseFloat(ansicht.getComputedStyle(ziel).scrollMarginTop) || 0;
-        return Math.max(rand, kopfHoehe + nav.offsetHeight);
+        const rand2 = parseFloat(ansicht.getComputedStyle(ziel).scrollMarginTop) || 0;
+        return Math.max(rand2, kopfHoehe + nav.offsetHeight);
       };
       let aktiv = ((_a = kapitel.find((k) => k.link.getAttribute("aria-current") === "true")) == null ? void 0 : _a.id) || null;
       const vorher = new Map(kapitel.map((k) => [k.link, k.link.getAttribute("aria-current")]));
@@ -4297,9 +4685,9 @@
           /** @type {HTMLElement} */
           kopf.offsetHeight || 64
         ) : 0;
-        const rand = parseFloat(ansicht.getComputedStyle(ziel).scrollMarginTop) || 0;
+        const rand2 = parseFloat(ansicht.getComputedStyle(ziel).scrollMarginTop) || 0;
         const klebt = verzeichnisUnterkante();
-        return Math.max(rand, kopfHoehe, klebt ? klebt + LUFT_VERZEICHNIS : 0);
+        return Math.max(rand2, kopfHoehe, klebt ? klebt + LUFT_VERZEICHNIS : 0);
       };
       function verzeichnisUnterkante() {
         if (!verzeichnis || !breit || breit.matches) return 0;
@@ -4675,8 +5063,8 @@
     img.style.transformOrigin = fx + "% " + fy + "%";
     img.style.transform = z > 1 ? "scale(" + z + ")" : "";
   }
-  function liesFokus(text, zoomVorgabe) {
-    const teile = String(text || "").trim().split(/\s+/).filter(Boolean).map(Number);
+  function liesFokus(text2, zoomVorgabe) {
+    const teile = String(text2 || "").trim().split(/\s+/).filter(Boolean).map(Number);
     const [x, y, z] = teile;
     return { x: Number.isFinite(x) ? x : 0.5, y: Number.isFinite(y) ? y : 0.5, zoom: Number.isFinite(z) ? z : zoomVorgabe };
   }
@@ -4969,7 +5357,7 @@
       if (!huelle || !regler) return;
       const min = +(regler.min || 0);
       const max = +(regler.max || 100);
-      const text = () => regler.setAttribute("aria-valuetext", `${regler.value} %`);
+      const text2 = () => regler.setAttribute("aria-valuetext", `${regler.value} %`);
       const setze = (v) => {
         const wert = Math.min(max, Math.max(min, v));
         if (String(wert) === regler.value) return;
@@ -4978,16 +5366,16 @@
       };
       const melde = () => {
         setzeVergleich(huelle, regler.value);
-        text();
+        text2();
         sende(w, "shot-compare-change", { value: +regler.value });
       };
-      text();
+      text2();
       setzeVergleich(huelle, regler.value);
       regler.addEventListener("input", melde, { signal });
-      const SCHRITT = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 10, PageDown: -10 };
+      const SCHRITT2 = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 10, PageDown: -10 };
       regler.addEventListener("keydown", (e) => {
         const v = +regler.value;
-        if (e.key in SCHRITT) setze(v + SCHRITT[e.key]);
+        if (e.key in SCHRITT2) setze(v + SCHRITT2[e.key]);
         else if (e.key === "Home") setze(min);
         else if (e.key === "End") setze(max);
         else return;
@@ -5476,7 +5864,7 @@
       );
       const pressedBefore = buttons.map((b) => b.getAttribute("aria-pressed"));
       const wasHidden = wurzel.hidden;
-      const text = TEXTS[
+      const text2 = TEXTS[
         /** @type {'de'|'en'} */
         spracheVon(wurzel)
       ] || TEXTS.de;
@@ -5503,7 +5891,7 @@
           l.hidden = sector !== "" && l.dataset.sector !== sector;
           if (!l.hidden) count++;
         }
-        status.textContent = text(count);
+        status.textContent = text2(count);
         sende(wurzel, "logo-filter", { sector, count });
       };
       for (const b of buttons) b.addEventListener("click", () => apply(b), { signal });
@@ -5537,7 +5925,7 @@
       );
       const pressedBefore = buttons.map((b) => b.getAttribute("aria-pressed"));
       const wasHidden = wurzel.hidden;
-      const text = TEXTS2[
+      const text2 = TEXTS2[
         /** @type {'de'|'en'} */
         spracheVon(wurzel)
       ] || TEXTS2.de;
@@ -5564,7 +5952,7 @@
           c.hidden = branche !== "" && c.dataset.branche !== branche;
           if (!c.hidden) count++;
         }
-        status.textContent = text(count, branche);
+        status.textContent = text2(count, branche);
         sende(wurzel, "story-filter", { branche, count });
       };
       for (const b of buttons) b.addEventListener("click", () => apply(b), { signal });
@@ -6067,8 +6455,8 @@
         if (p) {
           p.classList.toggle("is-open", an);
           m.setze(p, "hidden", an ? null : "");
-          const text = an && neuEinblenden ? p.querySelector(".nc-product-showcase__description-text") : null;
-          if (text) text.replaceWith(text.cloneNode(true));
+          const text2 = an && neuEinblenden ? p.querySelector(".nc-product-showcase__description-text") : null;
+          if (text2) text2.replaceWith(text2.cloneNode(true));
         }
         const b = mediumZu(medien, o, i);
         if (b) b.classList.toggle("is-active", an);
@@ -6617,7 +7005,7 @@
         wurzel.querySelector(".nc-hero__ww-pause")
       );
       const buehne = wurzel.querySelector(".nc-hero__ww-stage");
-      const text = (
+      const text2 = (
         /** @type {HTMLElement|null} */
         wurzel.querySelector(".nc-hero__content")
       );
@@ -6707,7 +7095,7 @@
           wurzel.style.removeProperty("--_ww-fuell");
           return;
         }
-        const t = (text == null ? void 0 : text.getBoundingClientRect().height) || 0;
+        const t = (text2 == null ? void 0 : text2.getBoundingClientRect().height) || 0;
         const s = (buehne == null ? void 0 : buehne.getBoundingClientRect().height) || 0;
         wurzel.style.setProperty("--_ww-ausgleich", `${Math.max(0, (t - s) / 2)}px`);
         wurzel.style.setProperty("--_ww-fuell", "0px");
@@ -6913,12 +7301,12 @@
       if (!einheiten.length) return;
       const fehlerhaft = /* @__PURE__ */ new Set();
       const angelegt = [];
-      function zeige(e, text) {
+      function zeige(e, text2) {
         let p = (
           /** @type {HTMLElement|null} */
           dok.getElementById(e.fehlerId)
         );
-        if (text) {
+        if (text2) {
           if (!p) {
             p = dok.createElement("p");
             p.className = "nc-form-error";
@@ -6926,7 +7314,7 @@
             e.wrapper.appendChild(p);
             angelegt.push(p);
           }
-          p.textContent = text;
+          p.textContent = text2;
           e.wrapper.classList.add("nc-form-field--invalid");
           e.ziel.setAttribute("aria-invalid", "true");
           beschreibe(e.ziel, e.fehlerId, true);
@@ -7000,12 +7388,12 @@
         kopf.textContent = titel;
         const ul = dok.createElement("ul");
         ul.className = "nc-validation-summary__list";
-        for (const { e, text } of liste) {
+        for (const { e, text: text2 } of liste) {
           const li = dok.createElement("li");
           li.className = "nc-validation-summary__item";
           const a = dok.createElement("a");
           a.href = `#${e.ziel.id || e.wrapper.id}`;
-          a.textContent = text;
+          a.textContent = text2;
           li.appendChild(a);
           ul.appendChild(li);
         }
@@ -7033,8 +7421,8 @@
       formEl.addEventListener("submit", (ev) => {
         const liste = [];
         for (const e of einheiten) {
-          const text = pruefe(e);
-          if (text) liste.push({ e, text });
+          const text2 = pruefe(e);
+          if (text2) liste.push({ e, text: text2 });
         }
         if (liste.length) {
           ev.preventDefault();
@@ -7290,10 +7678,10 @@
   var BELEGT = /* @__PURE__ */ new WeakSet();
   var kodiere = (s) => encodeURIComponent(s).replace(/-/g, "%2D");
   function textFragment(roh) {
-    const text = roh.replace(/\s+/g, " ").trim();
-    const woerter = text.split(" ");
+    const text2 = roh.replace(/\s+/g, " ").trim();
+    const woerter = text2.split(" ");
     const absaetze = /\n/.test(roh.trim());
-    if (!absaetze && text.length <= KURZ || woerter.length < 2) return `#:~:text=${kodiere(text)}`;
+    if (!absaetze && text2.length <= KURZ || woerter.length < 2) return `#:~:text=${kodiere(text2)}`;
     const n = woerter.length >= 2 * RANDWOERTER ? RANDWOERTER : Math.ceil(woerter.length / 2);
     const anfang = woerter.slice(0, n).join(" ");
     const ende = woerter.slice(woerter.length >= 2 * RANDWOERTER ? -n : n).join(" ");
@@ -7398,13 +7786,13 @@
         });
       }, { signal });
       const bereich = wurzel.closest("[data-teilen-bereich], article");
-      const text = (
+      const text2 = (
         /** @type {HTMLElement|null} */
         (bereich == null ? void 0 : bereich.querySelector("[data-teilen-text]")) || null
       );
-      if (!text || BELEGT.has(text)) return;
-      BELEGT.add(text);
-      signal.addEventListener("abort", () => BELEGT.delete(text));
+      if (!text2 || BELEGT.has(text2)) return;
+      BELEGT.add(text2);
+      signal.addEventListener("abort", () => BELEGT.delete(text2));
       let blase = null;
       let auswahl2 = null;
       let gesperrt2 = null;
@@ -7468,7 +7856,7 @@
           );
           if (neu && !el.contains(neu)) schliesse();
         });
-        text.after(el);
+        text2.after(el);
         return el;
       };
       const setze = (range) => {
@@ -7543,7 +7931,7 @@
           return;
         }
         const range = sel.getRangeAt(0);
-        if (!text.contains(range.startContainer) || !text.contains(range.endContainer)) {
+        if (!text2.contains(range.startContainer) || !text2.contains(range.endContainer)) {
           schliesse();
           return;
         }
@@ -7609,6 +7997,777 @@
       ansicht.addEventListener("resize", () => {
         if (offen() && auswahl2) setze(auswahl2.range);
       }, { signal });
+    }
+  };
+
+  // packages/neo-behaviors/_zoom.js
+  function rand(breite) {
+    return breite < 600 ? 16 : 48;
+  }
+  function einpassen(bild, flaeche, abstand) {
+    const k = Math.min((flaeche.breite - 2 * abstand) / bild.breite, (flaeche.hoehe - 2 * abstand) / bild.hoehe);
+    return Math.max(0.01, Math.min(1, k));
+  }
+  function grenzen(eingepasst) {
+    return { min: eingepasst, max: Math.max(4 * eingepasst, 1.6) };
+  }
+  function begrenzen(z, bild, flaeche) {
+    const achse = (pos, laenge, platz) => {
+      const gross = Math.round(laenge * z.k * 1e3) / 1e3;
+      if (gross <= platz) return (platz - gross) / 2;
+      return Math.min(0, Math.max(platz - gross, pos));
+    };
+    return { k: z.k, x: achse(z.x, bild.breite, flaeche.breite), y: achse(z.y, bild.hoehe, flaeche.hoehe) };
+  }
+  function zoomAm(z, k, px, py) {
+    return { k, x: px - (px - z.x) / z.k * k, y: py - (py - z.y) / z.k * k };
+  }
+
+  // packages/neo-behaviors/lightbox.js
+  var SCHRITT = 1.5;
+  var DOPPEL = 2.5;
+  var RAD = 18e-4;
+  var WISCHEN = 60;
+  var ZIEHEN_ZU = 100;
+  var DOPPELTIPP_MS = 300;
+  var TIPP_PX = 10;
+  var MORPH_MS = 520;
+  var PUNKT_ZOOM = 2.6;
+  var TAKT = 100;
+  var AUTOPLAY_MS = 6e3;
+  var SYMBOL4 = {
+    play: ["M7 4v16l13 -8l-13 -8"],
+    pause: ["M6 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -12", "M14 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -12"]
+  };
+  var ZAEHLER = {
+    de: (i, n) => `Bild ${i} von ${n}`,
+    en: (i, n) => `Image ${i} of ${n}`
+  };
+  function groessteStufe(srcset, src) {
+    let beste = src;
+    let breite = -1;
+    for (const teil of (srcset || "").split(",")) {
+      const [url, angabe] = teil.trim().split(/\s+/);
+      if (!url) continue;
+      const w = parseFloat(angabe || "0");
+      if (w > breite) {
+        breite = w;
+        beste = url;
+      }
+    }
+    return beste;
+  }
+  var lightbox = {
+    id: "lightbox",
+    selektor: "dialog.nc-lightbox",
+    // Website-Bauteil: in Drupal nur ueber drupalSettings.neoBehaviors.nur
+    nurAusdruecklich: true,
+    /** @param {HTMLElement} wurzel @param {AbortSignal} signal */
+    binde(wurzel, signal) {
+      var _a;
+      const d = (
+        /** @type {HTMLDialogElement} */
+        wurzel
+      );
+      if (typeof d.showModal !== "function") return;
+      const dok = d.ownerDocument;
+      const ansicht = (
+        /** @type {Window & typeof globalThis} */
+        dok.defaultView || window
+      );
+      const buehne = (
+        /** @type {HTMLElement|null} */
+        d.querySelector(".nc-lightbox__stage")
+      );
+      const ebene = (
+        /** @type {HTMLElement|null} */
+        d.querySelector(".nc-lightbox__layer")
+      );
+      const bild = (
+        /** @type {HTMLImageElement|null} */
+        d.querySelector(".nc-lightbox__image")
+      );
+      if (!buehne || !ebene || !bild) return;
+      const knopf = (a) => (
+        /** @type {HTMLButtonElement|null} */
+        d.querySelector(`[data-lightbox-action="${a}"]`)
+      );
+      const zaehler7 = d.querySelector(".nc-lightbox__count");
+      const stufeAnzeige = d.querySelector(".nc-lightbox__zoom-level");
+      const anker = d.hasAttribute("data-lightbox-anker") ? d.dataset.lightboxAnker || "" : "story";
+      const sprache = (((_a = d.closest("[lang]")) == null ? void 0 : _a.getAttribute("lang")) || dok.documentElement.lang || "de").slice(0, 2) === "en" ? "en" : "de";
+      let liste = [];
+      let index = 0;
+      let masse = { breite: 1600, hoehe: 1e3 };
+      let z = { k: 1, x: 0, y: 0 };
+      let fit = 1;
+      let film = null;
+      let steuer = null;
+      let punkte = [];
+      let aktiv = -1;
+      let morphUhr = 0;
+      const minikarte = (
+        /** @type {HTMLElement|null} */
+        d.querySelector(".nc-lightbox__minimap")
+      );
+      const hinweis = (
+        /** @type {HTMLElement|null} */
+        d.querySelector(".nc-lightbox__hint")
+      );
+      const streifen = d.querySelector(".nc-lightbox__filmstrip");
+      const nummer = d.querySelector(".nc-lightbox__number");
+      let uhr = 0;
+      let seit = 0;
+      const ausloeser = () => (
+        /** @type {HTMLElement[]} */
+        [...dok.querySelectorAll("[data-lightbox-src][aria-controls]")].filter((e) => d.id && e.getAttribute("aria-controls") === d.id && !d.contains(e) && !e.closest('[aria-hidden="true"]'))
+      );
+      const reduziert = () => {
+        var _a2, _b;
+        return ((_b = (_a2 = ansicht.matchMedia) == null ? void 0 : _a2.call(ansicht, "(prefers-reduced-motion: reduce)")) == null ? void 0 : _b.matches) === true;
+      };
+      const flaeche = () => {
+        const r = buehne.getBoundingClientRect();
+        return { breite: r.width, hoehe: r.height, links: r.left, oben: r.top };
+      };
+      const stufe2 = () => z.k / fit;
+      const setze = (neu, { gleiten = false, still = false } = {}) => {
+        const vorher = stufe2();
+        z = begrenzen(neu, masse, flaeche());
+        ebene.classList.toggle("is-animated", gleiten && !reduziert());
+        ebene.style.transform = `translate(${z.x}px, ${z.y}px) scale(${z.k})`;
+        ebene.style.setProperty("--_lightbox-inv", (1 / z.k).toFixed(3));
+        const s = stufe2();
+        if (stufeAnzeige) stufeAnzeige.textContent = `${Math.round(s * 100)} %`;
+        buehne.classList.toggle("is-zoomed", s > 1.001);
+        const minus = knopf("zoom-out");
+        const plus = knopf("zoom-in");
+        const ganzKlein = s <= 1.001;
+        const ganzGross = z.k >= grenzen(fit).max - 1e-6;
+        if (minus && ganzKlein && dok.activeElement === minus) plus == null ? void 0 : plus.focus();
+        if (plus && ganzGross && dok.activeElement === plus) minus == null ? void 0 : minus.focus();
+        if (minus) minus.disabled = ganzKlein;
+        if (plus) plus.disabled = ganzGross;
+        const rahmen = (
+          /** @type {HTMLElement|null} */
+          minikarte == null ? void 0 : minikarte.querySelector(".nc-lightbox__minimap-frame")
+        );
+        minikarte == null ? void 0 : minikarte.classList.toggle("is-visible", s >= 1.05);
+        if (minikarte) minikarte.hidden = s < 1.05;
+        if (rahmen) {
+          const f = flaeche();
+          const bw = masse.breite * z.k;
+          const bh = masse.hoehe * z.k;
+          const pz = (v) => `${Math.round(Math.min(100, Math.max(0, v)) * 100) / 100}%`;
+          rahmen.style.left = pz(-z.x / bw * 100);
+          rahmen.style.top = pz(-z.y / bh * 100);
+          rahmen.style.width = pz(f.breite / bw * 100);
+          rahmen.style.height = pz(f.hoehe / bh * 100);
+        }
+        if (!still && Math.abs(s - vorher) > 1e-6) sende(d, "lightbox-zoom", { stufe: s });
+      };
+      const einpasse = (o) => {
+        verstecke();
+        const f = flaeche();
+        fit = einpassen(masse, f, rand(f.breite));
+        setze({ k: fit, x: 0, y: 0 }, o);
+      };
+      const klemme = (k) => {
+        const g2 = grenzen(fit);
+        return Math.min(g2.max, Math.max(g2.min, k));
+      };
+      const zoomeAuf = (k, px, py, gleiten = false) => {
+        const f = flaeche();
+        setze(zoomAm(z, klemme(k), px != null ? px : f.breite / 2, py != null ? py : f.hoehe / 2), { gleiten });
+      };
+      const doppel = (px, py) => {
+        if (stufe2() > 1.001) einpasse({ gleiten: true });
+        else zoomeAuf(DOPPEL * fit, px, py, true);
+      };
+      const filmPause = () => {
+        if (film && !film.hidden) film.pause();
+      };
+      const setzeAnker = () => {
+        if (!d.open || !anker) return;
+        ansicht.history.replaceState(ansicht.history.state, "", `#${anker}-${index + 1}`);
+      };
+      const loescheAnker = () => {
+        if (!anker || !new RegExp(`^#${anker.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}-\\d+$`).test(ansicht.location.hash)) return;
+        ansicht.history.replaceState(ansicht.history.state, "", ansicht.location.pathname + ansicht.location.search);
+      };
+      const zeige = (i) => {
+        var _a2;
+        const n = liste.length;
+        if (!n) return;
+        filmPause();
+        index = (i % n + n) % n;
+        const el = liste[index];
+        const daten = el.dataset;
+        masse = { breite: Number(daten.lightboxBreite) || 1600, hoehe: Number(daten.lightboxHoehe) || 1e3 };
+        const ohneMasse = !Number(daten.lightboxBreite) || !Number(daten.lightboxHoehe);
+        ebene.style.cssText = `inset-inline-start: 0; inset-block-start: 0; inline-size: ${masse.breite}px; block-size: ${masse.hoehe}px;`;
+        if (daten.lightboxVideo) {
+          if (!film) {
+            film = dok.createElement("video");
+            film.className = "nc-lightbox__video";
+            film.controls = true;
+            film.playsInline = true;
+            film.preload = "metadata";
+            bild.after(film);
+          }
+          film.muted = false;
+          film.setAttribute("src", daten.lightboxVideo);
+          film.hidden = false;
+          bild.hidden = true;
+        } else {
+          if (film) film.hidden = true;
+          bild.hidden = false;
+          bild.removeAttribute("srcset");
+          bild.setAttribute("src", groessteStufe(daten.lightboxSrcset, daten.lightboxSrc || ""));
+          bild.setAttribute("width", String(masse.breite));
+          bild.setAttribute("height", String(masse.hoehe));
+          bild.setAttribute("alt", daten.lightboxAlt || daten.lightboxTitel || "");
+          if (ohneMasse) {
+            bild.addEventListener("load", () => {
+              if (!bild.naturalWidth || liste[index] !== el) return;
+              masse = { breite: bild.naturalWidth, hoehe: bild.naturalHeight };
+              ebene.style.inlineSize = `${masse.breite}px`;
+              ebene.style.blockSize = `${masse.hoehe}px`;
+              einpasse({ still: true });
+            }, { once: true, signal });
+          }
+        }
+        (_a2 = minikarte == null ? void 0 : minikarte.querySelector("img")) == null ? void 0 : _a2.setAttribute("src", bild.getAttribute("src") || "");
+        try {
+          punkte = JSON.parse(daten.lightboxPunkte || "[]");
+        } catch {
+          punkte = [];
+        }
+        punkte = (Array.isArray(punkte) ? punkte : []).filter((p) => p && typeof p.text === "string" && p.text.trim() && [p.x, p.y].every((v) => typeof v === "number" && v >= 0 && v <= 100)).slice(0, 3);
+        ebene.querySelectorAll(".nc-lightbox__punkt").forEach((p) => p.remove());
+        punkte.forEach((p, i2) => {
+          const k = dok.createElement("button");
+          k.type = "button";
+          k.className = "nc-lightbox__punkt";
+          k.style.left = `${p.x}%`;
+          k.style.top = `${p.y}%`;
+          k.dataset.punkt = String(i2);
+          k.setAttribute("aria-label", `Detail ${i2 + 1}: ${p.text}`);
+          ebene.append(k);
+        });
+        const pk = knopf("punkte");
+        if (pk) pk.disabled = !punkte.length;
+        verstecke();
+        if (zaehler7) zaehler7.textContent = ZAEHLER[sprache](index + 1, n);
+        if (nummer) nummer.textContent = `${index + 1} / ${n}`;
+        d.querySelectorAll(".nc-lightbox__heading").forEach((t) => {
+          t.textContent = daten.lightboxTitel || "";
+        });
+        d.querySelectorAll(".nc-lightbox__text").forEach((t) => {
+          t.textContent = daten.lightboxText || "";
+        });
+        markiere();
+        for (const j of new Set([index - 1, index + 1].map((k) => (k % n + n) % n))) {
+          const nb = liste[j].dataset;
+          if (j !== index && !nb.lightboxVideo && typeof ansicht.Image === "function") {
+            new ansicht.Image().src = groessteStufe(nb.lightboxSrcset, nb.lightboxSrc || "");
+          }
+        }
+      };
+      function markiere() {
+        streifen == null ? void 0 : streifen.querySelectorAll(".nc-lightbox__thumb").forEach((t, i) => t.setAttribute("aria-current", String(i === index)));
+      }
+      function verstecke() {
+        aktiv = -1;
+        hinweis == null ? void 0 : hinweis.classList.remove("is-visible");
+        if (hinweis) hinweis.hidden = true;
+        ebene.querySelectorAll(".nc-lightbox__punkt.is-active").forEach((p) => p.classList.remove("is-active"));
+      }
+      const zeigePunkt = (i) => {
+        var _a2;
+        const p = punkte[i];
+        if (!p) return;
+        const f = flaeche();
+        const k = klemme(PUNKT_ZOOM * fit);
+        setze({ k, x: f.breite / 2 - p.x / 100 * masse.breite * k, y: f.hoehe / 2 - p.y / 100 * masse.hoehe * k }, { gleiten: true });
+        verstecke();
+        aktiv = i;
+        (_a2 = ebene.querySelectorAll(".nc-lightbox__punkt")[i]) == null ? void 0 : _a2.classList.add("is-active");
+        const t = hinweis == null ? void 0 : hinweis.querySelector(".nc-lightbox__hint-text");
+        if (t) t.textContent = `${i + 1}/${punkte.length} · ${p.text}`;
+        hinweis == null ? void 0 : hinweis.classList.add("is-visible");
+        if (hinweis) hinweis.hidden = false;
+        sende(d, "lightbox-punkt", { index: i });
+      };
+      const kartenbild = (el) => {
+        var _a2, _b, _c;
+        return (
+          /** @type {HTMLElement|null} */
+          (_c = (_b = el == null ? void 0 : el.querySelector("img")) != null ? _b : (_a2 = el == null ? void 0 : el.parentElement) == null ? void 0 : _a2.querySelector("img")) != null ? _c : null
+        );
+      };
+      const kartenRahmen = () => {
+        const el = liste[index];
+        if (!el || reduziert() || istTheater()) return null;
+        for (const k of [kartenbild(el), el]) {
+          const r = k == null ? void 0 : k.getBoundingClientRect();
+          if (r && r.width > 0 && r.height > 0 && r.bottom > 0 && r.right > 0 && r.top < ansicht.innerHeight && r.left < ansicht.innerWidth) return r;
+        }
+        return null;
+      };
+      const anKarte = (r) => {
+        const f = flaeche();
+        ebene.style.transform = `translate(${r.left - f.links}px, ${r.top - f.oben}px) scale(${r.width / masse.breite})`;
+      };
+      const fliege = (klasse) => {
+        const kb = kartenbild(liste[index]);
+        if (kb) kb.style.visibility = "hidden";
+        d.classList.add(klasse);
+        ansicht.clearTimeout(morphUhr);
+        morphUhr = ansicht.setTimeout(() => {
+          d.classList.remove(klasse);
+          if (kb) kb.style.visibility = "";
+        }, MORPH_MS);
+      };
+      const blaettere = (schritt) => {
+        if (liste.length < 2) return;
+        zeige(index + schritt);
+        einpasse({ still: true });
+        setzeAnker();
+        sende(d, "lightbox-change", { index });
+      };
+      const istTheater = () => d.classList.contains("nc-lightbox--theater");
+      const setzeTheater = (an) => {
+        d.classList.toggle("nc-lightbox--theater", an);
+        const t = knopf("theater");
+        if (t) {
+          t.setAttribute("aria-label", an ? "Browser-Vollbild" : "Ganze Galerie im Vollbild");
+          t.hidden = an && typeof d.requestFullscreen !== "function";
+          if (an) t.setAttribute("aria-pressed", String(dok.fullscreenElement === d));
+          else t.removeAttribute("aria-pressed");
+        }
+        for (const a of ["play", "zoom-out", "zoom-in", "fit"]) {
+          const k = knopf(a);
+          if (k) k.hidden = a === "play" !== an;
+        }
+        if (streifen) {
+          streifen.replaceChildren(...(an ? liste : []).map((el, i) => {
+            const k = dok.createElement("button");
+            k.type = "button";
+            k.className = "nc-lightbox__thumb";
+            k.dataset.bild = String(i);
+            k.setAttribute("aria-label", `Bild ${i + 1}: ${el.dataset.lightboxTitel || ""}`);
+            const b = dok.createElement("img");
+            b.src = el.dataset.lightboxSrc || "";
+            b.alt = "";
+            b.loading = "lazy";
+            k.append(b);
+            return k;
+          }));
+          markiere();
+        }
+        if (!an) halte();
+      };
+      const vollbild = () => {
+        var _a2, _b, _c, _d;
+        if (dok.fullscreenElement === d) (_a2 = dok.exitFullscreen) == null ? void 0 : _a2.call(dok);
+        else (_d = (_c = (_b = d.requestFullscreen) == null ? void 0 : _b.call(d)) == null ? void 0 : _c.catch) == null ? void 0 : _d.call(_c, () => {
+        });
+      };
+      const balken = (v) => d.style.setProperty("--_lightbox-progress", String(v));
+      const spiele = (an) => {
+        const k = knopf("play");
+        if (k) {
+          k.setAttribute("aria-pressed", String(an));
+          k.setAttribute("aria-label", an ? "Anhalten" : "Automatisch weiterblättern");
+          const svg = k.querySelector("svg");
+          if (svg) svg.innerHTML = SYMBOL4[an ? "pause" : "play"].map((p) => `<path d="${p}"/>`).join("");
+        }
+        sende(d, "lightbox-play", { laeuft: an });
+      };
+      const starte = () => {
+        if (uhr) return;
+        seit = 0;
+        uhr = ansicht.setInterval(() => {
+          seit += TAKT;
+          if (seit >= AUTOPLAY_MS) {
+            seit = 0;
+            blaettere(1);
+          }
+          if (!reduziert()) balken(seit / AUTOPLAY_MS);
+        }, TAKT);
+        spiele(true);
+      };
+      signal.addEventListener("abort", () => {
+        ansicht.clearInterval(uhr);
+        uhr = 0;
+      });
+      function halte() {
+        if (!uhr) return;
+        ansicht.clearInterval(uhr);
+        uhr = 0;
+        balken(0);
+        spiele(false);
+      }
+      const punkteUmschalten = () => {
+        var _a2;
+        const an = !buehne.classList.contains("is-punkte");
+        buehne.classList.toggle("is-punkte", an);
+        (_a2 = knopf("punkte")) == null ? void 0 : _a2.setAttribute("aria-pressed", String(an));
+      };
+      dialogBehavior({
+        id: "lightbox",
+        selektor: "dialog.nc-lightbox",
+        praefix: "lightbox",
+        schliessen: '[data-lightbox-action="close"]',
+        hintergrundSchliesst: () => false,
+        // Theater: Fokus auf Autoplay, damit die Leertaste dort startet
+        fokusZiel: () => knopf(istTheater() ? "play" : "close"),
+        vorOeffnen: (_dialog, aus) => {
+          liste = ausloeser();
+          let i = aus ? liste.indexOf(aus) : -1;
+          if (i < 0 && (aus == null ? void 0 : aus.dataset.lightboxSrc)) i = liste.findIndex((e) => e.dataset.lightboxSrc === aus.dataset.lightboxSrc);
+          zeige(i < 0 ? 0 : i);
+          setzeTheater((aus == null ? void 0 : aus.dataset.lightboxAnsicht) === "theater");
+        },
+        oeffnenDetail: () => ({ index, view: d.classList.contains("nc-lightbox--theater") ? "theater" : "lightbox" }),
+        verbinde: (_dialog, s) => {
+          steuer = s;
+        },
+        vorSchliessen: () => {
+          const r = kartenRahmen();
+          if (!r) return 0;
+          filmPause();
+          verstecke();
+          ebene.classList.add("is-animated");
+          anKarte(r);
+          fliege("is-closing");
+          return MORPH_MS;
+        }
+      }).binde(d, signal);
+      d.addEventListener("lightbox-open", (e) => {
+        if (e.target !== d) return;
+        const r = kartenRahmen();
+        if (r) {
+          anKarte(r);
+          ebene.classList.remove("is-animated");
+          void ebene.offsetWidth;
+          einpasse({ still: true, gleiten: true });
+          fliege("is-opening");
+        } else {
+          einpasse({ still: true });
+          if (!reduziert()) {
+            d.classList.add("is-pop");
+            ansicht.setTimeout(() => d.classList.remove("is-pop"), MORPH_MS);
+          }
+        }
+        setzeAnker();
+      }, { signal });
+      d.addEventListener("close", () => {
+        var _a2;
+        halte();
+        if (dok.fullscreenElement === d) (_a2 = dok.exitFullscreen) == null ? void 0 : _a2.call(dok);
+        filmPause();
+        ebene.classList.remove("is-animated");
+        loescheAnker();
+      }, { signal });
+      ansicht.addEventListener("resize", () => {
+        if (d.open) einpasse({ still: true });
+      }, { signal });
+      dok.addEventListener("fullscreenchange", () => {
+        var _a2;
+        if (istTheater()) (_a2 = knopf("theater")) == null ? void 0 : _a2.setAttribute("aria-pressed", String(dok.fullscreenElement === d));
+      }, { signal });
+      const tippAus = (k) => {
+        if (!(k instanceof ansicht.HTMLElement) || k.hasAttribute("data-tooltip-aus")) return;
+        k.setAttribute("data-tooltip-aus", "");
+        const frei = () => {
+          if (k === dok.activeElement || k.matches(":hover")) return;
+          k.removeAttribute("data-tooltip-aus");
+          k.removeEventListener("pointerleave", frei);
+          k.removeEventListener("blur", frei);
+        };
+        k.addEventListener("pointerleave", frei, { signal });
+        k.addEventListener("blur", frei, { signal });
+      };
+      const istAusloeser = (k) => k.getAttribute("aria-controls") === d.id && !d.contains(k);
+      dok.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape" || d.open || !d.id) return;
+        for (const k of [...dok.querySelectorAll("[aria-controls]")]) {
+          if (istAusloeser(k) && (k === dok.activeElement || k.matches(":hover"))) tippAus(k);
+        }
+      }, { signal });
+      d.addEventListener("lightbox-open", (e) => {
+        if (e.target === d && d.contains(dok.activeElement)) tippAus(dok.activeElement);
+      }, { signal });
+      d.addEventListener("close", () => {
+        ansicht.setTimeout(() => {
+          const f = dok.activeElement;
+          if (f && d.id && istAusloeser(f)) tippAus(f);
+        }, 0);
+      }, { signal });
+      d.addEventListener("pointerdown", (e) => {
+        var _a2, _b;
+        if (!/** @type {Element} */
+        ((_b = (_a2 = e.target).closest) == null ? void 0 : _b.call(_a2, '[data-lightbox-action="play"]'))) halte();
+      }, { signal });
+      d.addEventListener("click", (e) => {
+        var _a2, _b, _c, _d, _e;
+        const ziel = (
+          /** @type {Element} */
+          e.target
+        );
+        const punkt = (
+          /** @type {HTMLElement|null} */
+          (_a2 = ziel.closest) == null ? void 0 : _a2.call(ziel, ".nc-lightbox__punkt")
+        );
+        if (punkt) {
+          zeigePunkt(Number(punkt.dataset.punkt));
+          return;
+        }
+        const bildchen = (
+          /** @type {HTMLElement|null} */
+          (_b = ziel.closest) == null ? void 0 : _b.call(ziel, ".nc-lightbox__thumb")
+        );
+        if (bildchen) {
+          const i = Number(bildchen.dataset.bild);
+          if (i !== index) blaettere(i - index);
+          return;
+        }
+        if ((_c = ziel.closest) == null ? void 0 : _c.call(ziel, ".nc-lightbox__hint-next")) {
+          zeigePunkt((aktiv + 1) % punkte.length);
+          return;
+        }
+        if (minikarte && ((_d = ziel.closest) == null ? void 0 : _d.call(ziel, ".nc-lightbox__minimap"))) {
+          const r = minikarte.getBoundingClientRect();
+          const me = (
+            /** @type {MouseEvent} */
+            e
+          );
+          const f = flaeche();
+          const fx = (me.clientX - r.left) / (r.width || 1);
+          const fy = (me.clientY - r.top) / (r.height || 1);
+          setze({ k: z.k, x: f.breite / 2 - fx * masse.breite * z.k, y: f.hoehe / 2 - fy * masse.hoehe * z.k }, { gleiten: true });
+          return;
+        }
+        const k = (
+          /** @type {HTMLButtonElement|null} */
+          (_e = ziel.closest) == null ? void 0 : _e.call(ziel, "[data-lightbox-action]")
+        );
+        if (!k || !d.contains(k) || k.disabled) return;
+        switch (k.dataset.lightboxAction) {
+          case "zoom-in":
+            zoomeAuf(z.k * SCHRITT, void 0, void 0, true);
+            break;
+          case "zoom-out":
+            zoomeAuf(z.k / SCHRITT, void 0, void 0, true);
+            break;
+          case "fit":
+            einpasse({ gleiten: true });
+            break;
+          case "punkte":
+            punkteUmschalten();
+            break;
+          case "next":
+            blaettere(1);
+            break;
+          case "previous":
+            blaettere(-1);
+            break;
+          case "theater":
+            if (istTheater()) vollbild();
+            else {
+              setzeTheater(true);
+              einpasse({ still: true });
+            }
+            break;
+          case "play":
+            if (uhr) halte();
+            else starte();
+            break;
+        }
+      }, { signal });
+      d.addEventListener("keydown", (e) => {
+        var _a2, _b, _c, _d;
+        if (e.key !== " " && !/** @type {Element} */
+        ((_b = (_a2 = e.target).closest) == null ? void 0 : _b.call(_a2, '[data-lightbox-action="play"]'))) halte();
+        if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+        const handle = () => e.preventDefault();
+        switch (e.key) {
+          // Auf Knoepfen loest die Leertaste den Knopf aus (Fokus im Theater: Autoplay)
+          case " ":
+            if (istTheater() && !/** @type {Element} */
+            ((_d = (_c = e.target).closest) == null ? void 0 : _d.call(_c, "button"))) {
+              handle();
+              if (uhr) halte();
+              else starte();
+            }
+            break;
+          case "ArrowRight":
+            handle();
+            blaettere(1);
+            break;
+          case "ArrowLeft":
+            handle();
+            blaettere(-1);
+            break;
+          case "+":
+          case "=":
+            handle();
+            zoomeAuf(z.k * SCHRITT, void 0, void 0, true);
+            break;
+          case "-":
+            handle();
+            zoomeAuf(z.k / SCHRITT, void 0, void 0, true);
+            break;
+          case "0":
+            handle();
+            einpasse({ gleiten: true });
+            break;
+          case "h":
+          case "H":
+            handle();
+            punkteUmschalten();
+            break;
+        }
+      }, { signal });
+      const oeffneStill = (aus) => {
+        aus.setAttribute("data-lightbox-still", "");
+        steuer == null ? void 0 : steuer.oeffne(aus);
+        d.addEventListener("close", () => {
+          const frei = () => aus.removeAttribute("data-lightbox-still");
+          if (aus === dok.activeElement) aus.addEventListener("blur", frei, { once: true, signal });
+          else frei();
+        }, { once: true, signal });
+      };
+      dok.addEventListener("click", (e) => {
+        var _a2;
+        const ziel = (
+          /** @type {Element} */
+          e.target
+        );
+        const f = (_a2 = ziel.closest) == null ? void 0 : _a2.call(ziel, "[data-lightbox-flaeche]");
+        const bedien = ziel.closest("a, button, input, select, textarea, label, video[controls], [tabindex]");
+        if (!f || d.open || !ziel.closest("img, video") || bedien && f.contains(bedien)) return;
+        const aus = (
+          /** @type {HTMLElement|undefined} */
+          [...f.querySelectorAll("[data-lightbox-src][aria-controls]")].find((x) => x.getAttribute("aria-controls") === d.id)
+        );
+        if (!aus) return;
+        oeffneStill(aus);
+      }, { signal });
+      const punktIn = (e) => {
+        const f = flaeche();
+        return { x: e.clientX - f.links, y: e.clientY - f.oben };
+      };
+      const aufKnopf = (t) => {
+        var _a2;
+        return !!/** @type {Element} */
+        ((_a2 = t == null ? void 0 : t.closest) == null ? void 0 : _a2.call(t, "button, a, video"));
+      };
+      buehne.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        const p = punktIn(e);
+        zoomeAuf(z.k * Math.exp(-e.deltaY * RAD), p.x, p.y);
+      }, { signal, passive: false });
+      let zeigerArt = "mouse";
+      let gezogen = false;
+      buehne.addEventListener("click", (e) => {
+        if (!ebene.contains(
+          /** @type {Node} */
+          e.target
+        ) || aufKnopf(e.target) || zeigerArt !== "mouse" || gezogen || e.detail > 1 || film && !film.hidden) return;
+        const p = punktIn(e);
+        doppel(p.x, p.y);
+      }, { signal });
+      const zeiger = /* @__PURE__ */ new Map();
+      let start = null;
+      let kneifen = null;
+      let warKneifen = false;
+      let letzterTipp = { zeit: 0, x: 0, y: 0 };
+      const abstand = () => {
+        const [a, b] = [...zeiger.values()];
+        return Math.hypot(a.x - b.x, a.y - b.y) || 1;
+      };
+      const mitte = () => {
+        const [a, b] = [...zeiger.values()];
+        return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+      };
+      buehne.addEventListener("pointerdown", (e) => {
+        var _a2, _b;
+        zeigerArt = e.pointerType || "mouse";
+        gezogen = false;
+        if (aufKnopf(e.target) || e.pointerType === "mouse" && e.button !== 0) return;
+        zeiger.set(e.pointerId, punktIn(e));
+        try {
+          (_b = (_a2 = ebene.contains(
+            /** @type {Node} */
+            e.target
+          ) ? ebene : buehne).setPointerCapture) == null ? void 0 : _b.call(_a2, e.pointerId);
+        } catch {
+        }
+        if (zeiger.size === 1) {
+          const p = punktIn(e);
+          start = { x: p.x, y: p.y, zx: z.x, zy: z.y, gezoomt: stufe2() > 1.001, bewegt: false, typ: e.pointerType };
+          warKneifen = false;
+        } else if (zeiger.size === 2) {
+          kneifen = { abstand: abstand(), k: z.k };
+          warKneifen = true;
+        }
+      }, { signal });
+      buehne.addEventListener("pointermove", (e) => {
+        if (!zeiger.has(e.pointerId)) return;
+        const p = punktIn(e);
+        zeiger.set(e.pointerId, p);
+        if (kneifen && zeiger.size >= 2) {
+          const m = mitte();
+          setze(zoomAm(z, klemme(kneifen.k * abstand() / kneifen.abstand), m.x, m.y));
+          return;
+        }
+        if (!start || warKneifen) return;
+        const dx = p.x - start.x;
+        const dy = p.y - start.y;
+        if (Math.hypot(dx, dy) > TIPP_PX) {
+          start.bewegt = true;
+          gezogen = true;
+        }
+        buehne.classList.toggle("is-dragging", start.gezoomt && start.bewegt);
+        if (start.gezoomt) setze({ k: z.k, x: start.zx + dx, y: start.zy + dy });
+      }, { signal });
+      const ende = (e) => {
+        if (!zeiger.has(e.pointerId)) return;
+        const p = punktIn(e);
+        zeiger.delete(e.pointerId);
+        if (zeiger.size < 2) kneifen = null;
+        if (zeiger.size || !start) return;
+        buehne.classList.remove("is-dragging");
+        const s = start;
+        start = null;
+        if (warKneifen || e.type === "pointercancel") return;
+        const dx = p.x - s.x;
+        const dy = p.y - s.y;
+        if (!s.gezoomt && Math.abs(dx) > WISCHEN && Math.abs(dx) > Math.abs(dy)) {
+          blaettere(dx < 0 ? 1 : -1);
+          return;
+        }
+        if (!s.gezoomt && dy > ZIEHEN_ZU && dy > Math.abs(dx)) {
+          steuer == null ? void 0 : steuer.schliesse("swipe");
+          return;
+        }
+        if (s.bewegt || s.typ === "mouse") return;
+        const jetzt = Date.now();
+        if (jetzt - letzterTipp.zeit < DOPPELTIPP_MS && Math.hypot(p.x - letzterTipp.x, p.y - letzterTipp.y) < 3 * TIPP_PX) {
+          letzterTipp = { zeit: 0, x: 0, y: 0 };
+          doppel(p.x, p.y);
+        } else letzterTipp = { zeit: jetzt, x: p.x, y: p.y };
+      };
+      buehne.addEventListener("pointerup", ende, { signal });
+      buehne.addEventListener("pointercancel", ende, { signal });
+      const treffer = anker && ansicht.location.hash.match(new RegExp(`^#${anker.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}-(\\d+)$`));
+      if (treffer) {
+        const ziel = ausloeser()[Number(treffer[1]) - 1];
+        if (ziel) oeffneStill(ziel);
+      }
     }
   };
 
@@ -7711,6 +8870,10 @@
     // Link kopieren und die Blase an einer markierten Textstelle. In Drupal
     // nur per nur
     "share-bar": teilen,
+    // Website-Bauteil (I29 Phase 2, 02.12.2026): Lightbox — Bild gross
+    // ansehen (natives dialog), Blaettern, Zoom, Gesten, Direktlink. In
+    // Drupal nur per nur
+    lightbox,
     // Medien-Bauteil der Website (Entscheidung 07.10.2026): in Drupal nur per nur
     shot,
     toast,
@@ -7739,7 +8902,7 @@
   // packages/neo-behaviors/package.json
   var package_default = {
     name: "neo-behaviors",
-    version: "0.26.0",
+    version: "0.32.0",
     private: true,
     description: "Verhalten der NEO-Bauteile (Tabs, Akkordeon, Select, Suche, Formular-Bauteile, Overlays, Navigation) — eine Quelle fuer Drupal, Doku und Theme-Konfigurator",
     type: "module",

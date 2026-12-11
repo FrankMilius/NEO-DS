@@ -1,13 +1,13 @@
 {
   "$schema": "./component-registry-schema.json",
-  "generated": "2026-12-02",
+  "generated": "2026-12-11",
   "description": "Kanonisches Mapping ALLER NEO Design System Artefakte über alle 10 ITCSS-Schichten. AUTO-GENERIERT — nicht manuell bearbeiten. Neu generieren: node scripts/generate-component-registry.js",
   "foundations": {
     "typography": {
       "name": "typography",
       "category": "foundation",
       "tokenSource": "data/design-tokens.json → foundation.typography",
-      "tokenCount": 132,
+      "tokenCount": 133,
       "paths": {
         "scss": [
           "scss/scss/00-settings/_typography.scss"
@@ -483,6 +483,11 @@
       {
         "name": "mixins-responsive",
         "path": "scss/scss/01-tools/_mixins-responsive.scss",
+        "docs": null
+      },
+      {
+        "name": "mixins-tooltip",
+        "path": "scss/scss/01-tools/_mixins-tooltip.scss",
         "docs": null
       },
       {
@@ -2577,6 +2582,29 @@
       },
       "coverageScore": 5
     },
+    "lightbox": {
+      "name": "lightbox",
+      "layer": "organism",
+      "paths": {
+        "recipe": "data/lightbox-recipe.json",
+        "scss": [
+          "scss/scss/07-organisms/_lightbox.scss"
+        ],
+        "story": "stories/organisms/lightbox.stories.js",
+        "arena": "apps/theme-configurator/src/components/laboratory/RecipeArena.vue",
+        "drupal": [],
+        "docs": "docs/lightbox-docs.html"
+      },
+      "coverage": {
+        "recipe": true,
+        "scss": true,
+        "story": true,
+        "arena": true,
+        "drupal": false,
+        "docs": true
+      },
+      "coverageScore": 5
+    },
     "link-with-arrow": {
       "name": "link-with-arrow",
       "layer": "atom",
@@ -2916,6 +2944,7 @@
       "paths": {
         "recipe": "data/navigation-tab-mega-recipe.json",
         "scss": [
+          "scss/scss/07-organisms/_navigation-tab-mega-auswahl.scss",
           "scss/scss/07-organisms/_navigation-tab-mega.scss"
         ],
         "story": "stories/organisms/navigation-tab-mega.stories.js",
@@ -3830,9 +3859,10 @@
           "block--inline-block--neo-story-gallery.html.twig",
           "includes/neo_story_gallery.inc (Karten aus field_sg_cards, neo_sg_cards)"
         ],
-        "docs": null
+        "docs": "docs/story-gallery-docs.html"
       },
       "dependencies": [
+        "lightbox",
         "section",
         "shot",
         "video"
@@ -3843,9 +3873,9 @@
         "story": true,
         "arena": true,
         "drupal": true,
-        "docs": false
+        "docs": true
       },
-      "coverageScore": 5
+      "coverageScore": 6
     },
     "story-page": {
       "name": "story-page",
@@ -4763,13 +4793,13 @@
   },
   "stats": {
     "components": {
-      "total": 149,
-      "withRecipe": 142,
-      "withScss": 139,
-      "withStory": 142,
-      "withArena": 139,
+      "total": 150,
+      "withRecipe": 143,
+      "withScss": 140,
+      "withStory": 143,
+      "withArena": 140,
       "withDrupal": 38,
-      "withDocs": 100
+      "withDocs": 102
     },
     "foundations": {
       "total": 19,
@@ -4796,13 +4826,13 @@
       "withStory": 0
     },
     "infrastructure": {
-      "tools": 8,
+      "tools": 9,
       "generic": 3,
       "elements": 8
     },
     "layoutPresets": 15,
     "coverageDistribution": {
-      "6/6": 8,
+      "6/6": 9,
       "5/6": 112,
       "4/6": 17,
       "3/6": 6,
@@ -4892,7 +4922,6 @@
         "section-header",
         "shot",
         "solution-tabs",
-        "story-gallery",
         "tab-nav",
         "table-block",
         "table-info-modal",
