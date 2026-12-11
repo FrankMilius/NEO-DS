@@ -1613,6 +1613,20 @@ App 1.2.40 (I28 Phase 6: Hauptnavigation, Variante „Auswahl“, 03.12.2026 —
   aria-controls, `fassungenAus`), Tasten in
   `tests/behaviors/navigation-tab-mega.test.js`.
 
+App 1.2.41 (K01: Kontrastbefunde, „Farbe ändern“, 11.12.2026):
+
+- „Farbe ändern“ in den Kontrastbefunden öffnet bei einem Dunkel-Befund den
+  dunklen Wert der Farbrolle; vorher öffnete sich der helle. Im Browser kam
+  der Sprung bei heller Vorschau gar nicht an, weil der Hash-Router die alte
+  Sektion vor `hashchange` zurück in die Adresse schrieb.
+- Die gemerkte Vorschau der Ausgangssektion bleibt unverändert.
+- Der Sprung setzt erst die Sektion, dann den Modus und schreibt die
+  vollständige Route in die Adresse (`#/foundation/colors?modus=dark`); es
+  entsteht ein Verlaufseintrag, „Zurück“ führt direkt zur Ausgangssektion.
+- Prüfung: `tests/navigation/klickpfad-kontrast-modus.test.js` (4 Fälle, mit
+  browsergetreuem Fenster-Double); UX-23 in
+  `tests/components/drupal-betrieb.test.js` erwartet die vollständige Route.
+
 ## Bekannte Grenzen
 
 - **Speichern in Drupal:** Vertrag, App und Server stehen — Drupal-Modul

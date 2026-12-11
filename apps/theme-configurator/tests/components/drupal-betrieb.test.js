@@ -786,7 +786,8 @@ describe('Block 5a: Speichern und Veröffentlichen', () => {
     expect(store.state.colorActiveTab).toBe('semantic')
     expect(store.state.selectedToken.id).toBe('text-link')
     expect(store.state.bearbeitungsModus).toBe('dark')
-    expect(location.hash).toBe('#/foundation/colors')
+    expect(store.state.activeSection).toBe('foundation-colors')
+    expect(location.hash).toBe('#/foundation/colors?modus=dark')   // KLICKPFAD-01: vollständige Route
     expect(w.emitted('korrigieren')[0]).toEqual(['text-link'])
   })
 })
