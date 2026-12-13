@@ -4515,8 +4515,8 @@
   --nc-story-feature-kicker-family:     var(--font-mono);
   --nc-story-feature-kicker-size:       var(--nc-mono-label-size-sm);
   --nc-story-feature-kicker-tracking:   var(--fnd-tracking-wide);
-  --nc-story-feature-title-size:        var(--fs-5xl);
-  --nc-story-feature-title-weight:      var(--fnd-font-weight-medium);
+  --nc-story-feature-title-size:        var(--nc-block-headline-size); // Blockstufe, wie bisher sichtbar (13.12.2026)
+  --nc-story-feature-title-weight:      var(--nc-block-headline-weight); // Blockstufe, wie bisher sichtbar (13.12.2026)
   --nc-story-feature-media-bg:          var(--fnd-color-background-secondary);
   --nc-story-feature-media-inset:       var(--fnd-spacing-09);
   --nc-story-feature-media-min-height:  27.5rem;
@@ -4540,7 +4540,7 @@
   --nc-story-page-kicker-color:         var(--fnd-color-text-secondary);
   --nc-story-page-title-size:           var(--fs-6xl);
   --nc-story-page-title-weight:         var(--fnd-font-weight-medium);
-  --nc-story-page-lead-size:            var(--fs-xl);
+  --nc-story-page-lead-size:            var(--nc-block-lead-size); // Blockstufe, wie bisher sichtbar (13.12.2026)
   --nc-story-page-lead-color:           var(--fnd-color-text-secondary);
   --nc-story-page-media-bg:             var(--fnd-color-background-secondary);
   --nc-story-page-media-radius:         var(--fnd-radius-xl);

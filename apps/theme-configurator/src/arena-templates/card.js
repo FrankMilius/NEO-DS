@@ -19,6 +19,8 @@
 // anwendungen (Muster aus der frueheren Arena: Schnellzugriff, Zitat, Tarif,
 // Kennzahl, Galerie).
 import { BILD_SRC, esc } from './_helfer.js'
+import MUSTER from '../../../../data/markup/card.html?fassungen=Story'
+import { musterFassungen, fuerZelle, mitWurzel } from './_muster.js'
 
 const PFEIL = '<span class="nc-card__footer-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>'
 const KALENDER = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>'
@@ -153,8 +155,24 @@ export const zusatzSpecimens = [
     },
     layout: 'row',
     render: { label: 'Bilder einfärben', compositionType: 'bilder-einfaerben' }
+  },
+  // Story-Karte (I30, 02.12.2026): das Muster story kommt in keinem Specimen
+  // des Recipes vor — ohne diese Karte wirkte keiner der Werte
+  // --nc-card-story-* auf der Bühne. Markup aus data/markup/card.html.
+  {
+    id: 'story',
+    label: 'Story (Success Stories)',
+    description: 'Karte einer Success Story: Bild 16:10, Motto, unten die Nutzerzahl mit Haarlinie',
+    matrix: {
+      axes: { behavior: ['static'], pattern: ['story'], statusLevel: ['none'] },
+      states: ['default']
+    },
+    layout: 'single',
+    render: { label: 'Story' }
   }
 ]
+
+const STORY = musterFassungen(MUSTER).Story
 
 const TOENE = [['gruen', 'Grün'], ['aqua', 'Aqua'], ['lime', 'Lime'], ['forest', 'Forest']]
 
@@ -194,6 +212,7 @@ export default (zelle, m) => {
   if (typ === 'anwendungen') return anwendungen(m)
   if (typ === 'datums-abzeichen') return datumsAbzeichen(m)
   if (typ === 'bilder-einfaerben') return bilderEinfaerben(m)
+  if (pattern === 'story') return feld(fuerZelle(mitWurzel(STORY, m, 'nc-card'), m))
   if (m.hat('skeleton')) {
     return feld(`<article class="${klasse(m, 'nc-card--skeleton')}"${zustand(m)}>
 ${pattern === 'preview' ? '<div class="nc-card__media"></div>\n' : ''}<div class="nc-card__content">

@@ -1,6 +1,6 @@
 {
   "$schema": "./component-registry-schema.json",
-  "generated": "2026-12-11",
+  "generated": "2026-12-13",
   "description": "Kanonisches Mapping ALLER NEO Design System Artefakte über alle 10 ITCSS-Schichten. AUTO-GENERIERT — nicht manuell bearbeiten. Neu generieren: node scripts/generate-component-registry.js",
   "foundations": {
     "typography": {
@@ -2719,7 +2719,7 @@
           "scss/scss/06-molecules/_metric-row.scss"
         ],
         "story": "stories/molecules/metric-row.stories.js",
-        "arena": null,
+        "arena": "apps/theme-configurator/src/components/laboratory/RecipeArena.vue",
         "drupal": [],
         "docs": "docs/metric-row-docs.html"
       },
@@ -2730,11 +2730,11 @@
         "recipe": true,
         "scss": true,
         "story": true,
-        "arena": false,
+        "arena": true,
         "drupal": false,
         "docs": true
       },
-      "coverageScore": 4
+      "coverageScore": 5
     },
     "mobile-drawer": {
       "name": "mobile-drawer",
@@ -3826,7 +3826,7 @@
           "scss/scss/07-organisms/_story-feature.scss"
         ],
         "story": "stories/organisms/story-feature.stories.js",
-        "arena": null,
+        "arena": "apps/theme-configurator/src/components/laboratory/RecipeArena.vue",
         "drupal": [],
         "docs": "docs/story-feature-docs.html"
       },
@@ -3838,11 +3838,11 @@
         "recipe": true,
         "scss": true,
         "story": true,
-        "arena": false,
+        "arena": true,
         "drupal": false,
         "docs": true
       },
-      "coverageScore": 4
+      "coverageScore": 5
     },
     "story-gallery": {
       "name": "story-gallery",
@@ -3884,7 +3884,7 @@
         "recipe": "data/story-page-recipe.json",
         "scss": [],
         "story": "stories/organisms/story-page.stories.js",
-        "arena": null,
+        "arena": "apps/theme-configurator/src/components/laboratory/RecipeArena.vue",
         "drupal": [],
         "docs": "docs/story-page-docs.html"
       },
@@ -3899,11 +3899,11 @@
         "recipe": true,
         "scss": false,
         "story": true,
-        "arena": false,
+        "arena": true,
         "drupal": false,
         "docs": true
       },
-      "coverageScore": 3
+      "coverageScore": 4
     },
     "story-raster": {
       "name": "story-raster",
@@ -3914,7 +3914,7 @@
           "scss/scss/07-organisms/_story-raster.scss"
         ],
         "story": "stories/organisms/story-raster.stories.js",
-        "arena": null,
+        "arena": "apps/theme-configurator/src/components/laboratory/RecipeArena.vue",
         "drupal": [],
         "docs": "docs/story-raster-docs.html"
       },
@@ -3926,11 +3926,11 @@
         "recipe": true,
         "scss": true,
         "story": true,
-        "arena": false,
+        "arena": true,
         "drupal": false,
         "docs": true
       },
-      "coverageScore": 4
+      "coverageScore": 5
     },
     "switch": {
       "name": "switch",
@@ -4797,7 +4797,7 @@
       "withRecipe": 143,
       "withScss": 140,
       "withStory": 143,
-      "withArena": 140,
+      "withArena": 144,
       "withDrupal": 38,
       "withDocs": 102
     },
@@ -4833,9 +4833,9 @@
     "layoutPresets": 15,
     "coverageDistribution": {
       "6/6": 9,
-      "5/6": 112,
-      "4/6": 17,
-      "3/6": 6,
+      "5/6": 115,
+      "4/6": 15,
+      "3/6": 5,
       "1/6": 6
     }
   },
@@ -4877,10 +4877,6 @@
         "breadcrumb-section",
         "card-grid-cq",
         "form-hp",
-        "metric-row",
-        "story-feature",
-        "story-page",
-        "story-raster",
         "tbl-icon"
       ],
       "missingDocs": [

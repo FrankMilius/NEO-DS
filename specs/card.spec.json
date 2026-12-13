@@ -1,7 +1,7 @@
 {
   "$schema": "../data/component-spec-schema.json",
   "component": "card",
-  "version": "3.6.0",
+  "version": "3.7.0",
   "status": "stable",
   "layer": "molecule",
   "tags": [
@@ -36,6 +36,24 @@
         "selector": ".nc-card__date-badge",
         "required": false,
         "description": "Tag und Monat eines Events als <time datetime>; in .nc-card__media oben links auf dem Bild, sonst als erstes Kind von .nc-card__content."
+      },
+      {
+        "name": "metric",
+        "selector": ".nc-card__metric",
+        "required": false,
+        "description": "Nur nc-card--story: Fusszeile mit Haarlinie, Zahl (.nc-card__metric-value) und Beschriftung (.nc-card__metric-label)."
+      },
+      {
+        "name": "metric-value",
+        "selector": ".nc-card__metric-value",
+        "required": false,
+        "description": "Nutzerzahl gross (font-heading)."
+      },
+      {
+        "name": "metric-label",
+        "selector": ".nc-card__metric-label",
+        "required": false,
+        "description": "Beschriftung der Nutzerzahl."
       }
     ],
     "notes": [
@@ -124,6 +142,12 @@
           "cssModifier": "nc-card--horizontal",
           "default": false,
           "label": "horizontal"
+        },
+        {
+          "value": "story",
+          "cssModifier": "nc-card--story",
+          "default": false,
+          "label": "story"
         }
       ]
     },
@@ -500,6 +524,41 @@
         {
           "token": "--nc-card-medien-schwarzpunkt"
         }
+      ],
+      "Story (Success Stories)": [
+        {
+          "token": "--nc-card-story-media-ratio"
+        },
+        {
+          "token": "--nc-card-story-media-bg"
+        },
+        {
+          "token": "--nc-card-story-motto-color"
+        },
+        {
+          "token": "--nc-card-story-metric-rule"
+        },
+        {
+          "token": "--nc-card-story-metric-rule-width"
+        },
+        {
+          "token": "--nc-card-story-metric-value-family"
+        },
+        {
+          "token": "--nc-card-story-metric-value-size"
+        },
+        {
+          "token": "--nc-card-story-metric-value-weight"
+        },
+        {
+          "token": "--nc-card-story-metric-value-color"
+        },
+        {
+          "token": "--nc-card-story-metric-label-size"
+        },
+        {
+          "token": "--nc-card-story-metric-label-color"
+        }
       ]
     },
     "modTokens": [
@@ -550,7 +609,16 @@
       "--mod-card-title-font-size",
       "--mod-card-title-font-weight",
       "--mod-card-title-line-height",
-      "--mod-card-shadow"
+      "--mod-card-shadow",
+      "--mod-card-story-media-ratio",
+      "--mod-card-story-motto-color",
+      "--mod-card-story-metric-rule",
+      "--mod-card-story-metric-value-family",
+      "--mod-card-story-metric-value-size",
+      "--mod-card-story-metric-value-weight",
+      "--mod-card-story-metric-value-color",
+      "--mod-card-story-metric-label-size",
+      "--mod-card-story-metric-label-color"
     ]
   },
   "keyboard": null,

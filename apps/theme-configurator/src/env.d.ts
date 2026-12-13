@@ -13,3 +13,9 @@ interface ImportMetaEnv {
   readonly VITE_NEO_CSRF_TOKEN_URL?: string
   readonly VITE_NEO_RECHTE?: string
 }
+
+/** --fnd-*-Deklarationen von styles.css als Text (fnd-plugin.js) */
+declare module 'virtual:neo-fnd-deklarationen' {
+  const text: string
+  export default text
+}

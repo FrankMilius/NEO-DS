@@ -1,0 +1,168 @@
+{
+  "$schema": "../data/component-spec-schema.json",
+  "component": "story-raster",
+  "version": "1.0.0",
+  "status": "draft",
+  "layer": "organism",
+  "tags": [
+    "content",
+    "success-story",
+    "filter",
+    "grid",
+    "organisms"
+  ],
+  "anatomy": {
+    "rootElement": ".nc-story-raster",
+    "slots": [
+      {
+        "name": "filter",
+        "selector": ".nc-story-raster__filter",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "label",
+        "selector": ".nc-story-raster__label",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "grid",
+        "selector": ".nc-story-raster__grid",
+        "required": true,
+        "description": null
+      }
+    ],
+    "notes": [
+      "Wirkungs-Raster: alle Success Stories als Story-Karten (nc-card--story) in 1 / 2 / 3 Spalten, darueber der Branchen-Filter aus Chips mit Zahl (Entwurf Ue-A).",
+      "Filter: .nc-story-raster__filter.nc-chip-group[role=group][data-story-filter][hidden]; je Chip button.nc-chip[aria-pressed][data-branche][aria-controls=<id des Rasters>] mit .nc-chip__count (Zahl vom Server). Karten tragen data-branche.",
+      "Verhalten story-filter (neo-behaviors): blendet Karten anderer Branchen aus ([hidden]), sagt das Ergebnis in einer hoeflichen Live-Region an. Ohne Skript bleibt die Gruppe verborgen und alle Karten sind sichtbar."
+    ]
+  },
+  "api": null,
+  "variants": {
+    "filter": {
+      "label": "Filter",
+      "description": "Mit Branchen-Filter oder nur Raster",
+      "values": [
+        {
+          "value": "with-filter",
+          "cssModifier": null,
+          "default": false,
+          "label": "with-filter"
+        },
+        {
+          "value": "without-filter",
+          "cssModifier": null,
+          "default": false,
+          "label": "without-filter"
+        }
+      ]
+    }
+  },
+  "states": {
+    "supported": [
+      "default"
+    ],
+    "interactive": true,
+    "rules": []
+  },
+  "cssApi": {
+    "baseClasses": [
+      "nc-story-raster"
+    ],
+    "tokenGroups": {
+      "Geometrie": [
+        {
+          "token": "--nc-story-raster-gap"
+        },
+        {
+          "token": "--nc-story-raster-grid-gap"
+        },
+        {
+          "token": "--nc-story-raster-chip-min-height"
+        }
+      ],
+      "Typografie": [
+        {
+          "token": "--nc-story-raster-label-family"
+        },
+        {
+          "token": "--nc-story-raster-label-size"
+        },
+        {
+          "token": "--nc-story-raster-label-tracking"
+        }
+      ],
+      "Farben": [
+        {
+          "token": "--nc-story-raster-label-color"
+        }
+      ]
+    },
+    "modTokens": [
+      "--mod-story-raster-gap",
+      "--mod-story-raster-grid-gap",
+      "--mod-story-raster-label-color"
+    ]
+  },
+  "keyboard": {
+    "Tab": {
+      "action": "focus-next",
+      "note": "Erreicht jeden Filter-Chip (alle bleiben im Tab-Fluss), danach die Karten."
+    },
+    "ArrowRight": {
+      "action": "focus-next",
+      "note": "Naechster Chip (behavior story-filter); ArrowDown ebenso."
+    },
+    "ArrowLeft": {
+      "action": "focus-previous",
+      "note": "Vorheriger Chip; ArrowUp ebenso."
+    },
+    "Home": {
+      "action": "focus-first",
+      "note": "Erster Chip („Alle“)."
+    },
+    "End": {
+      "action": "focus-last",
+      "note": "Letzter Chip."
+    },
+    "Enter": {
+      "action": "activate",
+      "note": "Nativ (button): waehlt die Branche."
+    },
+    "Space": {
+      "action": "activate",
+      "note": "Nativ (button): waehlt die Branche."
+    }
+  },
+  "testSelectors": null,
+  "events": {
+    "story-filter": {
+      "bubbles": true,
+      "detail": {
+        "branche": "string",
+        "count": "number"
+      },
+      "note": "Fired at the filter group [data-story-filter] (behavior story-filter) after a click: chosen industry (\"\" = all) and number of stories shown."
+    }
+  },
+  "a11y": {
+    "role": null,
+    "interactive": true,
+    "contrastTarget": "WCAG AA normal text (4.5:1)",
+    "focusIndicator": null,
+    "assertions": [],
+    "overrides": []
+  },
+  "dependencies": [],
+  "pipeline": {
+    "scss": [
+      "scss/scss/07-organisms/_story-raster.scss"
+    ],
+    "story": "stories/organisms/story-raster.stories.js",
+    "arena": "apps/theme-configurator/src/components/laboratory/RecipeArena.vue",
+    "drupal": [],
+    "docs": "docs/story-raster-docs.html"
+  }
+}

@@ -3,7 +3,7 @@ import { describe, it, expect, beforeAll, beforeEach } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { execFileSync } from 'node:child_process'
-import { erzeugeDtcg } from 'dtcg-export'
+import { erzeugeDtcg, gebautAusCss } from 'dtcg-export'
 import { ladeDtcgGrundlagen, erzeugeThemeDtcg, themeDatenAusState } from '../../src/export/dtcg.js'
 import { useThemeStore } from '../../src/stores/theme.js'
 import { semanticDefaults } from '../../src/data/tokens.js'
@@ -15,6 +15,15 @@ let grundlagen
 beforeAll(async () => { grundlagen = await ladeDtcgGrundlagen() }, 60000)
 
 describe('DTCG-Kern (packages/dtcg-export)', () => {
+  it('die App laedt nur die --fnd-*-Deklarationen, gleichwertig zum ganzen styles.css', () => {
+    const css = readFileSync(resolve(WURZEL, 'styles.css'), 'utf8')
+    const ganz = gebautAusCss(css)
+    expect(ganz.size).toBeGreaterThan(100)
+    expect([...gebautAusCss(grundlagen.stylesCss)]).toEqual([...ganz])
+    // Bundle-Budget: nicht wieder das ganze Stylesheet als Text mitliefern
+    expect(grundlagen.stylesCss.length).toBeLessThan(css.length / 10)
+  })
+
   it('liefert dasselbe wie das Node-Skript (data/design-tokens.dtcg.json)', () => {
     const { text, bericht } = erzeugeDtcg(grundlagen.quelle, grundlagen)
     expect(bericht.offen).toEqual([])

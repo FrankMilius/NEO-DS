@@ -33,11 +33,14 @@ const rund3 = (x) => Math.round(x * 1000) / 1000
 const ICON_STRICH = strichVorgaben()   // V07: „Standard“ (leer)
 const leer = (o) => !o || (Array.isArray(o) ? o.length === 0 : Object.keys(o).length === 0)
 
-/** Quelle (design-tokens.json) und styles.css erst bei Bedarf laden. */
+/**
+ * Quelle (design-tokens.json) und die --fnd-*-Deklarationen aus styles.css erst
+ * bei Bedarf laden. Mehr vom Stylesheet braucht der Export nicht (fnd-plugin.js).
+ */
 export async function ladeDtcgGrundlagen() {
   const [quelle, css] = await Promise.all([
     import('../../../../data/design-tokens.json').then((m) => m.default),
-    import('../../../../styles.css?raw').then((m) => m.default),
+    import('virtual:neo-fnd-deklarationen').then((m) => m.default),
   ])
   return { quelle, stylesCss: css, foundationTokens, typographyScale }
 }

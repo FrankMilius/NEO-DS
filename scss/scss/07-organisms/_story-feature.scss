@@ -54,8 +54,10 @@
   &__title {
     margin: 0;
     font-family: var(--font-heading);
-    font-size: var(--mod-story-feature-title-size, var(--nc-story-feature-title-size));
-    font-weight: var(--nc-story-feature-title-weight);
+    --_block-size: var(--mod-story-feature-title-size, var(--nc-story-feature-title-size));   // Weiche für die Block-Typografie (R14, 21.10.2026)
+    font-size: var(--_block-size);
+    --_block-weight: var(--nc-story-feature-title-weight);   // Weiche für die Block-Typografie (R14, 21.10.2026)
+    font-weight: var(--_block-weight);
     line-height: var(--lh-tight);
     letter-spacing: var(--fnd-tracking-snug);
     text-wrap: balance;

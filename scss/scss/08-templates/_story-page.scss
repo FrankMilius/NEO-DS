@@ -107,7 +107,8 @@
   &__lead {
     max-inline-size: 44ch;
     margin: var(--fnd-spacing-06) 0 0;
-    font-size: var(--nc-story-page-lead-size);
+    --_block-size: var(--nc-story-page-lead-size);   // Weiche für die Block-Typografie (R14, 21.10.2026)
+    font-size: var(--_block-size);
     line-height: var(--lh-body);
     color: var(--nc-story-page-lead-color);
   }

@@ -24330,7 +24330,7 @@
         }
       },
       "nc-story-feature-title-size": {
-        "$value": "var(--fs-5xl)",
+        "$value": "var(--nc-block-headline-size, var(--nc-type-heading-l-size))",
         "$extensions": {
           "de.neocosmo": {
             "label": "Title Size",
@@ -24339,7 +24339,7 @@
         }
       },
       "nc-story-feature-title-weight": {
-        "$value": "{foundation._configurator.typography.weight-medium}",
+        "$value": "var(--nc-block-headline-weight, var(--nc-type-heading-l-weight))",
         "$extensions": {
           "de.neocosmo": {
             "label": "Title Weight",
@@ -24548,7 +24548,7 @@
         }
       },
       "nc-story-page-lead-size": {
-        "$value": "var(--fs-xl)",
+        "$value": "var(--nc-block-lead-size, var(--fs-lg))",
         "$extensions": {
           "de.neocosmo": {
             "label": "Lead Size",

@@ -3,9 +3,10 @@ import vue from '@vitejs/plugin-vue'
 import { resolve } from 'node:path'
 import { buildDefine } from './build-info.js'
 import { fassungenPlugin } from './fassungen-plugin.js'
+import { fndPlugin } from './fnd-plugin.js'
 
 export default defineConfig({
-  plugins: [vue(), fassungenPlugin()],
+  plugins: [vue(), fassungenPlugin(), fndPlugin()],
   // Wie vite.config.js: Versionsanzeige im Header (Plan v2, 4.5)
   define: buildDefine(),
   // Gleicher Alias wie in vite.config.js — sonst lassen sich Komponenten,
@@ -24,8 +25,6 @@ export default defineConfig({
   },
   test: {
     environment: 'happy-dom',
-    // styles.css?raw muss als Text ankommen (sonst liefert Vitest fuer CSS '').
-    css: { include: [/styles\.css/] },
     globals: true,
     // 130 Recipes × alle Specimens rendern: unter Last (CI, parallele Dateien)
     // reichen die 5 s Standard nicht immer — einmal lokal beobachtet.
