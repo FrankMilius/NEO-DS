@@ -102,6 +102,7 @@
     line-height: var(--lh-tight);
     letter-spacing: var(--fnd-tracking-tighter);
     text-wrap: balance;
+    @include lange-woerter-umbrechen;
   }
 
   &__lead {

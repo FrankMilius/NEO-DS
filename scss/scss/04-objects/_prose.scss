@@ -115,3 +115,8 @@
     hyphenate-limit-chars: 12 5 5;
   }
 }
+
+// ── Tabellen im Fliesstext auf dem Handy (13.12.2026) ──
+:is(.nc-prose, .u-prose) table {
+  @include prosa-tabelle-handy;
+}

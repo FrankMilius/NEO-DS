@@ -129,6 +129,10 @@
     margin-block-end: var(--fnd-spacing-02);
   }
 
+  table {
+    @include prosa-tabelle-handy;
+  }
+
   blockquote {
     margin: var(--fnd-spacing-06) 0;
     padding: var(--fnd-spacing-04) var(--fnd-spacing-06);

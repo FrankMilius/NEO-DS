@@ -54,6 +54,7 @@
   letter-spacing: var(--_block-tracking);
   color: var(--nc-section-header-title-color);
   margin: 0 0 var(--nc-section-header-title-spacing);
+  @include lange-woerter-umbrechen;
 }
 
 .nc-section-header__subtitle {

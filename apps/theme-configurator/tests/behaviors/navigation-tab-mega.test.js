@@ -661,6 +661,39 @@ describe('navigation-tab-mega: Variante auswahl, geschlossener Kopf', () => {
     expect(aufbauA({ hero: 'hell' }).kopf.dataset.navTon).toBe('hell')
   })
 
+  // Dunkler Modus (13.12.2026): Ohne dunklen Hero stand dunkle Schrift auf der
+  // dunklen Seite (1,05:1). Der Ton folgt dort dem Farbmodus der Seite.
+  describe('Ton im dunklen Modus', () => {
+    afterEach(() => {
+      document.body.classList.remove('neo-dark-theme', 'neo-light-theme')
+      document.documentElement.removeAttribute('data-theme')
+    })
+
+    it('dunkle Seite ohne Hero oder mit Hero aus dem Kopf → dunkel, heller oder getönter Hero darunter → hell', () => {
+      document.body.classList.add('neo-dark-theme')
+      expect(aufbauA({ hero: null }).kopf.dataset.navTon).toBe('dunkel')
+      document.body.innerHTML = ''
+      expect(aufbauA({ heroUnten: 30 }).kopf.dataset.navTon).toBe('dunkel')
+      document.body.innerHTML = ''
+      const d = aufbauA({ vorBinden: (kopf, b) => { b.querySelector('.nc-hero').className = 'nc-hero nc-hero--surface-light' } })
+      expect(d.kopf.dataset.navTon).toBe('hell')
+      document.body.innerHTML = ''
+      const g = aufbauA({ vorBinden: (kopf, b) => { b.querySelector('.nc-hero').className = 'nc-hero nc-hero--surface-muted' } })
+      expect(g.kopf.dataset.navTon).toBe('hell')
+    })
+
+    it('Umschalten des Farbmodus ohne Neuladen zieht den Ton nach', async () => {
+      const d = aufbauA({ hero: null })
+      expect(d.kopf.dataset.navTon).toBe('hell')
+      document.body.classList.add('neo-dark-theme')
+      await new Promise((r) => setTimeout(r, 0))
+      expect(d.kopf.dataset.navTon).toBe('dunkel')
+      document.body.classList.replace('neo-dark-theme', 'neo-light-theme')
+      await new Promise((r) => setTimeout(r, 0))
+      expect(d.kopf.dataset.navTon).toBe('hell')
+    })
+  })
+
   it('Ton folgt dem Scrollen: Hero aus dem Kopf → hell; ab 5 px Scroll is-solid', () => {
     const d = aufbauA()
     expect(d.kopf.classList.contains('is-solid')).toBe(false)

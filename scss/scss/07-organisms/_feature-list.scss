@@ -105,6 +105,15 @@
 
 .nc-feature-list__cta {
   margin-top: var(--fnd-spacing-06);
+
+  // Handy: lange Beschriftungen brechen im Knopf um. Mit nowrap war der Knopf
+  // breiter als das Bild und schob die ganze Seite nach rechts (13.12.2026)
+  @include mobile-only {
+    .nc-button {
+      max-inline-size: 100%;
+      white-space: normal;
+    }
+  }
 }
 
 .nc-feature-list__content > :first-child {
@@ -181,7 +190,7 @@
 
 @media (max-width: 768px) {
   .nc-feature-list--with-media .nc-feature-list__inner {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

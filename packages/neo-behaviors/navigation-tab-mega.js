@@ -470,10 +470,12 @@ export const navigationTabMega = {
 // Drawer. Der Drawer (.m-drawer, Geschwister des Kopfes) bekommt Ton
 // (data-nav-ton) und Platzregel (.is-mobil) des Kopfes; verlaesst der Kopf den
 // mobilen Zustand, schliesst er (reason 'resize'). Setzt am Kopf:
-//   data-nav-ton  'dunkel', solange ein dunkler Hero (.nc-hero--surface-dark)
-//                 unter die halbe Kopfhoehe reicht, sonst 'hell'. Der Zwilling
-//                 fragt nur nach einem Hero; alle seine Seiten haben einen
-//                 dunklen — ein heller Hero bekaeme sonst helle Schrift.
+//   data-nav-ton  Solange ein Hero unter die halbe Kopfhoehe reicht, dessen
+//                 Flaeche: --surface-dark 'dunkel', --surface-light und
+//                 --surface-muted 'hell' (in jedem Farbmodus fest). Sonst der
+//                 Farbmodus der Seite (13.12.2026): ohne ihn stand im dunklen
+//                 Modus dunkle Schrift auf dunkler Seite (1,05:1). Umschalten
+//                 ohne Neuladen zieht den Ton nach.
 //   .is-solid     ab 5 px Scroll, bei offenem Panel, offener Suche oder Drawer (Flaeche,
 //                 Linie, Unschaerfe)
 //   .is-offen     ein Panel ist offen (Flaeche wie das Panel)
@@ -539,9 +541,19 @@ function bindeAuswahl ({ wurzel, dok, fenster, signal, drawer, drawerOffen, schl
     wurzel.classList.add('is-mobil')
   }
 
+  // Farbmodus der Seite: naechste Theme-Klasse, ohne gewaehltes Theme das
+  // Geraet (wie 00-settings/_color-themes.scss)
+  const geraetDunkel = fenster.matchMedia?.('(prefers-color-scheme: dark)')
+  const seiteDunkel = () => {
+    const thema = wurzel.closest('.neo-light-theme, .neo-dark-theme, .customer-light-theme, .customer-dark-theme')
+    if (thema) return thema.matches('.neo-dark-theme, .customer-dark-theme')
+    return !dok.documentElement.hasAttribute('data-theme') && !!geraetDunkel?.matches
+  }
+
   const ton = () => {
     const halb = (rect(leiste).height || 72) / 2
-    const dunkel = !!hero && hero.classList.contains('nc-hero--surface-dark') && rect(hero).bottom > halb
+    const flaeche = hero && rect(hero).bottom > halb ? /nc-hero--surface-(dark|light|muted)\b/.exec(hero.className)?.[1] : null
+    const dunkel = flaeche ? flaeche === 'dark' : seiteDunkel()
     wurzel.dataset.navTon = dunkel ? 'dunkel' : 'hell'
     if (drawer) drawer.dataset.navTon = wurzel.dataset.navTon
     wurzel.classList.toggle('is-drawer', drawerOffen())
@@ -618,6 +630,13 @@ function bindeAuswahl ({ wurzel, dok, fenster, signal, drawer, drawerOffen, schl
   fenster.addEventListener('load', alles, { signal })
   dok.fonts?.ready?.then(() => { if (!signal.aborted) alles() })
   fenster.addEventListener('scroll', ton, { passive: true, signal })
+  // Farbmodus umgeschaltet (Kopfmenü setzt die Klasse an <html> und <body>) oder am Gerät gewechselt
+  if (fenster.MutationObserver) {
+    const thema = new fenster.MutationObserver(ton)
+    for (const el of [dok.documentElement, dok.body]) thema.observe(el, { attributes: true, attributeFilter: ['class', 'data-theme'] })
+    signal.addEventListener('abort', () => thema.disconnect())
+  }
+  geraetDunkel?.addEventListener?.('change', ton, { signal })
   // Öffnen und Schließen geben den Zeiger frei (der Klick bringt ein mouseover
   // mit); bei offener Suche ruht der Gleiter wie im Zwilling auf der Rubrik
   for (const n of ['panel', 'menu', 'drawer', 'search']) {

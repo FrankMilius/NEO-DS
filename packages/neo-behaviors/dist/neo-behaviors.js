@@ -1,4 +1,4 @@
-/*! neo-behaviors 0.32.0 — NEO Design System. Gebaut aus packages/neo-behaviors (scripts/baue-behaviors.mjs). Nicht von Hand aendern. */
+/*! neo-behaviors 0.32.1 — NEO Design System. Gebaut aus packages/neo-behaviors (scripts/baue-behaviors.mjs). Nicht von Hand aendern. */
 (() => {
   // packages/neo-behaviors/kern.js
   var GEBUNDEN = /* @__PURE__ */ new WeakMap();
@@ -3164,7 +3164,7 @@
   var MOBIL_UNTER = 1200;
   var KOPF_LUFT = 2 * 24 + 2 * 32;
   function bindeAuswahl({ wurzel, dok, fenster, signal, drawer: drawer2, drawerOffen, schliesseDrawer }) {
-    var _a, _b, _c;
+    var _a, _b, _c, _d, _e;
     const $ = (s) => (
       /** @type {HTMLElement|null} */
       wurzel.querySelector(s)
@@ -3217,9 +3217,17 @@
       }
       wurzel.classList.add("is-mobil");
     };
+    const geraetDunkel = (_a = fenster.matchMedia) == null ? void 0 : _a.call(fenster, "(prefers-color-scheme: dark)");
+    const seiteDunkel = () => {
+      const thema = wurzel.closest(".neo-light-theme, .neo-dark-theme, .customer-light-theme, .customer-dark-theme");
+      if (thema) return thema.matches(".neo-dark-theme, .customer-dark-theme");
+      return !dok.documentElement.hasAttribute("data-theme") && !!(geraetDunkel == null ? void 0 : geraetDunkel.matches);
+    };
     const ton = () => {
+      var _a2;
       const halb = (rect(leiste).height || 72) / 2;
-      const dunkel = !!hero && hero.classList.contains("nc-hero--surface-dark") && rect(hero).bottom > halb;
+      const flaeche = hero && rect(hero).bottom > halb ? (_a2 = /nc-hero--surface-(dark|light|muted)\b/.exec(hero.className)) == null ? void 0 : _a2[1] : null;
+      const dunkel = flaeche ? flaeche === "dark" : seiteDunkel();
       wurzel.dataset.navTon = dunkel ? "dunkel" : "hell";
       if (drawer2) drawer2.dataset.navTon = wurzel.dataset.navTon;
       wurzel.classList.toggle("is-drawer", drawerOffen());
@@ -3286,7 +3294,7 @@
         p = p.split("?")[0].split("#")[0];
         return p.length > 1 ? p.replace(/\/+$/, "") : p;
       };
-      const hier = norm(wurzel.dataset.neoNavPfad || ((_a = fenster.location) == null ? void 0 : _a.pathname) || "");
+      const hier = norm(wurzel.dataset.neoNavPfad || ((_b = fenster.location) == null ? void 0 : _b.pathname) || "");
       const treffer = [...wurzel.querySelectorAll("a.nav-auswahl__eintrag")].find((a) => norm(a.getAttribute("href") || "") === hier);
       treffer == null ? void 0 : treffer.setAttribute("aria-current", "page");
     }
@@ -3301,10 +3309,16 @@
     alles();
     fenster.addEventListener("resize", alles, { signal });
     fenster.addEventListener("load", alles, { signal });
-    (_c = (_b = dok.fonts) == null ? void 0 : _b.ready) == null ? void 0 : _c.then(() => {
+    (_d = (_c = dok.fonts) == null ? void 0 : _c.ready) == null ? void 0 : _d.then(() => {
       if (!signal.aborted) alles();
     });
     fenster.addEventListener("scroll", ton, { passive: true, signal });
+    if (fenster.MutationObserver) {
+      const thema = new fenster.MutationObserver(ton);
+      for (const el of [dok.documentElement, dok.body]) thema.observe(el, { attributes: true, attributeFilter: ["class", "data-theme"] });
+      signal.addEventListener("abort", () => thema.disconnect());
+    }
+    (_e = geraetDunkel == null ? void 0 : geraetDunkel.addEventListener) == null ? void 0 : _e.call(geraetDunkel, "change", ton, { signal });
     for (const n of ["panel", "menu", "drawer", "search"]) {
       wurzel.addEventListener(`navigation-tab-mega-${n}`, () => {
         zeiger = null;
@@ -4249,6 +4263,7 @@
       };
       let stand = null;
       let region = false;
+      const rest = () => wurzel.classList.toggle("is-rest", wurzel.scrollWidth - wurzel.clientWidth - wurzel.scrollLeft > 5);
       const pruefe = () => {
         var _a;
         const scrollActive = grenze > 0 && ((_a = ansicht == null ? void 0 : ansicht.innerWidth) != null ? _a : Infinity) < grenze;
@@ -4265,6 +4280,7 @@
           wurzel.removeAttribute("tabindex");
           region = false;
         }
+        rest();
         const neu = { scrollActive, overflow };
         const geaendert = stand && (stand.scrollActive !== scrollActive || stand.overflow !== overflow);
         stand = neu;
@@ -4290,12 +4306,13 @@
       }
       wurzel.addEventListener("scroll", () => {
         wurzel.classList.toggle("is-scrolled", wurzel.scrollLeft > 5);
+        rest();
       }, { passive: true, signal });
       signal.addEventListener("abort", () => {
         if (geplant) storniere(geplant);
         geplant = 0;
         beobachter == null ? void 0 : beobachter.disconnect();
-        wurzel.classList.remove("is-scrolled");
+        wurzel.classList.remove("is-scrolled", "is-rest");
         if (vorher.scrollActive === null) wurzel.removeAttribute("data-scroll-active");
         else wurzel.setAttribute("data-scroll-active", vorher.scrollActive);
         if (region) {
@@ -8902,7 +8919,7 @@
   // packages/neo-behaviors/package.json
   var package_default = {
     name: "neo-behaviors",
-    version: "0.32.0",
+    version: "0.32.1",
     private: true,
     description: "Verhalten der NEO-Bauteile (Tabs, Akkordeon, Select, Suche, Formular-Bauteile, Overlays, Navigation) — eine Quelle fuer Drupal, Doku und Theme-Konfigurator",
     type: "module",

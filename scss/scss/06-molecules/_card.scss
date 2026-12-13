@@ -204,6 +204,7 @@
     color: var(--mod-card-description-color, var(--nc-card-description-color));
     line-height: var(--mod-card-description-line-height, var(--nc-card-description-line-height));
     margin: 0;
+    @include lange-woerter-umbrechen;   // auch Adressen im Text (https://…)
   }
 
   // Meta — Metadaten-Zeile

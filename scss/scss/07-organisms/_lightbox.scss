@@ -113,6 +113,26 @@ body:has(.nc-lightbox[open]) {
   color: var(--nc-lightbox-color-muted);
 }
 
+// Handy (13.12.2026): Die Leiste war breiter als das Fenster, „Schließen“ lag
+// zum Teil außerhalb. Zoomstufe weg (die Knöpfe bleiben), engere Lücken; unter
+// 360 px auch „Einpassen“ — Verkleinern und Doppeltipp leisten dasselbe.
+@media (max-width: 479.98px) {
+  .nc-lightbox__bar {
+    gap: var(--fnd-spacing-01);
+    padding-inline: var(--fnd-spacing-02);
+  }
+
+  .nc-lightbox__zoom-level {
+    display: none;
+  }
+}
+
+@media (max-width: 359.98px) {
+  .nc-lightbox__bar [data-lightbox-action='fit'] {
+    display: none;
+  }
+}
+
 // ---------------------------------------------------------------------------
 // Knöpfe
 // ---------------------------------------------------------------------------

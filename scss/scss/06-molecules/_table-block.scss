@@ -150,6 +150,50 @@
 }
 /* <<< aufgenommen: table-block */
 
+// Rechts warten noch Spalten (.is-rest, Verhalten table-block): Die Kante
+// blendet aus, damit man sieht, dass die Tabelle weitergeht. mask liegt am
+// Scroll-Container und bewegt sich beim Scrollen nicht mit (13.12.2026).
+.nc-table-block.is-rest {
+  mask-image: linear-gradient(to left, transparent, #{'#000'} var(--fnd-spacing-08));
+}
+
+// Handy, bis drei Spalten (13.12.2026): Auf /editionen-preise war bei 390 px nur
+// „Standard“ zu sehen, „Premium“ lag ohne Hinweis außerhalb. Mit zwei Wertspalten
+// passt der Vergleich ganz ins Bild: kein Polster am Block, schmale Zellen,
+// lange Wörter im Zeilenkopf brechen um. Passt es trotzdem nicht (breite
+// Inhalte), scrollt der Block wie bisher, mit ausgeblendeter Kante.
+@include mobile-only {
+  .nc-table-block[data-scroll-active="true"]:not(:has(thead th:nth-child(4))) {
+    padding-inline: 0;
+
+    .nc-compare-table--full-width table {
+      width: 100%;
+    }
+
+    :is(th, td) {
+      padding-inline: var(--fnd-spacing-02);
+    }
+
+    thead th {
+      letter-spacing: normal;
+    }
+
+    // Wertspalten gleich und schmal, der Rest gehört dem Zeilenkopf
+    :is(th, td):not(:first-child) {
+      width: 25%;
+    }
+
+    :is(th, td):first-child {
+      left: 0;
+      overflow-wrap: anywhere;
+      hyphens: auto;
+      hyphenate-limit-chars: 12 5 5;
+
+      > .nc-tbl-cell { max-width: none; }
+    }
+  }
+}
+
 // Breite Tabellen (ab 5 Spalten; Restpunkte 09.10.2026, tabelle-breit).
 // Der Kopf bricht ab 5 Spalten an Wortgrenzen um (05-atoms/_table.scss). Damit
 // die Spalten dafuer breit genug bleiben:
