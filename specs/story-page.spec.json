@@ -1,0 +1,326 @@
+{
+  "$schema": "../data/component-spec-schema.json",
+  "component": "story-page",
+  "version": "1.0.0",
+  "status": "draft",
+  "layer": "template",
+  "tags": [
+    "templates",
+    "content",
+    "success-story",
+    "website"
+  ],
+  "anatomy": {
+    "rootElement": ".t-story",
+    "slots": [
+      {
+        "name": "crumbs",
+        "selector": ".t-story__crumbs",
+        "required": false,
+        "description": "Zeile mit .nc-breadcrumb (Community / Success Stories / Kunde)."
+      },
+      {
+        "name": "header",
+        "selector": ".t-story__header",
+        "required": true,
+        "description": "Kopf: Text links, Bild rechts ab Tablet."
+      },
+      {
+        "name": "kicker",
+        "selector": ".t-story__kicker",
+        "required": false,
+        "description": "Dachzeile „Success Story · Branche“."
+      },
+      {
+        "name": "title",
+        "selector": ".t-story__title",
+        "required": true,
+        "description": "<h1> der Seite (Kunde und Motto)."
+      },
+      {
+        "name": "lead",
+        "selector": ".t-story__lead",
+        "required": false,
+        "description": "Einleitung (Teasertext)."
+      },
+      {
+        "name": "media",
+        "selector": ".t-story__media",
+        "required": false,
+        "description": "<figure> mit dem Teaserbild, enthaltend skaliert."
+      },
+      {
+        "name": "metrics",
+        "selector": ".t-story__metrics",
+        "required": false,
+        "description": "Zeile mit .nc-metric-row--value-first (2 bis 4 Kennzahlen)."
+      },
+      {
+        "name": "body",
+        "selector": ".t-story__body",
+        "required": true,
+        "description": "Kapitelspalte und Steckbrief-Spalte (ab Desktop nebeneinander)."
+      },
+      {
+        "name": "chapters",
+        "selector": ".t-story__chapters",
+        "required": true,
+        "description": "Kapitel in Lesebreite."
+      },
+      {
+        "name": "chapter",
+        "selector": ".t-story__chapter",
+        "required": true,
+        "description": "<section> je Kapitel: Ausgangslage, Loesung, Wirkung."
+      },
+      {
+        "name": "chapter-label",
+        "selector": ".t-story__chapter-label",
+        "required": false,
+        "description": "Nummer und Name des Kapitels."
+      },
+      {
+        "name": "chapter-title",
+        "selector": ".t-story__chapter-title",
+        "required": true,
+        "description": "<h2> des Kapitels."
+      },
+      {
+        "name": "quote",
+        "selector": ".t-story__quote",
+        "required": false,
+        "description": "<figure> mit <blockquote> und <figcaption> (Person, Funktion) auf inverser Flaeche."
+      },
+      {
+        "name": "aside",
+        "selector": ".t-story__aside",
+        "required": false,
+        "description": "Spalte fuer .nc-facts-block--steckbrief.nc-facts-block--sticky."
+      },
+      {
+        "name": "website",
+        "selector": ".t-story__website",
+        "required": false,
+        "description": "Absatz mit Link zur Website des Kunden, unter der Liste im Steckbrief."
+      },
+      {
+        "name": "sections",
+        "selector": ".t-story__sections",
+        "required": false,
+        "description": "Frei gestaltete Layout-Builder-Bereiche in voller Breite."
+      },
+      {
+        "name": "more",
+        "selector": ".t-story__more",
+        "required": false,
+        "description": "„Weitere Stories“ mit Ueberschrift, Raster und Abschluss-Aufruf."
+      },
+      {
+        "name": "more-title",
+        "selector": ".t-story__more-title",
+        "required": false,
+        "description": "<h2>."
+      },
+      {
+        "name": "more-grid",
+        "selector": ".t-story__more-grid",
+        "required": false,
+        "description": "Raster der .nc-card--story (1 / 2 / 3 Spalten)."
+      },
+      {
+        "name": "cta",
+        "selector": ".t-story__cta",
+        "required": false,
+        "description": "Abschluss-Aufruf auf Markenflaeche."
+      },
+      {
+        "name": "cta-title",
+        "selector": ".t-story__cta-title",
+        "required": false,
+        "description": "Frage."
+      },
+      {
+        "name": "cta-button",
+        "selector": ".t-story__cta-button",
+        "required": false,
+        "description": ".nc-button.nc-button--primary in den Farben der Markenflaeche."
+      }
+    ],
+    "notes": [
+      "Alle Zeilen ausser .t-story__sections sitzen im selben Container (--nc-story-page-max-width).",
+      "Der Steckbrief klebt selbst (.nc-facts-block--sticky); .t-story__aside streckt sich ueber die Hoehe der Kapitel.",
+      "Ohne Kennzahlen, Zitat oder Steckbrief-Zeilen entfallen die Elemente ganz — keine leeren Huellen."
+    ]
+  },
+  "api": null,
+  "variants": {
+    "aside": {
+      "label": "Steckbrief",
+      "description": "Mit Steckbrief-Spalte oder ohne.",
+      "values": [
+        {
+          "value": "with",
+          "cssModifier": null,
+          "default": false,
+          "label": "with"
+        },
+        {
+          "value": "without",
+          "cssModifier": null,
+          "default": false,
+          "label": "without"
+        }
+      ]
+    }
+  },
+  "states": {
+    "supported": [
+      "default"
+    ],
+    "interactive": false,
+    "rules": []
+  },
+  "cssApi": {
+    "baseClasses": [
+      "t-story"
+    ],
+    "tokenGroups": {
+      "Geometrie": [
+        {
+          "token": "--nc-story-page-max-width"
+        },
+        {
+          "token": "--nc-story-page-gap"
+        },
+        {
+          "token": "--nc-story-page-header-gap"
+        },
+        {
+          "token": "--nc-story-page-media-radius"
+        },
+        {
+          "token": "--nc-story-page-media-padding"
+        },
+        {
+          "token": "--nc-story-page-aside-width"
+        },
+        {
+          "token": "--nc-story-page-prose-measure"
+        },
+        {
+          "token": "--nc-story-page-chapter-gap"
+        },
+        {
+          "token": "--nc-story-page-quote-radius"
+        },
+        {
+          "token": "--nc-story-page-quote-padding"
+        },
+        {
+          "token": "--nc-story-page-more-gap"
+        },
+        {
+          "token": "--nc-story-page-cta-radius"
+        },
+        {
+          "token": "--nc-story-page-cta-padding"
+        }
+      ],
+      "Typografie": [
+        {
+          "token": "--nc-story-page-kicker-family"
+        },
+        {
+          "token": "--nc-story-page-kicker-size"
+        },
+        {
+          "token": "--nc-story-page-kicker-tracking"
+        },
+        {
+          "token": "--nc-story-page-title-size"
+        },
+        {
+          "token": "--nc-story-page-title-weight"
+        },
+        {
+          "token": "--nc-story-page-lead-size"
+        },
+        {
+          "token": "--nc-story-page-chapter-title-size"
+        },
+        {
+          "token": "--nc-story-page-quote-size"
+        },
+        {
+          "token": "--nc-story-page-cta-title-size"
+        }
+      ],
+      "Farben": [
+        {
+          "token": "--nc-story-page-kicker-color"
+        },
+        {
+          "token": "--nc-story-page-lead-color"
+        },
+        {
+          "token": "--nc-story-page-media-bg"
+        },
+        {
+          "token": "--nc-story-page-quote-bg"
+        },
+        {
+          "token": "--nc-story-page-quote-color"
+        },
+        {
+          "token": "--nc-story-page-cta-bg"
+        },
+        {
+          "token": "--nc-story-page-cta-color"
+        },
+        {
+          "token": "--nc-story-page-cta-button-bg"
+        },
+        {
+          "token": "--nc-story-page-cta-button-color"
+        }
+      ]
+    },
+    "modTokens": [
+      "--mod-story-page-gap",
+      "--mod-story-page-title-size",
+      "--mod-story-page-media-bg",
+      "--mod-story-page-quote-bg",
+      "--mod-story-page-quote-color",
+      "--mod-story-page-cta-bg",
+      "--mod-story-page-cta-color"
+    ]
+  },
+  "keyboard": null,
+  "testSelectors": null,
+  "events": null,
+  "a11y": {
+    "role": null,
+    "interactive": false,
+    "contrastTarget": "WCAG AA normal text (4.5:1)",
+    "focusIndicator": null,
+    "assertions": [
+      "Ein <h1> je Seite, Kapitel und „Weitere Stories“ als <h2>, Karten als <h3>",
+      "Brotkrumen als <nav aria-label> mit aria-current=\"page\"",
+      "Steckbrief als <aside aria-label=\"Steckbrief\"> mit <dl>",
+      "Kennzahlen als <dl> (dt vor dd)",
+      "Zitat in <figure> mit <blockquote> und <figcaption>",
+      "Bei 390 px kein seitliches Scrollen"
+    ],
+    "overrides": []
+  },
+  "dependencies": [],
+  "pipeline": {
+    "scss": [
+      "scss/scss/08-templates/_story-page.scss"
+    ],
+    "story": "stories/organisms/story-page.stories.js",
+    "arena": "apps/theme-configurator/src/components/laboratory/RecipeArena.vue",
+    "drupal": [],
+    "docs": "docs/content/story-page.html"
+  }
+}

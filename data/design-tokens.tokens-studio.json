@@ -11617,13 +11617,13 @@
           "description": "Kicker Tracking"
         },
         "nc-story-feature-title-size": {
-          "value": "var(--fs-5xl)",
+          "value": "var(--nc-block-headline-size, var(--nc-type-heading-l-size))",
           "type": "other",
           "description": "Title Size"
         },
         "nc-story-feature-title-weight": {
-          "value": "{foundation.typography.weight-medium}",
-          "type": "fontWeights",
+          "value": "var(--nc-block-headline-weight, var(--nc-type-heading-l-weight))",
+          "type": "other",
           "description": "Title Weight"
         },
         "nc-story-feature-media-bg": {
@@ -11726,7 +11726,7 @@
           "description": "Title Weight"
         },
         "nc-story-page-lead-size": {
-          "value": "var(--fs-xl)",
+          "value": "var(--nc-block-lead-size, var(--fs-lg))",
           "type": "other",
           "description": "Lead Size"
         },

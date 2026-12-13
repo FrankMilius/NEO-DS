@@ -1,5 +1,5 @@
 # card Component Spec
-> Version 3.6.0 | Status: stable | Layer: molecule
+> Version 3.7.0 | Status: stable | Layer: molecule
 
 Tags: `container`, `surface`, `interactive`, `layout`
 
@@ -12,6 +12,9 @@ Root element: `.nc-card`
 | content | `.nc-card__content` | Yes | Freier Inhaltsbereich, flex-grow: 1, Padding via Token. |
 | footer | `.nc-card__footer` | No | Aktionen, Meta. margin-top: auto, immer am unteren Rand. |
 | date-badge | `.nc-card__date-badge` | No | Tag und Monat eines Events als <time datetime>; in .nc-card__media oben links auf dem Bild, sonst als erstes Kind von .nc-card__content. |
+| metric | `.nc-card__metric` | No | Nur nc-card--story: Fusszeile mit Haarlinie, Zahl (.nc-card__metric-value) und Beschriftung (.nc-card__metric-label). |
+| metric-value | `.nc-card__metric-value` | No | Nutzerzahl gross (font-heading). |
+| metric-label | `.nc-card__metric-label` | No | Beschriftung der Nutzerzahl. |
 
 ### DOM Notes
 - Root-Element haengt vom Behavior ab: <article> (static), <a> (navigational-entire), <label> (selectable), <details> (expandable).
@@ -44,6 +47,7 @@ Visuelles Layout-Muster der Card
 | summary | `.nc-card--summary` |  |
 | status | `.nc-card--status` |  |
 | horizontal | `.nc-card--horizontal` |  |
+| story | `.nc-card--story` |  |
 
 ### Status Level (`statusLevel`)
 Farbe des Status-Indikators (nur fuer pattern: status)
@@ -202,6 +206,21 @@ Base classes: `nc-card`
 | `--nc-card-medien-ton-lime` | — | — |
 | `--nc-card-medien-ton-forest` | — | — |
 | `--nc-card-medien-schwarzpunkt` | — | — |
+
+### Story (Success Stories)
+| Token | CSS Property | Override |
+| --- | --- | --- |
+| `--nc-card-story-media-ratio` | — | `--mod-card-story-media-ratio` |
+| `--nc-card-story-media-bg` | — | — |
+| `--nc-card-story-motto-color` | — | `--mod-card-story-motto-color` |
+| `--nc-card-story-metric-rule` | — | `--mod-card-story-metric-rule` |
+| `--nc-card-story-metric-rule-width` | — | — |
+| `--nc-card-story-metric-value-family` | — | `--mod-card-story-metric-value-family` |
+| `--nc-card-story-metric-value-size` | — | `--mod-card-story-metric-value-size` |
+| `--nc-card-story-metric-value-weight` | — | `--mod-card-story-metric-value-weight` |
+| `--nc-card-story-metric-value-color` | — | `--mod-card-story-metric-value-color` |
+| `--nc-card-story-metric-label-size` | — | `--mod-card-story-metric-label-size` |
+| `--nc-card-story-metric-label-color` | — | `--mod-card-story-metric-label-color` |
 
 ## Accessibility
 Contrast Target: WCAG AA normal text (4.5:1)

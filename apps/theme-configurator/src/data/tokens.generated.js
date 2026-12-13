@@ -1,6 +1,6 @@
 // AUTO-GENERATED from data/design-tokens.json — DO NOT EDIT DIRECTLY.
 // Token Contract v2.0.0 — Theme Configurator App Data Model
-// Generated: 2026-12-11
+// Generated: 2026-12-13
 
 // ==========================================================================
 // NEO Theme Configurator — Token Data Model (Generated)
@@ -15650,13 +15650,13 @@ export const componentTokenGroups = [
         "id": "nc-story-feature-title-size",
         "label": "Title Size",
         "type": "size",
-        "default": "var(--fs-5xl)"
+        "default": "var(--nc-block-headline-size, var(--nc-type-heading-l-size))"
       },
       {
         "id": "nc-story-feature-title-weight",
         "label": "Title Weight",
         "type": "fontWeight",
-        "default": "var(--fnd-font-weight-medium)"
+        "default": "var(--nc-block-headline-weight, var(--nc-type-heading-l-weight))"
       },
       {
         "id": "nc-story-feature-media-bg",
@@ -15853,7 +15853,7 @@ export const componentTokenGroups = [
         "id": "nc-story-page-lead-size",
         "label": "Lead Size",
         "type": "size",
-        "default": "var(--fs-xl)"
+        "default": "var(--nc-block-lead-size, var(--fs-lg))"
       },
       {
         "id": "nc-story-page-lead-color",

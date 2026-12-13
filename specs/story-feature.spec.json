@@ -1,0 +1,174 @@
+{
+  "$schema": "../data/component-spec-schema.json",
+  "component": "story-feature",
+  "version": "1.0.0",
+  "status": "draft",
+  "layer": "organism",
+  "tags": [
+    "content",
+    "success-story",
+    "feature",
+    "hero",
+    "organisms"
+  ],
+  "anatomy": {
+    "rootElement": ".nc-story-feature",
+    "slots": [
+      {
+        "name": "body",
+        "selector": ".nc-story-feature__body",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "kicker",
+        "selector": ".nc-story-feature__kicker",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "title",
+        "selector": ".nc-story-feature__title",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "text",
+        "selector": ".nc-story-feature__text",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "action",
+        "selector": ".nc-story-feature__action",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "media",
+        "selector": ".nc-story-feature__media",
+        "required": false,
+        "description": null
+      }
+    ],
+    "notes": [
+      "Leitgeschichte: eine Success Story gross — links Dachzeile, Titel, Text, Kennzahl-Leiste (nc-metric-row--compact) und Aufruf, rechts das Bild, das oben und rechts an den Rand ragt (Entwurf Ue-B).",
+      "Die dunkle Flaeche setzt das Markup mit .neo-dark-theme.neo-surface an der Wurzel; das Bauteil nutzt nur semantische Farben.",
+      "Ab Tablet zwei Spalten (1 : 1.25), darunter einspaltig mit dem Bild unter dem Text."
+    ]
+  },
+  "api": null,
+  "variants": {
+    "theme": {
+      "label": "Flaeche",
+      "description": "Dunkel (Entwurf) oder hell",
+      "values": [
+        {
+          "value": "dark",
+          "cssModifier": null,
+          "default": false,
+          "label": "dark"
+        },
+        {
+          "value": "light",
+          "cssModifier": null,
+          "default": false,
+          "label": "light"
+        }
+      ]
+    }
+  },
+  "states": {
+    "supported": [
+      "default"
+    ],
+    "interactive": false,
+    "rules": []
+  },
+  "cssApi": {
+    "baseClasses": [
+      "nc-story-feature"
+    ],
+    "tokenGroups": {
+      "Geometrie": [
+        {
+          "token": "--nc-story-feature-radius"
+        },
+        {
+          "token": "--nc-story-feature-padding"
+        },
+        {
+          "token": "--nc-story-feature-gap"
+        },
+        {
+          "token": "--nc-story-feature-media-inset"
+        },
+        {
+          "token": "--nc-story-feature-media-min-height"
+        }
+      ],
+      "Typografie": [
+        {
+          "token": "--nc-story-feature-kicker-family"
+        },
+        {
+          "token": "--nc-story-feature-kicker-size"
+        },
+        {
+          "token": "--nc-story-feature-kicker-tracking"
+        },
+        {
+          "token": "--nc-story-feature-title-size"
+        },
+        {
+          "token": "--nc-story-feature-title-weight"
+        }
+      ],
+      "Farben": [
+        {
+          "token": "--nc-story-feature-bg"
+        },
+        {
+          "token": "--nc-story-feature-color"
+        },
+        {
+          "token": "--nc-story-feature-muted"
+        },
+        {
+          "token": "--nc-story-feature-media-bg"
+        }
+      ]
+    },
+    "modTokens": [
+      "--mod-story-feature-radius",
+      "--mod-story-feature-padding",
+      "--mod-story-feature-gap",
+      "--mod-story-feature-title-size",
+      "--mod-story-feature-bg",
+      "--mod-story-feature-color",
+      "--mod-story-feature-muted",
+      "--mod-story-feature-media-bg"
+    ]
+  },
+  "keyboard": null,
+  "testSelectors": null,
+  "events": null,
+  "a11y": {
+    "role": null,
+    "interactive": false,
+    "contrastTarget": "WCAG AA normal text (4.5:1)",
+    "focusIndicator": null,
+    "assertions": [],
+    "overrides": []
+  },
+  "dependencies": [],
+  "pipeline": {
+    "scss": [
+      "scss/scss/07-organisms/_story-feature.scss"
+    ],
+    "story": "stories/organisms/story-feature.stories.js",
+    "arena": "apps/theme-configurator/src/components/laboratory/RecipeArena.vue",
+    "drupal": [],
+    "docs": "docs/story-feature-docs.html"
+  }
+}
