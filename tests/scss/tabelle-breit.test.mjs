@@ -8,6 +8,8 @@
  * Wortgrenzen um; im Tabellen-Block nimmt der Zeilenkopf 30 % statt 40 % und
  * jede Wertspalte hat eine Mindestbreite (--nc-table-block-col-min-width) —
  * schmaler scrollt der Block. 2-4 Spalten: keine Regel, pixelgleich.
+ * Ausnahme seit 13.12.2026: unter 768 px im Scroll-Modus passen Tabellen bis
+ * 3 Spalten ganz ins Bild (Preisvergleich zeigte am Handy nur „Standard“).
  *
  * Gemessen (Chromium, Fixture mit 6 Spalten), Ueberlauf der Kopfzellen:
  *   1280 px 149 -> 0 px | 1024 px 145 -> 0 px (Block scrollt) | 800 px 170 -> 0
@@ -28,8 +30,11 @@ beforeAll(() => {
 describe('Vergleichstabelle: breite Tabellen', () => {
   it('Kopf bricht erst ab der fuenften Spalte um', () => {
     expect(css).toContain('.nc-compare-table:has(thead th:nth-child(5)) thead th{white-space:normal;overflow-wrap:break-word;hyphens:auto}');
-    // keine Regel fuer 2-4 Spalten
-    expect(css).not.toMatch(/:has\(thead th:nth-child\([234]\)\)/);
+    // keine Regel fuer 2-4 Spalten — ausser am Handy im Scroll-Modus
+    const handy = '.nc-table-block[data-scroll-active=true]:not(:has(thead th:nth-child(4)))';
+    expect(css).toMatch(/@media ?\(max-width: ?767px\)\{\.nc-table-block\[data-scroll-active=true\]:not\(:has\(thead th:nth-child\(4\)\)\)/);
+    const ohneHandy = css.replace(/@media ?\(max-width: ?767px\)\{(?:[^{}]|\{[^{}]*\})*\}/g, (block) => block.replaceAll(handy, ''));
+    expect(ohneHandy).not.toMatch(/:has\(thead th:nth-child\([234]\)\)/);
   });
 
   it('Tabellen-Block: Zeilenkopf 30 % und Mindestbreite je Wertspalte, nicht im Scroll-Modus', () => {

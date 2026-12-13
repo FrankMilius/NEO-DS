@@ -23,6 +23,9 @@
 //                  ueberzaehlige Landmarke.
 //   Schatten       .is-scrolled, solange scrollLeft > 5 (die feste erste
 //                  Spalte zeigt dann ihren Schatten).
+//   Rest           .is-rest, solange rechts noch Spalten warten (13.12.2026):
+//                  das DS blendet die rechte Kante aus, sonst sah man auf dem
+//                  Handy nicht, dass es weitere Spalten gibt.
 //   Messen         beim Binden sofort, danach gedrosselt (ein Durchlauf je
 //                  Bild, requestAnimationFrame): ResizeObserver an Wurzel und
 //                  Tabelle (Webfont, Inhalt) und Fenster-resize (die Grenze
@@ -77,6 +80,7 @@ export const tableBlock = {
     /** @type {{ scrollActive: boolean, overflow: boolean } | null} */
     let stand = null
     let region = false
+    const rest = () => wurzel.classList.toggle('is-rest', wurzel.scrollWidth - wurzel.clientWidth - wurzel.scrollLeft > 5)
 
     const pruefe = () => {
       const scrollActive = grenze > 0 && (ansicht?.innerWidth ?? Infinity) < grenze
@@ -94,6 +98,7 @@ export const tableBlock = {
         wurzel.removeAttribute('tabindex')
         region = false
       }
+      rest()
       const neu = { scrollActive, overflow }
       const geaendert = stand && (stand.scrollActive !== scrollActive || stand.overflow !== overflow)
       stand = neu
@@ -125,13 +130,14 @@ export const tableBlock = {
 
     wurzel.addEventListener('scroll', () => {
       wurzel.classList.toggle('is-scrolled', wurzel.scrollLeft > 5)
+      rest()
     }, { passive: true, signal })
 
     signal.addEventListener('abort', () => {
       if (geplant) storniere(geplant)
       geplant = 0
       beobachter?.disconnect()
-      wurzel.classList.remove('is-scrolled')
+      wurzel.classList.remove('is-scrolled', 'is-rest')
       if (vorher.scrollActive === null) wurzel.removeAttribute('data-scroll-active')
       else wurzel.setAttribute('data-scroll-active', vorher.scrollActive)
       if (region) {

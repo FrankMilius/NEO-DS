@@ -203,6 +203,26 @@ describe('table-block: Schatten', () => {
   })
 })
 
+describe('table-block: Hinweis auf weitere Spalten', () => {
+  it('.is-rest, solange rechts mehr als 5 px warten; am Ende und nach dem Abbinden weg', () => {
+    const { b, block } = bau(undefined, { scroll: 600, client: 343 })
+    expect(block.classList.contains('is-rest')).toBe(true)
+    block.scrollLeft = 252
+    block.dispatchEvent(new Event('scroll'))
+    expect(block.classList.contains('is-rest')).toBe(false)
+    block.scrollLeft = 0
+    block.dispatchEvent(new Event('scroll'))
+    expect(block.classList.contains('is-rest')).toBe(true)
+    abbinden(b)
+    expect(block.classList.contains('is-rest')).toBe(false)
+  })
+
+  it('ohne Ueberlauf kein .is-rest', () => {
+    const { block } = bau(undefined, { scroll: 343, client: 343 })
+    expect(block.classList.contains('is-rest')).toBe(false)
+  })
+})
+
 describe('table-block: Tasten aus dem Recipe', () => {
   it('Tab erreicht den Block nur bei Ueberlauf; Pfeile bleiben beim Browser', () => {
     const { block } = bau(undefined, { scroll: 600, client: 343 })

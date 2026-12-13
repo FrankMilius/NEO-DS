@@ -84,6 +84,13 @@
   width: 100%;
   color: var(--mod-hero-title-color, var(--nc-hero-title-color));
   @include container-padding;
+
+  // Handy: Die Spalte darf nicht mit dem längsten Wort des Titels wachsen,
+  // sonst schneidet .nc-hero (overflow: hidden) Titel und Text rechts ab
+  @include mobile-only {
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .nc-hero__media {
@@ -120,6 +127,7 @@
   padding: var(--mod-hero-kicker-padding, var(--nc-hero-kicker-padding));
   display: inline-block;
   margin-block-end: var(--fnd-spacing-02);
+  @include lange-woerter-umbrechen;
 }
 
 .nc-hero__title {
@@ -129,6 +137,7 @@
   line-height: var(--mod-hero-title-line-height, var(--nc-hero-title-line-height));
   letter-spacing: var(--fnd-tracking-snug); // kanonisch -0.01em
   max-width: var(--mod-hero-title-max-width, var(--nc-hero-title-max-width));
+  @include lange-woerter-umbrechen;
 }
 
 .nc-hero__subtitle {

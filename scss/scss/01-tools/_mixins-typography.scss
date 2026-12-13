@@ -5,6 +5,7 @@
 // ==========================================================================
 
 @use '../00-settings/typography' as *;
+@use 'mixins-responsive' as *;
 
 // ---------------------------------------------------------------------------
 // Typography Triplet Mixin
@@ -60,4 +61,48 @@
 
 @mixin font-bold {
   font-weight: var(--fnd-font-weight-bold);
+}
+
+// ---------------------------------------------------------------------------
+// Lange Wörter in Überschriften und Kartentexten (Handy, 13.12.2026)
+// ---------------------------------------------------------------------------
+
+/// Deutsche Komposita („Kommunikationslösungen“) sind in Überschriften breiter
+/// als ein Handy und liefen aus dem Bild. Unter Tablet trennt der Browser Wörter
+/// ab 15 Zeichen; kürzere brechen weiter nur an Wortgrenzen, damit Überschriften
+/// ohne Überlauf gleich bleiben. overflow-wrap fängt, was der Browser nicht
+/// trennen kann (kein Wörterbuch). Ab Tablet ändert sich nichts.
+@mixin lange-woerter-umbrechen {
+  @include mobile-only {
+    overflow-wrap: break-word;
+    hyphens: auto;
+    hyphenate-limit-chars: 15 6 8;   // Rest ab 8 Zeichen: trennt eher an der Wortfuge als kurz vor Schluss
+  }
+}
+
+/// Tabellen im Fließtext (Handy, 13.12.2026). Tabellen aus dem Body-Feld schoben
+/// die ganze Seite nach rechts (Blogartikel „Digitale Souveränität“ bei 390 px
+/// um 283 px). Bis drei Spalten trennt der Browser lange Wörter, dann passt die
+/// Tabelle und bleibt auf einen Blick vergleichbar; ab vier Spalten scrollt sie
+/// in sich. Kein overflow-wrap: anywhere an den Zellen: Es macht Spalten schmaler
+/// als ihre Silben („Kriteriu-m“). Nur Adressen dürfen überall brechen.
+/// Tabellen im Tabellenblock sind ausgenommen, die regelt der Block selbst.
+@mixin prosa-tabelle-handy {
+  &:not(.nc-table-block table) {
+    @include mobile-only {
+      max-inline-size: 100%;
+
+      &:not(:has(tr > :nth-child(4))) :is(th, td) {
+        hyphens: auto;
+        hyphenate-limit-chars: 8 3 3;
+
+        a { overflow-wrap: anywhere; }
+      }
+
+      &:has(tr > :nth-child(4)) {
+        display: block;
+        overflow-x: auto;
+      }
+    }
+  }
 }

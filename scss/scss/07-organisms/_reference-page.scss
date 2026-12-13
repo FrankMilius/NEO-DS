@@ -295,6 +295,7 @@ $refpage-bp: 1024px;
 // (10-utilities/_block-roles.scss). Hier nur der Abstand nach unten.
 .nc-doc-section__title {
   margin: 0 0 var(--fnd-spacing-03);
+  @include lange-woerter-umbrechen;
 }
 
 .nc-doc-section__text {
