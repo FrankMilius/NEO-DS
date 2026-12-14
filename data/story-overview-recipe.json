@@ -1,0 +1,326 @@
+{
+  "$schema": "./recipe-schema.json",
+  "meta": {
+    "schemaVersion": "3.1.0",
+    "component": "story-overview",
+    "version": "1.0.0",
+    "status": "draft",
+    "label": "Story-Übersicht",
+    "description": "Vorlage .t-story-overview: Übersicht aller Success Stories nach Entwurf Ü-A „Wirkungs-Raster mit Filter“. Dunkler Kopf mit Kennzahl-Leiste, optional die Leitgeschichte, Raster mit Branchen-Filter und Abschluss-Aufruf auf Markenfläche.",
+    "whenToUse": "Übersichtsseite der Success Stories (Drupal-Block neo_success_stories). Für die einzelne Story t-story.",
+    "tags": [
+      "templates",
+      "content",
+      "success-story",
+      "website"
+    ],
+    "links": {
+      "figma": "",
+      "storybook": "",
+      "docs": "/docs/story-overview-docs"
+    },
+    "layer": "template",
+    "pipeline": {
+      "scss": [
+        "scss/scss/08-templates/_story-overview.scss"
+      ],
+      "story": "stories/organisms/story-overview.stories.js",
+      "arena": "apps/theme-configurator/src/components/laboratory/RecipeArena.vue",
+      "drupal": [],
+      "docs": "docs/content/story-overview.html"
+    },
+    "changelog": [
+      {
+        "version": "1.0.0",
+        "changes": [
+          "I30 Phase 4 (14.12.2026, Freigabe ausstehend): neu. Setzt nc-metric-row, nc-story-feature, nc-story-raster und nc-button zusammen."
+        ]
+      }
+    ]
+  },
+  "anatomy": {
+    "root": {
+      "element": ".t-story-overview"
+    },
+    "slots": [
+      {
+        "name": "head",
+        "element": ".t-story-overview__head",
+        "optional": false,
+        "description": "Kopf über die volle Breite. Dunkel zusätzlich mit .nc-hero.nc-hero--surface-dark.neo-dark-theme, hell mit --light."
+      },
+      {
+        "name": "head-inner",
+        "element": ".t-story-overview__head-inner",
+        "optional": false,
+        "description": "Inhalt des Kopfs im Seitenrahmen."
+      },
+      {
+        "name": "kicker",
+        "element": ".t-story-overview__kicker",
+        "optional": true,
+        "description": "Dachzeile."
+      },
+      {
+        "name": "intro",
+        "element": ".t-story-overview__intro",
+        "optional": false,
+        "description": "Titel links, Einleitung rechts ab Desktop."
+      },
+      {
+        "name": "title",
+        "element": ".t-story-overview__title",
+        "optional": false,
+        "description": "<h1> der Seite."
+      },
+      {
+        "name": "lead",
+        "element": ".t-story-overview__lead",
+        "optional": true,
+        "description": "Einleitung."
+      },
+      {
+        "name": "metrics",
+        "element": ".t-story-overview__metrics",
+        "optional": true,
+        "description": ".nc-metric-row mit Summe, Stories und Branchen."
+      },
+      {
+        "name": "note",
+        "element": ".t-story-overview__note",
+        "optional": true,
+        "description": "Hinweis, woraus sich die Summe ergibt."
+      },
+      {
+        "name": "feature",
+        "element": ".t-story-overview__feature",
+        "optional": true,
+        "description": "Zeile mit .nc-story-feature."
+      },
+      {
+        "name": "body",
+        "element": ".t-story-overview__body",
+        "optional": false,
+        "description": "Zeile mit .nc-story-raster."
+      },
+      {
+        "name": "cta",
+        "element": ".t-story-overview__cta",
+        "optional": true,
+        "description": "Abschluss-Aufruf über die volle Breite."
+      },
+      {
+        "name": "cta-inner",
+        "element": ".t-story-overview__cta-inner",
+        "optional": true,
+        "description": "Inhalt des Aufrufs im Seitenrahmen."
+      },
+      {
+        "name": "cta-title",
+        "element": ".t-story-overview__cta-title",
+        "optional": true,
+        "description": "Frage als <h2>."
+      },
+      {
+        "name": "cta-button",
+        "element": ".t-story-overview__cta-button",
+        "optional": true,
+        "description": ".nc-button.nc-button--primary in den Farben der Markenfläche."
+      }
+    ],
+    "convenience": [],
+    "domNotes": [
+      "Der dunkle Kopf trägt .nc-hero.nc-hero--surface-dark: Daran hängt, dass die Navigation über dem Kopf liegt und hell schreibt.",
+      "Steht eine Leitgeschichte oben, fehlt sie im Raster.",
+      "Ohne Summe entfallen Leitzahl und Hinweis; Stories und Branchen bleiben."
+    ]
+  },
+  "axes": {
+    "head": {
+      "label": "Kopf",
+      "description": "Zahlen-Kopf oder helle Titelzeile über der Leitgeschichte.",
+      "values": {
+        "metrics": {
+          "modifier": null,
+          "tokenGroups": [
+            "geometry",
+            "typography",
+            "colors"
+          ],
+          "renderHint": "story-overview"
+        },
+        "light": {
+          "modifier": null,
+          "tokenGroups": [
+            "geometry",
+            "typography",
+            "colors"
+          ],
+          "renderHint": "story-overview-light"
+        }
+      }
+    }
+  },
+  "states": {
+    "supported": [
+      "default"
+    ],
+    "precedence": [
+      "default"
+    ],
+    "rules": [],
+    "interactive": false
+  },
+  "a11y": {
+    "base": {
+      "interactive": false,
+      "contrastTarget": "WCAG AA normal text (4.5:1)",
+      "assertions": [
+        "Ein <h1>; Raster und Abschluss mit <h2>, Karten mit <h3>",
+        "Kennzahlen als <dl> (dt vor dd)",
+        "Filter mit Tastatur bedienbar, Ergebnis wird angesagt",
+        "Ohne Skript sind alle Karten sichtbar",
+        "Bei 390 px kein seitliches Scrollen"
+      ]
+    }
+  },
+  "constraints": {
+    "rules": []
+  },
+  "styling": {
+    "baseClasses": [
+      "t-story-overview"
+    ],
+    "baseTokenGroups": [
+      "geometry",
+      "typography",
+      "colors"
+    ],
+    "tokenGroups": {
+      "geometry": {
+        "label": "Geometrie",
+        "tokens": [
+          "nc-story-overview-max-width",
+          "nc-story-overview-head-gap",
+          "nc-story-overview-intro-gap",
+          "nc-story-overview-section-gap",
+          "nc-story-overview-cta-padding"
+        ]
+      },
+      "typography": {
+        "label": "Typografie",
+        "tokens": [
+          "nc-story-overview-kicker-family",
+          "nc-story-overview-kicker-size",
+          "nc-story-overview-kicker-tracking",
+          "nc-story-overview-title-size",
+          "nc-story-overview-title-weight",
+          "nc-story-overview-lead-size",
+          "nc-story-overview-note-size",
+          "nc-story-overview-cta-title-size"
+        ]
+      },
+      "colors": {
+        "label": "Farben",
+        "tokens": [
+          "nc-story-overview-head-bg",
+          "nc-story-overview-muted",
+          "nc-story-overview-cta-bg",
+          "nc-story-overview-cta-color",
+          "nc-story-overview-cta-button-bg",
+          "nc-story-overview-cta-button-color"
+        ]
+      }
+    }
+  },
+  "recipes": {
+    "mode": "derived",
+    "derive": {
+      "from": [
+        "axes",
+        "states",
+        "styling.tokenGroups"
+      ],
+      "output": [
+        "classList",
+        "resolvedTokens"
+      ]
+    },
+    "resolution": {
+      "classList": [
+        "styling.baseClasses"
+      ],
+      "tokenGroups": [
+        "styling.baseTokenGroups"
+      ]
+    }
+  },
+  "komposition": [
+    {
+      "art": "enthaelt",
+      "recipe": "hero",
+      "hinweis": "Dunkler Kopf: .nc-hero.nc-hero--surface-dark an der Wurzel"
+    },
+    {
+      "art": "enthaelt",
+      "recipe": "metric-row",
+      "hinweis": "Kennzahl-Leiste in .t-story-overview__metrics"
+    },
+    {
+      "art": "enthaelt",
+      "recipe": "story-feature",
+      "hinweis": "Leitgeschichte in .t-story-overview__feature"
+    },
+    {
+      "art": "enthaelt",
+      "recipe": "story-raster",
+      "hinweis": "Filter und Karten in .t-story-overview__body"
+    },
+    {
+      "art": "enthaelt",
+      "recipe": "button",
+      "hinweis": "Abschluss-Aufruf .t-story-overview__cta-button"
+    },
+    {
+      "art": "enthaelt",
+      "recipe": "card",
+      "hinweis": "Story-Karten (.nc-card--story) im Raster"
+    },
+    {
+      "art": "enthaelt",
+      "recipe": "chip",
+      "hinweis": "Branchen-Filter im Raster"
+    }
+  ],
+  "specimens": [
+    {
+      "id": "wirkungs-raster",
+      "label": "Wirkungs-Raster",
+      "description": "Dunkler Kopf mit Zahlen, Filter, Karten und Abschluss-Aufruf; heller Kopf über der Leitgeschichte.",
+      "matrix": {
+        "axes": {
+          "head": [
+            "metrics",
+            "light"
+          ]
+        },
+        "states": [
+          "default"
+        ]
+      },
+      "focusTokenGroups": [
+        "geometry",
+        "typography",
+        "colors"
+      ],
+      "layout": "single",
+      "render": {
+        "label": "wirkungs-raster"
+      },
+      "a11y": {
+        "contrastTarget": "WCAG AA normal text (4.5:1)",
+        "note": "Kopf ist in beiden Themen schwarz."
+      }
+    }
+  ]
+}

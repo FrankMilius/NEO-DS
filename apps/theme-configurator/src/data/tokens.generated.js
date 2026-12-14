@@ -1,6 +1,6 @@
 // AUTO-GENERATED from data/design-tokens.json — DO NOT EDIT DIRECTLY.
 // Token Contract v2.0.0 — Theme Configurator App Data Model
-// Generated: 2026-12-13
+// Generated: 2026-12-14
 
 // ==========================================================================
 // NEO Theme Configurator — Token Data Model (Generated)
@@ -16032,6 +16032,127 @@ export const componentTokenGroups = [
           "nc-story-page-cta-button-color"
         ],
         "category": "main"
+      }
+    ]
+  },
+  {
+    "id": "story-overview",
+    "label": "Story-Übersicht",
+    "icon": "layout-grid",
+    "tokens": [
+      {
+        "id": "nc-story-overview-max-width",
+        "label": "Max Width",
+        "type": "size",
+        "default": "var(--nc-container-max-width)"
+      },
+      {
+        "id": "nc-story-overview-head-bg",
+        "label": "Head Bg",
+        "type": "color",
+        "default": "var(--fnd-color-always-dark)"
+      },
+      {
+        "id": "nc-story-overview-head-gap",
+        "label": "Head Gap",
+        "type": "spacing",
+        "default": "var(--fnd-spacing-10)"
+      },
+      {
+        "id": "nc-story-overview-intro-gap",
+        "label": "Intro Gap",
+        "type": "spacing",
+        "default": "var(--fnd-spacing-10)"
+      },
+      {
+        "id": "nc-story-overview-section-gap",
+        "label": "Section Gap",
+        "type": "spacing",
+        "default": "var(--fnd-spacing-10)"
+      },
+      {
+        "id": "nc-story-overview-kicker-family",
+        "label": "Kicker Family",
+        "type": "fontFamily",
+        "default": "var(--font-mono)"
+      },
+      {
+        "id": "nc-story-overview-kicker-size",
+        "label": "Kicker Size",
+        "type": "size",
+        "default": "var(--nc-mono-label-size-sm)"
+      },
+      {
+        "id": "nc-story-overview-kicker-tracking",
+        "label": "Kicker Tracking",
+        "type": "size",
+        "default": "var(--fnd-tracking-wide)"
+      },
+      {
+        "id": "nc-story-overview-title-size",
+        "label": "Title Size",
+        "type": "size",
+        "default": "var(--fs-8xl)"
+      },
+      {
+        "id": "nc-story-overview-title-weight",
+        "label": "Title Weight",
+        "type": "fontWeight",
+        "default": "var(--fnd-font-weight-medium)"
+      },
+      {
+        "id": "nc-story-overview-lead-size",
+        "label": "Lead Size",
+        "type": "size",
+        "default": "var(--fs-lg)"
+      },
+      {
+        "id": "nc-story-overview-note-size",
+        "label": "Note Size",
+        "type": "size",
+        "default": "var(--fs-sm)"
+      },
+      {
+        "id": "nc-story-overview-muted",
+        "label": "Muted",
+        "type": "color",
+        "default": "var(--fnd-color-text-secondary)"
+      },
+      {
+        "id": "nc-story-overview-cta-bg",
+        "label": "Cta Bg",
+        "type": "color",
+        "default": "var(--fnd-color-background-accent)"
+      },
+      {
+        "id": "nc-story-overview-cta-color",
+        "label": "Cta Color",
+        "type": "color",
+        "default": "var(--fnd-color-on-accent)"
+      },
+      {
+        "id": "nc-story-overview-cta-padding",
+        "label": "Cta Padding",
+        "type": "spacing",
+        "default": "var(--fnd-spacing-11)"
+      },
+      {
+        "id": "nc-story-overview-cta-title-size",
+        "label": "Cta Title Size",
+        "type": "size",
+        "default": "var(--fs-5xl)"
+      },
+      {
+        "id": "nc-story-overview-cta-button-bg",
+        "label": "Cta Button Bg",
+        "type": "color",
+        "default": "var(--fnd-color-on-accent)"
+      },
+      {
+        "id": "nc-story-overview-cta-button-color",
+        "label": "Cta Button Color",
+        "type": "color",
+        "default": "var(--fnd-color-always-light)"
       }
     ]
   },

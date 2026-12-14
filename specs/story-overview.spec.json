@@ -1,0 +1,238 @@
+{
+  "$schema": "../data/component-spec-schema.json",
+  "component": "story-overview",
+  "version": "1.0.0",
+  "status": "draft",
+  "layer": "template",
+  "tags": [
+    "templates",
+    "content",
+    "success-story",
+    "website"
+  ],
+  "anatomy": {
+    "rootElement": ".t-story-overview",
+    "slots": [
+      {
+        "name": "head",
+        "selector": ".t-story-overview__head",
+        "required": true,
+        "description": "Kopf über die volle Breite. Dunkel zusätzlich mit .nc-hero.nc-hero--surface-dark.neo-dark-theme, hell mit --light."
+      },
+      {
+        "name": "head-inner",
+        "selector": ".t-story-overview__head-inner",
+        "required": true,
+        "description": "Inhalt des Kopfs im Seitenrahmen."
+      },
+      {
+        "name": "kicker",
+        "selector": ".t-story-overview__kicker",
+        "required": false,
+        "description": "Dachzeile."
+      },
+      {
+        "name": "intro",
+        "selector": ".t-story-overview__intro",
+        "required": true,
+        "description": "Titel links, Einleitung rechts ab Desktop."
+      },
+      {
+        "name": "title",
+        "selector": ".t-story-overview__title",
+        "required": true,
+        "description": "<h1> der Seite."
+      },
+      {
+        "name": "lead",
+        "selector": ".t-story-overview__lead",
+        "required": false,
+        "description": "Einleitung."
+      },
+      {
+        "name": "metrics",
+        "selector": ".t-story-overview__metrics",
+        "required": false,
+        "description": ".nc-metric-row mit Summe, Stories und Branchen."
+      },
+      {
+        "name": "note",
+        "selector": ".t-story-overview__note",
+        "required": false,
+        "description": "Hinweis, woraus sich die Summe ergibt."
+      },
+      {
+        "name": "feature",
+        "selector": ".t-story-overview__feature",
+        "required": false,
+        "description": "Zeile mit .nc-story-feature."
+      },
+      {
+        "name": "body",
+        "selector": ".t-story-overview__body",
+        "required": true,
+        "description": "Zeile mit .nc-story-raster."
+      },
+      {
+        "name": "cta",
+        "selector": ".t-story-overview__cta",
+        "required": false,
+        "description": "Abschluss-Aufruf über die volle Breite."
+      },
+      {
+        "name": "cta-inner",
+        "selector": ".t-story-overview__cta-inner",
+        "required": false,
+        "description": "Inhalt des Aufrufs im Seitenrahmen."
+      },
+      {
+        "name": "cta-title",
+        "selector": ".t-story-overview__cta-title",
+        "required": false,
+        "description": "Frage als <h2>."
+      },
+      {
+        "name": "cta-button",
+        "selector": ".t-story-overview__cta-button",
+        "required": false,
+        "description": ".nc-button.nc-button--primary in den Farben der Markenfläche."
+      }
+    ],
+    "notes": [
+      "Der dunkle Kopf trägt .nc-hero.nc-hero--surface-dark: Daran hängt, dass die Navigation über dem Kopf liegt und hell schreibt.",
+      "Steht eine Leitgeschichte oben, fehlt sie im Raster.",
+      "Ohne Summe entfallen Leitzahl und Hinweis; Stories und Branchen bleiben."
+    ]
+  },
+  "api": null,
+  "variants": {
+    "head": {
+      "label": "Kopf",
+      "description": "Zahlen-Kopf oder helle Titelzeile über der Leitgeschichte.",
+      "values": [
+        {
+          "value": "metrics",
+          "cssModifier": null,
+          "default": false,
+          "label": "metrics"
+        },
+        {
+          "value": "light",
+          "cssModifier": null,
+          "default": false,
+          "label": "light"
+        }
+      ]
+    }
+  },
+  "states": {
+    "supported": [
+      "default"
+    ],
+    "interactive": false,
+    "rules": []
+  },
+  "cssApi": {
+    "baseClasses": [
+      "t-story-overview"
+    ],
+    "tokenGroups": {
+      "Geometrie": [
+        {
+          "token": "--nc-story-overview-max-width"
+        },
+        {
+          "token": "--nc-story-overview-head-gap"
+        },
+        {
+          "token": "--nc-story-overview-intro-gap"
+        },
+        {
+          "token": "--nc-story-overview-section-gap"
+        },
+        {
+          "token": "--nc-story-overview-cta-padding"
+        }
+      ],
+      "Typografie": [
+        {
+          "token": "--nc-story-overview-kicker-family"
+        },
+        {
+          "token": "--nc-story-overview-kicker-size"
+        },
+        {
+          "token": "--nc-story-overview-kicker-tracking"
+        },
+        {
+          "token": "--nc-story-overview-title-size"
+        },
+        {
+          "token": "--nc-story-overview-title-weight"
+        },
+        {
+          "token": "--nc-story-overview-lead-size"
+        },
+        {
+          "token": "--nc-story-overview-note-size"
+        },
+        {
+          "token": "--nc-story-overview-cta-title-size"
+        }
+      ],
+      "Farben": [
+        {
+          "token": "--nc-story-overview-head-bg"
+        },
+        {
+          "token": "--nc-story-overview-muted"
+        },
+        {
+          "token": "--nc-story-overview-cta-bg"
+        },
+        {
+          "token": "--nc-story-overview-cta-color"
+        },
+        {
+          "token": "--nc-story-overview-cta-button-bg"
+        },
+        {
+          "token": "--nc-story-overview-cta-button-color"
+        }
+      ]
+    },
+    "modTokens": [
+      "--mod-story-overview-section-gap",
+      "--mod-story-overview-title-size",
+      "--mod-story-overview-cta-bg",
+      "--mod-story-overview-cta-color"
+    ]
+  },
+  "keyboard": null,
+  "testSelectors": null,
+  "events": null,
+  "a11y": {
+    "role": null,
+    "interactive": false,
+    "contrastTarget": "WCAG AA normal text (4.5:1)",
+    "focusIndicator": null,
+    "assertions": [
+      "Ein <h1>; Raster und Abschluss mit <h2>, Karten mit <h3>",
+      "Kennzahlen als <dl> (dt vor dd)",
+      "Filter mit Tastatur bedienbar, Ergebnis wird angesagt",
+      "Ohne Skript sind alle Karten sichtbar",
+      "Bei 390 px kein seitliches Scrollen"
+    ],
+    "overrides": []
+  },
+  "dependencies": [],
+  "pipeline": {
+    "scss": [
+      "scss/scss/08-templates/_story-overview.scss"
+    ],
+    "story": "stories/organisms/story-overview.stories.js",
+    "arena": "apps/theme-configurator/src/components/laboratory/RecipeArena.vue",
+    "drupal": [],
+    "docs": "docs/content/story-overview.html"
+  }
+}

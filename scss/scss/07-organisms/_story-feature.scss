@@ -86,6 +86,10 @@
       display: block;
       inline-size: 118%;
       max-inline-size: none;
+      // Fuellt die Spalte auch, wenn der Text daneben laenger ist als das Bild.
+      block-size: 100%;
+      object-fit: cover;
+      object-position: left top;
       border-start-start-radius: var(--fnd-radius-md);
       box-shadow: var(--fnd-elevation-floating);
     }
