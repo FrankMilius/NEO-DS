@@ -162,6 +162,12 @@
 // exakt den Platz der Webschrift einnimmt -> kein Layout-Shift beim Swap.
 // Werte aus den echten Font-Dateien berechnet (gemessene a–z-Vorschubbreiten
 // vs. System-Arial, Capsize-Methode). In den Font-Stack VOR den Systemfonts.
+//
+// Space Grotesk am 14.12.2026 nachgemessen: 113.38 % war an deutschem Text rund
+// 5 % zu breit, Ueberschriften brachen am Handy im Ersatz eine Zeile mehr um
+// und die Seite sprang beim Laden. 109.5 % traf unter sechs Werten am besten
+// (8 Seiten, 360/390/412 px: 9 statt 25 falsche Zeilen). Ober- und Unterlaenge
+// sind mitgerechnet, die Zeilenhoehe bleibt gleich.
 @font-face {
   font-family: 'Manrope Fallback';
   src: local('Arial');
@@ -173,8 +179,8 @@
 @font-face {
   font-family: 'Space Grotesk Fallback';
   src: local('Arial');
-  size-adjust: 113.38%;
-  ascent-override: 86.79%;
-  descent-override: 25.75%;
+  size-adjust: 109.5%;
+  ascent-override: 89.87%;
+  descent-override: 26.66%;
   line-gap-override: 0%;
 }

@@ -137,6 +137,23 @@
   &:hover:not(:disabled):not([aria-disabled='true']) {
     background-color: var(--mod-chip-selected-bg-hover, var(--nc-chip-selected-bg-hover));
   }
+
+  // 1.4.1: Im Hochkontrastmodus ersetzt das System alle Farben, gewaehlt und
+  // nicht gewaehlt saehen gleich aus. Systemfarben kennzeichnen die Auswahl.
+  @media (forced-colors: active) {
+    &,
+    &:hover:not(:disabled):not([aria-disabled='true']) {
+      forced-color-adjust: none;
+      background-color: Highlight;
+      border-color: Highlight;
+      color: HighlightText;
+    }
+
+    // Ohne System-Ersetzung auch den Fokusring in einer Systemfarbe halten.
+    &:focus-visible {
+      outline-color: CanvasText;
+    }
+  }
 }
 
 // ---------------------------------------------------------------------------

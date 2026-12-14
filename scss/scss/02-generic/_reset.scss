@@ -71,6 +71,17 @@ body {
   scroll-margin-block-start: calc(var(--nav-height) + var(--anchor-nav-height, 0px));
 }
 
+// 2.4.11 Focus Not Obscured: Beim Rueckwaerts-Tabben scrollt der Browser das
+// Ziel genau an den Fensterrand, also unter die haftende Kopfleiste (gemessen
+// 14.12.2026: 125 von 702 Zielen). Der Abstand haelt Ziel und Fokusring frei.
+// :where() haelt die Spezifitaet klein — Komponenten mit eigenem Abstand
+// gewinnen. Die Fassung mit [id] ersetzt die knappere Anker-Regel darueber.
+// --_haftende-leiste: Hoehe einer zweiten haftenden Leiste (Kapitelleiste).
+:where(main, footer) :where(a, button, input, select, textarea, summary, [tabindex]),
+:where(main, footer) :where(a, button, input, select, textarea, summary, [tabindex])[id] {
+  scroll-margin-block: calc(var(--nc-nav-height) + var(--_haftende-leiste, 0px) + var(--fnd-spacing-07)) var(--fnd-spacing-07);
+}
+
 // ---------------------------------------------------------------------------
 // Selection
 // ---------------------------------------------------------------------------
