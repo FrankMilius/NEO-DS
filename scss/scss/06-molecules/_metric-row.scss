@@ -38,10 +38,18 @@
     gap: var(--mod-metric-row-gap, var(--nc-metric-row-gap));
     padding-block-start: var(--mod-metric-row-padding-block, var(--nc-metric-row-padding-block));
     padding-inline: var(--mod-metric-row-padding-inline, var(--nc-metric-row-padding-inline));
+    min-inline-size: 0;
     border-inline-start: var(--nc-metric-row-divider-width) solid var(--mod-metric-row-divider-color, var(--nc-metric-row-divider-color));
 
     // Die erste Kennzahl steht buendig am Rand, ohne Trennlinie.
     &:first-child {
+      padding-inline-start: 0;
+      border-inline-start: 0;
+    }
+
+    // Handy: Kennzahlen stehen untereinander. Trennlinie und Einzug gehoeren
+    // zu Spalten; hier wuerde nur die erste Kennzahl buendig am Rand stehen.
+    @include mobile-only {
       padding-inline-start: 0;
       border-inline-start: 0;
     }
@@ -54,10 +62,16 @@
     text-transform: var(--mod-metric-row-label-transform, var(--nc-metric-row-label-transform));
     color: var(--mod-metric-row-label-color, var(--nc-metric-row-label-color));
     line-height: var(--lh-snug);
+    // Lange Begriffe („Rentenversicherungsträger“) trennen statt in die
+    // Nachbarspalte zu laufen.
+    hyphens: auto;
+    overflow-wrap: anywhere;
   }
 
   &__value {
     margin: 0;
+    // Die Grundregel fuer dd rueckt ein; der Wert steht buendig zur Beschriftung.
+    padding: 0;
     font-family: var(--mod-metric-row-value-family, var(--nc-metric-row-value-family));
     font-size: var(--mod-metric-row-value-size, var(--nc-metric-row-value-size));
     font-weight: var(--mod-metric-row-value-weight, var(--nc-metric-row-value-weight));
