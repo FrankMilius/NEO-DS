@@ -247,7 +247,10 @@ describe('CSS Output Quality', () => {
     // 11.12.2026: 160 → 162 KB (I30 Success Stories, Freigaben Frank vom
     // 02.12.2026 für Bausteine und Story-Seite, auf den Stand von main
     // übertragen). main 158,5 KB, mit I30 161,0 KB (+2,6 KB).
-    expect(gz, `CSS gzip zu groß: ${gz.toFixed(0)}KB`).toBeLessThan(162);
+    //
+    // 14.12.2026: 162 → 164 KB (Entscheidung Frank, I30 Übersicht der
+    // Success Stories). Gemessen 162,2 KB.
+    expect(gz, `CSS gzip zu groß: ${gz.toFixed(0)}KB`).toBeLessThan(164);
   });
 
   it('Rohgröße bleibt im Rahmen', () => {
@@ -343,7 +346,10 @@ describe('CSS Output Quality', () => {
     // 11.12.2026: 1320 → 1335 KB (I30 Success Stories, Freigaben Frank vom
     // 02.12.2026 für Bausteine und Story-Seite, auf den Stand von main
     // übertragen). main 1310,6 KB, mit I30 1329,3 KB (+18,7 KB).
-    expect(sizeKB, `CSS zu groß: ${sizeKB.toFixed(0)}KB`).toBeLessThan(1335);
+    //
+    // 14.12.2026: 1335 → 1340 KB (Entscheidung Frank, I30 Übersicht der
+    // Success Stories). Gemessen 1337,9 KB.
+    expect(sizeKB, `CSS zu groß: ${sizeKB.toFixed(0)}KB`).toBeLessThan(1340);
   });
 
   it('CSS Build hat keine Fehler', () => {

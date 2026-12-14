@@ -1,7 +1,7 @@
 /**
  * Success-Story-Bausteine (I30) auf der Buehne: Markup aus data/markup, damit
  * die Werte nc-metric-row-*, nc-story-feature-*, nc-story-raster-*,
- * nc-story-page-* und nc-card-story-* in der Wirkungspruefung sichtbar sind.
+ * nc-story-page-*, nc-story-overview-* und nc-card-story-* in der Wirkungspruefung sichtbar sind.
  */
 import { describe, it, expect } from 'vitest'
 import { vorlageFuer, mitZusatzSpecimens } from '../../src/arena-templates/index.js'
@@ -46,13 +46,23 @@ describe('Success-Story-Bausteine auf der Buehne', () => {
     }
   })
 
+  it('story-overview: Kopf mit Zahlen samt Filter, heller Kopf mit Leitgeschichte', () => {
+    const [zahlen, leit] = zellen('story-overview')
+    for (const teil of ['head.nc-hero', 'kicker', 'lead', 'metrics', 'note', 'body', 'cta-button']) {
+      expect(zahlen.querySelector(`.t-story-overview .t-story-overview__${teil}`), teil).not.toBeNull()
+    }
+    expect(zahlen.querySelector('[data-story-filter]').hidden).toBe(false)
+    expect(leit.querySelector('.t-story-overview__head--light')).not.toBeNull()
+    expect(leit.querySelector('.t-story-overview__feature .nc-story-feature')).not.toBeNull()
+  })
+
   it('card: Muster story als Zusatz-Specimen', () => {
     const [karte] = zellen('card', 'story')
     expect(karte.querySelector('article.nc-card.nc-card--story .nc-card__metric > .nc-card__metric-value')).not.toBeNull()
   })
 
   it('keine Bilder unter /assets/, ids je Zelle eindeutig', () => {
-    for (const id of ['metric-row', 'story-feature', 'story-raster', 'story-page']) {
+    for (const id of ['metric-row', 'story-feature', 'story-raster', 'story-page', 'story-overview']) {
       const alle = zellen(id)
       for (const z of alle) expect(z.innerHTML, id).not.toContain('src="/')
       const ids = alle.flatMap((z) => [...z.querySelectorAll('[id]')].map((e) => e.id))

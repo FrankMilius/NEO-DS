@@ -1,6 +1,6 @@
 {
   "$schema": "./component-registry-schema.json",
-  "generated": "2026-12-13",
+  "generated": "2026-12-14",
   "description": "Kanonisches Mapping ALLER NEO Design System Artefakte über alle 10 ITCSS-Schichten. AUTO-GENERIERT — nicht manuell bearbeiten. Neu generieren: node scripts/generate-component-registry.js",
   "foundations": {
     "typography": {
@@ -3877,6 +3877,33 @@
       },
       "coverageScore": 6
     },
+    "story-overview": {
+      "name": "story-overview",
+      "layer": "organism",
+      "paths": {
+        "recipe": "data/story-overview-recipe.json",
+        "scss": [],
+        "story": "stories/organisms/story-overview.stories.js",
+        "arena": "apps/theme-configurator/src/components/laboratory/RecipeArena.vue",
+        "drupal": [],
+        "docs": "docs/story-overview-docs.html"
+      },
+      "dependencies": [
+        "button",
+        "card",
+        "hero",
+        "metric"
+      ],
+      "coverage": {
+        "recipe": true,
+        "scss": false,
+        "story": true,
+        "arena": true,
+        "drupal": false,
+        "docs": true
+      },
+      "coverageScore": 4
+    },
     "story-page": {
       "name": "story-page",
       "layer": "organism",
@@ -4612,6 +4639,25 @@
         "docs": true
       }
     },
+    "story-overview": {
+      "name": "story-overview",
+      "layer": "template",
+      "paths": {
+        "recipe": null,
+        "scss": [
+          "scss/scss/08-templates/_story-overview.scss"
+        ],
+        "layoutPreset": null,
+        "story": "stories/organisms/story-overview.stories.js",
+        "docs": "docs/story-overview-docs.html"
+      },
+      "coverage": {
+        "scss": true,
+        "layoutPreset": false,
+        "story": true,
+        "docs": true
+      }
+    },
     "story-page": {
       "name": "story-page",
       "layer": "template",
@@ -4793,13 +4839,13 @@
   },
   "stats": {
     "components": {
-      "total": 150,
-      "withRecipe": 143,
+      "total": 151,
+      "withRecipe": 144,
       "withScss": 140,
-      "withStory": 143,
-      "withArena": 144,
+      "withStory": 144,
+      "withArena": 145,
       "withDrupal": 38,
-      "withDocs": 102
+      "withDocs": 103
     },
     "foundations": {
       "total": 19,
@@ -4814,10 +4860,10 @@
       "withStory": 5
     },
     "templates": {
-      "total": 3,
+      "total": 4,
       "withRecipe": 0,
-      "withDocs": 2,
-      "withStory": 2,
+      "withDocs": 3,
+      "withStory": 3,
       "withLayoutPreset": 0
     },
     "utilities": {
@@ -4834,7 +4880,7 @@
     "coverageDistribution": {
       "6/6": 9,
       "5/6": 115,
-      "4/6": 15,
+      "4/6": 16,
       "3/6": 5,
       "1/6": 6
     }
@@ -4859,6 +4905,7 @@
         "parallax-bg",
         "psychedelic-bg",
         "section",
+        "story-overview",
         "story-page",
         "video"
       ],

@@ -24757,6 +24757,186 @@
         }
       }
     },
+    "story-overview": {
+      "$description": "Story-Übersicht",
+      "$extensions": {
+        "de.neocosmo": {
+          "label": "Story-Übersicht",
+          "icon": "layout-grid"
+        }
+      },
+      "nc-story-overview-max-width": {
+        "$value": "{components.container.nc-container-max-width}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Max Width",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-story-overview-head-bg": {
+        "$value": "{primitives.foundation.black.shades.100}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Head Bg",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-story-overview-head-gap": {
+        "$value": "{foundation._configurator.spacing.10}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Head Gap",
+            "cssType": "spacing"
+          }
+        }
+      },
+      "nc-story-overview-intro-gap": {
+        "$value": "{foundation._configurator.spacing.10}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Intro Gap",
+            "cssType": "spacing"
+          }
+        }
+      },
+      "nc-story-overview-section-gap": {
+        "$value": "{foundation._configurator.spacing.10}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Section Gap",
+            "cssType": "spacing"
+          }
+        }
+      },
+      "nc-story-overview-kicker-family": {
+        "$value": "var(--font-mono)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Kicker Family",
+            "cssType": "fontFamily"
+          }
+        }
+      },
+      "nc-story-overview-kicker-size": {
+        "$value": "{components.mono.nc-mono-label-size-sm}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Kicker Size",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-story-overview-kicker-tracking": {
+        "$value": "{foundation._configurator.tracking.wide}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Kicker Tracking",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-story-overview-title-size": {
+        "$value": "var(--fs-8xl)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Title Size",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-story-overview-title-weight": {
+        "$value": "{foundation._configurator.typography.weight-medium}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Title Weight",
+            "cssType": "fontWeight"
+          }
+        }
+      },
+      "nc-story-overview-lead-size": {
+        "$value": "var(--fs-lg)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Lead Size",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-story-overview-note-size": {
+        "$value": "var(--fs-sm)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Note Size",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-story-overview-muted": {
+        "$value": "{semantic.text-secondary}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Muted",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-story-overview-cta-bg": {
+        "$value": "{semantic.background-accent}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Cta Bg",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-story-overview-cta-color": {
+        "$value": "{semantic.on-accent}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Cta Color",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-story-overview-cta-padding": {
+        "$value": "{foundation._configurator.spacing.11}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Cta Padding",
+            "cssType": "spacing"
+          }
+        }
+      },
+      "nc-story-overview-cta-title-size": {
+        "$value": "var(--fs-5xl)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Cta Title Size",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-story-overview-cta-button-bg": {
+        "$value": "{semantic.on-accent}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Cta Button Bg",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-story-overview-cta-button-color": {
+        "$value": "{primitives.foundation.white.shades.100}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Cta Button Color",
+            "cssType": "color"
+          }
+        }
+      }
+    },
     "mobile-drawer": {
       "$description": "Mobile Drawer",
       "$extensions": {

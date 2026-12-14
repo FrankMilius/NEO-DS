@@ -925,7 +925,8 @@ $_medien-an: ();
     background: var(--nc-card-story-media-bg);
 
     img {
-      object-position: top;
+      // Bildschirmfotos: links oben steht das Logo des Kunden.
+      object-position: left top;
     }
   }
 
@@ -958,5 +959,11 @@ $_medien-an: ();
     font-size: var(--mod-card-story-metric-label-size, var(--nc-card-story-metric-label-size));
     line-height: var(--lh-snug);
     color: var(--mod-card-story-metric-label-color, var(--nc-card-story-metric-label-color));
+
+    // Im Raster stehen Haarlinie und Zahl einer Reihe auf gleicher Hoehe,
+    // auch wenn nur eine der Beschriftungen zweizeilig ist.
+    @include tablet-up {
+      min-block-size: 2lh;
+    }
   }
 }

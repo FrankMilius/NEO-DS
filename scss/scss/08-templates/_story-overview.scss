@@ -1,0 +1,154 @@
+// ==========================================================================
+// 08-Templates: Story-Uebersicht (t-story-overview)  v1.0.0
+// ==========================================================================
+// Uebersicht aller Success Stories nach Entwurf Ue-A „Wirkungs-Raster mit
+// Filter“ (I30 Phase 4, 14.12.2026). Seitengeruest um die Bausteine:
+//   Kopf (Dachzeile, Titel, Einleitung, .nc-metric-row) → Leitgeschichte
+//   (.nc-story-feature, optional) → .nc-story-raster → Abschluss-Aufruf.
+//
+// DUNKLER KOPF: Die Wurzel traegt zusaetzlich .nc-hero.nc-hero--surface-dark
+// und .neo-dark-theme. An .nc-hero haengt, dass die Navigation ueber dem Kopf
+// liegt (_shell.scss) und hell schreibt (neo-behaviors navigation); die
+// Theme-Klasse kippt Text- und Linienfarben der Bausteine darin.
+//
+// KLASSEN:
+//   .t-story-overview                Wurzel
+//   .t-story-overview__head          Kopf ueber die volle Breite
+//   .t-story-overview__head--light   helle Titelzeile ohne Zahlen
+//   .t-story-overview__head-inner    Inhalt im Seitenrahmen
+//   .t-story-overview__kicker        Dachzeile
+//   .t-story-overview__intro         Titel links, Einleitung rechts (ab Desktop)
+//   .t-story-overview__title         <h1>
+//   .t-story-overview__lead          Einleitung
+//   .t-story-overview__metrics       Kennzahl-Leiste
+//   .t-story-overview__note          Hinweis zur Summe
+//   .t-story-overview__feature       Zeile mit der Leitgeschichte
+//   .t-story-overview__body          Zeile mit Filter und Raster
+//   .t-story-overview__cta           Abschluss-Aufruf ueber die volle Breite
+//   .t-story-overview__cta-inner     Inhalt im Seitenrahmen
+//   .t-story-overview__cta-title     Frage (<h2>)
+//   .t-story-overview__cta-button    Knopf (Link)
+// ==========================================================================
+
+@use '../01-tools' as *;
+
+.t-story-overview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mod-story-overview-section-gap, var(--nc-story-overview-section-gap));
+
+  // 2.4.7: Beim Rueckwaerts-Tabben haelt das Ziel Abstand zur haftenden
+  // Kopfleiste, sonst liegen Filter und Kartentitel samt Fokusring darunter.
+  :is(a, button) {
+    scroll-margin-block: calc(var(--nc-nav-height) + var(--fnd-spacing-07)) var(--fnd-spacing-07);
+  }
+
+  &__head-inner,
+  &__feature,
+  &__body,
+  &__cta-inner {
+    --mod-container-max-width: var(--nc-story-overview-max-width);
+    inline-size: 100%;
+    @include container-padding;
+  }
+
+  // -- Kopf -----------------------------------------------------------------
+  &__head.nc-hero {
+    --mod-hero-bg: var(--nc-story-overview-head-bg);
+    --mod-hero-min-height: 0;
+    --mod-hero-radius: 0;
+  }
+
+  &__head--light {
+    padding-block-start: var(--nc-story-overview-section-gap);
+  }
+
+  &__kicker {
+    margin: 0 0 var(--fnd-spacing-06);
+    font-family: var(--nc-story-overview-kicker-family);
+    font-size: var(--nc-story-overview-kicker-size);
+    letter-spacing: var(--nc-story-overview-kicker-tracking);
+    text-transform: uppercase;
+    color: var(--nc-story-overview-muted);
+  }
+
+  &__intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--fnd-spacing-06) var(--nc-story-overview-intro-gap);
+    align-items: end;
+
+    @include desktop-up {
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    }
+  }
+
+  &__title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: var(--mod-story-overview-title-size, var(--nc-story-overview-title-size));
+    font-weight: var(--nc-story-overview-title-weight);
+    line-height: var(--lh-none);
+    letter-spacing: var(--fnd-tracking-tighter);
+    color: var(--fnd-color-text-primary);
+    text-wrap: balance;
+    @include lange-woerter-umbrechen;
+  }
+
+  &__lead {
+    max-inline-size: 46ch;
+    margin: 0;
+    --_block-size: var(--nc-story-overview-lead-size);   // Weiche für die Block-Typografie (R14, 21.10.2026)
+    font-size: var(--_block-size);
+    line-height: var(--lh-body);
+    color: var(--nc-story-overview-muted);
+  }
+
+  &__metrics {
+    --mod-metric-row-rule-width: 1px;
+    --mod-metric-row-rule-color: var(--nc-metric-row-divider-color);
+    margin-block-start: var(--nc-story-overview-head-gap);
+  }
+
+  &__note {
+    margin: var(--fnd-spacing-05) 0 0;
+    font-size: var(--nc-story-overview-note-size);
+    color: var(--nc-story-overview-muted);
+  }
+
+  // -- Abschluss ------------------------------------------------------------
+  &__cta {
+    margin-block-start: var(--nc-story-overview-section-gap);
+    padding-block: var(--nc-story-overview-cta-padding);
+    background: var(--mod-story-overview-cta-bg, var(--nc-story-overview-cta-bg));
+    color: var(--mod-story-overview-cta-color, var(--nc-story-overview-cta-color));
+  }
+
+  &__cta-inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--fnd-spacing-06);
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__cta-title {
+    max-inline-size: 18ch;
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: var(--nc-story-overview-cta-title-size);
+    font-weight: var(--nc-story-overview-title-weight);
+    line-height: var(--lh-tight);
+    letter-spacing: var(--fnd-tracking-tighter);
+    color: inherit;
+    text-wrap: balance;
+  }
+
+  // Die Markenflaeche bleibt in beiden Themen gleich, deshalb auch der Knopf.
+  &__cta-button.nc-button {
+    --nc-button-primary-bg: var(--nc-story-overview-cta-button-bg);
+    --nc-button-primary-color: var(--nc-story-overview-cta-button-color);
+    --nc-button-primary-bg-hover: var(--nc-story-overview-cta-button-bg);
+    --nc-button-primary-bg-active: var(--nc-story-overview-cta-button-bg);
+  }
+}
