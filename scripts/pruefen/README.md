@@ -11,6 +11,7 @@ im Modul und löscht Test-Themes (siehe dort). Ausgaben landen unter
 | Befehl | Frage | Dauer (21.10.2026) |
 |---|---|---|
 | `npm run pruefen:pixel` | Sieht eine CSS-Änderung auf den DDEV-Seiten anders aus? | 5–10 min |
+| `npm run pruefen:sicht` | Hat die Website klar erkennbare grafische Fehler, die es bisher nicht gab? | ~7 min (14.12.2026) |
 | `npm run pruefen:gegenprobe` | Wirkt eine Setzung (Token) überhaupt auf die Bauteile? | ~10 s |
 | `npm run pruefen:bilder` | Stimmen die Arenen der Konfig-App mit den Referenzbildern? | ~30 s |
 | `npm run pruefen:modul` | Läuft die App im DRUPAL11-Modul gegen echtes Drupal? | ~1 min |
@@ -247,6 +248,64 @@ unter `.pruefen/pixel-<zeit>/<breite>/`, dazu `bericht.txt` und `bericht.json`.
 - **Probe vor dem ersten Einsatz:** zweimal dieselbe CSS muss
   „0 von N“ ergeben.
 
+## `pruefen:sicht` — klar erkennbare grafische Fehler (14.12.2026)
+
+```bash
+npm run pruefen:sicht                                  # DDEV: alle Seiten, elf Breiten von 320 bis 2560 px
+npm run pruefen:sicht -- --ziel produktion             # dasselbe auf der öffentlichen Website, nur lesend
+npm run pruefen:sicht -- --nur '^/$' --breite 2000     # Ausschnitt, ohne Warteschlange
+npm run pruefen:sicht -- --css styles.css              # gebaute CSS prüfen, bevor sie ins Theme kommt
+npm run pruefen:sicht -- --alle-zeigen                 # auch die bekannten Fehler auflisten
+npm run pruefen:sicht-selbsttest                       # greifen die Regeln noch?
+```
+
+`pruefen:pixel` fragt, ob sich etwas **verändert** hat. `pruefen:sicht` fragt,
+ob etwas **falsch aussieht**, und braucht dafür kein Vorher. Anlass: Am
+13.12.2026 klebte eine Überschrift am Fensterrand, und Frank sah es zuerst.
+Gemessen werden unter anderem Text am Fensterrand, Überschriften neben der
+Seitenkante, überlappender, abgeschnittener oder falsch gebrochener Text,
+Querrollen, fehlende und verzerrte Bilder, fehlender Abstand zwischen
+Abschnitten, zu schwacher Kontrast auf einfarbigen Flächen
+(`lib/sicht-messen.mjs`).
+
+**Ziele und Seiten.** `--ziel ddev` (Vorgabe) oder `--ziel produktion`
+(`produktionUrl` in `einstellungen.json`). Geprüft werden alle Seiten, die von
+der deutschen oder englischen Startseite aus verlinkt sind
+(`lib/sicht-seiten.mjs`), dazu alle eines früheren Laufs (`seiten` im Bestand)
+und auf DDEV die unverlinkten aus der Datenbank. So schrumpft die Liste nicht
+unbemerkt, wenn ein Menü leer bleibt. Ausgeschlossene, verschwundene und
+weitergeleitete Seiten nennt die Ausgabe.
+
+**Grün heißt geprüft.** Antwortet eine Seite mit Serverfehler, lädt eine CSS-,
+Skript- oder Schriftdatei nicht oder hängt ein Bild, wird wiederholt; bleibt es
+dabei, endet der Lauf mit Ausgang 2 statt mit einem geratenen Ergebnis. Wie viele
+Textstellen ohne Kontrastmessung blieben, steht in der Ausgabe.
+
+Verweise ins Leere stehen am Ende der Ausgabe und im Bericht; sie sind Sache der
+Redaktion und machen die Prüfung nicht rot. `--css` geht nur auf DDEV, weil die
+Produktion ihre CSS bündelt. Vor einem Vergleich beider Ziele prüfen, welchen
+Theme-Stand DDEV einhängt (`DRUPAL11/.ddev/docker-compose.*.yaml`).
+
+**Bestand.** Fehler, die es am 15.12.2026 schon gab, stehen je Ziel in
+`sicht-bestand.json` (DDEV) und `sicht-bestand-produktion.json` und machen die
+Prüfung nicht rot. Jeder weitere schon,
+auch ein bekannter auf einer neuen Breite oder mehr als 8 px zusätzliches
+Querrollen. Der Bestand soll nur schrumpfen:
+Nach einer Behebung `--bestand-schreiben`, sonst kommt der Fehler unbemerkt
+zurück. Kommt ein Eintrag hinzu, gehört die Begründung in den Commit. Geänderte
+Inhalte (neue News, anderer Titel) können bekannte Fehler als neu melden, weil
+der Text zum Schlüssel gehört.
+
+**Übersehener Fehler.** Findet Frank oder eine Sichtabnahme etwas, das hier
+grün war: zuerst als Fall in `sicht-selbsttest.mjs`, dann die Regel, dann die
+Behebung. Der Fall bleibt.
+
+**Grenzen.** Nur Chromium, nur heller Modus, nur der Inhalt
+in `<main>` (Kopf und Fuß allein beim Querrollen), keine Zustände beim
+Überfahren oder Aufklappen, kein Kontrast über Fotos und Verläufen, keine Fehler innerhalb
+von Bildern. Grün ersetzt keine Durchsicht ganzer Seiten. Nicht Teil von
+`pruefen:alles`.
+
 ## `pruefen:gegenprobe`
 
 ```bash
@@ -448,6 +507,7 @@ feldweise überschreibend, `~` wird aufgelöst.
 |---|---|
 | `drupalWurzel`, `modulPfad`, `themePfad` | DRUPAL11, Modul `neo_theme_konfigurator`, Theme `neo_fe` |
 | `ddevUrl` | Adresse der Website |
+| `produktionUrl` | Öffentliche Website, nur für `pruefen:sicht -- --ziel produktion` (nur lesend) |
 | `e2eKonto` | Testkonto der Modul-e2e; seine Vorschau wird aufgeräumt |
 | `cssRoute` | Muster der `styles.css`, die Pixel und Gegenprobe ersetzen |
 | `dockerAbbild`, `dockerEinhaengen`, `dockerVolumes` | Bildvergleich: Abbild, eingehängter Ordner, Volumes für Linux-`node_modules` |
@@ -463,7 +523,9 @@ feldweise überschreibend, `~` wird aufgelöst.
 `browser` (Playwright aus `apps/theme-configurator`, keine zweite Fassung in
 der Wurzel) · `aufnahme` · `vergleich` (Canvas, in Streifen) · `messung` ·
 `pixel-bericht` · `gegenprobe` · `bilder` · `modul` · `medien-ton` · `ports` · `sperre` ·
-`umgebung` · `wiederholung` · `cache` · `wirkung-auswahl` · `stand`.
+`umgebung` · `wiederholung` · `cache` · `wirkung-auswahl` · `stand` ·
+`sicht-messen` (läuft im Browser, geprüft durch `pruefen:sicht-selbsttest`) ·
+`sicht-ansicht` · `sicht-seiten` · `sicht-bestand`.
 
 `wirkung-auswahl` (I33 Phase 2) ordnet eine Änderung den Komponenten zu,
 deren Wirkungsprüfung sie braucht (`WIRKUNG_KOMPONENTEN=a,b npm run
