@@ -12,15 +12,15 @@
 //   link    Fliesstext-Link (a:not([class])) auf /datenschutz
 //           Strich 1.5px in Ruhe UND beim Hover, Abstand 0.25em, Luecken an
 //           Unterlaengen (skip-ink auto), Gewicht 550; Hover-Flaeche Lime 20 %.
-//   karte   navigierende Karte (.nc-card--navigational) auf /loesungen —
-//           since 02.12.2026 "ink edge + highlighter" (variant 12): edge
-//           border-strong 2px (border + outline ring, offset -2x border),
-//           surface NOT tinted, lime highlighter (text-decoration-color =
-//           background-accent, text = on-accent) behind the kicker — or the
-//           title without a kicker — and the marked text does not move.
-//   bento   Bento-Zelle (.nc-bento-grid__cell) auf /musterseite-bauteile
+//   karte   navigierende Karte in drei Formen: mit Dachzeile, ohne Dachzeile,
+//           mit Titel-Link (Success Story) —
+//           „Tintenkante“: Rahmen border-strong 2px (Rahmen + Outline-Ring,
+//           Abstand -2x Rahmen), Flaeche NICHT getoent. Der Textmarker aus
+//           Variante 12 (02.12.2026) ist seit 15.12.2026 entfernt: Dachzeile
+//           UND Titel sehen beim Hover aus wie in Ruhe und wandern nicht.
+//   bento   Bento-Zelle (.nc-bento-grid__cell) auf einer Branchenseite
 //   events  Events-Karte (.nc-events__card) — kommt auf der Website nicht vor,
-//           deshalb als Probe in /musterseite-bauteile eingesetzt
+//           deshalb als Probe in dieselbe Seite eingesetzt
 //           Bento/Events: kein Anheben (transform none), Schatten wie in Ruhe, kein
 //           Leuchten (::after opacity 0), Rahmen = --fnd-color-border-control,
 //           sichtbare Flaeche = sichtbare Flaeche in Ruhe mit 4 % Textfarbe
@@ -67,10 +67,12 @@ const EVENTS_PROBE = `<div class="nc-events" style="padding:24px;max-width:420px
 
 const FAELLE = [
   { id: 'link', seite: '/datenschutz', art: 'link', sel: 'main a:not([class])' },
-  { id: 'karte', seite: '/loesungen', art: 'navkarte', sel: '.nc-card--navigational' },
-  { id: 'bento', seite: '/musterseite-bauteile', art: 'karte', sel: '.nc-bento-grid__cell' },
-  { id: 'events', seite: '/musterseite-bauteile', art: 'karte', sel: '[data-probe="events"]', probe: EVENTS_PROBE },
-].filter((f) => nur.has(f.id))
+  { id: 'karte-dachzeile', seite: '/community/support-portal', art: 'navkarte', sel: '.nc-card--navigational:has(.nc-card__kicker)' },
+  { id: 'karte-titel', seite: '/im_einsatz', art: 'navkarte', sel: '.nc-card--navigational:not(:has(.nc-card__kicker))' },
+  { id: 'karte-titellink', seite: '/community/success-stories/success-story-festo', art: 'navkarte', sel: '.nc-card:not(.nc-card--navigational):has(.nc-card__title-link)' },
+  { id: 'bento', seite: '/im_einsatz/branchen/energie-und-erneuerbare', art: 'karte', sel: '.nc-bento-grid__cell' },
+  { id: 'events', seite: '/im_einsatz/branchen/energie-und-erneuerbare', art: 'karte', sel: '[data-probe="events"]', probe: EVENTS_PROBE },
+].filter((f) => nur.has(f.id) || nur.has(f.id.split('-')[0]))
 
 // Im Browser: berechnete Werte eines Elements, dazu die Sollfarben, die das
 // Theme auf genau dieser Seite liefert (ueber eine Probe aufgeloest).
@@ -134,24 +136,25 @@ function lies ({ art }) {
     leuchten: getComputedStyle(el, '::after').content === 'none' ? '0' : getComputedStyle(el, '::after').opacity,
     sollRahmen: farbe(art === 'navkarte' ? 'var(--fnd-color-border-strong)' : 'var(--fnd-color-border-control)'),
     text: cs.color, // Textfarbe des Elements selbst, nicht der Seite
-    // Variant 12 only: outline ring and highlighter
+    // Nur Tintenkante: Outline-Ring und unveraenderte Texte
     ...(art === 'navkarte' ? (() => {
-      const m = el.querySelector('.nc-card__kicker') || el.querySelector('.nc-card__title')
-      const ms = getComputedStyle(m)
-      const box = m.getBoundingClientRect()
+      const texte = ['.nc-card__kicker', '.nc-card__title'].map((s) => el.querySelector(s)).filter(Boolean).map((m) => {
+        const ms = getComputedStyle(m)
+        const box = m.getBoundingClientRect()
+        const strich = ms.textDecorationLine === 'none' ? 'ohne Strich' : `${ms.textDecorationLine} ${ms.textDecorationColor}`
+        return {
+          name: m.className,
+          bild: `${ms.color} · ${strich} · ${ms.backgroundColor} · ${ms.backgroundImage}`,
+          ort: `${Math.round(box.left * 10) / 10},${Math.round(box.top * 10) / 10}`,
+        }
+      })
       return {
         ring: `${cs.outlineStyle} ${cs.outlineWidth} ${cs.outlineColor}`,
         ringStil: cs.outlineStyle,
         ringBreite: cs.outlineWidth,
         ringAbstand: cs.outlineOffset,
         ringFarbe: cs.outlineColor,
-        markerZiel: m.classList.contains('nc-card__kicker') ? 'kicker' : 'title',
-        markerStrich: ms.textDecorationLine,
-        markerFarbe: ms.textDecorationColor,
-        markerText: ms.color,
-        markerOrt: `${Math.round(box.left * 10) / 10},${Math.round(box.top * 10) / 10}`,
-        sollMarker: farbe('var(--fnd-color-background-accent)'),
-        sollMarkerText: farbe('var(--fnd-color-on-accent)'),
+        texte,
       }
     })() : {}),
   }
@@ -199,10 +202,11 @@ function bewerte (f, ruhe, hover) {
       soll('Ring-Breite', px(hover.ringBreite) === px(hover.rahmenBreite), hover.ringBreite, hover.rahmenBreite)
       soll('Ring-Abstand', px(hover.ringAbstand) === -2 * px(hover.rahmenBreite), hover.ringAbstand, `${-2 * px(hover.rahmenBreite)}px`)
       soll('Flaeche', gleicheFarbe(hover.flaeche, ruhe.flaeche), hover.flaeche, `${ruhe.flaeche} (wie in Ruhe)`)
-      soll(`Marker in Ruhe (${ruhe.markerZiel})`, kanaele(ruhe.markerFarbe).a === 0, ruhe.markerFarbe, 'transparent')
-      soll(`Marker (${hover.markerZiel})`, hover.markerStrich.includes('underline') && gleicheFarbe(hover.markerFarbe, hover.sollMarker), `${hover.markerStrich} ${hover.markerFarbe}`, `underline ${hover.sollMarker}`)
-      soll(`Markertext (${hover.markerZiel})`, gleicheFarbe(hover.markerText, hover.sollMarkerText), hover.markerText, hover.sollMarkerText)
-      soll(`Marker ortsfest (${hover.markerZiel})`, hover.markerOrt === ruhe.markerOrt, hover.markerOrt, ruhe.markerOrt)
+      soll('Dachzeile oder Titel vorhanden', ruhe.texte.length > 0, ruhe.texte.length, '> 0')
+      ruhe.texte.forEach((r, i) => {
+        soll(`${r.name} ohne Marker`, hover.texte[i].bild === r.bild, hover.texte[i].bild, `${r.bild} (wie in Ruhe)`)
+        soll(`${r.name} ortsfest`, hover.texte[i].ort === r.ort, hover.texte[i].ort, r.ort)
+      })
       return abw
     }
     soll('Rahmen', gleicheFarbe(hover.rahmen, hover.sollRahmen), hover.rahmen, `${hover.sollRahmen} (border-control)`)
@@ -249,11 +253,11 @@ for (const f of FAELLE) {
     if (process.env.I27_ROH) console.log(JSON.stringify({ ruhe, hover }))
     const abw = bewerte(f, ruhe, hover)
     abweichungen += abw.length
-    console.log(`${abw.length ? '✗' : '✓'} ${f.id.padEnd(6)} ${f.seite}${f.probe ? ' (Probe)' : ''}`)
+    console.log(`${abw.length ? '✗' : '✓'} ${f.id.padEnd(15)} ${f.seite}${f.probe ? ' (Probe)' : ''}`)
     for (const z of abw) console.log(`    - ${z}`)
   } catch (e) {
     aufrufFehler = true
-    console.log(`✗ ${f.id.padEnd(6)} ${f.seite}: ${e.message}`)
+    console.log(`✗ ${f.id.padEnd(15)} ${f.seite}: ${e.message}`)
   }
 }
 await browser.close()
