@@ -37,12 +37,6 @@
   flex-direction: column;
   gap: var(--mod-story-overview-section-gap, var(--nc-story-overview-section-gap));
 
-  // 2.4.7: Beim Rueckwaerts-Tabben haelt das Ziel Abstand zur haftenden
-  // Kopfleiste, sonst liegen Filter und Kartentitel samt Fokusring darunter.
-  :is(a, button) {
-    scroll-margin-block: calc(var(--nc-nav-height) + var(--fnd-spacing-07)) var(--fnd-spacing-07);
-  }
-
   &__head-inner,
   &__feature,
   &__body,

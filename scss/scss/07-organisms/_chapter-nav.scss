@@ -222,6 +222,15 @@ body:has(.site-header.is-nav-hidden) .nc-chapter-nav {
 }
 
 // ---------------------------------------------------------------------------
+// Tastaturfokus neben der Kapitelleiste
+// ---------------------------------------------------------------------------
+// Beim Rueckwaerts-Tabben muss das Ziel unter BEIDEN Leisten frei stehen; die
+// Regel dazu steht in 02-generic/_reset.scss. Die Links der Leiste selbst
+// haften schon im Bild: Mit Abstand rollte jeder Tab-Schritt die Seite weiter.
+main:has(.nc-chapter-nav) { --_haftende-leiste: 56px; }
+.nc-chapter-nav__link { scroll-margin-block: 0; }
+
+// ---------------------------------------------------------------------------
 // Drucken
 // ---------------------------------------------------------------------------
 // Eine klebende Leiste auf Papier ist ein Streifen, der auf jeder Seite an
