@@ -23,6 +23,8 @@
 // Speichern (Arbeitsstand, Theme-Platz, Entwurf) werden sie nicht geschrieben.
 //
 // nc-avatar-border-color zusätzlich gelöscht (Entscheidung Frank 26.10.2026).
+// nc-card-hover-marker-* gelöscht: Der Textmarker beim Hover der Karte ist
+// entfernt (Entscheidung Frank 15.12.2026).
 //
 // Nicht gelöscht, weil JavaScript sie liest (neo-behaviors): nc-toast-
 // auto-dismiss-duration, nc-toast-max-visible, nc-toast-swipe-threshold,
@@ -31,7 +33,7 @@
 // Reines Modul (kein Vue, keine Tokens): läuft auch in Node-Werkzeugen.
 // ==========================================================================
 
-/** Die 56 gelöschten Komponenten-Tokens (ohne führendes --). */
+/** Die 60 gelöschten Komponenten-Tokens (ohne führendes --). */
 export const GELOESCHTE_TOKENS = new Set([
   'nc-accordion-padding-compact',
   'nc-accordion-padding-spacious',
@@ -46,6 +48,10 @@ export const GELOESCHTE_TOKENS = new Set([
   'nc-card-grid-cta-title-size',
   'nc-card-grid-cta-title-weight',
   'nc-card-header-padding',
+  'nc-card-hover-marker-bg',
+  'nc-card-hover-marker-color',
+  'nc-card-hover-marker-offset',
+  'nc-card-hover-marker-thickness',
   'nc-card-link-decoration',
   'nc-card-nav-color-hover',
   'nc-card-transition-duration',

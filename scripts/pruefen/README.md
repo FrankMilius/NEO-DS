@@ -367,20 +367,20 @@ npm run pruefen:link-signale -- --css styles.css [--nur link,karte,bento,events]
 
 Der Pixelvergleich sieht keine Hover-Zustände. Diese Prüfung fährt mit der
 Maus über einen Fließtext-Link (`/datenschutz`), eine navigierende Karte
-(`/loesungen`), eine Bento-Zelle und eine eingesetzte Events-Karte
-(`/musterseite-bauteile`) und vergleicht den berechneten Stil in Ruhe und
+in drei Formen (mit Dachzeile, ohne, mit Titel-Link), eine Bento-Zelle und
+eine eingesetzte Events-Karte und vergleicht den berechneten Stil in Ruhe und
 beim Hover mit Variante B „Fläche antwortet“: Strich 1,5 px / 0,25 em ohne
 Dickenwechsel, Lime-Fläche 20 %; Karten ohne Anheben, Schatten-Sprung und
 Leuchten, Rahmen `border-control`, Fläche plus 4 % Textfarbe. Übergänge aus,
 Bewegung an (unter `reduce` wäre das Anheben ohnehin weg). Ausgang 0 alles
 wie verlangt; ein Lauf dauert etwa 15 s. `I27_ROH=1` gibt die Rohwerte aus.
 
-Since 02.12.2026 the navigational card follows variant 12 "ink edge +
-highlighter" instead: edge `border-strong` at 2px (border plus an outline
-ring with offset −2 × border width), no tinted surface, lime highlighter
-behind the kicker (or the title when there is no kicker) with `on-accent`
-text, and the marked text must not move. Bento cell and events card are
-still checked against "surface responds".
+Die navigierende Karte folgt stattdessen der „Tintenkante“: Rahmen
+`border-strong` in 2 px (Rahmen plus Outline-Ring mit Abstand −2 ×
+Rahmenbreite), keine getönte Fläche. Der Textmarker aus Variante 12
+(02.12.2026) ist seit 15.12.2026 entfernt; die Prüfung verlangt, dass
+Dachzeile und Titel beim Hover aussehen wie in Ruhe und nicht wandern.
+Bento-Zelle und Events-Karte bleiben bei „Fläche antwortet“.
 
 Befund 29.11.2026: In Rastern mit Einblenden gewinnt `.is-revealed > .nc-card
 { transform: translateY(0) }` gegen das Anheben — dort hob sich auf der

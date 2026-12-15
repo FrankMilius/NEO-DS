@@ -1,6 +1,6 @@
 // AUTO-GENERATED from data/design-tokens.json — DO NOT EDIT DIRECTLY.
 // Token Contract v2.0.0 — Theme Configurator App Data Model
-// Generated: 2026-12-14
+// Generated: 2026-12-15
 
 // ==========================================================================
 // NEO Theme Configurator — Token Data Model (Generated)
@@ -5359,11 +5359,7 @@ export const componentTokenGroups = [
         "label": "Interaktiv",
         "tokenIds": [
           "nc-card-hover-border",
-          "nc-card-nav-hover-border",
-          "nc-card-hover-marker-bg",
-          "nc-card-hover-marker-color",
-          "nc-card-hover-marker-thickness",
-          "nc-card-hover-marker-offset"
+          "nc-card-nav-hover-border"
         ]
       },
       {
@@ -5851,34 +5847,6 @@ export const componentTokenGroups = [
         "type": "color",
         "group": "interactive",
         "ref": "border-strong"
-      },
-      {
-        "id": "nc-card-hover-marker-bg",
-        "label": "Highlighter Surface",
-        "type": "color",
-        "group": "interactive",
-        "ref": "background-accent"
-      },
-      {
-        "id": "nc-card-hover-marker-color",
-        "label": "Highlighter Text",
-        "type": "color",
-        "group": "interactive",
-        "ref": "on-accent"
-      },
-      {
-        "id": "nc-card-hover-marker-thickness",
-        "label": "Highlighter Thickness",
-        "type": "size",
-        "group": "interactive",
-        "default": "1.15em"
-      },
-      {
-        "id": "nc-card-hover-marker-offset",
-        "label": "Highlighter Offset",
-        "type": "size",
-        "group": "interactive",
-        "default": "-0.95em"
       },
       {
         "id": "nc-card-link-hover-decoration",

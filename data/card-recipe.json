@@ -3,7 +3,7 @@
   "meta": {
     "schemaVersion": "3.1.0",
     "component": "card",
-    "version": "3.7.0",
+    "version": "3.8.0",
     "status": "stable",
     "tags": [
       "container",
@@ -17,6 +17,12 @@
       "docs": "/docs/card-docs"
     },
     "changelog": [
+      {
+        "version": "3.8.0",
+        "changes": [
+          "15.12.2026 (Entscheidung Frank): Der Textmarker beim Hover der navigierenden Karte (3.6.0, Variante 12) ist entfernt. Dachzeile und Titel bleiben beim Hover wie in Ruhe, das Signal traegt allein die Tintenkante (--nc-card-nav-hover-border, 2 px). Entfernte Tokens: --nc-card-hover-marker-bg, --nc-card-hover-marker-color, --nc-card-hover-marker-thickness, --nc-card-hover-marker-offset. Die Hervorhebung durch die Redaktion (<mark>) ist davon nicht betroffen."
+        ]
+      },
       {
         "version": "3.7.0",
         "changes": [
@@ -841,10 +847,6 @@
         "tokens": [
           "nc-card-hover-border",
           "nc-card-nav-hover-border",
-          "nc-card-hover-marker-bg",
-          "nc-card-hover-marker-color",
-          "nc-card-hover-marker-thickness",
-          "nc-card-hover-marker-offset",
           "nc-card-link-hover-decoration"
         ]
       },
