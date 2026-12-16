@@ -44,7 +44,20 @@
 
 /* >>> aufgenommen: testimonial */
 figure.nc-testimonial {
+  min-width: 0;
   margin: 0;
+}
+
+.nc-testimonial__quote {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  hyphenate-limit-chars: 20 6 6;
+}
+
+// Handy: Name bleibt neben dem Porträt und bricht selbst um; neben einem
+// breiten Logo fehlt der Platz (8.5rem), dort rutscht er darunter
+@include mobile-only {
+  .nc-testimonial__meta { flex: 1 1 8.5rem; min-width: 0; overflow-wrap: anywhere; }
 }
 
 .nc-testimonial__quote {

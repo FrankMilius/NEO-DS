@@ -386,32 +386,3 @@
   &--error { @include input-error; }
   &--success { @include input-success; }
 }
-
-// Legacy Select Wrapper (backward-compat)
-.select-wrapper {
-  position: relative;
-
-  .select-toggle {
-    @include form-control-base;
-    @include form-control-size('lg');
-    display: flex;
-    align-items: center;
-    gap: var(--fnd-spacing-02);
-    border: none;
-    cursor: pointer;
-    background-color: var(--fnd-color-background-secondary);
-
-    &:hover {
-      background-color: var(--fnd-color-background-tertiary);
-    }
-
-    .select-toggle-text {
-      color: var(--mod-input-color, var(--nc-input-color));
-    }
-
-    .icon {
-      margin: 0;
-      color: var(--mod-input-icon-color, var(--nc-input-icon-color));
-    }
-  }
-}

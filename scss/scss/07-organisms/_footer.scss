@@ -260,79 +260,6 @@ footer {
   }
   
   // ---------------------------------------------------------------------------
-  // Footer Images Section
-  // ---------------------------------------------------------------------------
-  
-  .footer-images-section {
-    overflow: hidden;
-    padding-top: var(--fnd-spacing-11);
-    @include flex-between;
-    align-items: flex-end;
-    width: 100%;
-    color: var(--fnd-color-border-secondary);
-    
-    .icon-logo {
-      width: auto;
-      height: auto;
-      padding-bottom: 6px;
-      padding-left: 2px;
-      
-      svg {
-        width: 90.88px;
-        height: auto;
-        
-        @include tablet-up {
-          width: 156px;
-          margin-bottom: 6px;
-        }
-        
-        @include desktop-up {
-          width: 308px;
-          margin-bottom: 0;
-        }
-      }
-    }
-    
-    .icon-brand-imagotype {
-      width: 204px;
-      height: 72px;
-      margin-top: 8px;
-      display: flex;
-      position: relative;
-      
-      @include tablet-up {
-        margin-top: 24px;
-        height: 140px;
-      }
-      
-      @include desktop-up {
-        margin-top: 26px;
-        height: 240px;
-      }
-      
-      svg {
-        width: 204px;
-        height: auto;
-        aspect-ratio: var(--fnd-media-ratio-1-1);
-        position: absolute;
-        top: 0;
-        
-        @include tablet-up {
-          width: 370px;
-          right: 0;
-          margin-right: 16px;
-        }
-        
-        @include desktop-up {
-          width: 600px;
-          right: 12px;
-          top: 34px;
-        }
-      }
-    }
-  }
-  
-  // ---------------------------------------------------------------------------
   // Footer Form Section
   // ---------------------------------------------------------------------------
   
@@ -345,25 +272,6 @@ footer {
   @include desktop-up {
     .footer-form-section {
       width: grid-columns(5);
-    }
-  }
-  
-  // ---------------------------------------------------------------------------
-  // Select Wrapper (in Footer)
-  // ---------------------------------------------------------------------------
-  
-  .select-wrapper .select-toggle {
-    height: 48px;
-    padding: var(--fnd-spacing-02) var(--fnd-spacing-04);
-    gap: var(--fnd-spacing-01);
-
-    .select-toggle-text {
-      color: var(--fnd-color-text-primary);
-    }
-
-    .icon {
-      margin: 0;
-      color: var(--fnd-color-text-secondary);
     }
   }
 }
@@ -891,4 +799,33 @@ footer {
   background-color: transparent;
   opacity: var(--fnd-opacity-high);
   text-decoration: underline;
+}
+
+// Handy: Links ab 44 px hoch, Spaltenlinks zu zweit nebeneinander — die
+// Fußzeile wird dadurch nicht länger (Feinschliff G08, 16.12.2026)
+@include mobile-only {
+  .nc-footer__link,
+  .nc-footer__contact-link,
+  .nc-footer__social-link,
+  .nc-footer__legal-links a,
+  .nc-footer__newsletter-form .nc-button {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+  }
+
+  .nc-footer__social-link {
+    min-inline-size: 44px;
+    margin-inline: -10px;
+  }
+
+  .nc-footer__legal-links { row-gap: 0; }
+
+  .nc-footer .nc-footer__links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--fnd-spacing-04);
+
+    > li { margin: 0; }
+  }
 }

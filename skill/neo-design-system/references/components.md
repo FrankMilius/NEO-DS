@@ -1,7 +1,7 @@
 # NEO Design System — Komponenten
 
 GENERIERT von `scripts/build-skill-references.js` aus `scss/scss/`.
-Nicht von Hand aendern. Quelle: WEBSITE26 @ 5f5b95c5
+Nicht von Hand aendern. Quelle: WEBSITE26 @ f46f3aec
 
 Aufgefuehrt sind die BEM-Wurzelklassen je Komponente. Modifier (`--variante`)
 und Elemente (`__teil`) sind zusammengefasst, damit die Liste lesbar bleibt.
@@ -135,7 +135,7 @@ und Elemente (`__teil`) sind zusammengefasst, damit die Liste lesbar bleibt.
 | `feature-accordion` | `.nc-feature-accordeon` | – |
 | `feature-list` | `.nc-button .nc-device .nc-feature-list .nc-media-frame` | `--check --media-left --media-right --valign-bottom --valign-middle --valign-top` |
 | `fieldset` | `.nc-checkbox-group .nc-fieldset .nc-form-field .nc-radio-group` | `--borderless --card --compact --disabled --legend-center --loose` |
-| `footer` | `.nc-footer` | `--2-col --3-col --4-col` |
+| `footer` | `.nc-button .nc-footer` | `--2-col --3-col --4-col` |
 | `form-actions` | `.nc-button .nc-form-actions` | `--bordered --center --end --spread --stacked --start` |
 | `form-block` | `.nc-form-block` | `--text-bottom --text-left --text-right --text-top` |
 | `form-section` | `.nc-form-divider .nc-form-field .nc-form-section` | `--bordered --compact` |

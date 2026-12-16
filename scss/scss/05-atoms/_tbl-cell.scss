@@ -69,6 +69,10 @@ th[scope="row"] .nc-tbl-cell__sub {
   background: none;
   border: none;
   padding: var(--nc-tbl-cell-info-btn-padding);
+  // Klickfläche 44 px, der Platz in der Zeile bleibt 20 px (Feinschliff G08)
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  margin: -12px;
   cursor: pointer;
   // Ruhe: text-tertiary deckend (ab 4,59:1, auf Streifenzeilen). Bis 08.10.2026
   // stand hier zusaetzlich opacity-muted (0,6) — das Symbol, das einzige

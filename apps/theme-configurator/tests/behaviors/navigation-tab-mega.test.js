@@ -320,6 +320,21 @@ describe('navigation-tab-mega: mobiler Drawer', () => {
     for (const e of ev) passtZumRecipe(ID, e)
   })
 
+  it('offener Drawer sperrt main und footer; schliessen gibt nur die eigene Sperre frei', () => {
+    const main = document.createElement('main')
+    const fuss = document.createElement('footer')
+    const fremd = document.createElement('footer')
+    fremd.setAttribute('inert', '')
+    const d = mobil()
+    document.body.append(main, fuss, fremd)
+    d.burger.click()
+    expect([main, fuss, fremd].map((e) => e.hasAttribute('inert'))).toEqual([true, true, true])
+    expect(d.kopf.closest('[inert]')).toBe(null)
+    taste(d.drawer, 'Escape')
+    expect([main, fuss, fremd].map((e) => e.hasAttribute('inert'))).toEqual([false, false, true])
+    for (const e of [main, fuss, fremd]) e.remove()
+  })
+
   it('inert: geschlossener Drawer und verschobene Bildschirme sind nicht bedienbar', () => {
     const d = mobil()
     const screens = d.$$('.m-screen')

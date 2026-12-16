@@ -26,6 +26,8 @@
   gap: var(--fnd-spacing-10);
   padding-block: var(--fnd-spacing-10);
   align-items: start;
+
+  > * { min-width: 0; }
 }
 
 // ---------------------------------------------------------------------------

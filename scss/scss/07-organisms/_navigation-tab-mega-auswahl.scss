@@ -228,8 +228,30 @@ $_d: '.m-drawer#{$_a}';
    Sprache, Erscheinungsbild, Trenner und CTA weg) */
 #{$_k}:is(.is-ohne-cta, .is-mobil) :is(.nav-auswahl__trenner, .nav-auswahl__cta),
 #{$_k}.is-mobil :is(.nav-auswahl__menue, .hdr-menu) { display: none; }
-#{$_k}:is(.is-ohne-cta, .is-mobil) .nav-auswahl__aktionen { margin-inline-end: -8px; }
+#{$_k}:is(.is-ohne-cta, .is-mobil) .nav-auswahl__aktionen { margin-inline-end: calc((20px - var(--a-ih)) / 2); }
 #{$_k}.is-mobil .nav-auswahl__symbol--menue { display: inline-flex; }
+// Klickflächen ab 44 px (Feinschliff G08, 16.12.2026)
+#{$_k}.is-mobil { --a-ih: 44px; }
+#{$_a} .nav-auswahl__logo { min-block-size: var(--a-ih); }
+#{$_d} .lang-switch button { min-block-size: 44px; min-inline-size: 44px; }
+// Kurzer Weg zur Demo neben dem Menüknopf, ab 360 px (Feinschliff G03)
+#{$_a} .nav-auswahl__demo { display: none; }
+@media (min-width: 360px) {
+  #{$_k}.is-mobil .nav-auswahl__demo {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--a-ih);
+    padding-inline: 14px;
+    border-radius: var(--a-r);
+    background: var(--nc-nav-auswahl-cta-bg);
+    color: var(--nc-nav-auswahl-cta-fg);
+    font-size: .875rem;
+    font-weight: var(--fnd-font-weight-semibold);
+    text-decoration: none;
+
+    &:focus-visible { outline: 2px solid var(--a-st); outline-offset: 2px; }
+  }
+}
 #{$_k}.is-mobil .nav-auswahl__leiste { grid-template-columns: 1fr auto; }
 #{$_k}.is-mobil .nav-auswahl__aktionen { grid-column: 2; }
 
@@ -753,7 +775,7 @@ html.nav-auswahl-gesperrt { overflow: hidden; }
   outline: var(--nav-focus-width) solid var(--nav-focus-ring);
   outline-offset: calc(var(--nav-focus-offset) * -1);
 }
-#{$_d} .m-back { border-radius: var(--a-r); }
+#{$_d} .m-back { min-block-size: 44px; border-radius: var(--a-r); }
 
 // Sprache: gewählte in Medien-Grün (Fläche wie ein offener Punkt) und kräftiger
 #{$_d} .lang-switch { border-color: var(--a-linie); border-radius: var(--a-r); }

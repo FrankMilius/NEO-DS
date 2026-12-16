@@ -202,9 +202,13 @@
       line-height: var(--lh-snug);
       letter-spacing: var(--fnd-tracking-snug);
 
+      // Lange Wörter brechen, statt die Seite aufzuziehen (Feinschliff G09)
       p {
         margin: 0;
         font: inherit;
+        overflow-wrap: anywhere;
+        hyphens: auto;
+        hyphenate-limit-chars: 20 6 6;
       }
     }
 

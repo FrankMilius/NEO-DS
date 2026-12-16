@@ -2684,6 +2684,15 @@
       );
       const drawer2 = ziel(burger);
       const bereiche = () => drawer2 ? [wurzel, drawer2] : [wurzel];
+      let gesperrt2 = (
+        /** @type {Element[]} */
+        []
+      );
+      const sperreSeite = (an) => {
+        for (const e of gesperrt2) e.removeAttribute("inert");
+        gesperrt2 = an ? [...dok.querySelectorAll("main, footer")].filter((e) => !e.contains(wurzel) && !e.contains(drawer2) && !wurzel.contains(e) && !(drawer2 == null ? void 0 : drawer2.contains(e)) && !e.hasAttribute("inert")) : [];
+        for (const e of gesperrt2) e.setAttribute("inert", "");
+      };
       let offen = (
         /** @type {HTMLElement|null} */
         null
@@ -2916,6 +2925,7 @@
         if (!drawer2 || !burger || drawerOffen() === an) return;
         if (!an && drawer2.contains(dok.activeElement)) fokus(burger);
         drawer2.classList.toggle("is-open", an);
+        sperreSeite(an);
         burger.setAttribute("aria-expanded", String(an));
         burger.setAttribute("aria-label", an ? burger.dataset.labelOffen || "Menü schließen" : burger.dataset.labelZu || "Menü öffnen");
         const svg = burger.querySelector("svg");
@@ -3114,7 +3124,7 @@
         const VERSTECKT = "is-nav-hidden";
         let zuletzt = fenster.scrollY || 0;
         let wartet = false;
-        const gesperrt2 = () => wurzel.contains(dok.activeElement) || !!wurzel.querySelector('[aria-expanded="true"], .is-open') || drawerOffen();
+        const gesperrt3 = () => wurzel.contains(dok.activeElement) || !!wurzel.querySelector('[aria-expanded="true"], .is-open') || drawerOffen();
         const setze = (an) => {
           if (wurzel.classList.contains(VERSTECKT) === an) return;
           wurzel.classList.toggle(VERSTECKT, an);
@@ -3127,7 +3137,7 @@
             zuletzt = y;
             return;
           }
-          if (gesperrt2() || y <= OBEN_FREI) {
+          if (gesperrt3() || y <= OBEN_FREI) {
             setze(false);
             zuletzt = y;
             return;
@@ -3157,6 +3167,7 @@
         for (const u of uhren) fenster.clearTimeout(u);
         uhren.clear();
         drawer2 == null ? void 0 : drawer2.removeAttribute("inert");
+        sperreSeite(false);
         for (const s of bildschirme()) s.removeAttribute("inert");
       });
     }

@@ -68,7 +68,8 @@ body {
 // ---------------------------------------------------------------------------
 
 [id] {
-  scroll-margin-block-start: calc(var(--nav-height) + var(--anchor-nav-height, 0px));
+  // Kopfleiste plus Luft: das Ziel steht frei statt an der Kante (Feinschliff G07)
+  scroll-margin-block-start: calc(var(--nc-nav-height) + var(--anchor-nav-height, 0px) + var(--_haftende-leiste, 0px) + var(--fnd-spacing-07));
 }
 
 // 2.4.11 Focus Not Obscured: Beim Rueckwaerts-Tabben scrollt der Browser das

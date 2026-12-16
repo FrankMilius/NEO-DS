@@ -39,7 +39,7 @@
 /// Basis-Styling fuer das Form-Label.
 @mixin form-label-base {
   display: flex;
-  align-items: baseline;
+  align-items: center; // mit fester Mindesthöhe: Felder einer Reihe stehen gleich (G31)
   gap: var(--fnd-spacing-01);
   margin-bottom: var(--mod-form-label-gap, var(--nc-form-label-gap));
   font-size: var(--mod-form-label-font-size, var(--nc-form-label-font-size));

@@ -102,7 +102,15 @@
   font-size: var(--nc-role-text);
   line-height: 1.55;
   max-width: min(100%, 52ch);
+  min-width: 0;
+  overflow-wrap: anywhere;
   text-wrap: pretty;
+
+  // nur überlange Wörter trennen; alle übrigen brechen wie bisher um
+  @include mobile-only {
+    hyphens: auto;
+    hyphenate-limit-chars: 20 6 6;
+  }
 }
 
 .nc-feature-list__items-host {

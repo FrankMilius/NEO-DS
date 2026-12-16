@@ -45,6 +45,7 @@
 }
 
 .nc-section-header__title {
+  overflow-wrap: anywhere;
   --_block-size: var(--nc-section-header-title-font-size);   // Weiche für die Block-Typografie (R14, 21.10.2026)
   font-size: var(--_block-size);
   --_block-weight: var(--nc-section-header-title-font-weight);   // Weiche für die Block-Typografie (R14, 21.10.2026)
@@ -60,6 +61,7 @@
 }
 
 .nc-section-header__subtitle {
+  overflow-wrap: anywhere;
   --_block-size: var(--nc-section-header-subtitle-font-size);   // Weiche für die Block-Typografie (R14, 21.10.2026)
   font-size: var(--_block-size);
   --_block-lh: var(--nc-section-header-subtitle-line-height);   // Weiche für die Block-Typografie (R14, 21.10.2026)
