@@ -25,6 +25,8 @@
 // nc-avatar-border-color zusätzlich gelöscht (Entscheidung Frank 26.10.2026).
 // nc-card-hover-marker-* gelöscht: Der Textmarker beim Hover der Karte ist
 // entfernt (Entscheidung Frank 15.12.2026).
+// nc-hero-ww-glow-* und nc-hero-ww-accent-alt gelöscht: Der Lichtschein
+// hinter den Screens im Hero ist entfernt (Entscheidung Frank 15.12.2026).
 //
 // Nicht gelöscht, weil JavaScript sie liest (neo-behaviors): nc-toast-
 // auto-dismiss-duration, nc-toast-max-visible, nc-toast-swipe-threshold,
@@ -33,7 +35,7 @@
 // Reines Modul (kein Vue, keine Tokens): läuft auch in Node-Werkzeugen.
 // ==========================================================================
 
-/** Die 60 gelöschten Komponenten-Tokens (ohne führendes --). */
+/** Die 64 gelöschten Komponenten-Tokens (ohne führendes --). */
 export const GELOESCHTE_TOKENS = new Set([
   'nc-accordion-padding-compact',
   'nc-accordion-padding-spacious',
@@ -66,6 +68,10 @@ export const GELOESCHTE_TOKENS = new Set([
   'nc-hero-padding-inline',
   'nc-hero-tom-kicker-tracking',
   'nc-hero-tom-kicker-transform',
+  'nc-hero-ww-accent-alt',
+  'nc-hero-ww-glow-blur',
+  'nc-hero-ww-glow-duration',
+  'nc-hero-ww-glow-opacity',
   'nc-input-borderless-underline-focus',
   'nc-input-filled-underline-color-focus',
   'nc-item-transition',
