@@ -1,7 +1,7 @@
 {
   "$schema": "../data/component-spec-schema.json",
   "component": "section-header",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "status": "stable",
   "layer": "molecule",
   "tags": [
@@ -90,6 +90,24 @@
           "cssModifier": "nc-section-header--flush",
           "default": false,
           "label": "flush"
+        }
+      ]
+    },
+    "leadLength": {
+      "label": "Einleitungslaenge",
+      "description": "Laenge der Einleitung. Die Vorlage zaehlt die Zeichen und setzt die Klasse an der Einleitung.",
+      "values": [
+        {
+          "value": "short",
+          "cssModifier": null,
+          "default": false,
+          "label": "short"
+        },
+        {
+          "value": "long",
+          "cssModifier": null,
+          "default": false,
+          "label": "long"
         }
       ]
     }

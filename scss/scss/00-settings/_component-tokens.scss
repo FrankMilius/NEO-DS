@@ -66,6 +66,28 @@
 // ---------------------------------------------------------------------------
 :root,
 :where(.neo-light-theme, .neo-dark-theme, .customer-light-theme, .customer-dark-theme) {
+  // --- Textrollen der Website (16.12.2026) ---
+  // Neun Rollen, fliessend von 320 bis 1920 px. Jede hat einen rem-Anteil und
+  // folgt damit der Schriftgroesse und dem Zoom des Browsers (WCAG 1.4.4).
+  // Komponenten nehmen die Rolle, nicht die Stufe der Skala: Die Skala endet
+  // bei 1400 px und kennt keine Aufgabe, die Rollen schon.
+  --nc-role-page:       clamp(2.125rem, 1.65rem + 2.375vw, 4.5rem);    // 34 -> 72  Seitentitel (H1)
+  --nc-role-page-long:  clamp(2rem, 1.725rem + 1.375vw, 3.375rem);     // 32 -> 54  Seitentitel ueber 50 Zeichen
+  --nc-role-chapter:    clamp(1.75rem, 1.475rem + 1.375vw, 3.125rem);  // 28 -> 50  H2, die mehrere Abschnitte einleitet
+  --nc-role-section:    clamp(1.5625rem, 1.375rem + .9375vw, 2.5rem);  // 25 -> 40  H2
+  --nc-role-block:      clamp(1.25rem, 1.175rem + .375vw, 1.625rem);   // 20 -> 26  H3, Karte
+  --nc-role-small:      clamp(1.125rem, 1.1rem + .125vw, 1.25rem);     // 18 -> 20  Akkordeon, Reiter, H4
+  --nc-role-lead:       clamp(1.125rem, 1.075rem + .25vw, 1.375rem);   // 18 -> 22  Einleitung
+  --nc-role-text:       clamp(1rem, .975rem + .125vw, 1.125rem);       // 16 -> 18  Text
+  --nc-role-meta:       clamp(.875rem, .85rem + .125vw, 1rem);         // 14 -> 16  Zeitraum, Marke, Feldname
+  --nc-role-kicker:     clamp(.875rem, .8625rem + .0625vw, .9375rem);  // 14 -> 15  Dachzeile
+
+  // Abstaende zwischen den Rollen: innen eng, aussen weit.
+  --nc-role-gap-tight:   clamp(.5rem, .45rem + .25vw, .75rem);   //  8 -> 12  Dachzeile -> Titel
+  --nc-role-gap-medium:  clamp(.75rem, .65rem + .5vw, 1.25rem);  // 12 -> 20  Titel -> Einleitung
+  --nc-role-gap-head:    clamp(1rem, .85rem + .75vw, 1.75rem);   // 16 -> 28  Seitentitel -> Einleitung
+  --nc-role-gap-content: clamp(2rem, 1.7rem + 1.5vw, 3.5rem);    // 32 -> 56  Kopf -> Inhalt
+
   // ── Typografie-Rollen (Type Ramp) ──────────────────────────────────────
   // Disziplinierte Nutzung der Fluid-Skala (--fs-*) ueber ein kleines Rollen-
   // Set. Komponenten konsumieren NUR diese Rollen, keine rohen --fs-*.
@@ -273,7 +295,7 @@
   --nc-card-shadow-hover: var(--nc-card-shadow);
 
   // -- Card: Header --
-  --nc-card-header-gap: var(--fnd-spacing-02);
+  --nc-card-header-gap: var(--nc-role-gap-tight);
 
   // -- Card: Content --
   --nc-card-content-padding: var(--fnd-spacing-06);
@@ -282,7 +304,7 @@
   --nc-card-footer-padding: 0 var(--fnd-spacing-06) var(--fnd-spacing-06);
   --nc-card-footer-gap: var(--fnd-spacing-03);
 
-  // -- Card: Label (Dachzeile UND Footer-Label) --
+  // -- Card: Label (Dachzeile; das Footer-Label hat seit 16.12.2026 eigene Werte) --
   //
   // EIN Satz fuer beide. Die Karte hat oben und unten je eine Meta-Zeile;
   // sie rahmen den Inhalt und gehoeren derselben Ebene an. Vorher liefen sie
@@ -296,26 +318,30 @@
   // vorbehalten, wo sie Bedeutung traegt. Ohne Versalien traegt auch
   // --nc-mono-tracking-code (.06em) statt des Versal-Trackings (.12em).
   --nc-card-label-family:   var(--font-mono);
-  --nc-card-label-size:     var(--nc-mono-label-size);   // 14 -> 16px
+  --nc-card-label-size:     var(--nc-role-kicker);   // 14 -> 16px
   --nc-card-label-weight:   var(--nc-mono-label-weight); // 500
-  --nc-card-label-tracking: var(--nc-mono-tracking-code);
+  --nc-card-label-tracking: .01em;
   --nc-card-label-transform: none;
   --nc-card-label-color:    var(--fnd-color-text-secondary);
+
+  // -- Card: Weiterlesen im Fuss (Link, keine Dachzeile) --
+  --nc-card-footer-label-size:   var(--nc-role-text);
+  --nc-card-footer-label-weight: var(--fnd-font-weight-semibold);
 
   // -- Card: Title --
   // Eine Stufe UNTER der Section-Headline. Vorher heading-m — identisch mit
   // --nc-section-header-title-font-size, wodurch Kartentitel und
   // Section-Ueberschrift typografisch ununterscheidbar waren
   // (Block-Harmonisierungs-Audit, Dimension „Skala").
-  --nc-card-title-font-size: var(--nc-block-subtitle-size, var(--fs-xl));
+  --nc-card-title-font-size: var(--nc-block-subtitle-size);
   --nc-card-title-font-weight: var(--fnd-font-weight-semibold);
   --nc-card-title-color: var(--fnd-color-text-primary);
-  --nc-card-title-line-height: var(--lh-heading); // kanonisch x1.15 (war 1.3)
+  --nc-card-title-line-height: var(--nc-block-subtitle-lh); // kanonisch x1.15 (war 1.3)
 
   // -- Card: Description --
-  --nc-card-description-font-size: var(--fnd-typography-paragraph-m-font-size);
+  --nc-card-description-font-size: var(--nc-role-text);
   --nc-card-description-color: var(--fnd-color-text-secondary);
-  --nc-card-description-line-height: var(--lh-body); // kanonisch x1.6 (war 1.5)
+  --nc-card-description-line-height: 1.55; // kanonisch x1.6 (war 1.5)
 
   // -- Card: Border --
   --nc-card-border-width: var(--fnd-border-width-xs);
@@ -582,7 +608,7 @@
   // ---------------------------------------------------------------------------
 
   // Fest statt mitwachsend (I24)
-  --nc-form-hint-font-size: 0.8125rem;                         // 13px
+  --nc-form-hint-font-size: .875rem;                         // 14px
   --nc-form-hint-color: var(--fnd-color-text-secondary);
   --nc-form-hint-gap: var(--fnd-spacing-01);                   // 4px
   --nc-form-hint-link-color: var(--fnd-color-interactive-default);
@@ -594,7 +620,7 @@
   // ---------------------------------------------------------------------------
 
   // Fest statt mitwachsend (I24)
-  --nc-form-error-font-size: 0.8125rem;                        // 13px
+  --nc-form-error-font-size: .875rem;                        // 14px
   --nc-form-error-font-weight: var(--fnd-font-weight-semibold);
   // Schrift braucht die Text-Rollen (AA): feedback-danger ist Stufe 500 und
   // erreicht als Schrift nur ~3:1 (Befund 29.09.2026).
@@ -990,7 +1016,7 @@
   --nc-drawer-overlay-bg:       var(--nc-dialog-overlay-bg, var(--fnd-color-background-overlay));
 
   // Header
-  --nc-drawer-title-font-size:  var(--nc-block-headline-size); // Blockstufe, wie bisher sichtbar (R14, 21.10.2026)
+  --nc-drawer-title-font-size:  var(--nc-type-heading-l-size); // Blockstufe, wie bisher sichtbar (R14, 21.10.2026)
   --nc-drawer-title-font-weight: var(--nc-block-headline-weight); // Blockstufe, wie bisher sichtbar (R14, 21.10.2026)
   --nc-drawer-title-color:      var(--nc-dialog-title-color, var(--fnd-color-text-primary));
   --nc-drawer-desc-font-size:   var(--nc-dialog-description-font-size, var(--fnd-typography-paragraph-m-font-size));
@@ -1122,8 +1148,8 @@
   // Zwei Familien fuer zwei Ueberschriftenebenen lesen sich ausserdem nicht als
   // Hierarchie, sondern als zwei Systeme. Ueberschrift ist --font-heading.
   --nc-accordion-trigger-family:    var(--font-heading);
-  --nc-accordion-trigger-size:      var(--nc-type-heading-s-size);
-  --nc-accordion-trigger-lh:        var(--lh-snug);
+  --nc-accordion-trigger-size:      var(--nc-role-small);
+  --nc-accordion-trigger-lh:        1.3;
   --nc-accordion-trigger-tracking:  var(--fnd-tracking-snug);
 
   // Etikett ueber dem Ausloeser — dieselbe Sprache wie jedes Etikett im System.
@@ -1136,7 +1162,7 @@
 
   // Der Zeilenabstand des Inhalts folgt dem Lead daneben, nicht dem Vorgabewert
   // des Bauteils — sonst laufen zwei Fliesstexte im selben Block verschieden.
-  --nc-accordion-content-lh:        var(--lh-body);
+  --nc-accordion-content-lh:        1.55;
   --nc-accordion-content-measure:   62ch;
 
   // Der Zwischenraum, um den das Zeichen im Bund haengt (bei den buendigen
@@ -1182,7 +1208,7 @@
   --nc-accordion-padding-compact-inline: var(--fnd-spacing-04);
   --nc-accordion-padding-spacious-block:  var(--fnd-spacing-06);
   --nc-accordion-padding-spacious-inline: var(--fnd-spacing-07);
-  --nc-accordion-content-font-size: var(--fnd-typography-paragraph-m-font-size);
+  --nc-accordion-content-font-size: var(--nc-role-text);
   --nc-accordion-content-font-size-compact: var(--fnd-typography-paragraph-s-font-size);
 
   // Separated & Elevated Varianten
@@ -2228,10 +2254,10 @@
   // -- Table Title Bar (oberhalb Toolbar/Tabelle) --
   --nc-dt-title-bar-padding:        var(--fnd-spacing-04) var(--fnd-spacing-04) 0; // 16px 16px 0
   --nc-dt-title-bar-gap:            var(--fnd-spacing-02);                   // 8px — ref(card.header.gap)
-  --nc-dt-title-font-size:          var(--nc-block-subtitle-size); // Blockstufe, wie bisher sichtbar (R14, 21.10.2026)
+  --nc-dt-title-font-size:          var(--fs-xl); // Blockstufe, wie bisher sichtbar (R14, 21.10.2026)
   --nc-dt-title-font-weight:        var(--nc-block-subtitle-weight); // Blockstufe, wie bisher sichtbar (R14, 21.10.2026)
   --nc-dt-title-color:              var(--fnd-color-text-primary);           // ref(card.title.color)
-  --nc-dt-title-line-height:        var(--nc-block-headline-lh); // Blockstufe, wie bisher sichtbar (R14, 21.10.2026)
+  --nc-dt-title-line-height:        var(--lh-heading); // Blockstufe, wie bisher sichtbar (R14, 21.10.2026)
   --nc-dt-description-font-size:    var(--fnd-typography-paragraph-m-font-size);
   --nc-dt-description-color:        var(--fnd-color-text-secondary);         // ref(card.desc.color)
   --nc-dt-description-line-height:  var(--lh-body);                          // ref(card.desc.lh) x1.6
@@ -2259,10 +2285,10 @@
   --nc-table-header-color: var(--fnd-color-text-inverse);
   // Spaltenkoepfe benennen Daten, sie sind keine Daten — Mono-Meta-Label.
   --nc-table-header-font-family: var(--font-mono);
-  --nc-table-header-font-size: var(--nc-mono-label-size-sm);
+  --nc-table-header-font-size: var(--nc-role-meta);
   --nc-table-header-font-weight: var(--nc-mono-label-weight);
-  --nc-table-header-letter-spacing: var(--nc-mono-tracking-caps);
-  --nc-table-header-text-transform: uppercase;
+  --nc-table-header-letter-spacing: 0;
+  --nc-table-header-text-transform: none;
 
   // -- Cell Padding (3 Density-Stufen) --
   --nc-table-cell-padding-compact: var(--fnd-spacing-02) var(--fnd-spacing-03);
@@ -2659,7 +2685,7 @@
   --nc-empty-state-icon-color:      var(--fnd-color-text-tertiary);
 
   // Text
-  --nc-empty-state-title-size:      var(--nc-block-subtitle-size); // Blockstufe, wie bisher sichtbar (R14, 21.10.2026)
+  --nc-empty-state-title-size:      var(--fs-xl); // Blockstufe, wie bisher sichtbar (R14, 21.10.2026)
   --nc-empty-state-title-weight:    var(--nc-block-subtitle-weight); // Blockstufe, wie bisher sichtbar (R14, 21.10.2026)
   --nc-empty-state-title-color:     var(--fnd-color-text-primary);
   --nc-empty-state-desc-size:       var(--fs-sm);
@@ -2892,7 +2918,7 @@
   --nc-timeline-title-color:      var(--fnd-color-text-primary);
   --nc-timeline-desc-size:        var(--fs-sm);
   --nc-timeline-desc-color:       var(--fnd-color-text-secondary);
-  --nc-timeline-time-size:        var(--fs-xs);
+  --nc-timeline-time-size:        var(--nc-role-meta);
   --nc-timeline-time-color:       var(--fnd-color-text-tertiary);
   --nc-timeline-time-weight:      var(--fnd-font-weight-regular);
 
@@ -2931,16 +2957,16 @@
   // die 4.5:1-Grenze (warning kippt ab 9%, success schafft sie gar nicht).
   --nc-timeline-badge-tint:       8%;
   --nc-timeline-badge-radius:     var(--fnd-radius-sm);
-  --nc-timeline-badge-size:       var(--fs-2xs);
+  --nc-timeline-badge-size:       var(--nc-role-meta);
 
   --nc-timeline-phase-color:      var(--fnd-color-text-tertiary);
   // Einleitung in Textfarbe statt Akzentgruen, eine Stufe kleiner; Liste
   // darunter (Iteration 1, 22.11.2026: Titel 24 / Einleitung 16 / Liste 15).
   --nc-timeline-lead-color:       var(--fnd-color-text-primary);
-  --nc-timeline-lead-size:        var(--fs-sm);
-  --nc-timeline-lead-lh:          var(--lh-body);         // 1,6
-  --nc-timeline-list-size:        var(--fs-xs);
-  --nc-timeline-list-lh:          1.5;
+  --nc-timeline-lead-size:        var(--nc-role-text);
+  --nc-timeline-lead-lh:          1.55;         // 1,6
+  --nc-timeline-list-size:        var(--nc-role-text);
+  --nc-timeline-list-lh:          1.55;
   // Eckige Listenpunkte in Lime (Markenakzent als Flaeche, nicht als Schrift).
   --nc-timeline-marker-color:     var(--fnd-accent-500);
   --nc-timeline-marker-size:      .4375rem;               // 7px
@@ -2951,9 +2977,9 @@
   //   H2 Section  --nc-type-heading-l-size  = --fs-2xl  (24-31px)
   //   h3 Karte    --nc-type-heading-m-size  = --fs-xl   (20-26px)  <- hier
   // Deckt sich mit dem Peer bento-grid, der ebenfalls --fs-xl nutzt.
-  --nc-timeline-card-title-size:  var(--nc-type-heading-m-size);
+  --nc-timeline-card-title-size:  var(--nc-block-subtitle-size);
   --nc-timeline-card-title-weight: var(--fnd-font-weight-heading-strong);
-  --nc-timeline-card-title-lh:    1.25;
+  --nc-timeline-card-title-lh:    var(--nc-block-subtitle-lh);
 
   // -- Horizontale Variante --
   --nc-timeline-h-card-width:     22rem;
@@ -3578,14 +3604,14 @@
   // Hero: steht ueber einer DISPLAY-Headline und traegt deshalb eine Stufe
   // weiter als die Section-Dachzeile.
   --nc-hero-kicker-family:         var(--nc-kicker-font-family);
-  --nc-hero-kicker-size:           var(--nc-mono-label-size-lg);
+  --nc-hero-kicker-size:           var(--nc-role-kicker);
   // 800 statt 500: im Hero steht die Dachzeile auf einer farbigen Flaeche und
   // in Versalien — bei 500 wirkte sie dort duenn gegen die Display-Headline.
   // Die Spanne gibt es erst seit dem Wechsel auf JetBrains Mono (100..800),
   // mit DM Mono waere der Wert auf 500 hochgerundet worden.
-  --nc-hero-kicker-weight:         var(--nc-mono-label-weight-strong);
-  --nc-hero-kicker-tracking:       var(--nc-mono-tracking-caps);
-  --nc-hero-kicker-transform:      uppercase;
+  --nc-hero-kicker-weight:         var(--fnd-font-weight-medium);
+  --nc-hero-kicker-tracking:       .01em;
+  --nc-hero-kicker-transform:      none;
   // ZURUECKGENOMMEN am 2026-08-13. Die Dachzeile trug seit der
   // Komponenten-Aufnahme eine Lime-Flaeche mit dunkler Schrift; davor stand
   // sie frei in der Hero-Textfarbe. Nach der Sichtpruefung: freistehend.
@@ -3594,7 +3620,7 @@
   // Eine Dachzeile ordnet ein, sie ruft nicht auf. Ein Etikett an dieser
   // Stelle nimmt dem Knopf darunter die Aufmerksamkeit.
   --nc-hero-kicker-bg:             transparent;
-  --nc-hero-kicker-color:          var(--nc-hero-color);
+  --nc-hero-kicker-color:          var(--nc-hero-subtitle-color);
   --nc-hero-kicker-radius:         0;
   --nc-hero-kicker-padding:        0;
 
@@ -3605,15 +3631,16 @@
   --nc-hero-highlights-size:       var(--fs-sm);
 
   // -- Title --
-  --nc-hero-title-size:            var(--fs-4xl);
+  --nc-hero-title-size:            var(--nc-role-page);
   --nc-hero-title-weight:          var(--fnd-font-weight-bold);
   // Alle Hero-Textfarben leiten sich von --nc-hero-color ab. Vorher
   // text-inverse: das kippt im Dark-Theme auf Schwarz und wurde deshalb im
   // Drupal-Theme auf text-primary umgebogen — was wiederum voraussetzt, dass
   // der Hero in einem dunklen Surface steht. Auf 30 Seiten tat er das nicht.
   --nc-hero-title-color:           var(--nc-hero-color);
-  --nc-hero-title-max-width:       18ch;
-  --nc-hero-title-line-height:     var(--lh-heading);
+  --nc-hero-title-max-width:       17ch;
+  --nc-hero-title-line-height:     1.05;
+  --nc-hero-title-tracking:        -0.025em;
 
   // -- Subtitle --
   // fs-xl, eine Stufe ueber dem Section-Lead (fs-lg). Der Hero-Lead stand
@@ -3621,14 +3648,14 @@
   // durch die generische p-Regel (s. _hero.scss) sogar kleiner heraus. Die
   // Ein-Stufen-Regel ist dieselbe, die der Mono-Kicker schon faehrt
   // (label-size-lg im Hero vs. label-size in der Section).
-  --nc-hero-subtitle-size:         var(--fs-xl);
+  --nc-hero-subtitle-size:         var(--nc-role-lead);
   --nc-hero-subtitle-color:        color-mix(in srgb, var(--nc-hero-color) 80%, transparent);
-  --nc-hero-subtitle-max-width:    40ch;
-  --nc-hero-subtitle-line-height:  var(--lh-body);
+  --nc-hero-subtitle-max-width:    46ch;
+  --nc-hero-subtitle-line-height:  var(--lh-relaxed);
 
   // -- Actions --
   --nc-hero-actions-gap:           var(--fnd-spacing-04);
-  --nc-hero-actions-margin-top:    var(--fnd-spacing-04);
+  --nc-hero-actions-margin-top:    clamp(1.5rem, 1.3rem + 1vw, 2.5rem);
 
   // -- Split: Text auf einer Seite, Medium buendig bis zum Viewport-Rand --
   --nc-hero-split-columns:         1fr 1fr;
@@ -3675,13 +3702,11 @@
   --nc-hero-ww-claim-weight:    var(--fnd-font-weight-semibold);
   --nc-hero-ww-claim-tracking:  -0.045em;
   --nc-hero-ww-claim-line-height: 0.98;
-  --nc-hero-ww-kicker-size:     0.875rem;
-  --nc-hero-ww-kicker-size-mobile: 0.6875rem;
-  --nc-hero-ww-kicker-tracking: 0.22em;
-  --nc-hero-ww-kicker-tracking-mobile: 0.16em;
-  --nc-hero-ww-kicker-weight:   var(--fnd-font-weight-regular);
-  --nc-hero-ww-kicker-color:    color-mix(in srgb, var(--nc-hero-color) 62%, transparent);
-  --nc-hero-ww-sub-size:        clamp(1rem, min(1.6cqi, calc(var(--nc-hero-ww-viewport) * 0.026)), 1.375rem);
+  --nc-hero-ww-kicker-size:     var(--nc-role-kicker);
+  --nc-hero-ww-kicker-tracking: .01em;
+  --nc-hero-ww-kicker-weight:   var(--fnd-font-weight-medium);
+  --nc-hero-ww-kicker-color:    var(--nc-hero-subtitle-color);
+  --nc-hero-ww-sub-size:        var(--nc-role-lead);
   --nc-hero-ww-sub-weight:      var(--fnd-font-weight-light);
   --nc-hero-ww-sub-line-height: 1.5;
   --nc-hero-ww-sub-color:       color-mix(in srgb, var(--nc-hero-color) 74%, transparent);
@@ -4501,8 +4526,8 @@
   --nc-story-feature-padding:           var(--fnd-spacing-09);
   --nc-story-feature-gap:               var(--fnd-spacing-06);
   --nc-story-feature-kicker-family:     var(--font-mono);
-  --nc-story-feature-kicker-size:       var(--nc-mono-label-size-sm);
-  --nc-story-feature-kicker-tracking:   var(--fnd-tracking-wide);
+  --nc-story-feature-kicker-size:       var(--nc-role-kicker);
+  --nc-story-feature-kicker-tracking:   .01em;
   --nc-story-feature-title-size:        var(--nc-block-headline-size); // Blockstufe, wie bisher sichtbar (13.12.2026)
   --nc-story-feature-title-weight:      var(--nc-block-headline-weight); // Blockstufe, wie bisher sichtbar (13.12.2026)
   --nc-story-feature-media-bg:          var(--fnd-color-background-secondary);
@@ -4513,8 +4538,8 @@
   --nc-story-raster-gap:                var(--fnd-spacing-06);
   --nc-story-raster-grid-gap:           var(--fnd-spacing-06);
   --nc-story-raster-label-family:       var(--font-mono);
-  --nc-story-raster-label-size:         var(--nc-mono-label-size-sm);
-  --nc-story-raster-label-tracking:     var(--fnd-tracking-wide);
+  --nc-story-raster-label-size:         var(--nc-role-kicker);
+  --nc-story-raster-label-tracking:     .01em;
   --nc-story-raster-label-color:        var(--fnd-color-text-secondary);
   --nc-story-raster-chip-min-height:    44px;
 
@@ -4523,20 +4548,20 @@
   --nc-story-page-gap:                  var(--fnd-spacing-12);
   --nc-story-page-header-gap:           var(--fnd-spacing-10);
   --nc-story-page-kicker-family:        var(--font-mono);
-  --nc-story-page-kicker-size:          var(--nc-mono-label-size-sm);
-  --nc-story-page-kicker-tracking:      var(--fnd-tracking-wide);
+  --nc-story-page-kicker-size:          var(--nc-role-kicker);
+  --nc-story-page-kicker-tracking:      .01em;
   --nc-story-page-kicker-color:         var(--fnd-color-text-secondary);
-  --nc-story-page-title-size:           var(--fs-6xl);
-  --nc-story-page-title-weight:         var(--fnd-font-weight-medium);
-  --nc-story-page-lead-size:            var(--nc-block-lead-size); // Blockstufe, wie bisher sichtbar (13.12.2026)
+  --nc-story-page-title-size:           var(--nc-role-page-long);
+  --nc-story-page-title-weight:         var(--fnd-font-weight-bold);
+  --nc-story-page-lead-size:            var(--nc-role-lead);
   --nc-story-page-lead-color:           var(--fnd-color-text-secondary);
   --nc-story-page-media-bg:             var(--fnd-color-background-secondary);
   --nc-story-page-media-radius:         var(--fnd-radius-xl);
   --nc-story-page-media-padding:        var(--fnd-spacing-09);
   --nc-story-page-aside-width:          21.25rem;
-  --nc-story-page-prose-measure:        68ch;
+  --nc-story-page-prose-measure:        52ch;
   --nc-story-page-chapter-gap:          var(--fnd-spacing-10);
-  --nc-story-page-chapter-title-size:   var(--fs-4xl);
+  --nc-story-page-chapter-title-size:   var(--nc-role-section);
   --nc-story-page-quote-bg:             var(--fnd-color-background-inverse);
   --nc-story-page-quote-color:          var(--fnd-color-text-inverse);
   --nc-story-page-quote-radius:         var(--fnd-radius-xl);
@@ -4549,7 +4574,7 @@
   --nc-story-page-cta-color:            var(--fnd-color-on-accent);
   --nc-story-page-cta-radius:           var(--fnd-radius-xl);
   --nc-story-page-cta-padding:          var(--fnd-spacing-09);
-  --nc-story-page-cta-title-size:       var(--fs-3xl);
+  --nc-story-page-cta-title-size:       var(--nc-role-section);
   --nc-story-page-cta-button-bg:        var(--fnd-color-on-accent);
   --nc-story-page-cta-button-color:     var(--fnd-color-always-light);
 
@@ -4560,17 +4585,17 @@
   --nc-story-overview-intro-gap:        var(--fnd-spacing-10);
   --nc-story-overview-section-gap:      var(--fnd-spacing-10);
   --nc-story-overview-kicker-family:    var(--font-mono);
-  --nc-story-overview-kicker-size:      var(--nc-mono-label-size-sm);
-  --nc-story-overview-kicker-tracking:  var(--fnd-tracking-wide);
-  --nc-story-overview-title-size:       var(--fs-8xl);
-  --nc-story-overview-title-weight:     var(--fnd-font-weight-medium);
-  --nc-story-overview-lead-size:        var(--fs-lg);
-  --nc-story-overview-note-size:        var(--fs-sm);
+  --nc-story-overview-kicker-size:      var(--nc-role-kicker);
+  --nc-story-overview-kicker-tracking:  .01em;
+  --nc-story-overview-title-size:       var(--nc-role-page);
+  --nc-story-overview-title-weight:     var(--fnd-font-weight-bold);
+  --nc-story-overview-lead-size:        var(--nc-role-lead);
+  --nc-story-overview-note-size:        var(--nc-role-meta);
   --nc-story-overview-muted:            var(--fnd-color-text-secondary);
   --nc-story-overview-cta-bg:           var(--fnd-color-background-accent);
   --nc-story-overview-cta-color:        var(--fnd-color-on-accent);
   --nc-story-overview-cta-padding:      var(--fnd-spacing-11);
-  --nc-story-overview-cta-title-size:   var(--fs-5xl);
+  --nc-story-overview-cta-title-size:   var(--nc-role-chapter);
   --nc-story-overview-cta-button-bg:    var(--fnd-color-on-accent);
   --nc-story-overview-cta-button-color: var(--fnd-color-always-light);
 }
@@ -4900,12 +4925,9 @@
   // Der Mechanismus ist derselbe wie in der Skala (--fluid-bp interpoliert
   // zwischen Minimum und Maximum), die Werte bleiben damit fluid und folgen
   // demselben Breakpoint-Verlauf wie der restliche Satz.
-  --nc-mono-label-size-lg:
-    clamp(1rem, calc(1rem + (1.125rem - 1rem) * var(--fluid-bp)), 1.125rem);      // 16 -> 18px  Display-Headline (Hero)
   --nc-mono-label-size:
     clamp(.875rem, calc(.875rem + (1rem - .875rem) * var(--fluid-bp)), 1rem);     // 14 -> 16px  Section-Headline (H2)
-  --nc-mono-label-size-sm:
-    clamp(.75rem, calc(.75rem + (.875rem - .75rem) * var(--fluid-bp)), .875rem);  // 12 -> 14px  Karte, Menue, Utility
+  --nc-mono-label-size-sm: .875rem;  // 14px fest — nichts liegt darunter (T08, 16.12.2026)  Karte, Menue, Utility
 
   // Drei Stufen. JetBrains Mono ist variabel von 100..800 — die alte Notiz
   // „Obergrenze der geladenen Schnitte" galt fuer DM Mono (nur 400/500) und
@@ -4933,20 +4955,20 @@
   --nc-kicker-color:          var(--fnd-color-text-accent);
   --nc-kicker-spacing:        var(--fnd-spacing-03);
 
-  --nc-section-header-gap: var(--fnd-spacing-08);
+  --nc-section-header-gap: var(--nc-role-gap-content);
 
   // Label (Eyebrow) — referenziert den kanonischen Kicker-Satz
-  --nc-section-header-label-font-size: var(--nc-kicker-font-size);
-  --nc-section-header-label-font-weight: 800;
-  --nc-section-header-label-letter-spacing: var(--nc-kicker-letter-spacing);
-  --nc-section-header-label-text-transform: var(--nc-kicker-text-transform);
+  --nc-section-header-label-font-size: var(--nc-role-kicker);
+  --nc-section-header-label-font-weight: var(--fnd-font-weight-medium);
+  --nc-section-header-label-letter-spacing: .01em;
+  --nc-section-header-label-text-transform: none;
   // Dunkles Grau statt Akzentfarbe. Eine Bereichsbezeichnung ordnet ein — sie
   // ist keine Handlung, und der Akzent bleibt der einen Handlung vorbehalten.
   // Graphit 800 statt 950: deutlich dunkel, aber als GRAU erkennbar und
   // dadurch von der Ueberschrift darunter unterschieden. 9,98:1 auf Weiss.
   // Im Dunkeln neu gebunden (text-secondary), siehe Theme-Bereiche unten.
   --nc-section-header-label-color: var(--fnd-neutral-800);
-  --nc-section-header-label-spacing: var(--nc-kicker-spacing);
+  --nc-section-header-label-spacing: var(--nc-role-gap-tight);
 
   // Abstand der Badge-Zeile zum Kicker. Groesser als der Abstand ZWISCHEN den
   // Badges, damit die Zeile als eigene Gruppe liest und nicht als erste Zeile
@@ -4957,9 +4979,9 @@
   --nc-section-header-title-font-size: var(--nc-block-headline-size); // Blockstufe, wie bisher sichtbar (R14, 21.10.2026)
   --nc-section-header-title-font-weight: var(--nc-block-headline-weight); // Blockstufe, wie bisher sichtbar (R14, 21.10.2026)
   --nc-section-header-title-line-height: var(--nc-block-headline-lh); // Blockstufe, wie bisher sichtbar (R14, 21.10.2026)
-  --nc-section-header-title-letter-spacing: var(--nc-block-heading-tracking); // Blockstufe, wie bisher sichtbar (R14, 21.10.2026)
+  --nc-section-header-title-letter-spacing: var(--nc-block-headline-tracking); // Blockstufe, wie bisher sichtbar (R14, 21.10.2026)
   --nc-section-header-title-color: var(--fnd-color-text-primary);
-  --nc-section-header-title-spacing: var(--fnd-spacing-04);
+  --nc-section-header-title-spacing: var(--nc-role-gap-medium);
 
   // Subtitle
   --nc-section-header-subtitle-font-size: var(--nc-block-lead-size); // Blockstufe, wie bisher sichtbar (R14, 21.10.2026)
@@ -5229,7 +5251,7 @@
   --nc-story-gallery-stage-shadow:   var(--fnd-shadow-md);
   // Kopf über der Galerie: größer als die Blockstufe, weil er über großen
   // Bildern steht, und mit mehr Luft zur Galerie (I16, 23.11.2026)
-  --nc-story-gallery-head-title-size: var(--fs-3xl);
+  --nc-story-gallery-head-title-size: var(--nc-role-section);
   --nc-story-gallery-head-gap:       var(--fnd-spacing-10);
   // Inhaltskante bei voller Inhaltsbreite: ab 1920 px hat ein voller
   // Container keinen Innenabstand mehr; Kopf und Spur rücken dann auf die
@@ -5248,12 +5270,12 @@
   --nc-story-gallery-title-gap:      var(--fnd-spacing-02);
   --nc-story-gallery-radius:         var(--fnd-radius-lg);
   // Titel klar über dem Text: Verhältnis rund 1,5 (I16, 23.11.2026)
-  --nc-story-gallery-title-size:     var(--fs-xl);
+  --nc-story-gallery-title-size:     var(--nc-role-block);
   --nc-story-gallery-title-weight:   var(--fnd-font-weight-semibold);
-  --nc-story-gallery-title-line-height: var(--lh-snug);
+  --nc-story-gallery-title-line-height: 1.2;
   --nc-story-gallery-title-color:    var(--fnd-color-text-primary);
-  --nc-story-gallery-desc-size:      var(--fs-base);
-  --nc-story-gallery-desc-line-height: var(--lh-relaxed);
+  --nc-story-gallery-desc-size:      var(--nc-role-text);
+  --nc-story-gallery-desc-line-height: 1.55;
   // Lesetext auf getöntem Grund braucht ≥ 7:1; text-secondary allein erreicht
   // im hellen Thema nur AA. Die Mischung bleibt themefähig (I16, 23.11.2026).
   --nc-story-gallery-desc-color:     color-mix(in oklab, var(--fnd-color-text-primary) 45%, var(--fnd-color-text-secondary));
@@ -5299,7 +5321,7 @@
   // Seite zusammengehen:
   //     Sektionstitel 29,0  >  Tab 20,2  >  Beschreibung 16,8
   --nc-fade-gallery-tab-family:      var(--font-heading);
-  --nc-fade-gallery-tab-size:        var(--nc-type-heading-s-size);
+  --nc-fade-gallery-tab-size:        var(--nc-role-small);
   --nc-fade-gallery-tab-weight:      var(--fnd-font-weight-semibold);
   --nc-fade-gallery-tab-tracking:    var(--fnd-tracking-snug);
   --nc-fade-gallery-tab-padding:     var(--fnd-spacing-04) var(--fnd-spacing-05);

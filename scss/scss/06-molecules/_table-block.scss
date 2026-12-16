@@ -38,9 +38,10 @@
 // Drupal-Theme das ab).
 .nc-table-block thead th {
   background-color: var(--tbl-header-bg, var(--nc-table-header-bg));
-  font-size: var(--fs-xs);
+  font-size: var(--mod-table-header-font-size, var(--nc-table-header-font-size));
+  line-height: var(--lh-relaxed);
   font-weight: var(--fnd-font-weight-bold);
-  text-transform: uppercase;
+  text-transform: var(--nc-table-header-text-transform);
   letter-spacing: var(--nc-table-block-thead-th-letter-spacing);
   padding: var(--fnd-spacing-03) var(--fnd-spacing-04);
   text-align: center;

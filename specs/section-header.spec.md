@@ -1,5 +1,5 @@
 # section-header Component Spec
-> Version 1.2.0 | Status: stable | Layer: molecule
+> Version 1.3.0 | Status: stable | Layer: molecule
 
 Tags: `content`, `molecules`, `block-kopf`
 
@@ -41,6 +41,14 @@ Abstand zum Folgeinhalt
 | --- | --- | --- |
 | standard | — |  |
 | flush | `.nc-section-header--flush` |  |
+
+### Einleitungslaenge (`leadLength`)
+Laenge der Einleitung. Die Vorlage zaehlt die Zeichen und setzt die Klasse an der Einleitung.
+
+| Value | CSS Modifier | Default |
+| --- | --- | --- |
+| short | — |  |
+| long | — |  |
 
 ## States
 Supported: `default`
@@ -94,7 +102,7 @@ Derived from anatomy for potential `<nc-section-header>` custom element:
 
 ```js
 class NcSectionHeader extends HTMLElement {
-  static observedAttributes = ['alignment', 'spacing'];
+  static observedAttributes = ['alignment', 'spacing', 'leadLength'];
   // Slots: <slot name="title">
 }
 ```

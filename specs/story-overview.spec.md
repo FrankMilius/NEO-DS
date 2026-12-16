@@ -1,5 +1,5 @@
 # story-overview Component Spec
-> Version 1.0.0 | Status: draft | Layer: template
+> Version 1.1.0 | Status: draft | Layer: template
 
 Tags: `templates`, `content`, `success-story`, `website`
 
@@ -63,6 +63,7 @@ Base classes: `t-story-overview`
 | `--nc-story-overview-lead-size` | — | — |
 | `--nc-story-overview-note-size` | — | — |
 | `--nc-story-overview-cta-title-size` | — | — |
+| `--nc-role-gap-tight` | — | — |
 
 ### Farben
 | Token | CSS Property | Override |

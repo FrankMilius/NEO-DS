@@ -1,5 +1,5 @@
 # story-page Component Spec
-> Version 1.0.0 | Status: draft | Layer: template
+> Version 1.1.0 | Status: draft | Layer: template
 
 Tags: `templates`, `content`, `success-story`, `website`
 
@@ -80,6 +80,10 @@ Base classes: `t-story`
 | `--nc-story-page-chapter-title-size` | — | — |
 | `--nc-story-page-quote-size` | — | — |
 | `--nc-story-page-cta-title-size` | — | — |
+| `--nc-role-gap-head` | — | — |
+| `--nc-role-gap-medium` | — | — |
+| `--nc-role-gap-tight` | — | — |
+| `--nc-role-text` | — | — |
 
 ### Farben
 | Token | CSS Property | Override |

@@ -65,7 +65,7 @@
 @mixin form-label-optional {
   color: var(--mod-form-label-optional-color, var(--nc-form-label-optional-color));
   font-weight: var(--fnd-font-weight-regular);
-  font-size: 0.85em;
+  font-size: max(.875rem, .85em);
   margin-inline-start: var(--fnd-spacing-01);
 }
 
@@ -205,7 +205,9 @@
 // Die Werte zeigen auf dieselbe Rolle (text-danger / text-tertiary), sichtbar
 // bleibt alles gleich (R14 Paket 2a, 22.10.2026).
 
+// Nichts unter 14 px
 .nc-form-label__optional {
-  font-weight: 400;
-  font-size: 0.9em;
+  font-weight: var(--fnd-font-weight-regular);
+  font-size: var(--nc-role-meta);
+  line-height: var(--lh-relaxed);
 }

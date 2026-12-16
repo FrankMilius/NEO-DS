@@ -3,7 +3,7 @@
   "meta": {
     "schemaVersion": "3.1.0",
     "component": "story-page",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "draft",
     "label": "Story-Seite",
     "description": "Vorlage .t-story: Vollansicht einer Success Story nach Entwurf D-A „Fakten zuerst“. Brotkrumen, Kopf (Dachzeile, Titel, Einleitung, Bild), Kennzahl-Leiste, drei Kapitel mit Zitat neben dem mitlaufenden Steckbrief, frei gestaltete Bereiche, „Weitere Stories“ als Story-Karten und Abschluss-Aufruf.",
@@ -30,6 +30,12 @@
       "docs": "docs/content/story-page.html"
     },
     "changelog": [
+      {
+        "version": "1.1.0",
+        "changes": [
+          "16.12.2026 (Textrollen, Entscheidung Frank): Titel, Einleitung, Text und Dachzeilen folgen den Textrollen --nc-role-*; Ueberschriften fett, Dachzeilen ohne Versalien."
+        ]
+      },
       {
         "version": "1.0.0",
         "changes": [
@@ -281,7 +287,11 @@
           "nc-story-page-lead-size",
           "nc-story-page-chapter-title-size",
           "nc-story-page-quote-size",
-          "nc-story-page-cta-title-size"
+          "nc-story-page-cta-title-size",
+          "nc-role-gap-head",
+          "nc-role-gap-medium",
+          "nc-role-gap-tight",
+          "nc-role-text"
         ]
       },
       "colors": {

@@ -222,6 +222,7 @@ export type ComponentGroupId =
   | "nav"
   | "parallax"
   | "reference-page"
+  | "role"
   | "type"
   | "chapter-nav"
   | "lightbox"

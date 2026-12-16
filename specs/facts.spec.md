@@ -1,5 +1,5 @@
 # facts Component Spec
-> Version 1.3.0 | Status: stable | Layer: molecule
+> Version 1.4.0 | Status: stable | Layer: molecule
 
 Tags: `display`, `content`, `data`
 
@@ -58,6 +58,7 @@ Base classes: `nc-facts-block`
 | Token | CSS Property | Override |
 | --- | --- | --- |
 | `--nc-facts-term-weight` | — | `--mod-facts-term-weight` |
+| `--nc-role-kicker` | — | — |
 
 ### Farben
 | Token | CSS Property | Override |

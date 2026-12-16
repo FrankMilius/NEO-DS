@@ -16,6 +16,14 @@
   margin-bottom: var(--fnd-spacing-09, 3rem);
 }
 
+// Der Kopf eines Bundles leitet mehrere Abschnitte ein: Kapitelrolle.
+.nc-block-bundle__header .nc-section-header__title {
+  --nc-section-header-title-font-size: var(--nc-role-chapter);
+  --nc-section-header-title-line-height: 1.08;
+  --nc-section-header-title-letter-spacing: var(--fnd-tracking-tight);
+  max-width: min(100%, 20ch);
+}
+
 .nc-block-bundle__text {
   color: var(--fnd-color-text-secondary);
 }

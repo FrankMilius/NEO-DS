@@ -3,8 +3,14 @@
   "meta": {
     "schemaVersion": "3.1.0",
     "component": "facts",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "changelog": [
+      {
+        "version": "1.4.0",
+        "changes": [
+          "16.12.2026 (Textrollen, Entscheidung Frank): Titel, Einleitung, Text und Dachzeilen folgen den Textrollen --nc-role-*; Ueberschriften fett, Dachzeilen ohne Versalien."
+        ]
+      },
       {
         "version": "1.3.0",
         "changes": [
@@ -170,7 +176,8 @@
       "typography": {
         "label": "Typografie",
         "tokens": [
-          "nc-facts-term-weight"
+          "nc-facts-term-weight",
+          "nc-role-kicker"
         ]
       },
       "colors": {

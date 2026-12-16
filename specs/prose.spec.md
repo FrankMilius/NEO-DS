@@ -1,5 +1,5 @@
 # prose Component Spec
-> Version 1.3.0 | Status: stable | Layer: object
+> Version 1.4.0 | Status: stable | Layer: object
 
 Tags: `layout`, `objects`, `lesen`, `editorial`
 
@@ -46,6 +46,22 @@ Base classes: `nc-prose`
 | `--container-wide` | — | — |
 | `--container-xwide` | — | — |
 | `--fnd-spacing-06` | — | — |
+
+### Textrollen
+| Token | CSS Property | Override |
+| --- | --- | --- |
+| `--fnd-font-weight-bold` | — | — |
+| `--fnd-font-weight-semibold` | — | — |
+| `--lh-body` | — | — |
+| `--lh-heading` | — | — |
+| `--nc-role-block` | — | — |
+| `--nc-role-gap-content` | — | — |
+| `--nc-role-gap-head` | — | — |
+| `--nc-role-gap-medium` | — | — |
+| `--nc-role-gap-tight` | — | — |
+| `--nc-role-section` | — | — |
+| `--nc-role-small` | — | — |
+| `--nc-role-text` | — | — |
 
 ## Accessibility
 Contrast Target: WCAG AA normal text (4.5:1)

@@ -3,7 +3,7 @@
   "meta": {
     "schemaVersion": "3.1.0",
     "component": "card",
-    "version": "3.8.0",
+    "version": "3.9.0",
     "status": "stable",
     "tags": [
       "container",
@@ -17,6 +17,12 @@
       "docs": "/docs/card-docs"
     },
     "changelog": [
+      {
+        "version": "3.9.0",
+        "changes": [
+          "16.12.2026 (Textrollen): Titel --nc-role-block (ungekuerzt, auch in --preview), Text --nc-role-text, Dachzeile --nc-role-kicker. Das Footer-Label ist ein Link und keine zweite Dachzeile: eigene Tokens --nc-card-footer-label-size und -weight."
+        ]
+      },
       {
         "version": "3.8.0",
         "changes": [

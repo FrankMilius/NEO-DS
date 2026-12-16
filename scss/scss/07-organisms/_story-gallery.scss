@@ -33,6 +33,7 @@
   // innerhalb der 72ch-Kappe des Kopfs und nahm ab 1920 px der Überschrift
   // den Platz (2560 px: 191 statt 703 px, ab etwa 2900 px brach der Kicker).
   margin-inline: var(--_sg-kante) 0;
+  align-items: flex-start;   // auch mit --center (Flex-Kopf) linksbuendig
   text-align: start;
 
   .nc-badge-row { justify-content: flex-start; }
@@ -267,7 +268,7 @@
   margin: 0 0 var(--nc-story-gallery-title-gap);
   // Keine Zeilenreserve mehr (I21 Phase 1, Entscheidung Frank 25.11.2026):
   // längere Titel sind die Ausnahme, einzeilige stehen direkt über dem Text.
-  text-wrap: balance;
+  @include titel-umbruch;
 }
 
 .nc-story-gallery__desc {

@@ -457,11 +457,11 @@ $timeline-node-ring:
 .nc-timeline__period,
 .nc-timeline__badge {
   font-size: var(--mod-timeline-badge-size, var(--nc-timeline-badge-size));
+  line-height: var(--lh-relaxed);
   font-weight: var(--fnd-font-weight-semibold);
   padding: var(--fnd-spacing-01) var(--fnd-spacing-03);
   border-radius: var(--mod-timeline-badge-radius, var(--nc-timeline-badge-radius));
-  letter-spacing: var(--fnd-tracking-wide);
-  text-transform: uppercase;
+  letter-spacing: 0;
   border: var(--fnd-border-width-hairline) solid currentColor;
   white-space: nowrap;
 }
@@ -486,11 +486,11 @@ $timeline-node-ring:
 .nc-timeline__phase {
   margin: 0;
   font-family: var(--nc-kicker-font-family);   // Kicker-Regel: JetBrains Mono (22.11.2026)
-  font-size: var(--fs-2xs);
-  font-weight: var(--fnd-font-weight-semibold);
+  font-size: var(--nc-role-kicker);
+  font-weight: var(--fnd-font-weight-medium);
+  line-height: var(--lh-normal);
   color: var(--mod-timeline-phase-color, var(--nc-timeline-phase-color));
-  text-transform: uppercase;
-  letter-spacing: var(--fnd-tracking-widest);
+  letter-spacing: .01em;
 }
 
 // Schlagwort hinter der Phase: „Phase 1 · Analyse".
@@ -506,6 +506,8 @@ $timeline-node-ring:
   --_block-lh: var(--mod-timeline-lead-lh, var(--nc-timeline-lead-lh));
   font-size: var(--_block-size);
   line-height: var(--_block-lh);
+  max-width: min(100%, 52ch);
+  text-wrap: pretty;
   color: var(--mod-timeline-lead-color, var(--nc-timeline-lead-color));
 }
 
@@ -662,7 +664,7 @@ $timeline-node-ring:
     font-weight: var(--mod-timeline-card-title-weight, var(--nc-timeline-card-title-weight));
     line-height: var(--mod-timeline-card-title-lh, var(--nc-timeline-card-title-lh));
     letter-spacing: var(--fnd-tracking-snug);
-    text-wrap: balance;
+    @include titel-umbruch;
   }
 }
 

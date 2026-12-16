@@ -82,7 +82,8 @@
   font-family: inherit;
     // Website-Wert, am 2026-08-12 zurueckgefuehrt (Phase 2): semantische
   // Typo-Skala statt Roh-Skala — Teil der H2-Harmonisierung.
-  font-size: var(--nc-type-label-size);
+  font-size: var(--nc-role-small);
+  line-height: 1.3;
   font-weight: var(--fnd-font-weight-semibold);
   white-space: nowrap;
   color: var(--nc-solution-tabs-tab-color);
@@ -245,25 +246,29 @@
   font-family: var(--font-heading);
     // Website-Wert, am 2026-08-12 zurueckgefuehrt (Phase 2): semantische
   // Typo-Skala statt Roh-Skala — Teil der H2-Harmonisierung.
-  font-size: var(--nc-type-heading-m-size);
-  line-height: var(--lh-heading);
+  font-size: var(--nc-block-subtitle-size);
+  line-height: var(--nc-block-subtitle-lh);
+  @include titel-umbruch;
   letter-spacing: var(--fnd-tracking-snug); // kanonisch -0.01em (war tracking-tight -0.02em)
   color: var(--nc-solution-tabs-title);
-  // Website-Wert (Phase 2): fehlte im DS
-  font-weight: var(--fnd-font-weight-black);
+  font-weight: var(--nc-block-subtitle-weight);
 }
 
 .nc-solution-tabs__panel-text {
   margin: 0;
-  font-size: var(--fs-lg); // Lead-Rolle: kanonisch fs-lg (war undefiniertes --fs-md)
-  line-height: var(--lh-body); // war irrefuehrender Fallback 1.55
+  // Weiche: _block-roles fuehrt das Element sonst als Einleitung
+  --_block-size: var(--nc-role-text);
+  --_block-lh: 1.55;
+  font-size: var(--_block-size);
+  line-height: var(--_block-lh);
+  text-wrap: pretty;
   color: var(--nc-solution-tabs-text);
   // Lesebreite kappen. Ohne das lief der Panel-Text ueber die volle Breite des
   // Tab-Panels: gemessen 1376px = ~132 Zeichen pro Zeile bei einem Viewport von
   // 1680px. Lesbar sind 45–90 Zeichen; die Prosa-Stufe des DS liegt bei 72ch.
   // Das war schon vor der Umstellung auf breite Container so — mit xwide waere
   // es schlimmer geworden.
-  max-inline-size: var(--container-prose);
+  max-inline-size: min(100%, 52ch);
   // Website-Wert (Phase 2): fehlte im DS
   margin-bottom: var(--fnd-spacing-04);
 }
@@ -340,7 +345,7 @@
   align-items: center;
   gap: var(--fnd-spacing-02);
   font-family: var(--font-mono, monospace);
-  font-size: 0.6875rem;
+  font-size: var(--nc-mono-label-size-sm);
   letter-spacing: var(--fnd-tracking-widest);
   color: var(--nc-solution-tabs-text);
   border: 1px solid var(--nc-solution-tabs-border);
@@ -404,7 +409,7 @@
 .nc-solution-tabs__visual-chip {
   align-self: flex-start;
   font-family: var(--font-mono, monospace);
-  font-size: 0.6875rem;
+  font-size: var(--nc-mono-label-size-sm);
   letter-spacing: var(--fnd-tracking-widest);
   color: var(--nc-solution-tabs-accent);
   border: 1px solid color-mix(in srgb, var(--nc-solution-tabs-accent) 45%, transparent);

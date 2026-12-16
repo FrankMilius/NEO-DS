@@ -10,9 +10,9 @@ const p = skalenParameter(typographyScale)
 const skala = berechneSkala(p)
 
 describe('fluide Schriftskala', () => {
-  it('14 Stufen von 12 bis ca. 112 px', () => {
+  it('14 Stufen von 14 bis ca. 112 px', () => {
     expect(skala).toHaveLength(14)
-    expect(skala[0]).toMatchObject({ stufe: '2xs', minPx: 12, maxPx: 13, fest: true })
+    expect(skala[0]).toMatchObject({ stufe: '2xs', minPx: 14, maxPx: 14, fest: true })
     expect(Math.round(skala.at(-1).maxPx)).toBe(111)
   })
 

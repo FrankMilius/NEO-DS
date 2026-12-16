@@ -1,5 +1,5 @@
 # story-raster Component Spec
-> Version 1.0.0 | Status: draft | Layer: organism
+> Version 1.1.0 | Status: draft | Layer: organism
 
 Tags: `content`, `success-story`, `filter`, `grid`, `organisms`
 

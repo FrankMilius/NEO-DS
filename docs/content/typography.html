@@ -172,7 +172,7 @@
       <div class="docs__type-scale">
         <div class="docs__type-scale-row">
           <span class="docs__type-scale-label">--fs-xs</span>
-          <span style="font-size: var(--fs-xs);">9.7px &rarr; 12.5px &mdash; Kleinste Stufe</span>
+          <span style="font-size: var(--fs-xs);">14px &rarr; 15px</span>
         </div>
         <div class="docs__type-scale-row">
           <span class="docs__type-scale-label">--fs-sm</span>
@@ -236,6 +236,34 @@ Range: 320px – 1400px Viewport
 min = 14px * 1.2^1 = 16.8px → 1.05rem
 max = 18px * 1.2^1 = 21.6px → 1.35rem
 → clamp(1.05rem, ..., 1.35rem)</div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TEXTROLLEN                                                       -->
+    <!-- ================================================================ -->
+    <section class="docs__section" id="roles">
+      <h2 class="docs__section-title">Textrollen</h2>
+      <p class="docs__section-desc">
+        Bauteile der Website nehmen eine Rolle, keine Stufe der Skala. Jede Rolle w&#228;chst flie&#223;end von 320 bis 1920px, hat einen rem-Anteil und folgt damit der Schriftgr&#246;&#223;e und dem Zoom des Browsers. Nichts steht unter 14px.
+      </p>
+      <table class="docs__table">
+        <thead><tr><th>Token</th><th>Aufgabe</th><th>320px</th><th>1920px</th></tr></thead>
+        <tbody>
+          <tr><td><code class="docs__token">--nc-role-page</code></td><td>Seitentitel (H1) bis 50 Zeichen</td><td>34px</td><td>72px</td></tr>
+          <tr><td><code class="docs__token">--nc-role-page-long</code></td><td>Seitentitel &#252;ber 50 Zeichen</td><td>32px</td><td>54px</td></tr>
+          <tr><td><code class="docs__token">--nc-role-chapter</code></td><td>H2, die mehrere Abschnitte einleitet</td><td>28px</td><td>50px</td></tr>
+          <tr><td><code class="docs__token">--nc-role-section</code></td><td>H2 eines Abschnitts</td><td>25px</td><td>40px</td></tr>
+          <tr><td><code class="docs__token">--nc-role-block</code></td><td>H3, Kartentitel</td><td>20px</td><td>26px</td></tr>
+          <tr><td><code class="docs__token">--nc-role-small</code></td><td>Akkordeon, Reiter, H4</td><td>18px</td><td>20px</td></tr>
+          <tr><td><code class="docs__token">--nc-role-lead</code></td><td>Einleitung</td><td>18px</td><td>22px</td></tr>
+          <tr><td><code class="docs__token">--nc-role-text</code></td><td>Flie&#223;text, Kartentext</td><td>16px</td><td>18px</td></tr>
+          <tr><td><code class="docs__token">--nc-role-meta</code></td><td>Zeitraum, Marke, Tabellenkopf</td><td>14px</td><td>16px</td></tr>
+          <tr><td><code class="docs__token">--nc-role-kicker</code></td><td>Dachzeile</td><td>14px</td><td>15px</td></tr>
+        </tbody>
+      </table>
+      <p class="docs__section-desc">
+        Abst&#228;nde zwischen den Rollen: <code class="docs__token">--nc-role-gap-tight</code> (Dachzeile zu Titel), <code class="docs__token">--nc-role-gap-medium</code> (Titel zu Einleitung), <code class="docs__token">--nc-role-gap-head</code> (Seitentitel zu Einleitung), <code class="docs__token">--nc-role-gap-content</code> (Kopf zu Inhalt). Ausnahme: Die Wechselzeile der Startseite beh&#228;lt ihr eigenes Ma&#223;.
+      </p>
     </section>
 
     <!-- ================================================================ -->
@@ -449,7 +477,7 @@ letter-spacing: var(--fnd-typography-display-l-letter-spacing);
     <!--
       Paragraphs: für Fließtext und UI-Text.
       Gemappt auf die Fluid Ratio-Scale:
-        s  → --fs-xs    (9.7-12.5px)
+        s  → --fs-xs    (14-15px)
         m  → --fs-sm    (11.7-15px)
         l  → --fs-base  (14-18px)     ← Standard-Textgröße
         xl → --fs-lg    (16.8-21.6px)
@@ -499,7 +527,7 @@ letter-spacing: var(--fnd-typography-display-l-letter-spacing);
           </tr>
         </thead>
         <tbody>
-          <tr><td>s</td><td><code class="docs__token">--fs-xs</code></td><td>9.7px</td><td>12.5px</td><td>&times;1.6</td><td>Captions, Labels, Footnotes</td></tr>
+          <tr><td>s</td><td><code class="docs__token">--fs-xs</code></td><td>14px</td><td>15px</td><td>&times;1.6</td><td>Captions, Labels, Footnotes</td></tr>
           <tr><td>m</td><td><code class="docs__token">--fs-sm</code></td><td>11.7px</td><td>15px</td><td>&times;1.6</td><td>Sekundärer Text, Meta-Info</td></tr>
           <tr><td>l</td><td><code class="docs__token">--fs-base</code></td><td>14px</td><td>18px</td><td>&times;1.6</td><td>Standard-Fließtext</td></tr>
           <tr><td>xl</td><td><code class="docs__token">--fs-lg</code></td><td>16.8px</td><td>21.6px</td><td>&times;1.6</td><td>Lead-Text, Intros</td></tr>

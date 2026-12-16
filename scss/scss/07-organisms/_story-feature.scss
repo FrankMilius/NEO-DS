@@ -47,7 +47,8 @@
     font-family: var(--nc-story-feature-kicker-family);
     font-size: var(--nc-story-feature-kicker-size);
     letter-spacing: var(--nc-story-feature-kicker-tracking);
-    text-transform: uppercase;
+    font-weight: var(--fnd-font-weight-medium);
+    line-height: 1.4;
     color: var(--mod-story-feature-muted, var(--nc-story-feature-muted));
   }
 
@@ -65,7 +66,7 @@
 
   &__text {
     margin: 0;
-    font-size: var(--fs-lg);
+    font-size: var(--nc-role-text);
     line-height: var(--lh-body);
     color: var(--mod-story-feature-muted, var(--nc-story-feature-muted));
   }
