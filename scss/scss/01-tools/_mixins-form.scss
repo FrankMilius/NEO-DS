@@ -125,6 +125,7 @@
     // im ganzen Design System)
     @media (pointer: coarse) {
       font-size: var(--mod-input-font-size-touch, var(--nc-form-control-font-size-touch));
+      min-height: 44px; // Klickfläche (Feinschliff G08)
     }
   } @else if $size == 'lg' {
     height: var(--mod-input-height-lg, var(--nc-input-height-lg));

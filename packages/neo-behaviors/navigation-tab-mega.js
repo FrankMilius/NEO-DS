@@ -48,6 +48,7 @@
 //                Bildschirm (.m-screen.is-active, der vorige .is-prev), Fokus
 //                auf „Zurueck"; .m-back geht zurueck (Fokus auf die Zeile).
 //                Schliessen setzt auf den Startbildschirm zurueck. Der
+//                offene Drawer sperrt main und footer (inert); der
 //                geschlossene Drawer und die verschobenen Bildschirme sind
 //                inert (sonst per Tab erreichbar, obwohl aus dem Bild).
 //   Aktiver Ast  traegt kein Menuepunkt aria-current, markiert das Behavior
@@ -110,6 +111,17 @@ export const navigationTabMega = {
     const burger = /** @type {HTMLElement|null} */ (wurzel.querySelector('.burger'))
     const drawer = ziel(burger)
     const bereiche = () => (drawer ? [wurzel, drawer] : [wurzel])
+    // Offener Drawer: Seite und Fußzeile dahinter sind nicht erreichbar.
+    // Enthaelt der Bereich selbst Kopf oder Drawer, bleibt er frei; ein
+    // fremdes inert wird nicht angefasst.
+    let gesperrt = /** @type {Element[]} */ ([])
+    const sperreSeite = (an) => {
+      for (const e of gesperrt) e.removeAttribute('inert')
+      gesperrt = an
+        ? [...dok.querySelectorAll('main, footer')].filter((e) => !e.contains(wurzel) && !e.contains(drawer) && !wurzel.contains(e) && !drawer?.contains(e) && !e.hasAttribute('inert'))
+        : []
+      for (const e of gesperrt) e.setAttribute('inert', '')
+    }
 
     // --- Panels ------------------------------------------------------------
     let offen = /** @type {HTMLElement|null} */ (null)
@@ -303,6 +315,7 @@ export const navigationTabMega = {
       // — sonst fiele er auf <body>.
       if (!an && drawer.contains(dok.activeElement)) fokus(burger)
       drawer.classList.toggle('is-open', an)
+      sperreSeite(an)
       burger.setAttribute('aria-expanded', String(an))
       burger.setAttribute('aria-label', an ? (burger.dataset.labelOffen || 'Menü schließen') : (burger.dataset.labelZu || 'Menü öffnen'))
       // Ein Burger mit eigenem Schließen-Symbol (Variante auswahl:
@@ -459,6 +472,7 @@ export const navigationTabMega = {
       for (const u of uhren) fenster.clearTimeout(u)
       uhren.clear()
       drawer?.removeAttribute('inert')
+      sperreSeite(false)
       for (const s of bildschirme()) s.removeAttribute('inert')
     })
   }

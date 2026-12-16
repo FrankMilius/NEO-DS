@@ -1281,7 +1281,8 @@
 
 .nc-hero__ww-seg {
   width: var(--nc-hero-ww-seg-width);
-  height: var(--nc-hero-ww-seg-height);
+  height: 44px; // Klickfläche; die Zeile bleibt so hoch wie die Marke (G08)
+  margin-block: calc((var(--nc-hero-ww-seg-height) - 44px) / 2);
   padding: 0;
   border: 0;
   background: none;

@@ -109,6 +109,7 @@
   // Wrapper traegt das Grid, damit das Zeichen rechts auf der ersten Zeile
   // bleibt und nicht mittig zwischen Etikett und Ueberschrift haengt.
   &__trigger-body {
+    overflow-wrap: anywhere;
     display: grid;
     gap: var(--mod-accordion-kicker-gap, var(--nc-accordion-kicker-gap));
     min-width: 0;

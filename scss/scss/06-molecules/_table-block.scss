@@ -161,36 +161,62 @@
 // Handy, bis drei Spalten (13.12.2026): Auf /editionen-preise war bei 390 px nur
 // „Standard“ zu sehen, „Premium“ lag ohne Hinweis außerhalb. Mit zwei Wertspalten
 // passt der Vergleich ganz ins Bild: kein Polster am Block, schmale Zellen,
-// lange Wörter im Zeilenkopf brechen um. Passt es trotzdem nicht (breite
-// Inhalte), scrollt der Block wie bisher, mit ausgeblendeter Kante.
+// lange Wörter im Zeilenkopf brechen um. Seit 16.12.2026 (Feinschliff G30)
+// feste Spaltenbreiten statt Wischen, Gruppenzeilen laufen als Band durch.
 @include mobile-only {
-  .nc-table-block[data-scroll-active="true"]:not(:has(thead th:nth-child(4))) {
+  .nc-table-block:not(:has(thead th:nth-child(4))) {
     padding-inline: 0;
 
-    .nc-compare-table--full-width table {
+    .nc-compare-table table {
+      table-layout: fixed;
       width: 100%;
+      min-width: 0;
+    }
+
+    .nc-compare-table :is(th, td):first-child {
+      position: static;
+      width: 46%;
+
+      &::after { content: none; } // Schattenkante der haftenden Spalte
+
+      > .nc-tbl-cell { max-width: none; }
     }
 
     :is(th, td) {
-      padding-inline: var(--fnd-spacing-02);
+      padding-inline: var(--fnd-spacing-01);
+
+      &:first-child { padding-inline-start: var(--fnd-spacing-02); }
     }
 
     thead th {
       letter-spacing: normal;
     }
 
-    // Wertspalten gleich und schmal, der Rest gehört dem Zeilenkopf
-    :is(th, td):not(:first-child) {
-      width: 25%;
-    }
+    th .nc-tbl-cell__text { font-size: .875rem; }
 
-    :is(th, td):first-child {
-      left: 0;
-      overflow-wrap: anywhere;
+    :is(th, td) :is(p, span),
+    :is(th, td) {
+      overflow-wrap: break-word;
       hyphens: auto;
       hyphenate-limit-chars: 12 5 5;
+    }
 
-      > .nc-tbl-cell { max-width: none; }
+    // Gruppenzeile (keine Werte) als durchgehendes Band, Text über alle Spalten
+    tr:has(td > .nc-tbl-cell:empty):not(:has(td > .nc-tbl-cell:not(:empty))) {
+      --_band: var(--fnd-color-background-tertiary);
+
+      > :is(th, td) {
+        background: var(--_band);
+
+        &:not(:last-child) { box-shadow: 2px 0 var(--_band); }
+      }
+
+      > th {
+        position: relative;
+        left: 0;
+        z-index: 1;
+        white-space: nowrap;
+      }
     }
   }
 }

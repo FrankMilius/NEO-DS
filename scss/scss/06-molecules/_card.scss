@@ -449,6 +449,15 @@
     outline: var(--nc-card-border-width) solid var(--mod-card-hover-border, var(--nc-card-nav-hover-border));
     outline-offset: calc(-2 * var(--nc-card-border-width));
   }
+
+  // Tastatur: Ring mit Abstand um die ganze Karte. Auf der Kante war er vom
+  // Hover nicht zu unterscheiden und vor dunklen Bildern nicht zu sehen
+  // (Feinschliff F14). Der Titel-Link zeigt dann keinen zweiten.
+  &:is(:focus-visible, :has(.nc-card__title-link:focus-visible)) {
+    @include focus-ring;
+    outline-offset: 3px;
+  }
+  .nc-card__title-link:focus-visible { outline: none; }
 }
 
 // ==========================================================================

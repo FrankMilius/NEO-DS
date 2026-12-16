@@ -121,6 +121,17 @@
     }
   }
 
+  // Handy: das Band läuft bis zum Bildschirmrand, die erste Karte beginnt an
+  // der Textkante (Feinschliff G20, 16.12.2026)
+  @include mobile-only {
+    &__list {
+      --_kante: var(--nc-container-padding-inline);
+      margin-inline: calc(-1 * var(--_kante));
+      padding-inline: var(--_kante);
+      scroll-padding-inline: var(--_kante);
+    }
+  }
+
   // ---------------------------------------------------------------------------
   // Magazin (Blog-Startseite)
   // ---------------------------------------------------------------------------
