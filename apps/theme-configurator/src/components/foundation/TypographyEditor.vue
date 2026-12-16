@@ -15,7 +15,7 @@
         </span>
         <span v-else class="theme-name-badge">{{ currentThemeName }}</span>
       </h3>
-      <p v-if="isDefaultNeo" class="sub-desc">Schriften des NEO-Standards — Manrope (Fließtext), Space Grotesk (Überschriften), JetBrains Mono (Kicker, Tabellenköpfe, Zähler, Code); Bedienelemente wie Fließtext.</p>
+      <p v-if="isDefaultNeo" class="sub-desc">Schriften des NEO-Standards — Manrope (Fließtext), neocosmo Sans (Überschriften), JetBrains Mono (Kicker, Tabellenköpfe, Zähler, Code); Bedienelemente wie Fließtext.</p>
       <p v-else-if="buehne" class="sub-desc">
         Schriften dieses Themes je Rolle. Ändern in den Einstellungen rechts.
       </p>
@@ -370,7 +370,7 @@ const currentThemeName = computed(() => {
 // ---------------------------------------------------------------------------
 const defaultFonts = [
   { id: 'body', role: 'Body', label: 'Manrope', primary: 'Manrope', value: typoTokens['font-body'].value },
-  { id: 'heading', role: 'Heading', label: 'Space Grotesk', primary: 'Space Grotesk', value: typoTokens['font-heading'].value },
+  { id: 'heading', role: 'Heading', label: 'neocosmo Sans', primary: 'neocosmo Sans', value: typoTokens['font-heading'].value },
   { id: 'mono', role: 'Mono', label: 'JetBrains Mono', primary: 'JetBrains Mono', value: typoTokens['font-mono'].value }
 ]
 
@@ -420,7 +420,7 @@ const EIGENE = '__eigene__'
 const SYSTEM_SCHRIFTEN = ['Arial', 'Helvetica', 'Georgia', 'Times New Roman', 'Verdana', 'system-ui']
 const NEO_SCHRIFTEN = [
   { familie: 'Manrope', token: 'font-body' },
-  { familie: 'Space Grotesk', token: 'font-heading' },
+  { familie: 'neocosmo Sans', token: 'font-heading' },
   { familie: 'JetBrains Mono', token: 'font-mono' },
 ]
 

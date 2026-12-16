@@ -1,7 +1,7 @@
 # NEO Design System — Komponenten
 
 GENERIERT von `scripts/build-skill-references.js` aus `scss/scss/`.
-Nicht von Hand aendern. Quelle: WEBSITE26 @ b497f387
+Nicht von Hand aendern. Quelle: WEBSITE26 @ 5f5b95c5
 
 Aufgefuehrt sind die BEM-Wurzelklassen je Komponente. Modifier (`--variante`)
 und Elemente (`__teil`) sind zusammengefasst, damit die Liste lesbar bleibt.
@@ -70,12 +70,12 @@ und Elemente (`__teil`) sind zusammengefasst, damit die Liste lesbar bleibt.
 | `card-grid-cq` | `.nc-card-grid-cq` | – |
 | `card-grid-cta` | `.nc-card-grid-cta` | – |
 | `card-grid` | `.nc-card .nc-card-grid` | `--cols-2 --cols-3 --cols-4 --cols-5 --cols-6` |
-| `card` | `.nc-bento-grid .nc-card .nc-card-grid .nc-label` | `--action --display --expandable --featured --navigational --preview` |
+| `card` | `.nc-bento-grid .nc-card .nc-card-grid .nc-hero` | `--action --display --expandable --featured --navigational --preview` |
 | `carousel` | `.nc-carousel .nc-range .nc-slider` | `--media` |
 | `checkbox-group` | `.nc-checkbox .nc-checkbox-group .nc-form-error` | `--disabled --error --horizontal` |
 | `dropdown-menu` | `.nc-dropdown` | `--checkable` |
 | `empty-state` | `.nc-button .nc-empty-state` | – |
-| `facts` | `.nc-facts-block .nc-facts-desc .nc-facts-list .nc-facts-term` | – |
+| `facts` | `.nc-facts-block .nc-facts-desc .nc-facts-list .nc-facts-term` | `--steckbrief --sticky` |
 | `faq` | `.nc-faq` | – |
 | `file-upload` | `.nc-button .nc-file-upload .nc-file-upload-list` | `--compact --disabled --dragging --error` |
 | `form-error` | `.nc-form-error` | `--success --warning` |
@@ -86,6 +86,7 @@ und Elemente (`__teil`) sind zusammengefasst, damit die Liste lesbar bleibt.
 | `item` | `.nc-avatar .nc-item .nc-item-group .nc-item-separator` | `--align-start --compact --interactive --loose --muted --outline` |
 | `logo-wall` | `.nc-logo-bar .nc-logo-pill .nc-logo-wall .nc-section-header` | `--bar --boxed --cluster --fadein --info --lg` |
 | `marquee` | `.nc-logo-wall .nc-marquee` | – |
+| `metric-row` | `.nc-metric .nc-metric-row` | `--compact --value-first` |
 | `metric` | `.nc-container .nc-metric .nc-metric-grid` | `--md --subtle --trend-down --trend-neutral --trend-up --xl` |
 | `multiselect` | `.nc-input .nc-multiselect` | – |
 | `nav-molecules` | `.nc-header .nc-icon .nc-lang-toggle .nc-mobile-item` | – |
@@ -120,7 +121,7 @@ und Elemente (`__teil`) sind zusammengefasst, damit die Liste lesbar bleibt.
 | `banner` | `.nc-banner` | `--accent --danger --fixed --info --sticky --success` |
 | `bento-grid` | `.nc-bento-grid` | `--cols-3` |
 | `bento-section` | `.nc-bento-section` | – |
-| `block-bundle` | `.nc-block-bundle` | – |
+| `block-bundle` | `.nc-block-bundle .nc-section-header` | – |
 | `chapter-nav` | `.nc-chapter-anchor .nc-chapter-nav .nc-chapter-toc .nc-container` | `--chaptertoc` |
 | `compare-table` | `.nc-compare-table` | `--full-width --sticky-col --striped` |
 | `content-feed` | `.nc-button .nc-card .nc-card-grid .nc-chip` | `--cols- --cols-2 --featured --preview --selected` |
@@ -132,7 +133,7 @@ und Elemente (`__teil`) sind zusammengefasst, damit die Liste lesbar bleibt.
 | `expanding-panels` | `.nc-expanding-panels` | – |
 | `fade-gallery` | `.nc-device-figure .nc-fade-gallery .nc-gallery` | – |
 | `feature-accordion` | `.nc-feature-accordeon` | – |
-| `feature-list` | `.nc-device .nc-feature-list .nc-media-frame .nc-section` | `--check --media-left --media-right --valign-bottom --valign-middle --valign-top` |
+| `feature-list` | `.nc-button .nc-device .nc-feature-list .nc-media-frame` | `--check --media-left --media-right --valign-bottom --valign-middle --valign-top` |
 | `fieldset` | `.nc-checkbox-group .nc-fieldset .nc-form-field .nc-radio-group` | `--borderless --card --compact --disabled --legend-center --loose` |
 | `footer` | `.nc-footer` | `--2-col --3-col --4-col` |
 | `form-actions` | `.nc-button .nc-form-actions` | `--bordered --center --end --spread --stacked --start` |
@@ -143,9 +144,11 @@ und Elemente (`__teil`) sind zusammengefasst, damit die Liste lesbar bleibt.
 | `hero-tmob` | `.nc-hero-tmob .nc-parallax-bg` | `--light` |
 | `hero-tom` | `.nc-hero-tmob .nc-hero-tom` | `--cw-content --cw-full --cw-narrow --cw-prose --cw-wide --cw-xwide` |
 | `hero` | `.nc-badge-row .nc-feature-list .nc-hero .nc-label` | `--center --cw- --cw-prose --ghost --mark-tint --media-start` |
+| `lightbox` | `.nc-lightbox` | `--inline --theater` |
 | `mobile-drawer` | `.nc-mobile-drawer` | `--open` |
 | `modal` | `.nc-alert-dialog .nc-icon .nc-modal` | `--danger --full --lg --primary --scrollable --sheet` |
 | `navigation-menu` | `.nc-header .nc-navigation-menu` | `--mobile` |
+| `navigation-tab-mega-auswahl` | `.nc-kbd` | – |
 | `navigation-tab-mega` | `.nc-container .nc-nav` | `--accent` |
 | `navigation` | `.nc-brand .nc-header .nc-mega .nc-mobile-panel` | `--align-center --align-right --mobile` |
 | `news` | `.nc-news` | – |
@@ -156,7 +159,9 @@ und Elemente (`__teil`) sind zusammengefasst, damit die Liste lesbar bleibt.
 | `shell` | `.nc-mobile-drawer .nc-shell` | `--xs` |
 | `sidebar` | `.nc-sidebar .nc-sidebar-backdrop` | `--collapsed --open --overlay` |
 | `solution-tabs` | `.nc-button .nc-section-header .nc-solution-tabs .nc-solution-tabs-section` | `--accent --contained --vertical` |
+| `story-feature` | `.nc-story-feature` | – |
 | `story-gallery` | `.nc-badge-row .nc-section-header .nc-shot .nc-story-gallery` | `--loop` |
+| `story-raster` | `.nc-chip .nc-chip-group .nc-story-raster` | `--story` |
 | `table-info-modal` | `.nc-table-info-modal` | – |
 | `text-cta` | `.nc-button .nc-card .nc-feature-list .nc-prose` | `--card-left --no-card` |
 | `text-media` | `.nc-device .nc-media-frame .nc-section-header .nc-text-media` | `--dark-bg --media-right --no-media --text-center --text-right` |
@@ -166,4 +171,4 @@ und Elemente (`__teil`) sind zusammengefasst, damit die Liste lesbar bleibt.
 
 ---
 
-137 Komponenten erfasst.
+142 Komponenten erfasst.

@@ -48,7 +48,7 @@ Vier Familien, alle selbst gehostet, alle variabel:
 | Rolle | Token | Familie | Gewichte |
 |---|---|---|---|
 | Fließtext | `--font-body` | Manrope | 200–800 |
-| Überschriften | `--font-heading` | Space Grotesk | 300–700 |
+| Überschriften | `--font-heading` | neocosmo Sans | 300–700 |
 | Metaebene | `--font-mono` | JetBrains Mono | 100–800, echte Kursive |
 | Redaktion (nur Magazin) | `--font-editorial` | Newsreader | 200–800, echte Kursive |
 

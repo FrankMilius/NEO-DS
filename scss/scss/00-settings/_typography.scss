@@ -191,7 +191,7 @@ $type-min-floor: 12px !default;
   // --- Font families ---
   // Metrik-Fallbacks (Quick-Win M) direkt nach der Webschrift im Stack.
   --font-body: 'Manrope', 'Manrope Fallback', 'Helvetica Neue', Arial, sans-serif;
-  --font-heading: 'Space Grotesk', 'Space Grotesk Fallback', 'Helvetica Neue', Arial, sans-serif;
+  --font-heading: 'neocosmo Sans', 'neocosmo Sans Fallback', 'Helvetica Neue', Arial, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
   // Redaktion (06.12.2026): Magazin im Journal-Gesicht und Magazin-Sektion der
   // Intranet-Startseite. Nicht fuer Bedienelemente, nicht fuer Fliesstext
@@ -214,7 +214,7 @@ $type-min-floor: 12px !default;
   // Audit-Finding G: Heading-Hierarchie differenziert. Grosse Display-Titel
   // (h1–h3) bleiben leicht (400, Marken-Look); kleinere Content-Headings
   // (h4–h6) nutzen -strong (600) fuer klarere Hierarchie. Variable-Font-Achse
-  // (Space Grotesk 300–700) macht das ohne Faux-Bold moeglich.
+  // (neocosmo Sans 300–700) macht das ohne Faux-Bold moeglich.
   --fnd-font-weight-heading: 400;
   --fnd-font-weight-heading-strong: 600;
   --fnd-font-weight-body: 400;

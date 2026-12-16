@@ -67,7 +67,7 @@ test('Schriftfamilie der Komponente wählt eine Rolle; Bedienelemente folgt Typo
   const karte = page.locator('.inspector-panel [data-test="schrift-rolle-ui"]')
   await karte.getByRole('combobox', { name: 'Bedienelemente: Schriftrolle' }).selectOption('var(--font-heading)')
   await oeffneSektion(page, 'component-button'); await warteAufRuhe(page)
-  await expect.poll(familie).toEqual([expect.stringMatching(/^"?Space Grotesk/)])
+  await expect.poll(familie).toEqual([expect.stringMatching(/^"?neocosmo Sans/)])
 })
 
 test('Wert ohne Wirkung trägt den Hinweis „wirkt derzeit nicht“ (R12)', async ({ page }) => {
