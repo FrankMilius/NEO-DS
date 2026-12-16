@@ -56,7 +56,7 @@
     },
     typography: {
       'font-body': "'Manrope', 'Helvetica Neue', Arial, sans-serif",
-      'font-heading': "'Space Grotesk', 'Helvetica Neue', Arial, sans-serif",
+      'font-heading': "'neocosmo Sans', 'Helvetica Neue', Arial, sans-serif",
       'font-weight-body': 400,
       'font-weight-heading': 400
     }

@@ -27336,7 +27336,7 @@ export const foundationTokens = {
       },
       "font-heading": {
         "label": "Heading Font",
-        "value": "Space Grotesk, Helvetica Neue, Arial, sans-serif",
+        "value": "neocosmo Sans, Helvetica Neue, Arial, sans-serif",
         "type": "font",
         "cssVar": "--font-heading"
       },

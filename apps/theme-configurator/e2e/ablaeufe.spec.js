@@ -284,7 +284,7 @@ test('Bühne = Ausschnitt der Website: Organismen im Rahmen „Desktop“, HTML-
   await oeffneSektion(page, 'foundation-elements')
   const elemente = page.locator('[data-test="elemente-buehne"]')
   await expect(elemente.locator('h1')).toHaveText('Überschrift 1')
-  await expect(elemente.locator('h1')).toHaveCSS('font-family', /Space Grotesk/)
+  await expect(elemente.locator('h1')).toHaveCSS('font-family', /neocosmo Sans/)
   await page.getByRole('radio', { name: 'Hell und Dunkel nebeneinander' }).click()
   await expect(elemente.locator('.neo-dark-theme')).toHaveCount(1)
 

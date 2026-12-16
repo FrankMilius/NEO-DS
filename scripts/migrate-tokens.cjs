@@ -465,7 +465,7 @@ const foundationTokens = {
     label: 'Typography', icon: 'typography',
     tokens: {
       'font-body': { label: 'Body Font', value: 'Manrope, Helvetica Neue, Arial, sans-serif', type: 'font' },
-      'font-heading': { label: 'Heading Font', value: 'Space Grotesk, Helvetica Neue, Arial, sans-serif', type: 'font' },
+      'font-heading': { label: 'Heading Font', value: 'neocosmo Sans, Helvetica Neue, Arial, sans-serif', type: 'font' },
       'font-mono': { label: 'Mono Font', value: 'DM Mono, ui-monospace, SFMono-Regular, Menlo, monospace', type: 'font' },
       'weight-light': { label: 'Light', value: 300, type: 'weight' },
       'weight-regular': { label: 'Regular', value: 400, type: 'weight' },

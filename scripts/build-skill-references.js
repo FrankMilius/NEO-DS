@@ -283,7 +283,7 @@ und Elemente (\`__teil\`) sind zusammengefasst, damit die Liste lesbar bleibt.
 
 const SCHRIFTEN = [
   ['manrope',        'manrope-var-latin.woff2',        'Manrope',        '200 800'],
-  ['spacegrotesk',   'spacegrotesk-var-latin.woff2',   'Space Grotesk',  '300 700'],
+  ['neocosmosans',   'neocosmosans-var-latin.woff2',   'neocosmo Sans',  '300 700'],
   ['jetbrainsmono',  'jetbrainsmono-var-latin.woff2',  'JetBrains Mono', '100 800'],
   ['newsreader',     'newsreader-var-latin.woff2',     'Newsreader',     '200 800'],
   ['newsreader-italic', 'newsreader-var-italic-latin.woff2', 'Newsreader kursiv', '200 800'],
