@@ -116,6 +116,53 @@
   }
 }
 
+// ── Textrollen im Fliesstext (T04/T12, 16.12.2026) ──
+// :where() haelt die Spezifitaet klein: Bauteile, die in der Prosa stehen und
+// eigene Klassen tragen, behalten ihre Werte.
+:is(.nc-prose, .u-prose) {
+  :is(h1, h2, h3, h4) { text-wrap: balance; }
+
+  :is(h1, h2):where(:not([class])) {
+    font-size: var(--nc-role-section);
+    font-weight: var(--fnd-font-weight-bold);
+    line-height: var(--lh-heading);
+    letter-spacing: -0.015em;
+  }
+
+  h3:where(:not([class])) {
+    font-size: var(--nc-role-block);
+    font-weight: var(--fnd-font-weight-semibold);
+    line-height: 1.2;
+  }
+
+  h4:where(:not([class])) {
+    font-size: var(--nc-role-small);
+    font-weight: var(--fnd-font-weight-semibold);
+    line-height: 1.3;
+  }
+
+  :is(p, li):where(:not([class])) {
+    font-size: var(--nc-role-text);
+    line-height: var(--lh-body);
+  }
+
+  // Lesebreite nur fuer echten Fliesstext: Absaetze mit Bild oder Video und
+  // eingebettete Bausteine (Kaesten, Spalten mit eigener Klasse) behalten ihre Breite.
+  :is(p, li):where(:not([class], :has(img, picture, video, iframe), :is(.nc-prose, .u-prose) [class] *)) {
+    max-width: min(100%, 52ch);
+  }
+
+  // Zwischentitel: Abstand davor groesser als danach
+  :is(p, ul, ol, table, figure) + h2:where(:not([class])) {
+    margin-block-start: var(--nc-role-gap-content);
+  }
+}
+
+.u-prose {
+  h2:where(:not([class])) { margin-block: var(--nc-role-gap-content) var(--nc-role-gap-medium); }
+  h3:where(:not([class])) { margin-block: var(--nc-role-gap-head) var(--nc-role-gap-tight); }
+}
+
 // ── Tabellen im Fliesstext auf dem Handy (13.12.2026) ──
 :is(.nc-prose, .u-prose) table {
   @include prosa-tabelle-handy;

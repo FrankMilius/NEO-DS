@@ -58,11 +58,12 @@
   }
 
   &__kicker {
-    margin: 0 0 var(--fnd-spacing-06);
+    margin: 0 0 var(--nc-role-gap-tight);
     font-family: var(--nc-story-overview-kicker-family);
     font-size: var(--nc-story-overview-kicker-size);
     letter-spacing: var(--nc-story-overview-kicker-tracking);
-    text-transform: uppercase;
+    font-weight: var(--fnd-font-weight-medium);
+    line-height: 1.4;
     color: var(--nc-story-overview-muted);
   }
 
@@ -82,8 +83,8 @@
     font-family: var(--font-heading);
     font-size: var(--mod-story-overview-title-size, var(--nc-story-overview-title-size));
     font-weight: var(--nc-story-overview-title-weight);
-    line-height: var(--lh-none);
-    letter-spacing: var(--fnd-tracking-tighter);
+    line-height: 1.05;
+    letter-spacing: var(--fnd-tracking-tight);
     color: var(--fnd-color-text-primary);
     text-wrap: balance;
     @include lange-woerter-umbrechen;
@@ -94,7 +95,7 @@
     margin: 0;
     --_block-size: var(--nc-story-overview-lead-size);   // Weiche für die Block-Typografie (R14, 21.10.2026)
     font-size: var(--_block-size);
-    line-height: var(--lh-body);
+    line-height: 1.5;
     color: var(--nc-story-overview-muted);
   }
 
@@ -132,8 +133,8 @@
     font-family: var(--font-heading);
     font-size: var(--nc-story-overview-cta-title-size);
     font-weight: var(--nc-story-overview-title-weight);
-    line-height: var(--lh-tight);
-    letter-spacing: var(--fnd-tracking-tighter);
+    line-height: 1.1;
+    letter-spacing: var(--fnd-tracking-tight);
     color: inherit;
     text-wrap: balance;
   }

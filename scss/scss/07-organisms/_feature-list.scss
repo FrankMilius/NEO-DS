@@ -42,8 +42,15 @@
 }
 
 .nc-feature-list__text {
-  font-size: var(--nc-type-body-m-size);
-  line-height: var(--nc-type-body-m-lh);
+  font-size: var(--nc-role-text);
+  line-height: var(--lh-body);
+  max-width: min(100%, 52ch);   // lief sonst ueber die volle Breite (rund 150 Zeichen)
+
+  :is(p, li) {
+    font-size: inherit;
+    line-height: inherit;
+  }
+
   color: var(--fnd-color-text-secondary);
   margin-block-start: var(--fnd-spacing-03);
 }
@@ -92,11 +99,14 @@
 }
 
 .nc-feature-list__item-text {
-  line-height: var(--nc-type-body-m-lh, 1.5);
+  font-size: var(--nc-role-text);
+  line-height: 1.55;
+  max-width: min(100%, 52ch);
+  text-wrap: pretty;
 }
 
 .nc-feature-list__items-host {
-  margin-block-start: var(--fnd-spacing-05);
+  margin-block-start: clamp(1.25rem, 1.1rem + .75vw, 2rem);
 }
 
 .nc-feature-list__items-host:empty {

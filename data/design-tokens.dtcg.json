@@ -7234,7 +7234,7 @@
         }
       },
       "nc-accordion-content-font-size": {
-        "$value": "{foundation.typography.paragraph.m.font_size}",
+        "$value": "{components.role.nc-role-text}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Content Font Size",
@@ -7485,7 +7485,7 @@
         }
       },
       "nc-accordion-trigger-size": {
-        "$value": "{components.type.nc-type-heading-s-size}",
+        "$value": "{components.role.nc-role-small}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Trigger Size",
@@ -7494,7 +7494,7 @@
         }
       },
       "nc-accordion-trigger-lh": {
-        "$value": "var(--lh-snug)",
+        "$value": "1.3",
         "$extensions": {
           "de.neocosmo": {
             "label": "Trigger Lh",
@@ -7567,7 +7567,7 @@
         }
       },
       "nc-accordion-content-lh": {
-        "$value": "var(--lh-body)",
+        "$value": "1.55",
         "$extensions": {
           "de.neocosmo": {
             "label": "Content Lh",
@@ -11264,13 +11264,12 @@
         }
       },
       "nc-card-header-gap": {
-        "$value": "{foundation._configurator.spacing.02}",
+        "$value": "{components.role.nc-role-gap-tight}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Header Gap",
             "cssType": "spacing",
-            "group": "spacing",
-            "ref": "spacing-02"
+            "group": "spacing"
           }
         }
       },
@@ -11308,7 +11307,7 @@
         }
       },
       "nc-card-title-font-size": {
-        "$value": "var(--nc-block-subtitle-size, var(--fs-xl))",
+        "$value": "var(--nc-block-subtitle-size, var(--nc-role-block))",
         "$extensions": {
           "de.neocosmo": {
             "label": "Title Font Size",
@@ -11340,7 +11339,7 @@
         }
       },
       "nc-card-title-line-height": {
-        "$value": "1.3",
+        "$value": "var(--nc-block-subtitle-lh, 1.2)",
         "$extensions": {
           "de.neocosmo": {
             "label": "Title Line Height",
@@ -11350,7 +11349,7 @@
         }
       },
       "nc-card-description-font-size": {
-        "$value": "{foundation.typography.paragraph.m.font_size}",
+        "$value": "{components.role.nc-role-text}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Description Font Size",
@@ -11371,7 +11370,7 @@
         }
       },
       "nc-card-description-line-height": {
-        "$value": "1.5",
+        "$value": "1.55",
         "$extensions": {
           "de.neocosmo": {
             "label": "Description Line Height",
@@ -11598,7 +11597,7 @@
         }
       },
       "nc-card-label-size": {
-        "$value": "{components.mono.nc-mono-label-size}",
+        "$value": "{components.role.nc-role-kicker}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Label Size",
@@ -11616,7 +11615,7 @@
         }
       },
       "nc-card-label-tracking": {
-        "$value": "{components.mono.nc-mono-tracking-code}",
+        "$value": ".01em",
         "$extensions": {
           "de.neocosmo": {
             "label": "Label Tracking",
@@ -11640,6 +11639,24 @@
             "label": "Label Color",
             "cssType": "color",
             "ref": "text-secondary"
+          }
+        }
+      },
+      "nc-card-footer-label-size": {
+        "$value": "{components.role.nc-role-text}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Footer Label Size",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-card-footer-label-weight": {
+        "$value": "{foundation._configurator.typography.weight-semibold}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Footer Label Weight",
+            "cssType": "fontWeight"
           }
         }
       },
@@ -15425,7 +15442,7 @@
         }
       },
       "nc-dt-title-font-size": {
-        "$value": "var(--nc-block-subtitle-size, var(--fs-xl))",
+        "$value": "var(--fs-xl)",
         "$extensions": {
           "de.neocosmo": {
             "label": "Title Font Size",
@@ -15452,7 +15469,7 @@
         }
       },
       "nc-dt-title-line-height": {
-        "$value": "var(--nc-block-headline-lh, var(--nc-type-heading-l-lh))",
+        "$value": "var(--lh-heading)",
         "$extensions": {
           "de.neocosmo": {
             "label": "Title Line Height",
@@ -16351,7 +16368,7 @@
         }
       },
       "nc-drawer-title-font-size": {
-        "$value": "var(--nc-block-headline-size, var(--nc-type-heading-l-size))",
+        "$value": "{components.type.nc-type-heading-l-size}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Title Font Size",
@@ -16919,7 +16936,7 @@
         }
       },
       "nc-empty-state-title-size": {
-        "$value": "var(--nc-block-subtitle-size, var(--fs-xl))",
+        "$value": "var(--fs-xl)",
         "$extensions": {
           "de.neocosmo": {
             "label": "Title Size",
@@ -17184,7 +17201,7 @@
         }
       },
       "nc-fade-gallery-tab-size": {
-        "$value": "var(--fs-base)",
+        "$value": "{components.role.nc-role-small}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Tab Size",
@@ -18296,7 +18313,7 @@
       "nc-form-error-font-size": {
         "$type": "dimension",
         "$value": {
-          "value": 0.8125,
+          "value": 0.875,
           "unit": "rem"
         },
         "$extensions": {
@@ -18394,7 +18411,7 @@
       "nc-form-hint-font-size": {
         "$type": "dimension",
         "$value": {
-          "value": 0.8125,
+          "value": 0.875,
           "unit": "rem"
         },
         "$extensions": {
@@ -19324,7 +19341,7 @@
         }
       },
       "nc-hero-kicker-size": {
-        "$value": "{components.mono.nc-mono-label-size-lg}",
+        "$value": "{components.role.nc-role-kicker}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Kicker Size",
@@ -19333,7 +19350,7 @@
         }
       },
       "nc-hero-kicker-weight": {
-        "$value": "{components.mono.nc-mono-label-weight-strong}",
+        "$value": "{foundation._configurator.typography.weight-medium}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Kicker Weight",
@@ -19342,7 +19359,7 @@
         }
       },
       "nc-hero-kicker-tracking": {
-        "$value": "{components.mono.nc-mono-tracking-caps}",
+        "$value": ".01em",
         "$extensions": {
           "de.neocosmo": {
             "label": "Kicker Tracking",
@@ -19351,7 +19368,7 @@
         }
       },
       "nc-hero-kicker-transform": {
-        "$value": "uppercase",
+        "$value": "none",
         "$extensions": {
           "de.neocosmo": {
             "label": "Kicker Transform",
@@ -19369,7 +19386,7 @@
         }
       },
       "nc-hero-kicker-color": {
-        "$value": "{components.hero.nc-hero-color}",
+        "$value": "{components.hero.nc-hero-subtitle-color}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Kicker Color",
@@ -19433,7 +19450,7 @@
         }
       },
       "nc-hero-title-size": {
-        "$value": "var(--fs-4xl)",
+        "$value": "{components.role.nc-role-page}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Title Size",
@@ -19460,7 +19477,7 @@
         }
       },
       "nc-hero-title-max-width": {
-        "$value": "18ch",
+        "$value": "17ch",
         "$extensions": {
           "de.neocosmo": {
             "label": "Title Max Width",
@@ -19469,7 +19486,7 @@
         }
       },
       "nc-hero-title-line-height": {
-        "$value": "var(--lh-heading)",
+        "$value": "1.05",
         "$extensions": {
           "de.neocosmo": {
             "label": "Title Line Height",
@@ -19477,8 +19494,17 @@
           }
         }
       },
+      "nc-hero-title-tracking": {
+        "$value": "-0.025em",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Title Tracking",
+            "cssType": "size"
+          }
+        }
+      },
       "nc-hero-subtitle-size": {
-        "$value": "var(--fs-xl)",
+        "$value": "{components.role.nc-role-lead}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Subtitle Size",
@@ -19496,7 +19522,7 @@
         }
       },
       "nc-hero-subtitle-max-width": {
-        "$value": "40ch",
+        "$value": "46ch",
         "$extensions": {
           "de.neocosmo": {
             "label": "Subtitle Max Width",
@@ -19505,7 +19531,7 @@
         }
       },
       "nc-hero-subtitle-line-height": {
-        "$value": "var(--lh-body)",
+        "$value": "var(--lh-relaxed)",
         "$extensions": {
           "de.neocosmo": {
             "label": "Subtitle Line Height",
@@ -19523,7 +19549,7 @@
         }
       },
       "nc-hero-actions-margin-top": {
-        "$value": "{foundation._configurator.spacing.04}",
+        "$value": "clamp(1.5rem, 1.3rem + 1vw, 2.5rem)",
         "$extensions": {
           "de.neocosmo": {
             "label": "Actions Margin Top",
@@ -19917,11 +19943,7 @@
         }
       },
       "nc-hero-ww-kicker-size": {
-        "$type": "dimension",
-        "$value": {
-          "value": 0.875,
-          "unit": "rem"
-        },
+        "$value": "{components.role.nc-role-kicker}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Wortwechsel — Kicker — Größe",
@@ -19929,21 +19951,8 @@
           }
         }
       },
-      "nc-hero-ww-kicker-size-mobile": {
-        "$type": "dimension",
-        "$value": {
-          "value": 0.6875,
-          "unit": "rem"
-        },
-        "$extensions": {
-          "de.neocosmo": {
-            "label": "Wortwechsel — Kicker — Größe mobil",
-            "cssType": "size"
-          }
-        }
-      },
       "nc-hero-ww-kicker-tracking": {
-        "$value": "0.22em",
+        "$value": ".01em",
         "$extensions": {
           "de.neocosmo": {
             "label": "Wortwechsel — Kicker — Laufweite",
@@ -19951,17 +19960,8 @@
           }
         }
       },
-      "nc-hero-ww-kicker-tracking-mobile": {
-        "$value": "0.16em",
-        "$extensions": {
-          "de.neocosmo": {
-            "label": "Wortwechsel — Kicker — Laufweite mobil",
-            "cssType": "generic"
-          }
-        }
-      },
       "nc-hero-ww-kicker-weight": {
-        "$value": "{foundation._configurator.typography.weight-regular}",
+        "$value": "{foundation._configurator.typography.weight-medium}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Wortwechsel — Kicker — Gewicht",
@@ -19970,7 +19970,7 @@
         }
       },
       "nc-hero-ww-kicker-color": {
-        "$value": "color-mix(in srgb, var(--nc-hero-color) 62%, transparent)",
+        "$value": "{components.hero.nc-hero-subtitle-color}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Wortwechsel — Kicker — Farbe",
@@ -19979,7 +19979,7 @@
         }
       },
       "nc-hero-ww-sub-size": {
-        "$value": "clamp(1rem, min(1.6cqi, calc(var(--nc-hero-ww-viewport) * 0.026)), 1.375rem)",
+        "$value": "{components.role.nc-role-lead}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Wortwechsel — Untertitel — Größe",
@@ -24226,7 +24226,7 @@
         }
       },
       "nc-story-feature-kicker-size": {
-        "$value": "{components.mono.nc-mono-label-size-sm}",
+        "$value": "{components.role.nc-role-kicker}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Kicker Size",
@@ -24235,7 +24235,7 @@
         }
       },
       "nc-story-feature-kicker-tracking": {
-        "$value": "{foundation._configurator.tracking.wide}",
+        "$value": ".01em",
         "$extensions": {
           "de.neocosmo": {
             "label": "Kicker Tracking",
@@ -24330,7 +24330,7 @@
         }
       },
       "nc-story-raster-label-size": {
-        "$value": "{components.mono.nc-mono-label-size-sm}",
+        "$value": "{components.role.nc-role-kicker}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Label Size",
@@ -24339,7 +24339,7 @@
         }
       },
       "nc-story-raster-label-tracking": {
-        "$value": "{foundation._configurator.tracking.wide}",
+        "$value": ".01em",
         "$extensions": {
           "de.neocosmo": {
             "label": "Label Tracking",
@@ -24416,7 +24416,7 @@
         }
       },
       "nc-story-page-kicker-size": {
-        "$value": "{components.mono.nc-mono-label-size-sm}",
+        "$value": "{components.role.nc-role-kicker}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Kicker Size",
@@ -24425,7 +24425,7 @@
         }
       },
       "nc-story-page-kicker-tracking": {
-        "$value": "{foundation._configurator.tracking.wide}",
+        "$value": ".01em",
         "$extensions": {
           "de.neocosmo": {
             "label": "Kicker Tracking",
@@ -24444,7 +24444,7 @@
         }
       },
       "nc-story-page-title-size": {
-        "$value": "var(--fs-6xl)",
+        "$value": "{components.role.nc-role-page-long}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Title Size",
@@ -24453,7 +24453,7 @@
         }
       },
       "nc-story-page-title-weight": {
-        "$value": "{foundation._configurator.typography.weight-medium}",
+        "$value": "{foundation._configurator.typography.weight-bold}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Title Weight",
@@ -24462,7 +24462,7 @@
         }
       },
       "nc-story-page-lead-size": {
-        "$value": "var(--nc-block-lead-size, var(--fs-lg))",
+        "$value": "{components.role.nc-role-lead}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Lead Size",
@@ -24522,7 +24522,7 @@
         }
       },
       "nc-story-page-prose-measure": {
-        "$value": "68ch",
+        "$value": "52ch",
         "$extensions": {
           "de.neocosmo": {
             "label": "Prose Measure",
@@ -24540,7 +24540,7 @@
         }
       },
       "nc-story-page-chapter-title-size": {
-        "$value": "var(--fs-4xl)",
+        "$value": "{components.role.nc-role-section}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Chapter Title Size",
@@ -24643,7 +24643,7 @@
         }
       },
       "nc-story-page-cta-title-size": {
-        "$value": "var(--fs-3xl)",
+        "$value": "{components.role.nc-role-section}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Cta Title Size",
@@ -24734,7 +24734,7 @@
         }
       },
       "nc-story-overview-kicker-size": {
-        "$value": "{components.mono.nc-mono-label-size-sm}",
+        "$value": "{components.role.nc-role-kicker}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Kicker Size",
@@ -24743,7 +24743,7 @@
         }
       },
       "nc-story-overview-kicker-tracking": {
-        "$value": "{foundation._configurator.tracking.wide}",
+        "$value": ".01em",
         "$extensions": {
           "de.neocosmo": {
             "label": "Kicker Tracking",
@@ -24752,7 +24752,7 @@
         }
       },
       "nc-story-overview-title-size": {
-        "$value": "var(--fs-8xl)",
+        "$value": "{components.role.nc-role-page}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Title Size",
@@ -24761,7 +24761,7 @@
         }
       },
       "nc-story-overview-title-weight": {
-        "$value": "{foundation._configurator.typography.weight-medium}",
+        "$value": "{foundation._configurator.typography.weight-bold}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Title Weight",
@@ -24770,7 +24770,7 @@
         }
       },
       "nc-story-overview-lead-size": {
-        "$value": "var(--fs-lg)",
+        "$value": "{components.role.nc-role-lead}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Lead Size",
@@ -24779,7 +24779,7 @@
         }
       },
       "nc-story-overview-note-size": {
-        "$value": "var(--fs-sm)",
+        "$value": "{components.role.nc-role-meta}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Note Size",
@@ -24824,7 +24824,7 @@
         }
       },
       "nc-story-overview-cta-title-size": {
-        "$value": "var(--fs-5xl)",
+        "$value": "{components.role.nc-role-chapter}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Cta Title Size",
@@ -25057,7 +25057,7 @@
         }
       },
       "nc-news-title-font-size": {
-        "$value": "clamp(2rem, 1.2rem + 3vw, 3.4rem)",
+        "$value": "{components.role.nc-role-page-long}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Title Font Size",
@@ -25066,7 +25066,7 @@
         }
       },
       "nc-news-title-line-height": {
-        "$value": "1.08",
+        "$value": "1.1",
         "$extensions": {
           "de.neocosmo": {
             "label": "Title Line Height",
@@ -28334,7 +28334,7 @@
         }
       },
       "nc-section-header-gap": {
-        "$value": "{foundation._configurator.spacing.08}",
+        "$value": "{components.role.nc-role-gap-content}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Gap",
@@ -28343,7 +28343,7 @@
         }
       },
       "nc-section-header-label-font-size": {
-        "$value": "{components.kicker.nc-kicker-font-size}",
+        "$value": "{components.role.nc-role-kicker}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Label Font Size",
@@ -28352,7 +28352,7 @@
         }
       },
       "nc-section-header-label-font-weight": {
-        "$value": "800",
+        "$value": "{foundation._configurator.typography.weight-medium}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Label Font Weight",
@@ -28361,7 +28361,7 @@
         }
       },
       "nc-section-header-label-letter-spacing": {
-        "$value": "{components.kicker.nc-kicker-letter-spacing}",
+        "$value": ".01em",
         "$extensions": {
           "de.neocosmo": {
             "label": "Label Letter Spacing",
@@ -28370,7 +28370,7 @@
         }
       },
       "nc-section-header-label-text-transform": {
-        "$value": "{components.kicker.nc-kicker-text-transform}",
+        "$value": "none",
         "$extensions": {
           "de.neocosmo": {
             "label": "Label Text Transform",
@@ -28391,7 +28391,7 @@
         }
       },
       "nc-section-header-label-spacing": {
-        "$value": "{components.kicker.nc-kicker-spacing}",
+        "$value": "{components.role.nc-role-gap-tight}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Label Spacing",
@@ -28436,7 +28436,7 @@
         }
       },
       "nc-section-header-title-letter-spacing": {
-        "$value": "var(--nc-block-heading-tracking, var(--fnd-tracking-snug, -0.01em))",
+        "$value": "var(--nc-block-headline-tracking, -0.015em)",
         "$extensions": {
           "de.neocosmo": {
             "label": "Title Letter Spacing",
@@ -28455,7 +28455,7 @@
         }
       },
       "nc-section-header-title-spacing": {
-        "$value": "{foundation._configurator.spacing.04}",
+        "$value": "{components.role.nc-role-gap-medium}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Title Spacing",
@@ -30650,7 +30650,7 @@
         }
       },
       "nc-story-gallery-title-size": {
-        "$value": "var(--fs-xl)",
+        "$value": "{components.role.nc-role-block}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Titelgröße",
@@ -30678,7 +30678,7 @@
         }
       },
       "nc-story-gallery-desc-size": {
-        "$value": "var(--fs-base)",
+        "$value": "{components.role.nc-role-text}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Textgröße",
@@ -30960,7 +30960,7 @@
         }
       },
       "nc-story-gallery-title-line-height": {
-        "$value": "var(--lh-snug)",
+        "$value": "1.2",
         "$extensions": {
           "de.neocosmo": {
             "label": "Zeilenhöhe Titel",
@@ -30969,7 +30969,7 @@
         }
       },
       "nc-story-gallery-desc-line-height": {
-        "$value": "var(--lh-relaxed)",
+        "$value": "1.55",
         "$extensions": {
           "de.neocosmo": {
             "label": "Zeilenhöhe Text",
@@ -31086,7 +31086,7 @@
         }
       },
       "nc-story-gallery-head-title-size": {
-        "$value": "var(--fs-3xl)",
+        "$value": "{components.role.nc-role-section}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Kopf – Titelgröße",
@@ -31514,7 +31514,7 @@
         }
       },
       "nc-table-header-font-size": {
-        "$value": "{components.mono.nc-mono-label-size-sm}",
+        "$value": "{components.role.nc-role-meta}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Header Font Size",
@@ -31532,7 +31532,7 @@
         }
       },
       "nc-table-header-letter-spacing": {
-        "$value": "{components.mono.nc-mono-tracking-caps}",
+        "$value": "0",
         "$extensions": {
           "de.neocosmo": {
             "label": "Header Letter Spacing",
@@ -31541,7 +31541,7 @@
         }
       },
       "nc-table-header-text-transform": {
-        "$value": "uppercase",
+        "$value": "none",
         "$extensions": {
           "de.neocosmo": {
             "label": "Header Text Transform",
@@ -31773,7 +31773,7 @@
         }
       },
       "nc-table-block-thead-th-letter-spacing": {
-        "$value": "{components.mono.nc-mono-tracking-code}",
+        "$value": "{components.table.nc-table-header-letter-spacing}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Thead Th Letter Spacing",
@@ -33181,7 +33181,7 @@
         }
       },
       "nc-timeline-time-size": {
-        "$value": "var(--fs-xs)",
+        "$value": "{components.role.nc-role-meta}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Time Size",
@@ -33342,7 +33342,7 @@
         }
       },
       "nc-timeline-badge-size": {
-        "$value": "var(--fs-2xs)",
+        "$value": "{components.role.nc-role-meta}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Badge Size",
@@ -33379,7 +33379,7 @@
         }
       },
       "nc-timeline-card-title-size": {
-        "$value": "{components.type.nc-type-heading-m-size}",
+        "$value": "var(--nc-block-subtitle-size, var(--nc-role-block))",
         "$extensions": {
           "de.neocosmo": {
             "label": "Card Title Size",
@@ -33512,7 +33512,7 @@
         }
       },
       "nc-timeline-lead-size": {
-        "$value": "var(--fs-sm)",
+        "$value": "{components.role.nc-role-text}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Lead Size",
@@ -33521,7 +33521,7 @@
         }
       },
       "nc-timeline-lead-lh": {
-        "$value": "var(--lh-body)",
+        "$value": "1.55",
         "$extensions": {
           "de.neocosmo": {
             "label": "Lead Line Height",
@@ -33530,7 +33530,7 @@
         }
       },
       "nc-timeline-list-size": {
-        "$value": "var(--fs-xs)",
+        "$value": "{components.role.nc-role-text}",
         "$extensions": {
           "de.neocosmo": {
             "label": "List Size",
@@ -33539,7 +33539,7 @@
         }
       },
       "nc-timeline-list-lh": {
-        "$value": "1.5",
+        "$value": "1.55",
         "$extensions": {
           "de.neocosmo": {
             "label": "List Line Height",
@@ -33561,7 +33561,7 @@
         }
       },
       "nc-timeline-card-title-lh": {
-        "$value": "1.25",
+        "$value": "var(--nc-block-subtitle-lh, 1.2)",
         "$extensions": {
           "de.neocosmo": {
             "label": "Card Title Line Height",
@@ -35633,15 +35633,6 @@
           "icon": "components"
         }
       },
-      "nc-mono-label-size-lg": {
-        "$value": "clamp(1rem, calc(1rem + (1.125rem - 1rem) * var(--fluid-bp)), 1.125rem)",
-        "$extensions": {
-          "de.neocosmo": {
-            "label": "Label Size LG",
-            "cssType": "size"
-          }
-        }
-      },
       "nc-mono-label-size": {
         "$value": "clamp(.875rem, calc(.875rem + (1rem - .875rem) * var(--fluid-bp)), 1rem)",
         "$extensions": {
@@ -35652,7 +35643,11 @@
         }
       },
       "nc-mono-label-size-sm": {
-        "$value": "clamp(.75rem, calc(.75rem + (.875rem - .75rem) * var(--fluid-bp)), .875rem)",
+        "$type": "dimension",
+        "$value": {
+          "value": 0.875,
+          "unit": "rem"
+        },
         "$extensions": {
           "de.neocosmo": {
             "label": "Label Size SM",
@@ -37349,6 +37344,141 @@
         }
       }
     },
+    "role": {
+      "$description": "Textrollen",
+      "$extensions": {
+        "de.neocosmo": {
+          "label": "Textrollen",
+          "icon": "components"
+        }
+      },
+      "nc-role-page": {
+        "$value": "clamp(2.125rem, 1.65rem + 2.375vw, 4.5rem)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Seitentitel",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-role-page-long": {
+        "$value": "clamp(2rem, 1.725rem + 1.375vw, 3.375rem)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Seitentitel lang (über 50 Zeichen)",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-role-chapter": {
+        "$value": "clamp(1.75rem, 1.475rem + 1.375vw, 3.125rem)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Kapitel (H2)",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-role-section": {
+        "$value": "clamp(1.5625rem, 1.375rem + .9375vw, 2.5rem)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Abschnitt (H2)",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-role-block": {
+        "$value": "clamp(1.25rem, 1.175rem + .375vw, 1.625rem)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Block und Karte (H3)",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-role-small": {
+        "$value": "clamp(1.125rem, 1.1rem + .125vw, 1.25rem)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Akkordeon, Reiter (H4)",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-role-lead": {
+        "$value": "clamp(1.125rem, 1.075rem + .25vw, 1.375rem)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Einleitung",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-role-text": {
+        "$value": "clamp(1rem, .975rem + .125vw, 1.125rem)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Text",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-role-meta": {
+        "$value": "clamp(.875rem, .85rem + .125vw, 1rem)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Nebentext",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-role-kicker": {
+        "$value": "clamp(.875rem, .8625rem + .0625vw, .9375rem)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Dachzeile",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-role-gap-tight": {
+        "$value": "clamp(.5rem, .45rem + .25vw, .75rem)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Abstand Dachzeile zu Titel",
+            "cssType": "spacing"
+          }
+        }
+      },
+      "nc-role-gap-medium": {
+        "$value": "clamp(.75rem, .65rem + .5vw, 1.25rem)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Abstand Titel zu Einleitung",
+            "cssType": "spacing"
+          }
+        }
+      },
+      "nc-role-gap-head": {
+        "$value": "clamp(1rem, .85rem + .75vw, 1.75rem)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Abstand Seitentitel zu Einleitung",
+            "cssType": "spacing"
+          }
+        }
+      },
+      "nc-role-gap-content": {
+        "$value": "clamp(2rem, 1.7rem + 1.5vw, 3.5rem)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Abstand Kopf zu Inhalt",
+            "cssType": "spacing"
+          }
+        }
+      }
+    },
     "type": {
       "$description": "Type",
       "$extensions": {
@@ -38319,17 +38449,17 @@
           "2xs": {
             "min": {
               "$type": "number",
-              "$value": 12
+              "$value": 14
             },
             "max": {
               "$type": "number",
-              "$value": 13
+              "$value": 14
             }
           },
           "xs": {
             "min": {
               "$type": "number",
-              "$value": 13
+              "$value": 14
             },
             "max": {
               "$type": "number",
@@ -38439,17 +38569,17 @@
         "2xs": {
           "min": {
             "$type": "number",
-            "$value": 12
+            "$value": 14
           },
           "max": {
             "$type": "number",
-            "$value": 13
+            "$value": 14
           }
         },
         "xs": {
           "min": {
             "$type": "number",
-            "$value": 13
+            "$value": 14
           },
           "max": {
             "$type": "number",

@@ -426,11 +426,11 @@
     <table class="nc-data-table__table">
     <thead><tr><th>Token</th><th>Wert</th><th>Beschreibung</th></tr></thead>
     <tbody>
-      <tr><td><code class="docs__token">--nc-hero-title-size</code></td><td>var(--fs-4xl)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-hero-title-size</code></td><td>var(--nc-role-page)</td><td></td></tr>
       <tr><td><code class="docs__token">--nc-hero-title-weight</code></td><td>var(--fnd-font-weight-bold)</td><td></td></tr>
       <tr><td><code class="docs__token">--nc-hero-title-color</code></td><td>var(--nc-hero-color)</td><td></td></tr>
-      <tr><td><code class="docs__token">--nc-hero-title-max-width</code></td><td>18ch</td><td></td></tr>
-      <tr><td><code class="docs__token">--nc-hero-title-line-height</code></td><td>var(--lh-heading)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-hero-title-max-width</code></td><td>17ch</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-hero-title-line-height</code></td><td>1.05</td><td></td></tr>
     </tbody>
     </table>
   </div>
@@ -439,10 +439,10 @@
     <table class="nc-data-table__table">
     <thead><tr><th>Token</th><th>Wert</th><th>Beschreibung</th></tr></thead>
     <tbody>
-      <tr><td><code class="docs__token">--nc-hero-kicker-size</code></td><td>var(--nc-mono-label-size-lg)</td><td></td></tr>
-      <tr><td><code class="docs__token">--nc-hero-kicker-weight</code></td><td>var(--nc-mono-label-weight-strong)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-hero-kicker-size</code></td><td>var(--nc-role-kicker)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-hero-kicker-weight</code></td><td>var(--fnd-font-weight-medium)</td><td></td></tr>
       <tr><td><code class="docs__token">--nc-hero-kicker-bg</code></td><td>transparent</td><td></td></tr>
-      <tr><td><code class="docs__token">--nc-hero-kicker-color</code></td><td>var(--nc-hero-color)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-hero-kicker-color</code></td><td>var(--nc-hero-subtitle-color)</td><td></td></tr>
       <tr><td><code class="docs__token">--nc-hero-kicker-radius</code></td><td>0</td><td></td></tr>
       <tr><td><code class="docs__token">--nc-hero-kicker-padding</code></td><td>0</td><td></td></tr>
     </tbody>
@@ -453,10 +453,10 @@
     <table class="nc-data-table__table">
     <thead><tr><th>Token</th><th>Wert</th><th>Beschreibung</th></tr></thead>
     <tbody>
-      <tr><td><code class="docs__token">--nc-hero-subtitle-size</code></td><td>var(--fs-xl)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-hero-subtitle-size</code></td><td>var(--nc-role-lead)</td><td></td></tr>
       <tr><td><code class="docs__token">--nc-hero-subtitle-color</code></td><td>color-mix(in srgb, var(--nc-hero-color) 80%, transparent)</td><td></td></tr>
-      <tr><td><code class="docs__token">--nc-hero-subtitle-max-width</code></td><td>40ch</td><td></td></tr>
-      <tr><td><code class="docs__token">--nc-hero-subtitle-line-height</code></td><td>var(--lh-body)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-hero-subtitle-max-width</code></td><td>46ch</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-hero-subtitle-line-height</code></td><td>var(--lh-relaxed)</td><td></td></tr>
     </tbody>
     </table>
   </div>
@@ -478,7 +478,7 @@
     <thead><tr><th>Token</th><th>Wert</th><th>Beschreibung</th></tr></thead>
     <tbody>
       <tr><td><code class="docs__token">--nc-hero-actions-gap</code></td><td>var(--fnd-spacing-04)</td><td></td></tr>
-      <tr><td><code class="docs__token">--nc-hero-actions-margin-top</code></td><td>var(--fnd-spacing-04)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-hero-actions-margin-top</code></td><td>clamp(1.5rem, 1.3rem + 1vw, 2.5rem)</td><td></td></tr>
     </tbody>
     </table>
   </div>
@@ -593,13 +593,11 @@
       <tr><td><code class="docs__token">--nc-hero-ww-claim-weight</code></td><td>var(--fnd-font-weight-semibold)</td><td></td></tr>
       <tr><td><code class="docs__token">--nc-hero-ww-claim-tracking</code></td><td>-0.045em</td><td></td></tr>
       <tr><td><code class="docs__token">--nc-hero-ww-claim-line-height</code></td><td>0.98</td><td></td></tr>
-      <tr><td><code class="docs__token">--nc-hero-ww-kicker-size</code></td><td>0.875rem</td><td></td></tr>
-      <tr><td><code class="docs__token">--nc-hero-ww-kicker-size-mobile</code></td><td>0.6875rem</td><td></td></tr>
-      <tr><td><code class="docs__token">--nc-hero-ww-kicker-tracking</code></td><td>0.22em</td><td></td></tr>
-      <tr><td><code class="docs__token">--nc-hero-ww-kicker-tracking-mobile</code></td><td>0.16em</td><td></td></tr>
-      <tr><td><code class="docs__token">--nc-hero-ww-kicker-weight</code></td><td>var(--fnd-font-weight-regular)</td><td></td></tr>
-      <tr><td><code class="docs__token">--nc-hero-ww-kicker-color</code></td><td>color-mix(in srgb, var(--nc-hero-color) 62%, transparent)</td><td></td></tr>
-      <tr><td><code class="docs__token">--nc-hero-ww-sub-size</code></td><td>clamp(1rem, min(1.6cqi, calc(var(--nc-hero-ww-viewport) * 0.026)), 1.375rem)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-hero-ww-kicker-size</code></td><td>var(--nc-role-kicker)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-hero-ww-kicker-tracking</code></td><td>.01em</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-hero-ww-kicker-weight</code></td><td>var(--fnd-font-weight-medium)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-hero-ww-kicker-color</code></td><td>var(--nc-hero-subtitle-color)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-hero-ww-sub-size</code></td><td>var(--nc-role-lead)</td><td></td></tr>
       <tr><td><code class="docs__token">--nc-hero-ww-sub-weight</code></td><td>var(--fnd-font-weight-light)</td><td></td></tr>
       <tr><td><code class="docs__token">--nc-hero-ww-sub-line-height</code></td><td>1.5</td><td></td></tr>
       <tr><td><code class="docs__token">--nc-hero-ww-sub-color</code></td><td>color-mix(in srgb, var(--nc-hero-color) 74%, transparent)</td><td></td></tr>
@@ -858,23 +856,23 @@
       <tr><td><code class="docs__token">--nc-hero-overlay-end</code></td><td>rgba(0, 0, 0, 0.3)</td><td>&mdash;</td></tr>
       <tr><td><code class="docs__token">--nc-hero-overlay-direction</code></td><td>135deg</td><td>&mdash;</td></tr>
       <tr><td colspan="3" style="padding: var(--fnd-spacing-02); background: var(--fnd-color-background-secondary); font-weight: 600;">Kicker</td></tr>
-      <tr><td><code class="docs__token">--nc-hero-kicker-size</code></td><td>var(--nc-mono-label-size-lg)</td><td>&mdash;</td></tr>
-      <tr><td><code class="docs__token">--nc-hero-kicker-weight</code></td><td>var(--nc-mono-label-weight-strong)</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-hero-kicker-size</code></td><td>var(--nc-role-kicker)</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-hero-kicker-weight</code></td><td>var(--fnd-font-weight-medium)</td><td>&mdash;</td></tr>
       <tr><td><code class="docs__token">--nc-hero-kicker-bg</code></td><td>transparent</td><td>&mdash;</td></tr>
-      <tr><td><code class="docs__token">--nc-hero-kicker-color</code></td><td>var(--nc-hero-color)</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-hero-kicker-color</code></td><td>var(--nc-hero-subtitle-color)</td><td>&mdash;</td></tr>
       <tr><td><code class="docs__token">--nc-hero-kicker-radius</code></td><td>0</td><td>&mdash;</td></tr>
       <tr><td><code class="docs__token">--nc-hero-kicker-padding</code></td><td>0</td><td>&mdash;</td></tr>
       <tr><td colspan="3" style="padding: var(--fnd-spacing-02); background: var(--fnd-color-background-secondary); font-weight: 600;">Title</td></tr>
-      <tr><td><code class="docs__token">--nc-hero-title-size</code></td><td>var(--fs-4xl)</td><td>var(--fs-4xl)</td></tr>
+      <tr><td><code class="docs__token">--nc-hero-title-size</code></td><td>var(--nc-role-page)</td><td>var(--fs-4xl)</td></tr>
       <tr><td><code class="docs__token">--nc-hero-title-weight</code></td><td>var(--fnd-font-weight-bold)</td><td>var(--fnd-font-weight-bold)</td></tr>
       <tr><td><code class="docs__token">--nc-hero-title-color</code></td><td>var(--nc-hero-color)</td><td>&mdash;</td></tr>
-      <tr><td><code class="docs__token">--nc-hero-title-max-width</code></td><td>18ch</td><td>&mdash;</td></tr>
-      <tr><td><code class="docs__token">--nc-hero-title-line-height</code></td><td>var(--lh-heading)</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-hero-title-max-width</code></td><td>17ch</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-hero-title-line-height</code></td><td>1.05</td><td>&mdash;</td></tr>
       <tr><td colspan="3" style="padding: var(--fnd-spacing-02); background: var(--fnd-color-background-secondary); font-weight: 600;">Subtitle</td></tr>
-      <tr><td><code class="docs__token">--nc-hero-subtitle-size</code></td><td>var(--fs-xl)</td><td>var(--fs-xl)</td></tr>
+      <tr><td><code class="docs__token">--nc-hero-subtitle-size</code></td><td>var(--nc-role-lead)</td><td>var(--fs-xl)</td></tr>
       <tr><td><code class="docs__token">--nc-hero-subtitle-color</code></td><td>color-mix(in srgb, var(--nc-hero-color) 80%, transparent)</td><td>&mdash;</td></tr>
-      <tr><td><code class="docs__token">--nc-hero-subtitle-max-width</code></td><td>40ch</td><td>&mdash;</td></tr>
-      <tr><td><code class="docs__token">--nc-hero-subtitle-line-height</code></td><td>var(--lh-body)</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-hero-subtitle-max-width</code></td><td>46ch</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-hero-subtitle-line-height</code></td><td>var(--lh-relaxed)</td><td>&mdash;</td></tr>
       <tr><td colspan="3" style="padding: var(--fnd-spacing-02); background: var(--fnd-color-background-secondary); font-weight: 600;">Highlights</td></tr>
       <tr><td><code class="docs__token">--nc-hero-highlights-gap</code></td><td>var(--fnd-spacing-02)</td><td>var(--fnd-spacing-02)</td></tr>
       <tr><td><code class="docs__token">--nc-hero-highlights-color</code></td><td>color-mix(in srgb, var(--nc-hero-color) 70%, transparent)</td><td>&mdash;</td></tr>
@@ -882,7 +880,7 @@
       <tr><td><code class="docs__token">--nc-hero-highlights-size</code></td><td>var(--fs-sm)</td><td>var(--fs-sm)</td></tr>
       <tr><td colspan="3" style="padding: var(--fnd-spacing-02); background: var(--fnd-color-background-secondary); font-weight: 600;">Actions</td></tr>
       <tr><td><code class="docs__token">--nc-hero-actions-gap</code></td><td>var(--fnd-spacing-04)</td><td>var(--fnd-spacing-04)</td></tr>
-      <tr><td><code class="docs__token">--nc-hero-actions-margin-top</code></td><td>var(--fnd-spacing-04)</td><td>var(--fnd-spacing-04)</td></tr>
+      <tr><td><code class="docs__token">--nc-hero-actions-margin-top</code></td><td>clamp(1.5rem, 1.3rem + 1vw, 2.5rem)</td><td>var(--fnd-spacing-04)</td></tr>
       <tr><td colspan="3" style="padding: var(--fnd-spacing-02); background: var(--fnd-color-background-secondary); font-weight: 600;">Flaeche</td></tr>
       <tr><td><code class="docs__token">--nc-hero-surface-dark-bg</code></td><td>var(--fnd-color-always-dark)</td><td>var(--fnd-color-always-dark)</td></tr>
       <tr><td><code class="docs__token">--nc-hero-surface-dark-fg</code></td><td>var(--fnd-color-always-light)</td><td>var(--fnd-color-always-light)</td></tr>
@@ -948,13 +946,11 @@
       <tr><td><code class="docs__token">--nc-hero-ww-claim-weight</code></td><td>var(--fnd-font-weight-semibold)</td><td>var(--fnd-font-weight-semibold)</td></tr>
       <tr><td><code class="docs__token">--nc-hero-ww-claim-tracking</code></td><td>-0.045em</td><td>&mdash;</td></tr>
       <tr><td><code class="docs__token">--nc-hero-ww-claim-line-height</code></td><td>0.98</td><td>&mdash;</td></tr>
-      <tr><td><code class="docs__token">--nc-hero-ww-kicker-size</code></td><td>0.875rem</td><td>&mdash;</td></tr>
-      <tr><td><code class="docs__token">--nc-hero-ww-kicker-size-mobile</code></td><td>0.6875rem</td><td>&mdash;</td></tr>
-      <tr><td><code class="docs__token">--nc-hero-ww-kicker-tracking</code></td><td>0.22em</td><td>&mdash;</td></tr>
-      <tr><td><code class="docs__token">--nc-hero-ww-kicker-tracking-mobile</code></td><td>0.16em</td><td>&mdash;</td></tr>
-      <tr><td><code class="docs__token">--nc-hero-ww-kicker-weight</code></td><td>var(--fnd-font-weight-regular)</td><td>var(--fnd-font-weight-regular)</td></tr>
-      <tr><td><code class="docs__token">--nc-hero-ww-kicker-color</code></td><td>color-mix(in srgb, var(--nc-hero-color) 62%, transparent)</td><td>&mdash;</td></tr>
-      <tr><td><code class="docs__token">--nc-hero-ww-sub-size</code></td><td>clamp(1rem, min(1.6cqi, calc(var(--nc-hero-ww-viewport) * 0.026)), 1.375rem)</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-hero-ww-kicker-size</code></td><td>var(--nc-role-kicker)</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-hero-ww-kicker-tracking</code></td><td>.01em</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-hero-ww-kicker-weight</code></td><td>var(--fnd-font-weight-medium)</td><td>var(--fnd-font-weight-regular)</td></tr>
+      <tr><td><code class="docs__token">--nc-hero-ww-kicker-color</code></td><td>var(--nc-hero-subtitle-color)</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-hero-ww-sub-size</code></td><td>var(--nc-role-lead)</td><td>&mdash;</td></tr>
       <tr><td><code class="docs__token">--nc-hero-ww-sub-weight</code></td><td>var(--fnd-font-weight-light)</td><td>var(--fnd-font-weight-light)</td></tr>
       <tr><td><code class="docs__token">--nc-hero-ww-sub-line-height</code></td><td>1.5</td><td>&mdash;</td></tr>
       <tr><td><code class="docs__token">--nc-hero-ww-sub-color</code></td><td>color-mix(in srgb, var(--nc-hero-color) 74%, transparent)</td><td>&mdash;</td></tr>

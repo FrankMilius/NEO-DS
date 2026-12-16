@@ -3,7 +3,7 @@
   "meta": {
     "schemaVersion": "3.1.0",
     "component": "story-overview",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "draft",
     "label": "Story-Übersicht",
     "description": "Vorlage .t-story-overview: Übersicht aller Success Stories nach Entwurf Ü-A „Wirkungs-Raster mit Filter“. Dunkler Kopf mit Kennzahl-Leiste, optional die Leitgeschichte, Raster mit Branchen-Filter und Abschluss-Aufruf auf Markenfläche.",
@@ -30,6 +30,12 @@
       "docs": "docs/content/story-overview.html"
     },
     "changelog": [
+      {
+        "version": "1.1.0",
+        "changes": [
+          "16.12.2026 (Textrollen, Entscheidung Frank): Titel, Einleitung, Text und Dachzeilen folgen den Textrollen --nc-role-*; Ueberschriften fett, Dachzeilen ohne Versalien."
+        ]
+      },
       {
         "version": "1.0.0",
         "changes": [
@@ -217,7 +223,8 @@
           "nc-story-overview-title-weight",
           "nc-story-overview-lead-size",
           "nc-story-overview-note-size",
-          "nc-story-overview-cta-title-size"
+          "nc-story-overview-cta-title-size",
+          "nc-role-gap-tight"
         ]
       },
       "colors": {

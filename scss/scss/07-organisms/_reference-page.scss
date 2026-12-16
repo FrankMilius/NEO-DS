@@ -305,7 +305,7 @@ $refpage-bp: 1024px;
   color: var(--fnd-color-text-secondary);
   // Lesebreite kappen: der Abschnitt selbst darf die volle Spalte nutzen
   // (Listen, kuenftig Tabellen), der Fliesstext nicht.
-  max-inline-size: var(--container-prose);
+  max-inline-size: min(100%, 52ch);
 }
 
 .nc-doc-section__list {
@@ -317,7 +317,7 @@ $refpage-bp: 1024px;
   font-size: var(--nc-type-body-m-size);
   line-height: var(--lh-body);
   color: var(--fnd-color-text-secondary);
-  max-inline-size: var(--container-prose);
+  max-inline-size: min(100%, 52ch);
 
   li::marker {
     color: var(--fnd-color-text-accent);

@@ -3,7 +3,7 @@
   "meta": {
     "schemaVersion": "3.1.0",
     "component": "prose",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "status": "stable",
     "tags": [
       "layout",
@@ -17,6 +17,12 @@
       "docs": ""
     },
     "changelog": [
+      {
+        "version": "1.4.0",
+        "changes": [
+          "16.12.2026 (Textrollen): Zwischentitel, Absaetze und Listen ohne Klasse folgen den Textrollen --nc-role-*; Abstaende --nc-role-gap-*. Lesebreite 52ch nur fuer echten Fliesstext, nicht fuer Absaetze mit Bild oder eingebettete Bausteine."
+        ]
+      },
       {
         "version": "1.3.0",
         "changes": [
@@ -174,6 +180,24 @@
           "container-wide",
           "container-xwide",
           "fnd-spacing-06"
+        ]
+      },
+      "typography": {
+        "label": "Textrollen",
+        "description": "Gemeinsame Textrollen der Website (00-settings/_component-tokens.scss), fliessend von 320 bis 1920 px.",
+        "tokens": [
+          "fnd-font-weight-bold",
+          "fnd-font-weight-semibold",
+          "lh-body",
+          "lh-heading",
+          "nc-role-block",
+          "nc-role-gap-content",
+          "nc-role-gap-head",
+          "nc-role-gap-medium",
+          "nc-role-gap-tight",
+          "nc-role-section",
+          "nc-role-small",
+          "nc-role-text"
         ]
       }
     }

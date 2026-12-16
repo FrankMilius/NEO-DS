@@ -1,7 +1,7 @@
 {
   "$schema": "../data/component-spec-schema.json",
   "component": "hero",
-  "version": "2.8.0",
+  "version": "2.9.0",
   "status": "stable",
   "layer": "organism",
   "tags": [
@@ -397,6 +397,24 @@
           "label": "fly-in-bottom"
         }
       ]
+    },
+    "titleLength": {
+      "label": "Titellaenge",
+      "description": "Laenge des Seitentitels. Die Vorlage zaehlt die Zeichen und setzt die Klasse am Titel (.nc-hero__title--long), nicht am Hero. Gilt nicht fuer wortwechsel.",
+      "values": [
+        {
+          "value": "short",
+          "cssModifier": null,
+          "default": false,
+          "label": "short"
+        },
+        {
+          "value": "long",
+          "cssModifier": null,
+          "default": false,
+          "label": "long"
+        }
+      ]
     }
   },
   "states": {
@@ -477,6 +495,9 @@
         },
         {
           "token": "--nc-hero-title-line-height"
+        },
+        {
+          "token": "--nc-hero-title-tracking"
         }
       ],
       "Subtitle": [
@@ -706,13 +727,7 @@
           "token": "--nc-hero-ww-kicker-size"
         },
         {
-          "token": "--nc-hero-ww-kicker-size-mobile"
-        },
-        {
           "token": "--nc-hero-ww-kicker-tracking"
-        },
-        {
-          "token": "--nc-hero-ww-kicker-tracking-mobile"
         },
         {
           "token": "--nc-hero-ww-kicker-weight"

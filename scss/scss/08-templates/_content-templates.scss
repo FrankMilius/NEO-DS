@@ -233,11 +233,10 @@
 .t-article__category {
   align-self: flex-start;
   font-family: var(--nc-kicker-font-family);
-  font-size: var(--fs-xs);
-  font-weight: var(--nc-mono-label-weight-strong);
-  letter-spacing: var(--nc-mono-tracking-caps);
-  line-height: var(--lh-snug);
-  text-transform: uppercase;
+  font-size: var(--nc-role-kicker);
+  font-weight: var(--fnd-font-weight-medium);
+  letter-spacing: .01em;
+  line-height: var(--lh-normal);
   text-decoration: none;
   color: var(--nc-blog-article-category-color);
 
@@ -251,7 +250,11 @@
 }
 
 .t-article__title {
-  @include heading('xl');
+  font-size: var(--nc-role-page-long);
+  font-weight: var(--fnd-font-weight-bold);
+  line-height: 1.1;
+  letter-spacing: var(--fnd-tracking-tight);
+  text-wrap: balance;
   margin: 0;
 }
 

@@ -1,5 +1,5 @@
 # story-feature Component Spec
-> Version 1.0.0 | Status: draft | Layer: organism
+> Version 1.1.0 | Status: draft | Layer: organism
 
 Tags: `content`, `success-story`, `feature`, `hero`, `organisms`
 
@@ -52,6 +52,7 @@ Base classes: `nc-story-feature`
 | `--nc-story-feature-kicker-tracking` | — | — |
 | `--nc-story-feature-title-size` | — | `--mod-story-feature-title-size` |
 | `--nc-story-feature-title-weight` | — | — |
+| `--nc-role-text` | — | — |
 
 ### Farben
 | Token | CSS Property | Override |

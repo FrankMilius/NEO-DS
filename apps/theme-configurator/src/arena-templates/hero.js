@@ -153,14 +153,17 @@ const vorlage = (zelle, m) => {
   const unten = m.wert('badgesPosition') === 'bottom'
   const mitBadges = voll || m.wert('badgesPosition') !== undefined
 
+  const langerTitel = m.wert('titleLength') === 'long'
   const titel = m.wert('markStyle') !== undefined || voll
     ? 'Der <span class="nc-hero__mark">intelligente</span> digitale Arbeitsplatz'
-    : 'Der intelligente digitale Arbeitsplatz'
+    : langerTitel
+      ? 'Mit kompetenter Begleitung zu Ihrem neuen Intranet – effizient, schnell und zielorientiert'
+      : 'Der intelligente digitale Arbeitsplatz'
 
   const inhalt = [
     mitBadges && !unten ? badges() : '',
     '<p class="nc-hero__kicker">Social Intranet Plattform</p>',
-    `<h1 class="nc-hero__title">${titel}</h1>`,
+    `<h1 class="nc-hero__title${langerTitel ? ' nc-hero__title--long' : ''}">${titel}</h1>`,
     '<div class="nc-hero__subtitle">\n<p>Kommunikation, Wissen und Zusammenarbeit in einer offenen Plattform — sicher, flexibel und Open Source.</p>\n</div>',
     variante || voll ? merkmale() : '',
     aktionen(),

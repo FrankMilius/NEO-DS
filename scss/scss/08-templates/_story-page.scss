@@ -90,27 +90,28 @@
     font-family: var(--nc-story-page-kicker-family);
     font-size: var(--nc-story-page-kicker-size);
     letter-spacing: var(--nc-story-page-kicker-tracking);
-    text-transform: uppercase;
+    font-weight: var(--fnd-font-weight-medium);
+    line-height: 1.4;
     color: var(--nc-story-page-kicker-color);
   }
 
   &__title {
-    margin: var(--fnd-spacing-05) 0 0;
+    margin: var(--nc-role-gap-tight) 0 0;
     font-family: var(--font-heading);
     font-size: var(--mod-story-page-title-size, var(--nc-story-page-title-size));
     font-weight: var(--nc-story-page-title-weight);
-    line-height: var(--lh-tight);
-    letter-spacing: var(--fnd-tracking-tighter);
+    line-height: 1.1;
+    letter-spacing: var(--fnd-tracking-tight);
     text-wrap: balance;
     @include lange-woerter-umbrechen;
   }
 
   &__lead {
-    max-inline-size: 44ch;
-    margin: var(--fnd-spacing-06) 0 0;
+    max-inline-size: min(100%, 46ch);
+    margin: var(--nc-role-gap-head) 0 0;
     --_block-size: var(--nc-story-page-lead-size);   // Weiche für die Block-Typografie (R14, 21.10.2026)
     font-size: var(--_block-size);
-    line-height: var(--lh-body);
+    line-height: 1.5;
     color: var(--nc-story-page-lead-color);
   }
 
@@ -150,17 +151,19 @@
     display: flex;
     flex-direction: column;
     gap: var(--nc-story-page-chapter-gap);
+    font-size: var(--nc-role-text);   // Bezug fuer ch: gleiche Zeilenbreite wie der uebrige Fliesstext
     max-inline-size: var(--nc-story-page-prose-measure);
   }
 
   &__chapter {
     // Fliesstext der Kapitel (formatierter Text aus Drupal)
-    p,
+    // Nur Absaetze ohne Klasse — die Kapitelnummer ist eine Dachzeile.
+    p:where(:not([class])),
     ul,
     ol {
       margin: 0 0 var(--fnd-spacing-05);
-      font-size: var(--fs-lg);
-      line-height: var(--lh-relaxed);
+      font-size: var(--nc-role-text);
+      line-height: var(--lh-body);
     }
 
     > :last-child,
@@ -170,12 +173,12 @@
   }
 
   &__chapter-title {
-    margin: var(--fnd-spacing-03) 0 var(--fnd-spacing-05);
+    margin: var(--nc-role-gap-tight) 0 var(--nc-role-gap-medium);
     font-family: var(--font-heading);
     font-size: var(--nc-story-page-chapter-title-size);
     font-weight: var(--nc-story-page-title-weight);
-    line-height: var(--lh-tight);
-    letter-spacing: var(--fnd-tracking-snug);
+    line-height: 1.15;
+    letter-spacing: var(--nc-block-headline-tracking, -0.015em);
     text-wrap: balance;
   }
 
@@ -235,8 +238,8 @@
     font-family: var(--font-heading);
     font-size: var(--nc-story-page-chapter-title-size);
     font-weight: var(--nc-story-page-title-weight);
-    line-height: var(--lh-tight);
-    letter-spacing: var(--fnd-tracking-snug);
+    line-height: 1.15;
+    letter-spacing: var(--nc-block-headline-tracking, -0.015em);
   }
 
   &__more-grid {
@@ -271,8 +274,8 @@
     font-family: var(--font-heading);
     font-size: var(--nc-story-page-cta-title-size);
     font-weight: var(--nc-story-page-title-weight);
-    line-height: var(--lh-snug);
-    letter-spacing: var(--fnd-tracking-snug);
+    line-height: 1.15;
+    letter-spacing: var(--nc-block-headline-tracking, -0.015em);
   }
 
   // Knopf in den Farben des Entwurfs: Die Markenflaeche bleibt in beiden

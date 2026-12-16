@@ -57,9 +57,9 @@
 
 .nc-news__kicker {
   font-family: var(--nc-kicker-font-family);   // Kicker-Regel: JetBrains Mono (22.11.2026)
-  font-weight: var(--fnd-font-weight-semibold);
-  text-transform: var(--nc-kicker-text-transform);
-  letter-spacing: var(--nc-kicker-letter-spacing);
+  font-size: var(--nc-role-kicker);
+  font-weight: var(--fnd-font-weight-medium);
+  letter-spacing: .01em;
   color: var(--nc-kicker-color);
 }
 
@@ -75,8 +75,11 @@
   font-size: var(--_block-size);
   --_block-lh: var(--nc-news-title-line-height);   // Weiche für die Block-Typografie (R14, 21.10.2026)
   line-height: var(--_block-lh);
+  --_block-tracking: var(--fnd-tracking-tight);
+  letter-spacing: var(--_block-tracking);
   margin: 0 0 var(--fnd-spacing-05, 1.25rem);
   color: var(--fnd-color-text-primary);
+  @include titel-umbruch;
 }
 
 .nc-news__lead {
@@ -85,7 +88,7 @@
   --_block-lh: var(--nc-news-lead-line-height);   // Weiche für die Block-Typografie (R14, 21.10.2026)
   line-height: var(--_block-lh);
   color: var(--fnd-color-text-secondary);
-  max-width: 65ch;
+  max-width: min(100%, 46ch);   // Lesebreite wie jede andere Einleitung (16.12.2026)
 }
 
 .nc-news__hero-cta {

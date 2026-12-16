@@ -3,7 +3,7 @@
   "meta": {
     "schemaVersion": "3.1.0",
     "component": "hero",
-    "version": "2.8.0",
+    "version": "2.9.0",
     "status": "stable",
     "tags": [
       "display",
@@ -17,6 +17,12 @@
       "docs": "/docs/hero-docs"
     },
     "changelog": [
+      {
+        "version": "2.9.0",
+        "changes": [
+          "16.12.2026 (Textrollen): Titel, Einleitung und Dachzeile folgen den Rollen --nc-role-page, --nc-role-lead und --nc-role-kicker. Neue Achse titleLength: .nc-hero__title--long setzt Titel ueber 50 Zeichen eine Stufe kleiner; die Vorlage bestimmt die Laenge, kein Skript. Neuer Token --nc-hero-title-tracking; entfernt: --nc-hero-ww-kicker-size-mobile und --nc-hero-ww-kicker-tracking-mobile (gleich der Rolle). Dachzeile ohne Versalien. Ausnahme: Die Wechselzeile der Startseite (Variante wortwechsel) behaelt ihr eigenes Mass."
+        ]
+      },
       {
         "version": "2.8.0",
         "changes": [
@@ -558,6 +564,22 @@
           "renderHint": "hero-secondary-fly-in-bottom"
         }
       }
+    },
+    "titleLength": {
+      "label": "Titellaenge",
+      "description": "Laenge des Seitentitels. Die Vorlage zaehlt die Zeichen und setzt die Klasse am Titel (.nc-hero__title--long), nicht am Hero. Gilt nicht fuer wortwechsel.",
+      "values": {
+        "short": {
+          "modifier": null,
+          "tokenGroups": [],
+          "description": "Bis 50 Zeichen (Standard), 34 bis 72 px"
+        },
+        "long": {
+          "modifier": null,
+          "tokenGroups": [],
+          "description": "Ueber 50 Zeichen: .nc-hero__title--long, 32 bis 54 px"
+        }
+      }
     }
   },
   "states": {
@@ -695,7 +717,8 @@
           "nc-hero-title-weight",
           "nc-hero-title-color",
           "nc-hero-title-max-width",
-          "nc-hero-title-line-height"
+          "nc-hero-title-line-height",
+          "nc-hero-title-tracking"
         ]
       },
       "subtitle": {
@@ -815,9 +838,7 @@
           "nc-hero-ww-claim-tracking",
           "nc-hero-ww-claim-line-height",
           "nc-hero-ww-kicker-size",
-          "nc-hero-ww-kicker-size-mobile",
           "nc-hero-ww-kicker-tracking",
-          "nc-hero-ww-kicker-tracking-mobile",
           "nc-hero-ww-kicker-weight",
           "nc-hero-ww-kicker-color",
           "nc-hero-ww-sub-size",
@@ -1312,6 +1333,26 @@
       "a11y": {
         "contrastTarget": "WCAG AA large text (3:1)",
         "note": "WCAG 2.2.2/2.3.3: Einflug einmalig, unter 5 s (0,3 s + 0,7 s), bei prefers-reduced-motion keiner."
+      }
+    },
+    {
+      "id": "title-length-comparison",
+      "label": "Titellaenge",
+      "description": "Titel bis 50 Zeichen in der Rolle Seitentitel, laengere eine Stufe kleiner.",
+      "matrix": {
+        "axes": {
+          "variant": [
+            "picture"
+          ],
+          "titleLength": "*"
+        },
+        "states": [
+          "default"
+        ]
+      },
+      "layout": "grid",
+      "render": {
+        "label": "{titleLength}"
       }
     }
   ],

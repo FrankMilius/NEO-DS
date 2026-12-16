@@ -80,6 +80,16 @@
   }
 }
 
+/// Titel und kurze Texte ausgeglichen umbrechen (Textrollen, 16.12.2026). Trennt
+/// auf allen Breiten, aber erst Wörter ab 16 Zeichen; kürzere brechen nur an
+/// Wortgrenzen. balance verteilt die Zeilen gleichmäßig.
+@mixin titel-umbruch {
+  overflow-wrap: break-word;
+  hyphens: auto;
+  hyphenate-limit-chars: 16 7 7;
+  text-wrap: balance;
+}
+
 /// Tabellen im Fließtext (Handy, 13.12.2026). Tabellen aus dem Body-Feld schoben
 /// die ganze Seite nach rechts (Blogartikel „Digitale Souveränität“ bei 390 px
 /// um 283 px). Bis drei Spalten trennt der Browser lange Wörter, dann passt die

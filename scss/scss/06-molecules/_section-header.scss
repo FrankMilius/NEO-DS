@@ -9,7 +9,7 @@
 
 .nc-section-header {
   margin-block-end: var(--nc-section-header-gap);
-  max-width: var(--fnd-prose-max-width, 72ch);
+  max-width: none;   // die Zeilenlaenge begrenzen Titel und Einleitung selbst
 }
 
 // Badge-Zeile ueber dem Kicker. Die Badges selbst sind .nc-label (05-atoms) —
@@ -39,6 +39,7 @@
   font-weight: var(--nc-section-header-label-font-weight);
   letter-spacing: var(--nc-section-header-label-letter-spacing);
   text-transform: var(--nc-section-header-label-text-transform);
+  line-height: var(--lh-normal);
   color: var(--nc-section-header-label-color);
   margin-block-end: var(--nc-section-header-label-spacing);
 }
@@ -53,8 +54,9 @@
   --_block-tracking: var(--nc-section-header-title-letter-spacing);   // Weiche für die Block-Typografie (R14, 21.10.2026)
   letter-spacing: var(--_block-tracking);
   color: var(--nc-section-header-title-color);
-  margin: 0 0 var(--nc-section-header-title-spacing);
-  @include lange-woerter-umbrechen;
+  max-width: min(100%, 30ch);
+  margin: 0;
+  @include titel-umbruch;
 }
 
 .nc-section-header__subtitle {
@@ -63,7 +65,31 @@
   --_block-lh: var(--nc-section-header-subtitle-line-height);   // Weiche für die Block-Typografie (R14, 21.10.2026)
   line-height: var(--_block-lh);
   color: var(--nc-section-header-subtitle-color);
+  max-width: min(100%, 46ch);
   margin: 0;
+  text-wrap: pretty;
+}
+
+// Einleitung ueber 400 Zeichen ist Fliesstext: Textgroesse, etwas breiter.
+// Die Laenge kennt die Vorlage, nicht das CSS (Theme setzt die Klasse).
+// Formatierter Text steht als Absatz in der Einleitung (Theme: div statt p).
+// Er uebernimmt ihre Rolle; ohne diese Regel setzte `p` eine eigene Groesse.
+.nc-section-header__subtitle > p {
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+
+.nc-section-header__subtitle--long {
+  --nc-section-header-subtitle-font-size: var(--nc-role-text);
+  --nc-section-header-subtitle-line-height: var(--lh-body);
+  max-width: min(100%, 52ch);
+}
+
+// Abstand nur zwischen Titel und Einleitung; ohne Einleitung gilt allein der
+// Abstand zum Inhalt.
+.nc-section-header__title + :is(.nc-section-header__subtitle, p) {
+  margin-block-start: var(--nc-section-header-title-spacing);
 }
 
 // Flush-Variante: kein Bottom-Abstand. Fuer Flex-/Grid-Container, die den
@@ -75,6 +101,9 @@
 // Zentrierte Variante: Header-Block und Textzeilen zentriert (z. B. Galerien,
 // Logo-Wall, Tabellen-Kopf). Erhaelt bewusst die zentrierte Optik dieser Bloecke.
 .nc-section-header--center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   margin-inline: auto;
   text-align: center;
 }
@@ -84,4 +113,21 @@
 .nc-section-header--right {
   margin-inline-start: auto;
   text-align: right;
+
+  .nc-section-header__title,
+  .nc-section-header__subtitle {
+    margin-inline-start: auto;
+  }
+}
+
+// Wer im Betriebssystem mehr Kontrast waehlt, bekommt volle Textfarbe.
+@include high-contrast {
+  .nc-section-header__label,
+  .nc-section-header__subtitle {
+    color: inherit;
+  }
+
+  .nc-section-header__label {
+    font-weight: var(--fnd-font-weight-bold);
+  }
 }

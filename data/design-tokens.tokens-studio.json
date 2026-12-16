@@ -2011,15 +2011,15 @@
           "description": "link"
         },
         "paragraph": {
-          "m": {
-            "font_size": {
-              "value": "var(--fs-sm)",
-              "type": "other"
-            }
-          },
           "s": {
             "font_size": {
               "value": "var(--fs-xs)",
+              "type": "other"
+            }
+          },
+          "m": {
+            "font_size": {
+              "value": "var(--fs-sm)",
               "type": "other"
             }
           }
@@ -3381,7 +3381,7 @@
           "description": "Trigger Hover BG"
         },
         "nc-accordion-content-font-size": {
-          "value": "{foundation.typography.paragraph.m.font_size}",
+          "value": "{components.role.nc-role-text}",
           "type": "fontSizes",
           "description": "Content Font Size"
         },
@@ -3506,13 +3506,13 @@
           "description": "Trigger Family"
         },
         "nc-accordion-trigger-size": {
-          "value": "{components.type.nc-type-heading-s-size}",
+          "value": "{components.role.nc-role-small}",
           "type": "sizing",
           "description": "Trigger Size"
         },
         "nc-accordion-trigger-lh": {
-          "value": "var(--lh-snug)",
-          "type": "other",
+          "value": "1.3",
+          "type": "number",
           "description": "Trigger Lh"
         },
         "nc-accordion-trigger-tracking": {
@@ -3551,8 +3551,8 @@
           "description": "Kicker Gap"
         },
         "nc-accordion-content-lh": {
-          "value": "var(--lh-body)",
-          "type": "other",
+          "value": "1.55",
+          "type": "number",
           "description": "Content Lh"
         },
         "nc-accordion-content-measure": {
@@ -5223,7 +5223,7 @@
           "description": "Disabled Opacity"
         },
         "nc-card-header-gap": {
-          "value": "{foundation.spacing.02}",
+          "value": "{components.role.nc-role-gap-tight}",
           "type": "spacing",
           "description": "Header Gap"
         },
@@ -5243,7 +5243,7 @@
           "description": "Footer Gap"
         },
         "nc-card-title-font-size": {
-          "value": "var(--nc-block-subtitle-size, var(--fs-xl))",
+          "value": "var(--nc-block-subtitle-size, var(--nc-role-block))",
           "type": "other",
           "description": "Title Font Size"
         },
@@ -5258,12 +5258,12 @@
           "description": "Title Color"
         },
         "nc-card-title-line-height": {
-          "value": "1.3",
-          "type": "lineHeights",
+          "value": "var(--nc-block-subtitle-lh, 1.2)",
+          "type": "other",
           "description": "Title Line Height"
         },
         "nc-card-description-font-size": {
-          "value": "{foundation.typography.paragraph.m.font_size}",
+          "value": "{components.role.nc-role-text}",
           "type": "fontSizes",
           "description": "Description Font Size"
         },
@@ -5273,7 +5273,7 @@
           "description": "Description Color"
         },
         "nc-card-description-line-height": {
-          "value": "1.5",
+          "value": "1.55",
           "type": "lineHeights",
           "description": "Description Line Height"
         },
@@ -5373,7 +5373,7 @@
           "description": "Label Family"
         },
         "nc-card-label-size": {
-          "value": "{components.mono.nc-mono-label-size}",
+          "value": "{components.role.nc-role-kicker}",
           "type": "sizing",
           "description": "Label Size"
         },
@@ -5383,7 +5383,7 @@
           "description": "Label Weight"
         },
         "nc-card-label-tracking": {
-          "value": "{components.mono.nc-mono-tracking-code}",
+          "value": ".01em",
           "type": "letterSpacing",
           "description": "Label Tracking"
         },
@@ -5396,6 +5396,16 @@
           "value": "{semantic.text-secondary}",
           "type": "color",
           "description": "Label Color"
+        },
+        "nc-card-footer-label-size": {
+          "value": "{components.role.nc-role-text}",
+          "type": "sizing",
+          "description": "Footer Label Size"
+        },
+        "nc-card-footer-label-weight": {
+          "value": "{foundation.typography.weight-semibold}",
+          "type": "fontWeights",
+          "description": "Footer Label Weight"
         },
         "nc-card-hover-surface": {
           "value": "color-mix(in srgb, var(--nc-card-color) 4%, transparent)",
@@ -7166,7 +7176,7 @@
           "description": "Title Bar Gap"
         },
         "nc-dt-title-font-size": {
-          "value": "var(--nc-block-subtitle-size, var(--fs-xl))",
+          "value": "var(--fs-xl)",
           "type": "other",
           "description": "Title Font Size"
         },
@@ -7181,7 +7191,7 @@
           "description": "Title Color"
         },
         "nc-dt-title-line-height": {
-          "value": "var(--nc-block-headline-lh, var(--nc-type-heading-l-lh))",
+          "value": "var(--lh-heading)",
           "type": "other",
           "description": "Title Line Height"
         },
@@ -7639,8 +7649,8 @@
           "description": "Overlay BG"
         },
         "nc-drawer-title-font-size": {
-          "value": "var(--nc-block-headline-size, var(--nc-type-heading-l-size))",
-          "type": "other",
+          "value": "{components.type.nc-type-heading-l-size}",
+          "type": "fontSizes",
           "description": "Title Font Size"
         },
         "nc-drawer-title-font-weight": {
@@ -7928,7 +7938,7 @@
           "description": "Icon Color"
         },
         "nc-empty-state-title-size": {
-          "value": "var(--nc-block-subtitle-size, var(--fs-xl))",
+          "value": "var(--fs-xl)",
           "type": "other",
           "description": "Title Size"
         },
@@ -8061,8 +8071,8 @@
           "description": "Radius"
         },
         "nc-fade-gallery-tab-size": {
-          "value": "var(--fs-base)",
-          "type": "other",
+          "value": "{components.role.nc-role-small}",
+          "type": "sizing",
           "description": "Tab Size"
         },
         "nc-fade-gallery-tab-weight": {
@@ -8620,7 +8630,7 @@
       },
       "form-error": {
         "nc-form-error-font-size": {
-          "value": "0.8125rem",
+          "value": "0.875rem",
           "type": "fontSizes",
           "description": "Font Size"
         },
@@ -8664,7 +8674,7 @@
       },
       "form-hint": {
         "nc-form-hint-font-size": {
-          "value": "0.8125rem",
+          "value": "0.875rem",
           "type": "fontSizes",
           "description": "Font Size"
         },
@@ -9117,22 +9127,22 @@
           "description": "Kicker Family"
         },
         "nc-hero-kicker-size": {
-          "value": "{components.mono.nc-mono-label-size-lg}",
+          "value": "{components.role.nc-role-kicker}",
           "type": "sizing",
           "description": "Kicker Size"
         },
         "nc-hero-kicker-weight": {
-          "value": "{components.mono.nc-mono-label-weight-strong}",
+          "value": "{foundation.typography.weight-medium}",
           "type": "fontWeights",
           "description": "Kicker Weight"
         },
         "nc-hero-kicker-tracking": {
-          "value": "{components.mono.nc-mono-tracking-caps}",
+          "value": ".01em",
           "type": "letterSpacing",
           "description": "Kicker Tracking"
         },
         "nc-hero-kicker-transform": {
-          "value": "uppercase",
+          "value": "none",
           "type": "sizing",
           "description": "Kicker Transform"
         },
@@ -9142,7 +9152,7 @@
           "description": "Kicker BG"
         },
         "nc-hero-kicker-color": {
-          "value": "{components.hero.nc-hero-color}",
+          "value": "{components.hero.nc-hero-subtitle-color}",
           "type": "color",
           "description": "Kicker Color"
         },
@@ -9177,8 +9187,8 @@
           "description": "Highlights Size"
         },
         "nc-hero-title-size": {
-          "value": "var(--fs-4xl)",
-          "type": "other",
+          "value": "{components.role.nc-role-page}",
+          "type": "sizing",
           "description": "Title Size"
         },
         "nc-hero-title-weight": {
@@ -9192,18 +9202,23 @@
           "description": "Title Color"
         },
         "nc-hero-title-max-width": {
-          "value": "18ch",
+          "value": "17ch",
           "type": "sizing",
           "description": "Title Max Width"
         },
         "nc-hero-title-line-height": {
-          "value": "var(--lh-heading)",
-          "type": "other",
+          "value": "1.05",
+          "type": "lineHeights",
           "description": "Title Line Height"
         },
+        "nc-hero-title-tracking": {
+          "value": "-0.025em",
+          "type": "letterSpacing",
+          "description": "Title Tracking"
+        },
         "nc-hero-subtitle-size": {
-          "value": "var(--fs-xl)",
-          "type": "other",
+          "value": "{components.role.nc-role-lead}",
+          "type": "sizing",
           "description": "Subtitle Size"
         },
         "nc-hero-subtitle-color": {
@@ -9212,12 +9227,12 @@
           "description": "Subtitle Color"
         },
         "nc-hero-subtitle-max-width": {
-          "value": "40ch",
+          "value": "46ch",
           "type": "sizing",
           "description": "Subtitle Max Width"
         },
         "nc-hero-subtitle-line-height": {
-          "value": "var(--lh-body)",
+          "value": "var(--lh-relaxed)",
           "type": "other",
           "description": "Subtitle Line Height"
         },
@@ -9227,8 +9242,8 @@
           "description": "Actions Gap"
         },
         "nc-hero-actions-margin-top": {
-          "value": "{foundation.spacing.04}",
-          "type": "spacing",
+          "value": "clamp(1.5rem, 1.3rem + 1vw, 2.5rem)",
+          "type": "other",
           "description": "Actions Margin Top"
         },
         "nc-hero-surface-dark-bg": {
@@ -9437,38 +9452,28 @@
           "description": "Wortwechsel — Claim — Zeilenhöhe"
         },
         "nc-hero-ww-kicker-size": {
-          "value": "0.875rem",
+          "value": "{components.role.nc-role-kicker}",
           "type": "sizing",
           "description": "Wortwechsel — Kicker — Größe"
         },
-        "nc-hero-ww-kicker-size-mobile": {
-          "value": "0.6875rem",
-          "type": "sizing",
-          "description": "Wortwechsel — Kicker — Größe mobil"
-        },
         "nc-hero-ww-kicker-tracking": {
-          "value": "0.22em",
+          "value": ".01em",
           "type": "letterSpacing",
           "description": "Wortwechsel — Kicker — Laufweite"
         },
-        "nc-hero-ww-kicker-tracking-mobile": {
-          "value": "0.16em",
-          "type": "letterSpacing",
-          "description": "Wortwechsel — Kicker — Laufweite mobil"
-        },
         "nc-hero-ww-kicker-weight": {
-          "value": "{foundation.typography.weight-regular}",
+          "value": "{foundation.typography.weight-medium}",
           "type": "fontWeights",
           "description": "Wortwechsel — Kicker — Gewicht"
         },
         "nc-hero-ww-kicker-color": {
-          "value": "color-mix(in srgb, var(--nc-hero-color) 62%, transparent)",
-          "type": "other",
+          "value": "{components.hero.nc-hero-subtitle-color}",
+          "type": "color",
           "description": "Wortwechsel — Kicker — Farbe"
         },
         "nc-hero-ww-sub-size": {
-          "value": "clamp(1rem, min(1.6cqi, calc(var(--nc-hero-ww-viewport) * 0.026)), 1.375rem)",
-          "type": "other",
+          "value": "{components.role.nc-role-lead}",
+          "type": "sizing",
           "description": "Wortwechsel — Untertitel — Größe"
         },
         "nc-hero-ww-sub-weight": {
@@ -11567,12 +11572,12 @@
           "description": "Kicker Family"
         },
         "nc-story-feature-kicker-size": {
-          "value": "{components.mono.nc-mono-label-size-sm}",
+          "value": "{components.role.nc-role-kicker}",
           "type": "sizing",
           "description": "Kicker Size"
         },
         "nc-story-feature-kicker-tracking": {
-          "value": "{foundation.tracking.wide}",
+          "value": ".01em",
           "type": "letterSpacing",
           "description": "Kicker Tracking"
         },
@@ -11619,12 +11624,12 @@
           "description": "Label Family"
         },
         "nc-story-raster-label-size": {
-          "value": "{components.mono.nc-mono-label-size-sm}",
+          "value": "{components.role.nc-role-kicker}",
           "type": "sizing",
           "description": "Label Size"
         },
         "nc-story-raster-label-tracking": {
-          "value": "{foundation.tracking.wide}",
+          "value": ".01em",
           "type": "letterSpacing",
           "description": "Label Tracking"
         },
@@ -11661,12 +11666,12 @@
           "description": "Kicker Family"
         },
         "nc-story-page-kicker-size": {
-          "value": "{components.mono.nc-mono-label-size-sm}",
+          "value": "{components.role.nc-role-kicker}",
           "type": "sizing",
           "description": "Kicker Size"
         },
         "nc-story-page-kicker-tracking": {
-          "value": "{foundation.tracking.wide}",
+          "value": ".01em",
           "type": "letterSpacing",
           "description": "Kicker Tracking"
         },
@@ -11676,18 +11681,18 @@
           "description": "Kicker Color"
         },
         "nc-story-page-title-size": {
-          "value": "var(--fs-6xl)",
-          "type": "other",
+          "value": "{components.role.nc-role-page-long}",
+          "type": "sizing",
           "description": "Title Size"
         },
         "nc-story-page-title-weight": {
-          "value": "{foundation.typography.weight-medium}",
+          "value": "{foundation.typography.weight-bold}",
           "type": "fontWeights",
           "description": "Title Weight"
         },
         "nc-story-page-lead-size": {
-          "value": "var(--nc-block-lead-size, var(--fs-lg))",
-          "type": "other",
+          "value": "{components.role.nc-role-lead}",
+          "type": "sizing",
           "description": "Lead Size"
         },
         "nc-story-page-lead-color": {
@@ -11716,7 +11721,7 @@
           "description": "Aside Width"
         },
         "nc-story-page-prose-measure": {
-          "value": "68ch",
+          "value": "52ch",
           "type": "sizing",
           "description": "Prose Measure"
         },
@@ -11726,8 +11731,8 @@
           "description": "Chapter Gap"
         },
         "nc-story-page-chapter-title-size": {
-          "value": "var(--fs-4xl)",
-          "type": "other",
+          "value": "{components.role.nc-role-section}",
+          "type": "sizing",
           "description": "Chapter Title Size"
         },
         "nc-story-page-quote-bg": {
@@ -11781,8 +11786,8 @@
           "description": "Cta Padding"
         },
         "nc-story-page-cta-title-size": {
-          "value": "var(--fs-3xl)",
-          "type": "other",
+          "value": "{components.role.nc-role-section}",
+          "type": "sizing",
           "description": "Cta Title Size"
         },
         "nc-story-page-cta-button-bg": {
@@ -11828,33 +11833,33 @@
           "description": "Kicker Family"
         },
         "nc-story-overview-kicker-size": {
-          "value": "{components.mono.nc-mono-label-size-sm}",
+          "value": "{components.role.nc-role-kicker}",
           "type": "sizing",
           "description": "Kicker Size"
         },
         "nc-story-overview-kicker-tracking": {
-          "value": "{foundation.tracking.wide}",
+          "value": ".01em",
           "type": "letterSpacing",
           "description": "Kicker Tracking"
         },
         "nc-story-overview-title-size": {
-          "value": "var(--fs-8xl)",
-          "type": "other",
+          "value": "{components.role.nc-role-page}",
+          "type": "sizing",
           "description": "Title Size"
         },
         "nc-story-overview-title-weight": {
-          "value": "{foundation.typography.weight-medium}",
+          "value": "{foundation.typography.weight-bold}",
           "type": "fontWeights",
           "description": "Title Weight"
         },
         "nc-story-overview-lead-size": {
-          "value": "var(--fs-lg)",
-          "type": "other",
+          "value": "{components.role.nc-role-lead}",
+          "type": "sizing",
           "description": "Lead Size"
         },
         "nc-story-overview-note-size": {
-          "value": "var(--fs-sm)",
-          "type": "other",
+          "value": "{components.role.nc-role-meta}",
+          "type": "sizing",
           "description": "Note Size"
         },
         "nc-story-overview-muted": {
@@ -11878,8 +11883,8 @@
           "description": "Cta Padding"
         },
         "nc-story-overview-cta-title-size": {
-          "value": "var(--fs-5xl)",
-          "type": "other",
+          "value": "{components.role.nc-role-chapter}",
+          "type": "sizing",
           "description": "Cta Title Size"
         },
         "nc-story-overview-cta-button-bg": {
@@ -12008,12 +12013,12 @@
           "description": "Title Font Weight"
         },
         "nc-news-title-font-size": {
-          "value": "clamp(2rem, 1.2rem + 3vw, 3.4rem)",
-          "type": "other",
+          "value": "{components.role.nc-role-page-long}",
+          "type": "fontSizes",
           "description": "Title Font Size"
         },
         "nc-news-title-line-height": {
-          "value": "1.08",
+          "value": "1.1",
           "type": "lineHeights",
           "description": "Title Line Height"
         },
@@ -13659,27 +13664,27 @@
       },
       "section-header": {
         "nc-section-header-gap": {
-          "value": "{foundation.spacing.08}",
+          "value": "{components.role.nc-role-gap-content}",
           "type": "spacing",
           "description": "Gap"
         },
         "nc-section-header-label-font-size": {
-          "value": "{components.kicker.nc-kicker-font-size}",
+          "value": "{components.role.nc-role-kicker}",
           "type": "fontSizes",
           "description": "Label Font Size"
         },
         "nc-section-header-label-font-weight": {
-          "value": "800",
+          "value": "{foundation.typography.weight-medium}",
           "type": "fontWeights",
           "description": "Label Font Weight"
         },
         "nc-section-header-label-letter-spacing": {
-          "value": "{components.kicker.nc-kicker-letter-spacing}",
+          "value": ".01em",
           "type": "letterSpacing",
           "description": "Label Letter Spacing"
         },
         "nc-section-header-label-text-transform": {
-          "value": "{components.kicker.nc-kicker-text-transform}",
+          "value": "none",
           "type": "sizing",
           "description": "Label Text Transform"
         },
@@ -13689,8 +13694,8 @@
           "description": "Label Color"
         },
         "nc-section-header-label-spacing": {
-          "value": "{components.kicker.nc-kicker-spacing}",
-          "type": "spacing",
+          "value": "{components.role.nc-role-gap-tight}",
+          "type": "other",
           "description": "Label Spacing"
         },
         "nc-section-header-badges-spacing": {
@@ -13714,7 +13719,7 @@
           "description": "Title Line Height"
         },
         "nc-section-header-title-letter-spacing": {
-          "value": "var(--nc-block-heading-tracking, var(--fnd-tracking-snug, -0.01em))",
+          "value": "var(--nc-block-headline-tracking, -0.015em)",
           "type": "other",
           "description": "Title Letter Spacing"
         },
@@ -13724,7 +13729,7 @@
           "description": "Title Color"
         },
         "nc-section-header-title-spacing": {
-          "value": "{foundation.spacing.04}",
+          "value": "{components.role.nc-role-gap-medium}",
           "type": "spacing",
           "description": "Title Spacing"
         },
@@ -14755,8 +14760,8 @@
           "description": "Ecken der Medienfläche"
         },
         "nc-story-gallery-title-size": {
-          "value": "var(--fs-xl)",
-          "type": "other",
+          "value": "{components.role.nc-role-block}",
+          "type": "sizing",
           "description": "Titelgröße"
         },
         "nc-story-gallery-title-weight": {
@@ -14770,8 +14775,8 @@
           "description": "Titelfarbe"
         },
         "nc-story-gallery-desc-size": {
-          "value": "var(--fs-base)",
-          "type": "other",
+          "value": "{components.role.nc-role-text}",
+          "type": "sizing",
           "description": "Textgröße"
         },
         "nc-story-gallery-desc-color": {
@@ -14895,13 +14900,13 @@
           "description": "Abstand Titel zu Text"
         },
         "nc-story-gallery-title-line-height": {
-          "value": "var(--lh-snug)",
-          "type": "other",
+          "value": "1.2",
+          "type": "lineHeights",
           "description": "Zeilenhöhe Titel"
         },
         "nc-story-gallery-desc-line-height": {
-          "value": "var(--lh-relaxed)",
-          "type": "other",
+          "value": "1.55",
+          "type": "lineHeights",
           "description": "Zeilenhöhe Text"
         },
         "nc-story-gallery-paddle-color": {
@@ -14965,8 +14970,8 @@
           "description": "Bildschirm – Schatten"
         },
         "nc-story-gallery-head-title-size": {
-          "value": "var(--fs-3xl)",
-          "type": "other",
+          "value": "{components.role.nc-role-section}",
+          "type": "sizing",
           "description": "Kopf – Titelgröße"
         },
         "nc-story-gallery-head-gap": {
@@ -15171,7 +15176,7 @@
           "description": "Header Font Family"
         },
         "nc-table-header-font-size": {
-          "value": "{components.mono.nc-mono-label-size-sm}",
+          "value": "{components.role.nc-role-meta}",
           "type": "fontSizes",
           "description": "Header Font Size"
         },
@@ -15181,12 +15186,12 @@
           "description": "Header Font Weight"
         },
         "nc-table-header-letter-spacing": {
-          "value": "{components.mono.nc-mono-tracking-caps}",
+          "value": "0",
           "type": "letterSpacing",
           "description": "Header Letter Spacing"
         },
         "nc-table-header-text-transform": {
-          "value": "uppercase",
+          "value": "none",
           "type": "sizing",
           "description": "Header Text Transform"
         },
@@ -15303,7 +15308,7 @@
       },
       "table-block": {
         "nc-table-block-thead-th-letter-spacing": {
-          "value": "{components.mono.nc-mono-tracking-code}",
+          "value": "{components.table.nc-table-header-letter-spacing}",
           "type": "letterSpacing",
           "description": "Thead Th Letter Spacing"
         },
@@ -16015,8 +16020,8 @@
           "description": "Description Color"
         },
         "nc-timeline-time-size": {
-          "value": "var(--fs-xs)",
-          "type": "other",
+          "value": "{components.role.nc-role-meta}",
+          "type": "sizing",
           "description": "Time Size"
         },
         "nc-timeline-time-color": {
@@ -16100,8 +16105,8 @@
           "description": "Badge Radius"
         },
         "nc-timeline-badge-size": {
-          "value": "var(--fs-2xs)",
-          "type": "other",
+          "value": "{components.role.nc-role-meta}",
+          "type": "sizing",
           "description": "Badge Size"
         },
         "nc-timeline-phase-color": {
@@ -16120,8 +16125,8 @@
           "description": "Marker Color"
         },
         "nc-timeline-card-title-size": {
-          "value": "{components.type.nc-type-heading-m-size}",
-          "type": "sizing",
+          "value": "var(--nc-block-subtitle-size, var(--nc-role-block))",
+          "type": "other",
           "description": "Card Title Size"
         },
         "nc-timeline-card-title-weight": {
@@ -16185,22 +16190,22 @@
           "description": "Node Dark FG"
         },
         "nc-timeline-lead-size": {
-          "value": "var(--fs-sm)",
-          "type": "other",
+          "value": "{components.role.nc-role-text}",
+          "type": "sizing",
           "description": "Lead Size"
         },
         "nc-timeline-lead-lh": {
-          "value": "var(--lh-body)",
-          "type": "other",
+          "value": "1.55",
+          "type": "number",
           "description": "Lead Line Height"
         },
         "nc-timeline-list-size": {
-          "value": "var(--fs-xs)",
-          "type": "other",
+          "value": "{components.role.nc-role-text}",
+          "type": "sizing",
           "description": "List Size"
         },
         "nc-timeline-list-lh": {
-          "value": "1.5",
+          "value": "1.55",
           "type": "number",
           "description": "List Line Height"
         },
@@ -16210,8 +16215,8 @@
           "description": "Marker Size"
         },
         "nc-timeline-card-title-lh": {
-          "value": "1.25",
-          "type": "number",
+          "value": "var(--nc-block-subtitle-lh, 1.2)",
+          "type": "other",
           "description": "Card Title Line Height"
         },
         "nc-timeline-node-ring": {
@@ -17241,19 +17246,14 @@
         }
       },
       "mono": {
-        "nc-mono-label-size-lg": {
-          "value": "clamp(1rem, calc(1rem + (1.125rem - 1rem) * var(--fluid-bp)), 1.125rem)",
-          "type": "other",
-          "description": "Label Size LG"
-        },
         "nc-mono-label-size": {
           "value": "clamp(.875rem, calc(.875rem + (1rem - .875rem) * var(--fluid-bp)), 1rem)",
           "type": "other",
           "description": "Label Size"
         },
         "nc-mono-label-size-sm": {
-          "value": "clamp(.75rem, calc(.75rem + (.875rem - .75rem) * var(--fluid-bp)), .875rem)",
-          "type": "other",
+          "value": "0.875rem",
+          "type": "sizing",
           "description": "Label Size SM"
         },
         "nc-mono-label-weight": {
@@ -18096,6 +18096,78 @@
           "value": "{semantic.background-accent}",
           "type": "color",
           "description": "Nc Refpage Active Color"
+        }
+      },
+      "role": {
+        "nc-role-page": {
+          "value": "clamp(2.125rem, 1.65rem + 2.375vw, 4.5rem)",
+          "type": "other",
+          "description": "Seitentitel"
+        },
+        "nc-role-page-long": {
+          "value": "clamp(2rem, 1.725rem + 1.375vw, 3.375rem)",
+          "type": "other",
+          "description": "Seitentitel lang (über 50 Zeichen)"
+        },
+        "nc-role-chapter": {
+          "value": "clamp(1.75rem, 1.475rem + 1.375vw, 3.125rem)",
+          "type": "other",
+          "description": "Kapitel (H2)"
+        },
+        "nc-role-section": {
+          "value": "clamp(1.5625rem, 1.375rem + .9375vw, 2.5rem)",
+          "type": "other",
+          "description": "Abschnitt (H2)"
+        },
+        "nc-role-block": {
+          "value": "clamp(1.25rem, 1.175rem + .375vw, 1.625rem)",
+          "type": "other",
+          "description": "Block und Karte (H3)"
+        },
+        "nc-role-small": {
+          "value": "clamp(1.125rem, 1.1rem + .125vw, 1.25rem)",
+          "type": "other",
+          "description": "Akkordeon, Reiter (H4)"
+        },
+        "nc-role-lead": {
+          "value": "clamp(1.125rem, 1.075rem + .25vw, 1.375rem)",
+          "type": "other",
+          "description": "Einleitung"
+        },
+        "nc-role-text": {
+          "value": "clamp(1rem, .975rem + .125vw, 1.125rem)",
+          "type": "other",
+          "description": "Text"
+        },
+        "nc-role-meta": {
+          "value": "clamp(.875rem, .85rem + .125vw, 1rem)",
+          "type": "other",
+          "description": "Nebentext"
+        },
+        "nc-role-kicker": {
+          "value": "clamp(.875rem, .8625rem + .0625vw, .9375rem)",
+          "type": "other",
+          "description": "Dachzeile"
+        },
+        "nc-role-gap-tight": {
+          "value": "clamp(.5rem, .45rem + .25vw, .75rem)",
+          "type": "other",
+          "description": "Abstand Dachzeile zu Titel"
+        },
+        "nc-role-gap-medium": {
+          "value": "clamp(.75rem, .65rem + .5vw, 1.25rem)",
+          "type": "other",
+          "description": "Abstand Titel zu Einleitung"
+        },
+        "nc-role-gap-head": {
+          "value": "clamp(1rem, .85rem + .75vw, 1.75rem)",
+          "type": "other",
+          "description": "Abstand Seitentitel zu Einleitung"
+        },
+        "nc-role-gap-content": {
+          "value": "clamp(2rem, 1.7rem + 1.5vw, 3.5rem)",
+          "type": "other",
+          "description": "Abstand Kopf zu Inhalt"
         }
       },
       "type": {

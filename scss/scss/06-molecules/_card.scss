@@ -101,14 +101,14 @@
   }
 
   // Footer-Label — "Mehr darüber erfahren"
-  // Gleicher Satz wie die Dachzeile: eine Aenderung wirkt auf beide.
+  // Weiterlesen ist ein Link, keine zweite Dachzeile (T07, 16.12.2026):
+  // Textschrift und Textgroesse statt des Satzes der Dachzeile.
   &__footer-label {
-    font-family: var(--mod-card-label-family, var(--nc-card-label-family));
-    font-size: var(--mod-card-label-size, var(--nc-card-label-size));
-    font-weight: var(--mod-card-label-weight, var(--nc-card-label-weight));
-    letter-spacing: var(--mod-card-label-tracking, var(--nc-card-label-tracking));
-    text-transform: var(--mod-card-label-transform, var(--nc-card-label-transform));
-    line-height: var(--lh-body);
+    font-family: var(--font-body);
+    font-size: var(--nc-card-footer-label-size);
+    font-weight: var(--nc-card-footer-label-weight);
+    letter-spacing: 0;
+    line-height: var(--lh-normal);
     color: var(--mod-card-label-color, var(--nc-card-label-color));
   }
 
@@ -131,13 +131,15 @@
   // Convenience-Elemente (frei komponierbar innerhalb der Slots)
   // ---------------------------------------------------------------------------
 
-  // Dachzeile — identisch zum Footer-Label (gemeinsamer --nc-card-label-* Satz).
+  // Dachzeile — eigener Satz --nc-card-label-*; das Footer-Label ist ein Link.
   //
   // Loest sich BEWUSST vom globalen --nc-kicker-* Satz: der gilt fuer die
   // Dachzeile ueber Section- und Hero-Headlines, die eine ganz andere
   // Groessenordnung hat. In der Karte ist die Dachzeile eine Meta-Zeile wie
   // der Footer, keine Ueberschrift-Begleitung.
   &__kicker {
+    line-height: var(--lh-normal);
+    overflow-wrap: break-word;
     font-family: var(--mod-card-label-family, var(--nc-card-label-family));
     font-size: var(--mod-card-label-size, var(--nc-card-label-size));
     font-weight: var(--mod-card-label-weight, var(--nc-card-label-weight));
@@ -171,6 +173,8 @@
     // erlaubt — greift nur mit lang-Attribut, das Drupal auf <html> setzt.
     overflow-wrap: anywhere;
     hyphens: auto;
+    hyphenate-limit-chars: 16 7 7;
+    text-wrap: balance;
   }
 
   // Titel-Link — Stretched Link innerhalb des Titels
@@ -203,8 +207,12 @@
     font-size: var(--mod-card-description-font-size, var(--nc-card-description-font-size));
     color: var(--mod-card-description-color, var(--nc-card-description-color));
     line-height: var(--mod-card-description-line-height, var(--nc-card-description-line-height));
+    max-width: min(100%, 52ch);
     margin: 0;
-    @include lange-woerter-umbrechen;   // auch Adressen im Text (https://…)
+    text-wrap: pretty;
+    overflow-wrap: break-word;   // auch Adressen im Text (https://…)
+    hyphens: auto;
+    hyphenate-limit-chars: 16 7 5;
   }
 
   // Meta — Metadaten-Zeile
@@ -459,8 +467,7 @@
 
   .nc-card__title {
     --_block-size: var(--mod-card-preview-title-size, var(--nc-card-preview-title-size));   // Weiche für die Block-Typografie (R14, 21.10.2026)
-    font-size: var(--_block-size);
-    @include line-clamp(2);
+    font-size: var(--_block-size);   // ungekuerzt: ein halber Titel sagt nichts (T12)
   }
 
   .nc-card__description {
@@ -475,11 +482,6 @@
       .nc-card__media {
         width: 50%;
         aspect-ratio: auto;
-      }
-
-      .nc-card__title {
-        @include heading('m');
-        @include line-clamp(2);
       }
     }
   }
@@ -937,5 +939,21 @@ $_medien-an: ();
     @include tablet-up {
       min-block-size: 2lh;
     }
+  }
+}
+
+// Mehr Kontrast gewuenscht (Betriebssystem): volle Textfarbe, klare Kante (T10)
+@include high-contrast {
+  .nc-card {
+    border: 2px solid currentColor;
+  }
+
+  .nc-card__description,
+  .nc-card__kicker {
+    color: inherit;
+  }
+
+  .nc-card__kicker {
+    font-weight: var(--fnd-font-weight-bold);
   }
 }

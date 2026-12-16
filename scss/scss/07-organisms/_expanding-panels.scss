@@ -86,7 +86,7 @@
   left: var(--fnd-spacing-05);
   z-index: 2;
   font-family: var(--font-mono, monospace);
-  font-size: 0.75rem;
+  font-size: var(--nc-mono-label-size-sm);
   font-weight: var(--fnd-font-weight-semibold);
   color: var(--nc-expanding-panels-text);
 }
@@ -142,7 +142,7 @@
   align-self: flex-start;
   margin-bottom: auto;
   font-family: var(--font-mono, monospace);
-  font-size: 0.6875rem;
+  font-size: var(--nc-mono-label-size-sm);
   letter-spacing: var(--fnd-tracking-widest);
   color: var(--nc-expanding-panels-accent);
   background: color-mix(in srgb, var(--nc-expanding-panels-accent) 14%, transparent);

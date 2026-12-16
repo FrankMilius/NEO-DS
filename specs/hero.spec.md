@@ -1,5 +1,5 @@
 # hero Component Spec
-> Version 2.8.0 | Status: stable | Layer: organism
+> Version 2.9.0 | Status: stable | Layer: organism
 
 Tags: `display`, `content`, `hero`, `landing`
 
@@ -141,6 +141,14 @@ Einflug des zweiten Mediums: data-animation an .nc-hero__media, ausgefuehrt von 
 | fly-in-right | — |  |
 | fly-in-bottom | — |  |
 
+### Titellaenge (`titleLength`)
+Laenge des Seitentitels. Die Vorlage zaehlt die Zeichen und setzt die Klasse am Titel (.nc-hero__title--long), nicht am Hero. Gilt nicht fuer wortwechsel.
+
+| Value | CSS Modifier | Default |
+| --- | --- | --- |
+| short | — |  |
+| long | — |  |
+
 ## States
 Supported: `default`
 
@@ -182,6 +190,7 @@ Base classes: `nc-hero`
 | `--nc-hero-title-color` | — | `--mod-hero-title-color` |
 | `--nc-hero-title-max-width` | — | `--mod-hero-title-max-width` |
 | `--nc-hero-title-line-height` | — | `--mod-hero-title-line-height` |
+| `--nc-hero-title-tracking` | — | — |
 
 ### Subtitle
 | Token | CSS Property | Override |
@@ -291,9 +300,7 @@ Base classes: `nc-hero`
 | `--nc-hero-ww-claim-tracking` | — | — |
 | `--nc-hero-ww-claim-line-height` | — | — |
 | `--nc-hero-ww-kicker-size` | — | — |
-| `--nc-hero-ww-kicker-size-mobile` | — | — |
 | `--nc-hero-ww-kicker-tracking` | — | — |
-| `--nc-hero-ww-kicker-tracking-mobile` | — | — |
 | `--nc-hero-ww-kicker-weight` | — | — |
 | `--nc-hero-ww-kicker-color` | — | — |
 | `--nc-hero-ww-sub-size` | — | — |
@@ -380,7 +387,7 @@ Derived from anatomy for potential `<nc-hero>` custom element:
 
 ```js
 class NcHero extends HTMLElement {
-  static observedAttributes = ['variant', 'alignment', 'surface', 'mediaPosition', 'markStyle', 'badgesPosition', 'cardsAlign', 'cardsRule', 'cardsSurface', 'secondaryPosition', 'secondaryMotion'];
+  static observedAttributes = ['variant', 'alignment', 'surface', 'mediaPosition', 'markStyle', 'badgesPosition', 'cardsAlign', 'cardsRule', 'cardsSurface', 'secondaryPosition', 'secondaryMotion', 'titleLength'];
   // Slots: <slot name="content">
 }
 ```

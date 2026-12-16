@@ -770,7 +770,7 @@
     <table class="nc-data-table__table">
     <thead><tr><th>Token</th><th>Wert</th><th>Beschreibung</th></tr></thead>
     <tbody>
-      <tr><td><code class="docs__token">--nc-card-header-gap</code></td><td>var(--fnd-spacing-02)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-card-header-gap</code></td><td>var(--nc-role-gap-tight)</td><td></td></tr>
       <tr><td><code class="docs__token">--nc-card-content-padding</code></td><td>var(--fnd-spacing-06)</td><td></td></tr>
       <tr><td><code class="docs__token">--nc-card-footer-padding</code></td><td>0 var(--fnd-spacing-06) var(--fnd-spacing-06)</td><td></td></tr>
       <tr><td><code class="docs__token">--nc-card-footer-gap</code></td><td>var(--fnd-spacing-03)</td><td></td></tr>
@@ -782,13 +782,13 @@
     <table class="nc-data-table__table">
     <thead><tr><th>Token</th><th>Wert</th><th>Beschreibung</th></tr></thead>
     <tbody>
-      <tr><td><code class="docs__token">--nc-card-title-font-size</code></td><td>var(--nc-block-subtitle-size, var(--fs-xl))</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-card-title-font-size</code></td><td>var(--nc-block-subtitle-size)</td><td></td></tr>
       <tr><td><code class="docs__token">--nc-card-title-font-weight</code></td><td>var(--fnd-font-weight-semibold)</td><td></td></tr>
       <tr><td><code class="docs__token">--nc-card-title-color</code></td><td>var(--fnd-color-text-primary)</td><td></td></tr>
-      <tr><td><code class="docs__token">--nc-card-title-line-height</code></td><td>var(--lh-heading)</td><td>kanonisch x1.15 (war 1.3)</td></tr>
-      <tr><td><code class="docs__token">--nc-card-description-font-size</code></td><td>var(--fnd-typography-paragraph-m-font-size)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-card-title-line-height</code></td><td>var(--nc-block-subtitle-lh)</td><td>kanonisch x1.15 (war 1.3)</td></tr>
+      <tr><td><code class="docs__token">--nc-card-description-font-size</code></td><td>var(--nc-role-text)</td><td></td></tr>
       <tr><td><code class="docs__token">--nc-card-description-color</code></td><td>var(--fnd-color-text-secondary)</td><td></td></tr>
-      <tr><td><code class="docs__token">--nc-card-description-line-height</code></td><td>var(--lh-body)</td><td>kanonisch x1.6 (war 1.5)</td></tr>
+      <tr><td><code class="docs__token">--nc-card-description-line-height</code></td><td>1.55</td><td>kanonisch x1.6 (war 1.5)</td></tr>
     </tbody>
     </table>
   </div>
@@ -876,8 +876,8 @@
       <tr><td><code class="docs__token">--nc-card-padding</code></td><td>var(--fnd-spacing-06)</td><td></td></tr>
       <tr><td><code class="docs__token">--nc-card-content-padding</code></td><td>var(--fnd-spacing-06)</td><td></td></tr>
       <tr><td><code class="docs__token">--nc-card-footer-padding</code></td><td>0 var(--fnd-spacing-06) var(--fnd-spacing-06)</td><td></td></tr>
-      <tr><td><code class="docs__token">--nc-card-title-font-size</code></td><td>var(--nc-block-subtitle-size, var(--fs-xl))</td><td></td></tr>
-      <tr><td><code class="docs__token">--nc-card-description-font-size</code></td><td>var(--fnd-typography-paragraph-m-font-size)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-card-title-font-size</code></td><td>var(--nc-block-subtitle-size)</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-card-description-font-size</code></td><td>var(--nc-role-text)</td><td></td></tr>
     </tbody>
     </table>
   </div>
@@ -889,9 +889,9 @@
       <tr><td><code class="docs__token">--nc-card-padding</code></td><td>var(--fnd-spacing-06)</td><td></td></tr>
       <tr><td><code class="docs__token">--nc-card-content-padding</code></td><td>var(--fnd-spacing-06)</td><td></td></tr>
       <tr><td><code class="docs__token">--nc-card-footer-padding</code></td><td>0 var(--fnd-spacing-06) var(--fnd-spacing-06)</td><td></td></tr>
-      <tr><td><code class="docs__token">--nc-card-title-font-size</code></td><td>var(--nc-block-subtitle-size, var(--fs-xl))</td><td></td></tr>
+      <tr><td><code class="docs__token">--nc-card-title-font-size</code></td><td>var(--nc-block-subtitle-size)</td><td></td></tr>
       <tr><td><code class="docs__token">--nc-card-title-font-weight</code></td><td>var(--fnd-font-weight-semibold)</td><td></td></tr>
-      <tr><td><code class="docs__token">--nc-card-title-line-height</code></td><td>var(--lh-heading)</td><td>kanonisch x1.15 (war 1.3)</td></tr>
+      <tr><td><code class="docs__token">--nc-card-title-line-height</code></td><td>var(--nc-block-subtitle-lh)</td><td>kanonisch x1.15 (war 1.3)</td></tr>
       <tr><td><code class="docs__token">--nc-card-shadow</code></td><td>var(--fnd-elevation-base)</td><td></td></tr>
     </tbody>
     </table>
@@ -1059,18 +1059,18 @@
       <tr><td><code class="docs__token">--nc-card-border-width</code></td><td>var(--fnd-border-width-xs)</td><td>var(--fnd-border-width-xs)</td></tr>
       <tr><td><code class="docs__token">--nc-card-disabled-opacity</code></td><td>var(--fnd-opacity-disabled)</td><td>var(--fnd-opacity-disabled)</td></tr>
       <tr><td colspan="3" style="padding: var(--fnd-spacing-02); background: var(--fnd-color-background-secondary); font-weight: 600;">Spacing</td></tr>
-      <tr><td><code class="docs__token">--nc-card-header-gap</code></td><td>var(--fnd-spacing-02)</td><td>var(--fnd-spacing-02)</td></tr>
+      <tr><td><code class="docs__token">--nc-card-header-gap</code></td><td>var(--nc-role-gap-tight)</td><td>var(--fnd-spacing-02)</td></tr>
       <tr><td><code class="docs__token">--nc-card-content-padding</code></td><td>var(--fnd-spacing-06)</td><td>var(--fnd-spacing-06)</td></tr>
       <tr><td><code class="docs__token">--nc-card-footer-padding</code></td><td>0 var(--fnd-spacing-06) var(--fnd-spacing-06)</td><td>&mdash;</td></tr>
       <tr><td><code class="docs__token">--nc-card-footer-gap</code></td><td>var(--fnd-spacing-03)</td><td>var(--fnd-spacing-03)</td></tr>
       <tr><td colspan="3" style="padding: var(--fnd-spacing-02); background: var(--fnd-color-background-secondary); font-weight: 600;">Typography</td></tr>
-      <tr><td><code class="docs__token">--nc-card-title-font-size</code></td><td>var(--nc-block-subtitle-size, var(--fs-xl))</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-card-title-font-size</code></td><td>var(--nc-block-subtitle-size)</td><td>&mdash;</td></tr>
       <tr><td><code class="docs__token">--nc-card-title-font-weight</code></td><td>var(--fnd-font-weight-semibold)</td><td>var(--fnd-font-weight-semibold)</td></tr>
       <tr><td><code class="docs__token">--nc-card-title-color</code></td><td>var(--fnd-color-text-primary)</td><td>var(--fnd-color-text-primary)</td></tr>
-      <tr><td><code class="docs__token">--nc-card-title-line-height</code></td><td>var(--lh-heading)</td><td>&mdash;</td></tr>
-      <tr><td><code class="docs__token">--nc-card-description-font-size</code></td><td>var(--fnd-typography-paragraph-m-font-size)</td><td>var(--fnd-typography-paragraph-m-font-size)</td></tr>
+      <tr><td><code class="docs__token">--nc-card-title-line-height</code></td><td>var(--nc-block-subtitle-lh)</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-card-description-font-size</code></td><td>var(--nc-role-text)</td><td>var(--fnd-typography-paragraph-m-font-size)</td></tr>
       <tr><td><code class="docs__token">--nc-card-description-color</code></td><td>var(--fnd-color-text-secondary)</td><td>var(--fnd-color-text-secondary)</td></tr>
-      <tr><td><code class="docs__token">--nc-card-description-line-height</code></td><td>var(--lh-body)</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-card-description-line-height</code></td><td>1.55</td><td>&mdash;</td></tr>
       <tr><td colspan="3" style="padding: var(--fnd-spacing-02); background: var(--fnd-color-background-secondary); font-weight: 600;">Interactive</td></tr>
       <tr><td><code class="docs__token">--nc-card-hover-border</code></td><td>var(--fnd-color-border-control)</td><td>var(--fnd-color-border-control)</td></tr>
       <tr><td><code class="docs__token">--nc-card-nav-hover-border</code></td><td>var(--fnd-color-border-strong)</td><td>var(--fnd-color-border-strong)</td></tr>
@@ -1102,15 +1102,15 @@
       <tr><td><code class="docs__token">--nc-card-padding</code></td><td>var(--fnd-spacing-06)</td><td>var(--fnd-spacing-06)</td></tr>
       <tr><td><code class="docs__token">--nc-card-content-padding</code></td><td>var(--fnd-spacing-06)</td><td>var(--fnd-spacing-06)</td></tr>
       <tr><td><code class="docs__token">--nc-card-footer-padding</code></td><td>0 var(--fnd-spacing-06) var(--fnd-spacing-06)</td><td>&mdash;</td></tr>
-      <tr><td><code class="docs__token">--nc-card-title-font-size</code></td><td>var(--nc-block-subtitle-size, var(--fs-xl))</td><td>&mdash;</td></tr>
-      <tr><td><code class="docs__token">--nc-card-description-font-size</code></td><td>var(--fnd-typography-paragraph-m-font-size)</td><td>var(--fnd-typography-paragraph-m-font-size)</td></tr>
+      <tr><td><code class="docs__token">--nc-card-title-font-size</code></td><td>var(--nc-block-subtitle-size)</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-card-description-font-size</code></td><td>var(--nc-role-text)</td><td>var(--fnd-typography-paragraph-m-font-size)</td></tr>
       <tr><td colspan="3" style="padding: var(--fnd-spacing-02); background: var(--fnd-color-background-secondary); font-weight: 600;">Display Context</td></tr>
       <tr><td><code class="docs__token">--nc-card-padding</code></td><td>var(--fnd-spacing-06)</td><td>var(--fnd-spacing-06)</td></tr>
       <tr><td><code class="docs__token">--nc-card-content-padding</code></td><td>var(--fnd-spacing-06)</td><td>var(--fnd-spacing-06)</td></tr>
       <tr><td><code class="docs__token">--nc-card-footer-padding</code></td><td>0 var(--fnd-spacing-06) var(--fnd-spacing-06)</td><td>&mdash;</td></tr>
-      <tr><td><code class="docs__token">--nc-card-title-font-size</code></td><td>var(--nc-block-subtitle-size, var(--fs-xl))</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-card-title-font-size</code></td><td>var(--nc-block-subtitle-size)</td><td>&mdash;</td></tr>
       <tr><td><code class="docs__token">--nc-card-title-font-weight</code></td><td>var(--fnd-font-weight-semibold)</td><td>var(--fnd-font-weight-semibold)</td></tr>
-      <tr><td><code class="docs__token">--nc-card-title-line-height</code></td><td>var(--lh-heading)</td><td>&mdash;</td></tr>
+      <tr><td><code class="docs__token">--nc-card-title-line-height</code></td><td>var(--nc-block-subtitle-lh)</td><td>&mdash;</td></tr>
       <tr><td><code class="docs__token">--nc-card-shadow</code></td><td>var(--fnd-elevation-base)</td><td>var(--fnd-elevation-base)</td></tr>
       <tr><td colspan="3" style="padding: var(--fnd-spacing-02); background: var(--fnd-color-background-secondary); font-weight: 600;">Datums-Abzeichen</td></tr>
       <tr><td><code class="docs__token">--nc-card-date-badge-bg</code></td><td>var(--fnd-color-background-base)</td><td>var(--fnd-color-background-base)</td></tr>

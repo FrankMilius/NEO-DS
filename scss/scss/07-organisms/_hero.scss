@@ -80,17 +80,15 @@
   position: relative;
   z-index: 2;
   display: grid;
-  gap: var(--fnd-spacing-04);
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  gap: 0;   // Abstaende setzen die Rollen, innen eng und aussen weit
   width: 100%;
   color: var(--mod-hero-title-color, var(--nc-hero-title-color));
   @include container-padding;
 
-  // Handy: Die Spalte darf nicht mit dem längsten Wort des Titels wachsen,
-  // sonst schneidet .nc-hero (overflow: hidden) Titel und Text rechts ab
-  @include mobile-only {
-    min-width: 0;
-    grid-template-columns: minmax(0, 1fr);
-  }
+  > .nc-badge-row { margin-block-end: var(--nc-role-gap-medium); }
+  > .nc-hero__highlights { margin-block-start: var(--nc-role-gap-head); }
 }
 
 .nc-hero__media {
@@ -125,8 +123,9 @@
   color: var(--mod-hero-kicker-color, var(--nc-hero-kicker-color));
   border-radius: var(--mod-hero-kicker-radius, var(--nc-hero-kicker-radius));
   padding: var(--mod-hero-kicker-padding, var(--nc-hero-kicker-padding));
+  line-height: var(--lh-normal);
   display: inline-block;
-  margin-block-end: var(--fnd-spacing-02);
+  margin-block-end: var(--nc-role-gap-medium);
   @include lange-woerter-umbrechen;
 }
 
@@ -135,16 +134,32 @@
   font-weight: var(--mod-hero-title-weight, var(--nc-hero-title-weight));
   color: var(--mod-hero-title-color, var(--nc-hero-title-color));
   line-height: var(--mod-hero-title-line-height, var(--nc-hero-title-line-height));
-  letter-spacing: var(--fnd-tracking-snug); // kanonisch -0.01em
-  max-width: var(--mod-hero-title-max-width, var(--nc-hero-title-max-width));
-  @include lange-woerter-umbrechen;
+  letter-spacing: var(--nc-hero-title-tracking);
+  max-width: min(100%, var(--mod-hero-title-max-width, var(--nc-hero-title-max-width)));
+  margin-block: 0;
+  @include titel-umbruch;
+}
+
+// Seitentitel ueber 50 Zeichen: eine Stufe kleiner. Die Laenge kennt die
+// Vorlage, nicht das CSS (Theme setzt die Klasse) — so springt beim Laden nichts.
+.nc-hero__title--long {
+  --nc-hero-title-size: var(--nc-role-page-long);
+  --nc-hero-title-line-height: 1.1;
+  --nc-hero-title-tracking: var(--fnd-tracking-tight);
+  --nc-hero-title-max-width: 20ch;
 }
 
 .nc-hero__subtitle {
   font-size: var(--mod-hero-subtitle-size, var(--nc-hero-subtitle-size));
   color: var(--mod-hero-subtitle-color, var(--nc-hero-subtitle-color));
-  max-width: var(--mod-hero-subtitle-max-width, var(--nc-hero-subtitle-max-width));
+  max-width: min(100%, var(--mod-hero-subtitle-max-width, var(--nc-hero-subtitle-max-width)));
   line-height: var(--mod-hero-subtitle-line-height, var(--nc-hero-subtitle-line-height));
+  margin-block: 0;
+  text-wrap: pretty;
+
+  .nc-hero__title + & {
+    margin-block-start: var(--nc-role-gap-head);
+  }
 
   // Der Subtitle ist ein WRAPPER, kein Textknoten: das Feld ist Rich Text,
   // Drupal liefert den Inhalt in <p> (ggf. mehrere). Die generische Regel
@@ -1095,6 +1110,13 @@
   .nc-hero__content {
     grid-area: text;
     gap: var(--nc-hero-ww-text-gap);
+
+    // Die Textspalte richtet sich nach dem laengsten Wort, sonst ruecken die
+    // Screens an die Wechselzeile heran. Handy: Spalte bleibt im Bild.
+    @include respond-to('md') {
+      min-width: auto;
+      grid-template-columns: auto;
+    }
     padding-inline: 0;
     max-width: none;
   }
@@ -1104,10 +1126,15 @@
     letter-spacing: var(--nc-hero-ww-kicker-tracking);
   }
 
+  // Schutzregel (T11): Die Wechselzeile behaelt ihr Mass und bricht nur von Hand
   .nc-hero__title {
     margin: 0;
     letter-spacing: var(--nc-hero-ww-claim-tracking);
+    hyphens: manual;
+    text-wrap: wrap;
   }
+
+  .nc-hero__title + .nc-hero__subtitle { margin-block-start: 0; }
 
   .nc-hero__subtitle {
     font-weight: var(--nc-hero-ww-sub-weight);
@@ -1299,8 +1326,6 @@
   .nc-hero--wortwechsel {
     --mod-hero-padding-block: var(--nc-hero-ww-top-mobile);
     --mod-hero-title-size: var(--nc-hero-ww-claim-size-mobile);
-    --mod-hero-kicker-size: var(--nc-hero-ww-kicker-size-mobile);
-    --mod-hero-subtitle-size: 1rem;
     padding-block-end: var(--nc-hero-ww-frame-mobile);
 
     .nc-hero__grid {
@@ -1311,7 +1336,6 @@
     }
 
     .nc-hero__content { gap: var(--nc-hero-ww-text-gap-mobile); }
-    .nc-hero__kicker { letter-spacing: var(--nc-hero-ww-kicker-tracking-mobile); }
   }
 
   .nc-hero__ww-break { display: none; }
@@ -1448,5 +1472,15 @@
     &.is-paused .nc-hero__ww-seg[aria-current='true'] i::after {
       animation-play-state: paused;
     }
+  }
+}
+
+// Mehr Kontrast gewuenscht (Betriebssystem): Dachzeile und Einleitung in voller
+// Titelfarbe (T10, 16.12.2026)
+@include high-contrast {
+  .nc-hero {
+    --mod-hero-kicker-color: var(--nc-hero-title-color);
+    --mod-hero-kicker-weight: var(--fnd-font-weight-bold);
+    --mod-hero-subtitle-color: var(--nc-hero-title-color);
   }
 }

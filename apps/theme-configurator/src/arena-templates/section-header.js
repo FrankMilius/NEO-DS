@@ -8,7 +8,10 @@
 import { slotAn } from './_bloecke-1.js'
 import { platzhalter } from './_layout.js'
 
+const LEAD = 'Der Zugang zur App ist ausschließlich authentifizierten Nutzerinnen und Nutzern vorbehalten. Verschiedene Login-Verfahren ermöglichen eine einfache Integration in Ihre bestehende IT-Infrastruktur.'
+
 export default (zelle, m) => {
+  const lang = zelle.axisValues?.leadLength === 'long'
   const kopf = `<div class="${m.klasse}"${m.attrs}>
 ${slotAn(m, 'badges') ? `<div class="nc-badge-row nc-section-header__badges">
 <span class="nc-label nc-label--pill">100% Open Source</span>
@@ -16,7 +19,7 @@ ${slotAn(m, 'badges') ? `<div class="nc-badge-row nc-section-header__badges">
 </div>` : ''}
 ${slotAn(m, 'label') ? '<span class="nc-section-header__label">Authentifizierung und Login</span>' : ''}
 <h2 class="nc-section-header__title">Sicherer Zugang für jeden Mitarbeitenden</h2>
-${slotAn(m, 'subtitle') ? '<p class="nc-section-header__subtitle">Der Zugang zur App ist ausschließlich authentifizierten Nutzerinnen und Nutzern vorbehalten. Verschiedene Login-Verfahren ermöglichen eine einfache Integration in Ihre bestehende IT-Infrastruktur.</p>' : ''}
+${slotAn(m, 'subtitle') ? `<p class="nc-section-header__subtitle${lang ? ' nc-section-header__subtitle--long' : ''}">${lang ? [LEAD, LEAD, LEAD].join(' ') : LEAD}</p>` : ''}
 </div>`
   if (m.specimen.render?.folgeinhalt) {
     return `<div>
