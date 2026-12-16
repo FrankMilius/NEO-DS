@@ -3,7 +3,7 @@
   "meta": {
     "schemaVersion": "3.1.0",
     "component": "hero",
-    "version": "2.7.1",
+    "version": "2.8.0",
     "status": "stable",
     "tags": [
       "display",
@@ -17,6 +17,12 @@
       "docs": "/docs/hero-docs"
     },
     "changelog": [
+      {
+        "version": "2.8.0",
+        "changes": [
+          "15.12.2026 (Entscheidung Frank): Variante wortwechsel ohne Lichtschein hinter den Screens. Element .nc-hero__glow und die Tokens --nc-hero-ww-glow-opacity, -glow-blur, -glow-duration und --nc-hero-ww-accent-alt entfernt; wortwechsel jetzt 49 Tokens, wortwechsel-bewegung 16. data-tone setzt das Verhalten weiter, es faerbt nichts mehr."
+        ]
+      },
       {
         "version": "2.7.1",
         "changes": [
@@ -205,12 +211,6 @@
         "element": ".nc-hero__ww-bar",
         "optional": true,
         "description": "Laufleiste frei unter den Screens: Start/Pause (.nc-hero__ww-pause, nc-story-gallery__paddle) und Segmente (.nc-hero__ww-seg, aria-current, .is-done). Verborgen, bis das Verhalten is-ready setzt."
-      },
-      {
-        "name": "glow",
-        "element": ".nc-hero__glow",
-        "optional": true,
-        "description": "Leuchten hinter den Screens (aria-hidden), Ton per data-tone lime/blue."
       }
     ],
     "convenience": [
@@ -809,7 +809,6 @@
         "tokens": [
           "nc-hero-ww-viewport",
           "nc-hero-ww-accent",
-          "nc-hero-ww-accent-alt",
           "nc-hero-ww-claim-size",
           "nc-hero-ww-claim-size-mobile",
           "nc-hero-ww-claim-weight",
@@ -856,9 +855,7 @@
           "nc-hero-ww-seg-gap",
           "nc-hero-ww-seg-line",
           "nc-hero-ww-seg-track",
-          "nc-hero-ww-seg-done",
-          "nc-hero-ww-glow-opacity",
-          "nc-hero-ww-glow-blur"
+          "nc-hero-ww-seg-done"
         ]
       },
       "wortwechsel-bewegung": {
@@ -877,7 +874,6 @@
           "nc-hero-ww-app-duration",
           "nc-hero-ww-app-delay",
           "nc-hero-ww-phone-delay",
-          "nc-hero-ww-glow-duration",
           "nc-hero-ww-intro-duration",
           "nc-hero-ww-rise-duration",
           "nc-hero-ww-rise-delay"

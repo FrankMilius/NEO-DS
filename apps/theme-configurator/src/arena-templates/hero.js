@@ -111,7 +111,6 @@ function wortwechsel (m) {
   const segmente = WORTE.map((w, i) => `<button type="button" class="nc-hero__ww-seg${i < AKTIV ? ' is-done' : ''}"${i === AKTIV ? ' aria-current="true"' : ''} aria-label="Claim ${i + 1} von ${WORTE.length}: ${esc(w.replace('|', ''))}"><i></i></button>`).join('\n')
   return `<div class="ra-desktop">
 <section class="${blockKlassen.join(' ')}"${m.attrs} data-tone="lime">
-<div class="nc-hero__glow" aria-hidden="true"></div>
 <div class="nc-hero__grid">
 <div class="nc-hero__content">
 <p class="nc-hero__kicker">Social Intranet · Kommunikation · KI</p>

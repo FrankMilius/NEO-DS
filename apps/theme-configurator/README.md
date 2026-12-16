@@ -1479,6 +1479,13 @@ Hero: Untergruppen Wortwechsel (I19 Phase 4, 24.11.2026, ohne App-Version — Da
   (gemessen in Chromium: 1,2 s am Theme-Bereich → Wechsel nach 1242 und
   2444 ms).
 
+Hero: Wortwechsel ohne Lichtschein (15.12.2026, ohne App-Version — Daten und Arena-Vorlage):
+
+- Entfernt: das Leuchten hinter den Screens samt `nc-hero-ww-glow-opacity`,
+  `-glow-blur`, `-glow-duration` und `nc-hero-ww-accent-alt` (Entscheidung
+  Frank). Untergruppen jetzt 49 und 16 Felder. Gespeicherte Werte verwirft
+  die App beim Laden mit Hinweis (wie seit R14 Paket 5).
+
 Story Gallery: sanfter Rand, keine Titelzeilen-Reserve (I21 Phase 1, 25.11.2026, ohne App-Version — nur Daten):
 
 - Neues Feld „Sanfter Rand – Breite“ (`nc-story-gallery-fade-width`,

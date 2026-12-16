@@ -1,5 +1,5 @@
 # hero Component Spec
-> Version 2.7.1 | Status: stable | Layer: organism
+> Version 2.8.0 | Status: stable | Layer: organism
 
 Tags: `display`, `content`, `hero`, `landing`
 
@@ -25,7 +25,6 @@ Root element: `.nc-hero`
 | ww-web | `.nc-hero__ww-web` | No | Web-Screen 4:3 mit je einem Bild pro Claim; Zuschnitt per --z (Zoom) und --x (Ausschnitt waagerecht) am Bild. |
 | ww-app | `.nc-hero__ww-app` | No | App-Screen rechts unten, 20 % breit, darin .nc-hero__ww-phone mit Bildern data-ww-index. |
 | ww-bar | `.nc-hero__ww-bar` | No | Laufleiste frei unter den Screens: Start/Pause (.nc-hero__ww-pause, nc-story-gallery__paddle) und Segmente (.nc-hero__ww-seg, aria-current, .is-done). Verborgen, bis das Verhalten is-ready setzt. |
-| glow | `.nc-hero__glow` | No | Leuchten hinter den Screens (aria-hidden), Ton per data-tone lime/blue. |
 
 ### DOM Notes
 - Grid: 2-Spalten ab 768px (split: 50/50 buendig). Content: text-inverse, gap 1rem.
@@ -286,7 +285,6 @@ Base classes: `nc-hero`
 | --- | --- | --- |
 | `--nc-hero-ww-viewport` | — | — |
 | `--nc-hero-ww-accent` | — | — |
-| `--nc-hero-ww-accent-alt` | — | — |
 | `--nc-hero-ww-claim-size` | — | — |
 | `--nc-hero-ww-claim-size-mobile` | — | — |
 | `--nc-hero-ww-claim-weight` | — | — |
@@ -334,8 +332,6 @@ Base classes: `nc-hero`
 | `--nc-hero-ww-seg-line` | — | — |
 | `--nc-hero-ww-seg-track` | — | — |
 | `--nc-hero-ww-seg-done` | — | — |
-| `--nc-hero-ww-glow-opacity` | — | — |
-| `--nc-hero-ww-glow-blur` | — | — |
 
 ### Wortwechsel · Bewegung
 | Token | CSS Property | Override |
@@ -353,7 +349,6 @@ Base classes: `nc-hero`
 | `--nc-hero-ww-app-duration` | — | — |
 | `--nc-hero-ww-app-delay` | — | — |
 | `--nc-hero-ww-phone-delay` | — | — |
-| `--nc-hero-ww-glow-duration` | — | — |
 | `--nc-hero-ww-intro-duration` | — | — |
 | `--nc-hero-ww-rise-duration` | — | — |
 | `--nc-hero-ww-rise-delay` | — | — |

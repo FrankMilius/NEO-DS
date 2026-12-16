@@ -11661,7 +11661,6 @@ export const componentTokenGroups = [
         "tokenIds": [
           "nc-hero-ww-viewport",
           "nc-hero-ww-accent",
-          "nc-hero-ww-accent-alt",
           "nc-hero-ww-claim-size",
           "nc-hero-ww-claim-size-mobile",
           "nc-hero-ww-claim-weight",
@@ -11708,9 +11707,7 @@ export const componentTokenGroups = [
           "nc-hero-ww-seg-gap",
           "nc-hero-ww-seg-line",
           "nc-hero-ww-seg-track",
-          "nc-hero-ww-seg-done",
-          "nc-hero-ww-glow-opacity",
-          "nc-hero-ww-glow-blur"
+          "nc-hero-ww-seg-done"
         ]
       },
       {
@@ -11730,7 +11727,6 @@ export const componentTokenGroups = [
           "nc-hero-ww-app-duration",
           "nc-hero-ww-app-delay",
           "nc-hero-ww-phone-delay",
-          "nc-hero-ww-glow-duration",
           "nc-hero-ww-intro-duration",
           "nc-hero-ww-rise-duration",
           "nc-hero-ww-rise-delay"
@@ -12222,12 +12218,6 @@ export const componentTokenGroups = [
         "default": "var(--fnd-color-background-accent)"
       },
       {
-        "id": "nc-hero-ww-accent-alt",
-        "label": "Wortwechsel — Akzent 2 (Blau)",
-        "type": "color",
-        "default": "var(--fnd-primitive-neo-blue-500)"
-      },
-      {
         "id": "nc-hero-ww-claim-size",
         "label": "Wortwechsel — Claim — Größe",
         "type": "size",
@@ -12510,18 +12500,6 @@ export const componentTokenGroups = [
         "default": "color-mix(in srgb, var(--fnd-color-always-light) 50%, transparent)"
       },
       {
-        "id": "nc-hero-ww-glow-opacity",
-        "label": "Wortwechsel — Leuchten — Deckkraft",
-        "type": "opacity",
-        "default": "0.42"
-      },
-      {
-        "id": "nc-hero-ww-glow-blur",
-        "label": "Wortwechsel — Leuchten — Unschärfe",
-        "type": "size",
-        "default": "90px"
-      },
-      {
         "id": "nc-hero-ww-duration",
         "label": "Wortwechsel — Dauer je Claim",
         "type": "duration",
@@ -12598,12 +12576,6 @@ export const componentTokenGroups = [
         "label": "Wortwechsel — App-Bild — Verzögerung",
         "type": "duration",
         "default": "0.3s"
-      },
-      {
-        "id": "nc-hero-ww-glow-duration",
-        "label": "Wortwechsel — Leuchten — Umlauf",
-        "type": "duration",
-        "default": "20s"
       },
       {
         "id": "nc-hero-ww-intro-duration",

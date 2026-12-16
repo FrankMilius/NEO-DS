@@ -3669,7 +3669,6 @@
   // Kopfzeile (64 px + 1 px Linie), Rahmen, Buehnenbreite, Claim-Groesse.
   --nc-hero-ww-viewport:        calc(100svh - var(--nc-nav-height) - 1px);
   --nc-hero-ww-accent:          var(--fnd-color-background-accent);   // Lime
-  --nc-hero-ww-accent-alt:      var(--fnd-primitive-neo-blue-500);    // Neo Blue
   // Claim: 5,8 % der Rasterbreite, hoechstens 11 % der sichtbaren Hoehe, 40–88 px
   --nc-hero-ww-claim-size:      clamp(2.5rem, min(5.8cqi, calc(var(--nc-hero-ww-viewport) * 0.11)), 5.5rem);
   --nc-hero-ww-claim-size-mobile: clamp(2rem, 9.4cqi, 4.5rem);
@@ -3725,9 +3724,6 @@
   --nc-hero-ww-seg-line:        3px;
   --nc-hero-ww-seg-track:       color-mix(in srgb, var(--fnd-color-always-light) 22%, transparent);
   --nc-hero-ww-seg-done:        color-mix(in srgb, var(--fnd-color-always-light) 50%, transparent);
-  // Leuchten hinter der Buehne
-  --nc-hero-ww-glow-opacity:    0.42;
-  --nc-hero-ww-glow-blur:       90px;
   // Bewegung (I19 Phase 2, Verhalten hero-wortwechsel liest die Dauer)
   --nc-hero-ww-duration:        5s;          // Dauer je Claim
   --nc-hero-ww-ease:            cubic-bezier(0.2, 0.7, 0.1, 1);
@@ -3742,7 +3738,6 @@
   --nc-hero-ww-app-duration:    0.9s;
   --nc-hero-ww-app-delay:       0.2s;
   --nc-hero-ww-phone-delay:     0.3s;
-  --nc-hero-ww-glow-duration:   20s;
   --nc-hero-ww-intro-duration:  1.4s;
   --nc-hero-ww-rise-duration:   1.6s;
   --nc-hero-ww-rise-delay:      0.4s;

@@ -1,7 +1,8 @@
 /**
  * R14 Paket 5 (26.10.2026): 55 unbenutzte Komponenten-Tokens gelöscht, dazu
  * nc-avatar-border-color (Entscheidung Frank 26.10.2026) und die vier Werte des Textmarkers beim
- * Karten-Hover (Entscheidung Frank 15.12.2026) — zusammen 60.
+ * Karten-Hover und die vier Werte des Lichtscheins im Hero (Entscheidungen
+ * Frank 15.12.2026) — zusammen 64.
  * Beim Laden eines Themes — lokal, aus Drupal, Arbeitsstand, Import —
  * verwirft die App gespeicherte Werte dieser Tokens und meldet sie
  * (Entscheidung Frank 23.10.2026). Die Kundenwerte nc-card-nav-color-hover
@@ -20,8 +21,8 @@ const REGISTRY = new Set(componentTokenGroups.flatMap((g) => g.tokens.map((t) =>
 const KUNDENWERTE = { 'nc-card-nav-color-hover': '#37e93d', 'nc-hero-padding-inline': '40px' }
 
 describe('Liste der gelöschten Tokens', () => {
-  it('60 Tokens, keines steht noch in der Registry', () => {
-    expect(GELOESCHTE_TOKENS.size).toBe(60)
+  it('64 Tokens, keines steht noch in der Registry', () => {
+    expect(GELOESCHTE_TOKENS.size).toBe(64)
     for (const t of GELOESCHTE_TOKENS) expect(REGISTRY.has(t), t).toBe(false)
   })
 

@@ -1070,16 +1070,9 @@
   --mod-hero-subtitle-color: var(--nc-hero-ww-sub-color);
   --mod-hero-subtitle-max-width: var(--nc-hero-ww-sub-max-width);
   --mod-hero-subtitle-line-height: var(--nc-hero-ww-sub-line-height);
-  --_ww-accent: var(--nc-hero-ww-accent);
-  --_ww-accent-alt: var(--nc-hero-ww-accent-alt);
 
   display: block;
   isolation: isolate;
-
-  &[data-tone='blue'] {
-    --_ww-accent: var(--nc-hero-ww-accent-alt);
-    --_ww-accent-alt: var(--nc-hero-ww-accent);
-  }
 
   // ab xxl wie die Kopfzeile buendig (Text unter dem Logo)
   @include respond-to('xxl') {
@@ -1128,43 +1121,6 @@
 }
 
 // ---------------------------------------------------------------------------
-// Leuchten (statisch; Drehung kommt mit dem Verhalten)
-// ---------------------------------------------------------------------------
-
-.nc-hero__glow {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-
-  &::before {
-    content: '';
-    position: absolute;
-    right: -8%;
-    top: 50%;
-    width: 78%;
-    height: 72%;
-    translate: 0 -42%;
-    border-radius: var(--fnd-radius-full);
-    background: conic-gradient(from 90deg,
-      var(--_ww-accent),
-      var(--_ww-accent-alt),
-      color-mix(in srgb, var(--_ww-accent) 40%, var(--fnd-color-always-light)),
-      var(--_ww-accent));
-    filter: blur(var(--nc-hero-ww-glow-blur));
-    opacity: var(--nc-hero-ww-glow-opacity);
-  }
-
-  // Vignette: haelt Text und Raender dunkel
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(70% 90% at 72% 55%, transparent 30%, var(--fnd-color-always-dark) 85%);
-  }
-}
-
-// ---------------------------------------------------------------------------
 // Woerter: gestapelt in einer Zelle → Breite = laengstes Wort
 // ---------------------------------------------------------------------------
 
@@ -1174,7 +1130,7 @@
 
 .nc-hero__ww-words {
   display: grid;
-  // immer Lime wie im Prototyp; der Ton (data-tone) faerbt nur das Leuchten
+  // immer Lime wie im Prototyp
   color: var(--nc-hero-ww-accent);
 }
 
@@ -1318,7 +1274,7 @@
       display: block;
       height: 100%;
       width: 100%;
-      // immer Lime wie im Prototyp; nur das Leuchten wechselt mit dem Ton (I20)
+      // immer Lime wie im Prototyp
       background: var(--nc-hero-ww-accent);
       transform-origin: 0 50%;
       transform: scaleX(0);
@@ -1365,13 +1321,6 @@
     width: auto;
     margin-block: 0 var(--nc-hero-ww-bar-zone);
   }
-
-  .nc-hero__glow::before {
-    right: -40%;
-    width: 160%;
-    height: 60%;
-    top: 62%;
-  }
 }
 
 // Kurze Fenster nebeneinander: Untertitel hoechstens zwei Zeilen
@@ -1408,10 +1357,6 @@
 @keyframes nc-hero-ww-progress {
   from { transform: scaleX(0); }
   to   { transform: scaleX(1); }
-}
-
-@keyframes nc-hero-ww-spin {
-  to { rotate: 360deg; }
 }
 
 @keyframes nc-hero-ww-intro {
@@ -1502,10 +1447,6 @@
 
     &.is-paused .nc-hero__ww-seg[aria-current='true'] i::after {
       animation-play-state: paused;
-    }
-
-    .nc-hero__glow::before {
-      animation: nc-hero-ww-spin var(--nc-hero-ww-glow-duration) linear infinite;
     }
   }
 }
