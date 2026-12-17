@@ -592,6 +592,42 @@
 }
 
 // ---------------------------------------------------------------------------
+// Offen nebeneinander statt in Reitern (G17, 17.12.2026)
+// ---------------------------------------------------------------------------
+// Fuer zwei bis fuenf reine Texteintraege, z. B. die Antworten je Rolle auf den
+// Branchenseiten: niemand muss klicken, um seine Antwort zu finden. Kein
+// Tab-Muster, sondern eine Liste.
+.nc-solution-tabs--open {
+  display: grid;
+  gap: var(--nc-role-gap-content) var(--fnd-spacing-09);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include respond-to('md') { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  // drei oder fuenf Eintraege: drei Spalten
+  @include respond-to('lg') {
+    &:has(> :nth-child(3):last-child, > :nth-child(5)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  > li {
+    margin: 0;
+    padding-block-start: var(--fnd-spacing-05);
+    border-block-start: 1px solid var(--fnd-color-border-primary);
+  }
+}
+
+.nc-solution-tabs__role {
+  margin: 0 0 var(--nc-role-gap-tight);
+  font-family: var(--nc-kicker-font-family);
+  font-size: var(--nc-role-kicker);
+  font-weight: var(--fnd-font-weight-medium);
+  line-height: 1.4;
+  color: var(--nc-solution-tabs-text);
+}
+
+// ---------------------------------------------------------------------------
 // Reduced Motion
 // ---------------------------------------------------------------------------
 @media (prefers-reduced-motion: reduce) {

@@ -1,7 +1,7 @@
 # NEO Design System — Komponenten
 
 GENERIERT von `scripts/build-skill-references.js` aus `scss/scss/`.
-Nicht von Hand aendern. Quelle: WEBSITE26 @ 668a022e
+Nicht von Hand aendern. Quelle: WEBSITE26 @ a5f1184d
 
 Aufgefuehrt sind die BEM-Wurzelklassen je Komponente. Modifier (`--variante`)
 und Elemente (`__teil`) sind zusammengefasst, damit die Liste lesbar bleibt.
@@ -70,7 +70,7 @@ und Elemente (`__teil`) sind zusammengefasst, damit die Liste lesbar bleibt.
 | `card-cta` | `.nc-card-cta .nc-card-grid-cta` | – |
 | `card-grid-cq` | `.nc-card-grid-cq` | – |
 | `card-grid-cta` | `.nc-card-grid-cta` | – |
-| `card-grid` | `.nc-card .nc-card-grid` | `--cols-2 --cols-3 --cols-4 --cols-5 --cols-6` |
+| `card-grid` | `.nc-card .nc-card-grid` | `--cols-2 --cols-3 --cols-4 --cols-5 --cols-6 --lines` |
 | `card` | `.nc-bento-grid .nc-card .nc-card-grid .nc-hero` | `--action --display --expandable --featured --navigational --preview` |
 | `carousel` | `.nc-carousel .nc-range .nc-slider` | `--media` |
 | `checkbox-group` | `.nc-checkbox .nc-checkbox-group .nc-form-error` | `--disabled --error --horizontal` |
@@ -159,7 +159,7 @@ und Elemente (`__teil`) sind zusammengefasst, damit die Liste lesbar bleibt.
 | `reference-page` | `.nc-container .nc-doc-section .nc-refpage` | – |
 | `shell` | `.nc-mobile-drawer .nc-shell` | `--xs` |
 | `sidebar` | `.nc-sidebar .nc-sidebar-backdrop` | `--collapsed --open --overlay` |
-| `solution-tabs` | `.nc-button .nc-section-header .nc-solution-tabs .nc-solution-tabs-section` | `--accent --contained --vertical` |
+| `solution-tabs` | `.nc-button .nc-section-header .nc-solution-tabs .nc-solution-tabs-section` | `--accent --contained --open --vertical` |
 | `story-feature` | `.nc-story-feature` | – |
 | `story-gallery` | `.nc-badge-row .nc-section-header .nc-shot .nc-story-gallery` | `--loop` |
 | `story-raster` | `.nc-chip .nc-chip-group .nc-story-raster` | `--story` |

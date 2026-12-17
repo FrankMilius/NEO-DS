@@ -73,10 +73,8 @@
 :root,
 :where(.neo-light-theme, .neo-dark-theme, .customer-light-theme, .customer-dark-theme) {
   // ── news (aufgenommen) ──
-  --nc-news-hero-overlay-background: linear-gradient(180deg,
-    color-mix(in srgb, #000 55%, transparent) 0%,
-    color-mix(in srgb, #000 22%, transparent) 45%,
-    color-mix(in srgb, #000 62%, transparent) 100%);  // eigener Wert
+  --nc-news-hero-overlay-start: rgba(0, 0, 0, .76);  // unter dem Text (G27)
+  --nc-news-hero-overlay-end: rgba(0, 0, 0, .3);     // auf dem Motiv
   --nc-news-eyebrow-gap: .4rem 1.25rem;  // eigener Wert
   --nc-news-title-font-weight: var(--fnd-font-weight-bold);
   --nc-news-title-font-size: var(--nc-role-page-long);  // eigener Wert

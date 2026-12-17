@@ -450,8 +450,12 @@
     );
   }
 
+  // Auf eigener Flaeche, nicht schwarz ueber dem Bildmotiv (G34, 17.12.2026)
   .nc-gallery__slide-title {
-    color: var(--fnd-color-always-dark);
+    padding: var(--fnd-spacing-03) var(--fnd-spacing-05);
+    border-radius: var(--fnd-radius-sm);
+    background: color-mix(in srgb, var(--fnd-color-always-dark) 80%, transparent);
+    color: var(--fnd-color-always-light);
   }
 
   .nc-gallery__slide-description {

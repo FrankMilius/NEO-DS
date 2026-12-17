@@ -9112,12 +9112,12 @@
           "description": "Overlay Start"
         },
         "nc-hero-overlay-end": {
-          "value": "#0000004d",
+          "value": "#00000033",
           "type": "color",
           "description": "Overlay End"
         },
         "nc-hero-overlay-direction": {
-          "value": "135deg",
+          "value": "90deg",
           "type": "color",
           "description": "Overlay Direction"
         },
@@ -11997,10 +11997,15 @@
         }
       },
       "news": {
-        "nc-news-hero-overlay-background": {
-          "value": "linear-gradient(180deg,\n    color-mix(in srgb, #000 55%, transparent) 0%,\n    color-mix(in srgb, #000 22%, transparent) 45%,\n    color-mix(in srgb, #000 62%, transparent) 100%)",
-          "type": "other",
-          "description": "Hero Overlay Background"
+        "nc-news-hero-overlay-start": {
+          "value": "#000000c2",
+          "type": "color",
+          "description": "Hero Overlay Start"
+        },
+        "nc-news-hero-overlay-end": {
+          "value": "#0000004d",
+          "type": "color",
+          "description": "Hero Overlay End"
         },
         "nc-news-eyebrow-gap": {
           "value": ".4rem 1.25rem",

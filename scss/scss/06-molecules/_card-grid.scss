@@ -89,7 +89,9 @@
 }
 
 // Kasten heisst anklickbar (Z10): Argumente mit Symbol und ohne Link stehen
-// unter einer Linie statt in einem Kasten.
+// unter einer Linie statt in einem Kasten. --lines (Z05, 17.12.2026) macht
+// dasselbe fuer Karten, die alle zum selben Ziel fuehren.
+.nc-card-grid.nc-card-grid--lines > .nc-card,
 .nc-card-grid:has(> .nc-card .nc-card__icon--summary):not(:has(a, button, input, img, video)) > .nc-card {
   --mod-card-bg: transparent;
   border-width: var(--nc-card-border-width) 0 0;
@@ -98,4 +100,29 @@
   overflow: visible;
 
   .nc-card__content { padding-inline: 0; }
+}
+
+.nc-card-grid--lines {
+  row-gap: var(--fnd-spacing-06);
+
+  > .nc-card {
+    // Ohne Kasten auch kein Rahmen beim Zeigen: nur die Linie wird kraeftiger
+    &:hover { transform: none; box-shadow: none; }
+    &.nc-card--navigational:hover:not(:focus-visible) { outline: 0; }
+    &::after,
+    .nc-card__media { display: none; }
+
+    :is(.nc-card__content, .nc-card__footer) { background: none; }
+
+    // Textlink mit Pfeil direkt am Wort (G16)
+    .nc-card__footer {
+      justify-content: flex-start;
+      padding-inline: 0;
+    }
+
+    .nc-card__footer-label {
+      text-decoration: underline;
+      text-underline-offset: .28em;
+    }
+  }
 }

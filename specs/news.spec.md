@@ -1,5 +1,5 @@
 # news Component Spec
-> Version 1.2.0 | Status: stable | Layer: organism
+> Version 1.3.0 | Status: stable | Layer: organism
 
 Tags: `aufgenommen`, `organisms`
 
@@ -11,7 +11,7 @@ Root element: `.nc-news`
 | hero | `.nc-news__hero` | Yes | <header>, Artikel-Kopf: mindestens 400 px hoch, Inhalt senkrecht mittig, background-base und text-primary des Themas. |
 | hero--has-media | `.nc-news__hero--has-media` | No | Modifier mit Titelbild (field_hero_image); Drupal setzt dazu neo-dark-theme — die Theme-Tokens im Hero werden dunkel. Ohne eigene Regel. |
 | hero-media | `.nc-news__hero-media` | No | Titelbild als Hintergrund (background-size cover); Instanzwerte inline: background-image, background-position aus dem Fokuspunkt (field_hero_focus_x/_y), transform scale aus dem Zoom (field_hero_zoom, mindestens 1). |
-| hero-overlay | `.nc-news__hero-overlay` | No | Verlauf ueber dem Bild (--nc-news-hero-overlay-background), aria-hidden; nur mit Bild. |
+| hero-overlay | `.nc-news__hero-overlay` | No | Verlauf ueber dem Bild (--nc-news-hero-overlay-start, --nc-news-hero-overlay-end), aria-hidden; nur mit Bild. |
 | hero-inner | `.nc-news__hero-inner` | Yes | Inhalt des Heros: Breite --mod-container-max-width aus nc-cw-<field_hero_width> (Vorgabe wide), Rueckfall container-content; seitliche Polsterung container-padding-inline. |
 | eyebrow | `.nc-news__eyebrow` | Yes | Dachzeile: Flex-Zeile mit Kicker und Datum, caption; steht immer, bleibt ohne Werte leer. |
 | kicker | `.nc-news__kicker` | No | Dachzeile (field_kicker): semibold, Satz und Farbe aus den geteilten --nc-kicker-*-Tokens. |
@@ -50,7 +50,8 @@ Base classes: `nc-news`
 | --- | --- | --- |
 | `--nc-news-eyebrow-gap` | — | — |
 | `--nc-news-footer-a-font-weight` | — | — |
-| `--nc-news-hero-overlay-background` | — | — |
+| `--nc-news-hero-overlay-end` | — | — |
+| `--nc-news-hero-overlay-start` | — | — |
 | `--nc-news-lead-font-size` | — | — |
 | `--nc-news-lead-line-height` | — | — |
 | `--nc-news-title-font-size` | — | — |

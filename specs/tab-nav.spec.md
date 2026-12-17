@@ -1,5 +1,5 @@
 # tab-nav Component Spec
-> Version 1.5.6 | Status: stable | Layer: molecule
+> Version 1.6.0 | Status: stable | Layer: molecule
 
 Tags: `aufgenommen`, `molecules`
 
@@ -25,6 +25,7 @@ Root element: `.nc-tab-nav`
 - Verhalten (neo-behaviors solution-tabs, Plan v4, Phase 1): Klick waehlt; Pfeil rechts/links (vertikal runter/hoch) waehlt den naechsten/vorigen Tab rundum und setzt den Fokus (automatische Aktivierung), Pos1/Ende den ersten/letzten; Ereignisse solution-tabs-change und solution-tabs-autoplay. Tasten und Ereignisse stehen im Recipe solution-tabs.
 - Autoplay (nur data-autoplay=on und ohne prefers-reduced-motion): ab 30 % Sichtbarkeit wechselt der Tab im Intervall (ein setTimeout je Schritt); der Fortschrittsbalken des aktiven Tabs laeuft per CSS. Der Knopf .nc-solution-tabs__autoplay vor der Tableiste haelt an bzw. setzt fort (Beschriftung wechselt); eine Handwahl beendet die Rotation dauerhaft; Maus und Fokus im Block halten sie vorübergehend an (.is-paused haelt auch den Balken an), ausser Sicht ruht der Takt.
 - Die Arena zeigt die Flaeche wie die Website (Section mit Farb-Tokens), ohne den Haken nc-tab-nav-section und die Inline-Flaeche; animierte Bloecke als Standbild (autoplay off), „Abspielen" setzt data-autoplay=on.
+- Offen statt Reiter (G17): Zwei bis fuenf Eintraege nur aus Titel und Text (waagerecht, ohne Autoplay, Modul und Knopf) rendert das Twig als ul.nc-solution-tabs--open > li > p.nc-solution-tabs__role + h3.__panel-title + p.__panel-text, ohne data-tab-nav und ohne Tab-Rollen.
 
 ## Variants
 ### Variant (`variant`)
