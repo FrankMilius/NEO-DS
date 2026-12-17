@@ -1,6 +1,6 @@
 // ============================================================
 // FeatureList — Auto-generated from feature-list-recipe.json
-// Version: 1.5.0 | Status: stable
+// Version: 1.6.0 | Status: stable
 // DO NOT EDIT DIRECTLY — run: npm run generate:stories
 // ============================================================
 
@@ -10,7 +10,7 @@ export default {
   parameters: {
     docs: {
       description: {
-        component: `**FeatureList** v1.5.0 (stable)
+        component: `**FeatureList** v1.6.0 (stable)
 
 Website-Block neo_feature_list: <section class="nc-section nc-feature-list[ --with-media --media-<right|left> --valign-<top|middle|bottom>]"><div class="nc-container nc-feature-list__inner"> … Die drei Modifier setzt Drupal nur mit Medium und dann immer zusammen; Vorgaben right und middle.
 

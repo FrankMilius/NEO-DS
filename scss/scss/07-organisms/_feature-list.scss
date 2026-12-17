@@ -326,3 +326,35 @@
     }
   }
 }
+
+
+// Szene (Z01, Z06, 17.12.2026): Kopf ueber die ganze Breite, darunter links
+// die Liste, rechts die Buehne (.nc-shot--stage). Bis fuenf Eintraege stehen
+// zwischen Linien wie ein Register, ab sechs als dichte Liste.
+.nc-feature-list--scene {
+  .nc-feature-list__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--nc-role-gap-content) clamp(var(--fnd-spacing-08), 5vw, var(--fnd-spacing-11));
+    align-items: start;
+
+    @include respond-to('lg') {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      > .nc-section-header { grid-column: 1 / -1; }
+    }
+  }
+
+  .nc-feature-list__content { min-inline-size: 0; }
+  .nc-feature-list__content > .nc-feature-list__items-host:first-child { margin: 0; }
+
+  .nc-feature-list__items:not(:has(> :nth-child(6))) {
+    gap: 0;
+    border-block-end: 1px solid var(--fnd-color-border-primary);
+
+    > .nc-feature-list__item {
+      padding-block: var(--fnd-spacing-05);
+      border-block-start: 1px solid var(--fnd-color-border-primary);
+    }
+    .nc-feature-list__item-text { font-size: var(--nc-role-small); }
+  }
+}

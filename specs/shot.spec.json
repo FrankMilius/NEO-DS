@@ -1,7 +1,7 @@
 {
   "$schema": "../data/component-spec-schema.json",
   "component": "shot",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "status": "stable",
   "layer": "molecule",
   "tags": [
@@ -85,6 +85,24 @@
         "selector": ".nc-shot__divider",
         "required": false,
         "description": "Vergleichslinie; zeigt den Tastaturfokus des Reglers."
+      },
+      {
+        "name": "window",
+        "selector": ".nc-shot__window",
+        "required": false,
+        "description": "Fenster auf der Bühne (.nc-shot--stage), steht unten im Rahmen an. Varianten: .nc-shot__window--tall (Hochformat, App), .nc-shot__window--small (nur unter 600 px), .nc-shot__window--wide (nur ab 1200 px)."
+      },
+      {
+        "name": "crop",
+        "selector": ".nc-shot__crop",
+        "required": false,
+        "description": "Bild im Fenster. Ausschnitt in Prozent des Bildes: --shot-x, --shot-y (Ecke), --shot-w (Breite)."
+      },
+      {
+        "name": "zoom",
+        "selector": ".nc-shot__zoom",
+        "required": false,
+        "description": "Knopf zum Vergrößern im Fenster: zeigt in der Lightbox genau das Bild, das gerade zu sehen ist."
       }
     ],
     "notes": [
@@ -139,6 +157,12 @@
           "cssModifier": null,
           "default": false,
           "label": "compare"
+        },
+        {
+          "value": "stage",
+          "cssModifier": "nc-shot--stage",
+          "default": false,
+          "label": "stage"
         }
       ]
     },
@@ -295,6 +319,32 @@
         },
         {
           "token": "--nc-shot-phone-ratio"
+        }
+      ],
+      "Bühne (Szene)": [
+        {
+          "token": "--nc-shot-stage-bg"
+        },
+        {
+          "token": "--nc-shot-stage-window-bg"
+        },
+        {
+          "token": "--nc-shot-stage-radius"
+        },
+        {
+          "token": "--nc-shot-stage-padding"
+        },
+        {
+          "token": "--nc-shot-stage-window-radius"
+        },
+        {
+          "token": "--nc-shot-stage-ratio"
+        },
+        {
+          "token": "--nc-shot-stage-ratio-wide"
+        },
+        {
+          "token": "--nc-shot-stage-ratio-small"
         }
       ],
       "Lupe": [

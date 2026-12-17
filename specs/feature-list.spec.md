@@ -1,5 +1,5 @@
 # feature-list Component Spec
-> Version 1.5.0 | Status: stable | Layer: organism
+> Version 1.6.0 | Status: stable | Layer: organism
 
 Tags: `aufgenommen`, `organisms`
 
@@ -44,6 +44,7 @@ Klassen, die Drupal am Block setzt: ohne Medium keine, mit Medium immer with-med
 | valign-middle | `.nc-feature-list--valign-middle` |  |
 | valign-top | `.nc-feature-list--valign-top` |  |
 | with-media | `.nc-feature-list--with-media` |  |
+| scene | `.nc-feature-list--scene` |  |
 
 ### Vergrößern (`vergroessern`)
 Bild groß ansehen (Vorgabe off; Drupal-Feld field_fl_vergroessern). Nur mit Bild oder Gerät, nicht mit Video.

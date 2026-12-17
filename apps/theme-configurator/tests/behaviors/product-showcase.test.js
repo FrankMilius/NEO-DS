@@ -282,6 +282,41 @@ function bauStationen ({ quer = false } = {}) {
 }
 const offen = (stationen) => stationen.findIndex((s) => s.classList.contains('is-active'))
 
+// Szene (17.12.2026): Register mit Buehne je Eintrag
+describe('product-showcase, Szene', () => {
+  const szene = () => buehne(`<div class="nc-product-showcase nc-product-showcase--scene" id="ps-s">
+<div class="nc-product-showcase__options" role="group" aria-label="Themen">
+${[0, 1].map((i) => `<div class="nc-product-showcase__option-group"><h3 class="nc-product-showcase__option-heading"><button type="button" class="nc-product-showcase__option" aria-expanded="${i === 0}"><span class="nc-product-showcase__option-text">T${i}</span></button></h3>
+<div class="nc-product-showcase__description"><p class="nc-product-showcase__description-text">Text</p><div class="nc-shot nc-shot--stage"><div class="nc-shot__window"><img class="nc-shot__crop" src="a${i}.png" alt="" loading="lazy"></div><div class="nc-shot__window nc-shot__window--small" style="display: none"><img class="nc-shot__crop" src="h${i}.png" alt="" loading="lazy"></div></div></div></div>`).join('\n')}
+</div></div>`)
+
+  it('laedt die Bilder der geschlossenen Eintraege vor, sobald das Register in Sicht ist, aber nie das Fenster der anderen Breite', () => {
+    let melde
+    const disconnect = vi.fn()
+    vi.stubGlobal('IntersectionObserver', class { constructor (f) { melde = f } observe () {} disconnect () { disconnect() } })
+    const b = szene()
+    anbinden(b, ['product-showcase'])
+    const laden = () => [...b.querySelectorAll('img')].map((x) => x.getAttribute('loading'))
+    melde([{ isIntersecting: false }])
+    expect(laden()).toEqual(['lazy', 'lazy', 'lazy', 'lazy'])
+    melde([{ isIntersecting: true }])
+    expect(laden()).toEqual(['eager', 'lazy', 'eager', 'lazy'])
+    expect(disconnect).toHaveBeenCalled()
+  })
+
+  it('haelt den gewaehlten Titel an seiner Stelle, wenn darueber ein Eintrag zuklappt', () => {
+    const b = szene()
+    anbinden(b, ['product-showcase'])
+    const zweiter = b.querySelectorAll('.nc-product-showcase__option')[1]
+    const oben = [500, 140]
+    zweiter.getBoundingClientRect = () => ({ top: oben.shift() ?? 140 })
+    const rollen = vi.spyOn(window, 'scrollBy').mockImplementation(() => {})
+    klick(zweiter)
+    expect(rollen).toHaveBeenCalledWith({ top: -360, behavior: 'instant' })
+    rollen.mockRestore()
+  })
+})
+
 describe('product-showcase, Modus Stationen (Geraete-Strecke)', () => {
   it('uebernimmt: data-neo-device-accordion=aktiv, genau eine Station offen, laengs aria-expanded', () => {
     const { wurzel, knoepfe, screens } = bauStationen()

@@ -19661,6 +19661,20 @@ export const componentTokenGroups = [
         ]
       },
       {
+        "id": "buehne",
+        "label": "Bühne (Szene)",
+        "tokenIds": [
+          "nc-shot-stage-bg",
+          "nc-shot-stage-window-bg",
+          "nc-shot-stage-radius",
+          "nc-shot-stage-padding",
+          "nc-shot-stage-window-radius",
+          "nc-shot-stage-ratio",
+          "nc-shot-stage-ratio-wide",
+          "nc-shot-stage-ratio-small"
+        ]
+      },
+      {
         "id": "lupe",
         "label": "Lupe",
         "tokenIds": [
@@ -19807,6 +19821,54 @@ export const componentTokenGroups = [
         "label": "Telefon — Seitenverhältnis",
         "type": "number",
         "default": "9 / 19.5"
+      },
+      {
+        "id": "nc-shot-stage-bg",
+        "label": "Bühne — Fläche",
+        "type": "color",
+        "default": "var(--fnd-neutral-800)"
+      },
+      {
+        "id": "nc-shot-stage-window-bg",
+        "label": "Bühne — Fensterfläche",
+        "type": "color",
+        "default": "var(--fnd-color-always-light)"
+      },
+      {
+        "id": "nc-shot-stage-radius",
+        "label": "Bühne — Radius",
+        "type": "size",
+        "default": "clamp(1rem, .8rem + 1vw, 2rem)"
+      },
+      {
+        "id": "nc-shot-stage-padding",
+        "label": "Bühne — Innenabstand",
+        "type": "size",
+        "default": "clamp(1.25rem, .75rem + 2vw, 3rem)"
+      },
+      {
+        "id": "nc-shot-stage-window-radius",
+        "label": "Bühne — Fensterradius",
+        "type": "size",
+        "default": "clamp(.5rem, .4rem + .5vw, 1rem)"
+      },
+      {
+        "id": "nc-shot-stage-ratio",
+        "label": "Bühne — Format",
+        "type": "number",
+        "default": "4 / 3"
+      },
+      {
+        "id": "nc-shot-stage-ratio-wide",
+        "label": "Bühne — Format breit",
+        "type": "number",
+        "default": "25 / 11"
+      },
+      {
+        "id": "nc-shot-stage-ratio-small",
+        "label": "Bühne — Format Handy",
+        "type": "number",
+        "default": "4 / 5"
       },
       {
         "id": "nc-shot-lens-border-width",

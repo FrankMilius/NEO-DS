@@ -1,5 +1,5 @@
 # product-showcase Component Spec
-> Version 1.2.0 | Status: stable | Layer: organism
+> Version 1.3.0 | Status: stable | Layer: organism
 
 Tags: `interactive`, `display`, `product`, `gallery`
 
@@ -13,6 +13,8 @@ Root element: `.nc-product-showcase`
 | label | `.nc-product-showcase__label` | No | Kategorie-Label ueber den Optionen (z.B. 'Waehlen Sie eine Farbe'). |
 | media-panel | `.nc-product-showcase__media-panel` | Yes | Container fuer das aktive Bild/Video, ohne Rolle; Bilder alt="" (der Name steht in der Option). |
 | media-item | `.nc-product-showcase__media-item` | Yes | Einzelnes Bild/Video. Sichtbar wenn zugehoerige Option selected. |
+| option-heading | `.nc-product-showcase__option-heading` | No | Überschrift (h3) um den Knopf, nur in der Szene. |
+| points | `.nc-product-showcase__points` | No | Punkteliste unter der Beschreibung, nur in der Szene. |
 
 ### DOM Notes
 - Root: Display Grid/Flex. Layout horizontal (Options links, Media rechts) oder stacked (Options oben, Media darunter).
@@ -65,6 +67,8 @@ Wie der Screen gewechselt wird — tabs (Klick auf die Option, Grundfassung; auf
 | tabs | — |  |
 | accordion | `.nc-product-showcase--accordion` |  |
 | scroll | `.nc-product-showcase--sticky` |  |
+| scene | `.nc-product-showcase--scene` |  |
+| scene-wide | `.nc-product-showcase--scene-wide` |  |
 
 ### Seite des Mediums (`mediaSide`)
 Auf welcher Seite das Medium steht. Bei der Akkordeon-Fassung ist links die Vorgabe: Wer eine App zeigt, zeigt zuerst die App. Ab md gestapelt — dann steht das Medium immer oben.

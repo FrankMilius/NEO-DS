@@ -29354,6 +29354,78 @@
           }
         }
       },
+      "nc-shot-stage-bg": {
+        "$value": "{primitives.neutralleitern.graphit.shades.800}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Bühne — Fläche",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-shot-stage-window-bg": {
+        "$value": "{primitives.foundation.white.shades.100}",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Bühne — Fensterfläche",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-shot-stage-radius": {
+        "$value": "clamp(1rem, .8rem + 1vw, 2rem)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Bühne — Radius",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-shot-stage-padding": {
+        "$value": "clamp(1.25rem, .75rem + 2vw, 3rem)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Bühne — Innenabstand",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-shot-stage-window-radius": {
+        "$value": "clamp(.5rem, .4rem + .5vw, 1rem)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Bühne — Fensterradius",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-shot-stage-ratio": {
+        "$value": "4 / 3",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Bühne — Format",
+            "cssType": "number"
+          }
+        }
+      },
+      "nc-shot-stage-ratio-wide": {
+        "$value": "25 / 11",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Bühne — Format breit",
+            "cssType": "number"
+          }
+        }
+      },
+      "nc-shot-stage-ratio-small": {
+        "$value": "4 / 5",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Bühne — Format Handy",
+            "cssType": "number"
+          }
+        }
+      },
       "nc-shot-lens-border-width": {
         "$type": "dimension",
         "$value": {

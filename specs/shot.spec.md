@@ -1,5 +1,5 @@
 # shot Component Spec
-> Version 1.3.0 | Status: stable | Layer: molecule
+> Version 1.4.0 | Status: stable | Layer: molecule
 
 Tags: `molecules`, `media`, `image`, `interactive`, `website`
 
@@ -20,6 +20,9 @@ Root element: `.nc-shot`
 | tip-title | `.nc-shot__tip-title` | No | Titel der Erklaerung (nur, wenn der Marker einen Titel hat). |
 | compare | `.nc-shot__compare` | No | Huelle des Vorher/Nachher-Vergleichs: zwei verschachtelte .nc-shot, Linie, unsichtbarer Regler (input type=range) ueber der ganzen Flaeche. |
 | divider | `.nc-shot__divider` | No | Vergleichslinie; zeigt den Tastaturfokus des Reglers. |
+| window | `.nc-shot__window` | No | Fenster auf der Bühne (.nc-shot--stage), steht unten im Rahmen an. Varianten: .nc-shot__window--tall (Hochformat, App), .nc-shot__window--small (nur unter 600 px), .nc-shot__window--wide (nur ab 1200 px). |
+| crop | `.nc-shot__crop` | No | Bild im Fenster. Ausschnitt in Prozent des Bildes: --shot-x, --shot-y (Ecke), --shot-w (Breite). |
+| zoom | `.nc-shot__zoom` | No | Knopf zum Vergrößern im Fenster: zeigt in der Lightbox genau das Bild, das gerade zu sehen ist. |
 
 ### DOM Notes
 - Wurzel .nc-shot[data-nc-shot="none|frame|kenburns|lens|hotspots|compare"]. Die Groesse gibt der Konsument (Story-Gallery-Medium, Feature-Listen-Medium); mit Format (ratio) setzt shotBauen .nc-shot--ratio und aspect-ratio inline.
@@ -43,6 +46,7 @@ Praesentations-Preset (data-nc-shot, Karten-Feld preset).
 | lens | — |  |
 | hotspots | — |  |
 | compare | — |  |
+| stage | `.nc-shot--stage` |  |
 
 ### Rahmen (`rahmen`)
 Nur Darstellung frame (Karten-Feld frame). Browser zeigt die Leiste (Adresse nur mit url); Telefon eine schlichte Kontur im Hochformat; Minimal und Ohne nur Radius (und Schatten). Ohne Rahmenart: Hochformat Telefon, sonst Browser (I18 Phase 10).
@@ -108,6 +112,18 @@ Base classes: `nc-shot`
 | `--nc-shot-phone-radius` | — | — |
 | `--nc-shot-phone-color` | — | — |
 | `--nc-shot-phone-ratio` | — | — |
+
+### Bühne (Szene)
+| Token | CSS Property | Override |
+| --- | --- | --- |
+| `--nc-shot-stage-bg` | — | — |
+| `--nc-shot-stage-window-bg` | — | — |
+| `--nc-shot-stage-radius` | — | — |
+| `--nc-shot-stage-padding` | — | — |
+| `--nc-shot-stage-window-radius` | — | — |
+| `--nc-shot-stage-ratio` | — | — |
+| `--nc-shot-stage-ratio-wide` | — | — |
+| `--nc-shot-stage-ratio-small` | — | — |
 
 ### Lupe
 | Token | CSS Property | Override |

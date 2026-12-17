@@ -295,11 +295,35 @@ function auswahl (wurzel, signal) {
     const vorher = jetzt
     if (fokus) optionen[nr].focus()
     if (nr === vorher) return
+    const oben = optionen[nr].getBoundingClientRect().top
     zeige(nr, true)
+    // Klappt ein Eintrag darueber zu, bliebe sonst ein anderer Text unter dem Finger
+    const versatz = optionen[nr].getBoundingClientRect().top - oben
+    if (versatz) (wurzel.ownerDocument.defaultView || window).scrollBy({ top: versatz, behavior: 'instant' })
     sende(wurzel, 'product-showcase-change', { index: nr, previousIndex: vorher })
   }
 
   zeige(jetzt, false)
+
+  // Szene: Bilder der geschlossenen Eintraege holen, sobald das Register in
+  // Sicht kommt. Sonst stuende nach dem Klick erst ein leeres Fenster da.
+  // Nur das Fenster der aktuellen Breite, hinter allem anderen eingereiht.
+  const ansicht = wurzel.ownerDocument.defaultView || window
+  const Beobachter = /** @type {typeof IntersectionObserver|undefined} */ (/** @type {any} */ (ansicht).IntersectionObserver)
+  if (Beobachter && wurzel.classList.contains('nc-product-showcase--scene')) {
+    const waechter = new Beobachter((treffer) => {
+      if (!treffer.some((t) => t.isIntersecting)) return
+      waechter.disconnect()
+      for (const bild of /** @type {NodeListOf<HTMLImageElement>} */ (wurzel.querySelectorAll('.nc-shot__crop[loading="lazy"]'))) {
+        const fenster = bild.closest('.nc-shot__window')
+        if (!fenster || ansicht.getComputedStyle(fenster).display === 'none') continue
+        bild.setAttribute('fetchpriority', 'low')
+        bild.setAttribute('loading', 'eager')
+      }
+    })
+    waechter.observe(wurzel)
+    signal.addEventListener('abort', () => waechter.disconnect())
+  }
 
   const optionVon = (e) => /** @type {HTMLElement|null} */ (/** @type {HTMLElement} */ (e.target).closest?.('.nc-product-showcase__option'))
   liste.addEventListener('click', (e) => {

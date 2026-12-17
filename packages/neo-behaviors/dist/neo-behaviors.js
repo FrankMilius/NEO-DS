@@ -1,4 +1,4 @@
-/*! neo-behaviors 0.32.1 — NEO Design System. Gebaut aus packages/neo-behaviors (scripts/baue-behaviors.mjs). Nicht von Hand aendern. */
+/*! neo-behaviors 0.32.2 — NEO Design System. Gebaut aus packages/neo-behaviors (scripts/baue-behaviors.mjs). Nicht von Hand aendern. */
 (() => {
   // packages/neo-behaviors/kern.js
   var GEBUNDEN = /* @__PURE__ */ new WeakMap();
@@ -6494,10 +6494,37 @@
       const vorher = jetzt;
       if (fokus) optionen[nr].focus();
       if (nr === vorher) return;
+      const oben = optionen[nr].getBoundingClientRect().top;
       zeige(nr, true);
+      const versatz = optionen[nr].getBoundingClientRect().top - oben;
+      if (versatz) (wurzel.ownerDocument.defaultView || window).scrollBy({ top: versatz, behavior: "instant" });
       sende(wurzel, "product-showcase-change", { index: nr, previousIndex: vorher });
     }
     zeige(jetzt, false);
+    const ansicht = wurzel.ownerDocument.defaultView || window;
+    const Beobachter = (
+      /** @type {typeof IntersectionObserver|undefined} */
+      /** @type {any} */
+      ansicht.IntersectionObserver
+    );
+    if (Beobachter && wurzel.classList.contains("nc-product-showcase--scene")) {
+      const waechter = new Beobachter((treffer) => {
+        if (!treffer.some((t) => t.isIntersecting)) return;
+        waechter.disconnect();
+        for (
+          const bild of
+          /** @type {NodeListOf<HTMLImageElement>} */
+          wurzel.querySelectorAll('.nc-shot__crop[loading="lazy"]')
+        ) {
+          const fenster = bild.closest(".nc-shot__window");
+          if (!fenster || ansicht.getComputedStyle(fenster).display === "none") continue;
+          bild.setAttribute("fetchpriority", "low");
+          bild.setAttribute("loading", "eager");
+        }
+      });
+      waechter.observe(wurzel);
+      signal.addEventListener("abort", () => waechter.disconnect());
+    }
     const optionVon = (e) => {
       var _a, _b;
       return (
@@ -8930,7 +8957,7 @@
   // packages/neo-behaviors/package.json
   var package_default = {
     name: "neo-behaviors",
-    version: "0.32.1",
+    version: "0.32.2",
     private: true,
     description: "Verhalten der NEO-Bauteile (Tabs, Akkordeon, Select, Suche, Formular-Bauteile, Overlays, Navigation) — eine Quelle fuer Drupal, Doku und Theme-Konfigurator",
     type: "module",

@@ -32,6 +32,11 @@
 //   .nc-shot__tip-title
 //   .nc-shot__compare       Vorher/Nachher-Huelle
 //   .nc-shot__divider       Vergleichslinie
+//   .nc-shot--stage         Buehne: Produktbild im festen Rahmen (Szene)
+//   .nc-shot__window        Fenster auf der Buehne; --tall Hochformat (App),
+//                           --small nur unter 600 px, --wide nur ab 1200 px
+//   .nc-shot__crop          Bild im Fenster: Ausschnitt in Prozent des Bildes
+//   .nc-shot__zoom          Knopf zum Vergroessern (Lightbox)
 // ==========================================================================
 
 @use '../01-tools' as *;
@@ -132,3 +137,66 @@
 
 // Erklaerung: Titel ueber der Beschreibung
 .nc-shot__tip-title { display: block; margin-block: var(--nc-shot-tip-title-gap) 0; font-weight: var(--nc-shot-tip-title-weight); }
+
+// ── Buehne (Z01, Z03, Z04, 17.12.2026) ──
+// Das Produktbild steht unten im Rahmen an. Der Ausschnitt kommt aus drei
+// Zahlen in Prozent des Bildes (--shot-x, --shot-y, --shot-w), ohne Skript:
+// translate rechnet mit der Groesse des Bildes selbst.
+// Je Breite ein eigenes Fenster; das ausgeblendete laedt sein Bild nicht (lazy).
+.nc-shot--stage {
+  box-sizing: border-box;
+  inline-size: 100%;
+  aspect-ratio: var(--nc-shot-stage-ratio);
+  padding: var(--nc-shot-stage-padding) var(--nc-shot-stage-padding) 0;
+  border-radius: var(--nc-shot-stage-radius);
+  background: var(--nc-shot-stage-bg);
+
+  @media (max-width: 599.98px) {
+    aspect-ratio: var(--shot-ratio-small, var(--nc-shot-stage-ratio-small));
+
+    &:has(> .nc-shot__window--small) > .nc-shot__window:not(.nc-shot__window--small) { display: none; }
+  }
+
+  @media (min-width: 600px) {
+    > .nc-shot__window--small { display: none; }
+  }
+
+  @include respond-to-max('lg') {
+    > .nc-shot__window--wide { display: none; }
+  }
+
+  @include respond-to('lg') {
+    &:has(> .nc-shot__window--wide) > .nc-shot__window:not(.nc-shot__window--wide) { display: none; }
+  }
+
+  @media (forced-colors: active) { border: 1px solid CanvasText; }
+}
+
+.nc-shot__window {
+  position: relative;
+  overflow: hidden;
+  block-size: 100%;
+  background: var(--nc-shot-stage-window-bg);
+  border-radius: var(--nc-shot-stage-window-radius) var(--nc-shot-stage-window-radius) 0 0;
+}
+
+.nc-shot__window--tall {
+  inline-size: 56%;
+  margin-inline: auto;
+  border-radius: calc(var(--nc-shot-stage-window-radius) * 2) calc(var(--nc-shot-stage-window-radius) * 2) 0 0;
+
+  @media (max-width: 599.98px) { inline-size: 84%; }
+}
+
+.nc-shot__crop {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: calc(10000% / var(--shot-w, 100));
+  max-inline-size: none;
+  block-size: auto;
+  transform: translate(calc(var(--shot-x, 0) * -1%), calc(var(--shot-y, 0) * -1%));
+}
+
+.nc-shot__window[data-lightbox-flaeche] { cursor: zoom-in; }
+.nc-shot__zoom { @include bild-lupe; }

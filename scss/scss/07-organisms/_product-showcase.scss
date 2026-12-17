@@ -702,3 +702,152 @@
 @media (prefers-reduced-motion: reduce) {
   .nc-product-showcase--accordion .nc-product-showcase__options { scroll-behavior: auto; }
 }
+
+
+// ---------------------------------------------------------------------------
+// Szene: Register links, Buehne rechts (Z02, Z04, 17.12.2026)
+// ---------------------------------------------------------------------------
+// Jeder Eintrag traegt sein Bild selbst, direkt unter seinem Text. So stimmt
+// die Vorlesereihenfolge, und am Handy steht das Bild beim offenen Eintrag.
+// Ab lg rueckt das Bild des offenen Eintrags in die rechte Spalte; den Rahmen
+// haelt ::after fest, damit beim Wechsel nur der Inhalt blendet.
+// Verhalten: neo-behaviors product-showcase, Modus Auswahl.
+.nc-product-showcase--scene {
+  --_gap: clamp(var(--fnd-spacing-08), 5vw, var(--fnd-spacing-11));
+  display: block;
+  position: relative;
+  max-inline-size: none;
+  padding: 0;
+
+  .nc-product-showcase__options {
+    display: block;
+    overflow: visible;
+    border-block-end: 1px solid var(--fnd-color-border-primary);
+  }
+
+  .nc-product-showcase__option-group {
+    display: block;
+    border-block-start: 1px solid var(--fnd-color-border-primary);
+  }
+
+  .nc-product-showcase__option-heading { margin: 0; font-size: inherit; }
+
+  .nc-product-showcase__option {
+    --nc-product-showcase-option-color: var(--fnd-color-text-primary);
+    --nc-product-showcase-option-color-hover: var(--fnd-color-text-primary);
+    --nc-product-showcase-option-color-active: var(--fnd-color-text-primary);
+    --nc-product-showcase-option-font-size: var(--nc-role-block);
+    --nc-product-showcase-option-font-weight: var(--fnd-font-weight-semibold);
+    --nc-product-showcase-option-padding: var(--fnd-spacing-04) 0;
+    justify-content: space-between;
+    inline-size: 100%;
+    line-height: var(--lh-heading);
+
+    &:hover .nc-product-showcase__option-text {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: .2em;
+    }
+
+    &[aria-expanded='true'] { cursor: default; }
+    &[aria-expanded='true'] .nc-product-showcase__option-text { text-decoration: none; }
+  }
+
+  // Plus nur am geschlossenen Eintrag: Der offene schliesst nicht per Klick.
+  .nc-product-showcase__option::after {
+    content: '';
+    flex: none;
+    inline-size: 1rem;
+    block-size: 1rem;
+    background:
+      linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+      linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+    @media (forced-colors: active) { forced-color-adjust: none; color: ButtonText; }
+  }
+
+  .nc-product-showcase__option[aria-expanded='true']::after { visibility: hidden; }
+
+  .nc-product-showcase__description.is-open { padding-block-end: var(--fnd-spacing-07); }
+
+  .nc-product-showcase__description-text,
+  .nc-product-showcase__points {
+    max-inline-size: 52ch;
+    font-size: var(--nc-role-text);
+    color: var(--fnd-color-text-secondary);
+    text-wrap: pretty;
+  }
+
+  .nc-product-showcase__points {
+    margin: var(--fnd-spacing-03) 0 0;
+    padding-inline-start: 1.25em;
+    line-height: var(--lh-body);
+    list-style: disc;
+  }
+
+  .nc-shot--stage { margin-block-start: var(--fnd-spacing-06); }
+
+  @include respond-to('lg') {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--_gap);
+    align-items: start;
+
+    &::after {
+      content: '';
+      grid-area: 1 / 2;
+      aspect-ratio: var(--nc-shot-stage-ratio);
+      border-radius: var(--nc-shot-stage-radius);
+      background: var(--nc-shot-stage-bg);
+    }
+
+    .nc-shot--stage {
+      position: absolute;
+      z-index: 1;
+      inset-block-start: 0;
+      inset-inline-end: 0;
+      inline-size: calc((100% - var(--_gap)) * .6);
+      margin: 0;
+      background: none;
+      animation: nc-ps-stage var(--fnd-motion-duration-300) ease;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nc-shot--stage { animation: none; }
+  }
+}
+
+@keyframes nc-ps-stage { from { opacity: 0; } }
+
+// Breite Buehne: das Bild laeuft ab lg ueber das ganze Raster, das Register
+// steht darunter in zwei Spalten.
+.nc-product-showcase--scene-wide {
+  @include respond-to('lg') {
+    grid-template-columns: minmax(0, 1fr);
+
+    &::after { grid-area: 1 / 1; aspect-ratio: var(--nc-shot-stage-ratio-wide); }
+
+    .nc-shot--stage { inline-size: 100%; aspect-ratio: var(--nc-shot-stage-ratio-wide); }
+
+    .nc-product-showcase__options {
+      grid-row: 2;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--_gap);
+      align-items: start;
+      border-block-end: 0;
+    }
+  }
+}
+
+// Ohne Skript und im Druck: alle Eintraege offen, jeder mit seinem Bild.
+@media print, (scripting: none) {
+  .nc-product-showcase--scene {
+    display: block;
+    &::after { content: none; }
+    .nc-product-showcase__option::after { content: none; }
+    .nc-product-showcase__description { display: block; padding-block-end: var(--fnd-spacing-07); }
+    .nc-product-showcase__description-text { animation: none; opacity: 1; transform: none; }
+    .nc-shot--stage { position: relative; inline-size: 100%; max-inline-size: 48rem; margin-block-start: var(--fnd-spacing-06); background: var(--nc-shot-stage-bg); }
+  }
+}

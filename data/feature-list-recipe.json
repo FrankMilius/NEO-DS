@@ -3,7 +3,7 @@
   "meta": {
     "schemaVersion": "3.1.0",
     "component": "feature-list",
-    "version": "1.5.0",
+    "version": "1.6.0",
     "status": "stable",
     "tags": [
       "aufgenommen",
@@ -15,6 +15,12 @@
       "docs": ""
     },
     "changelog": [
+      {
+        "version": "1.6.0",
+        "changes": [
+          "Szene (Z01, Z06, 17.12.2026; Freigabe ausstehend): .nc-feature-list--scene, Kopf über die ganze Breite, darunter Liste und Bühne (.nc-shot--stage). Bis fünf Einträge stehen zwischen Linien."
+        ]
+      },
       {
         "version": "1.5.0",
         "changes": [
@@ -233,6 +239,11 @@
           "modifier": "nc-feature-list--with-media",
           "tokenGroups": [],
           "description": "Zweispaltiges Raster mit Medium (immer zusammen mit media-* und valign-*)."
+        },
+        "scene": {
+          "modifier": "nc-feature-list--scene",
+          "tokenGroups": [],
+          "description": "Liste links, Produktbild auf der Bühne rechts. Kopf, Inhalt und Bühne sind direkte Kinder von __inner, keine weiteren Modifier."
         }
       }
     },
