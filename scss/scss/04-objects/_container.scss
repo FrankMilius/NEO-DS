@@ -135,6 +135,10 @@ main {
 .nc-section > .container:has(.nc-container) {
   max-inline-size: none;
   padding-inline: 0;
+
+  // Randlose Einbettungen (Webform, Partneranfrage) ziehen sich um den Rand
+  // des Containers nach aussen. Hier ist er 0, sonst ragen sie ueber das Fenster.
+  :is(form > .nc-section, .nc-prose > .nc-bleed-full) { --container-padding-inline: 0px; }
 }
 
 // Zwei Textbloecke untereinander (z. B. Meldungen): Abstand statt Anschluss
