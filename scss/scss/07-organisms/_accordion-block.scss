@@ -23,7 +23,7 @@
 .nc-accordion-block__inner {
   display: grid;
   grid-template-columns: var(--mod-accordion-cols, var(--nc-accordion-cols));
-  gap: var(--fnd-spacing-10);
+  gap: clamp(var(--fnd-spacing-09), 6vw, var(--fnd-spacing-12));
   padding-block: var(--fnd-spacing-10);
   align-items: start;
 
@@ -41,7 +41,7 @@
 // Deshalb ist 1/3 zu 2/3 die neue Vorgabe (siehe Token). 1/2 zu 1/2 bleibt
 // richtig, wo der Kopf selbst einen laengeren Fliesstext traegt.
 .nc-accordion-block--halb  { --mod-accordion-cols: 1fr 1fr; }
-.nc-accordion-block--zwei-drittel { --mod-accordion-cols: 1fr 2fr; }
+.nc-accordion-block--zwei-drittel { --mod-accordion-cols: minmax(0, 5fr) minmax(0, 7fr); }   // 5 zu 7 seit 16.12.2026 (G28)
 
 // Voll: Kopf oben, Akkordeon darunter ueber die ganze Breite. Voraussetzung
 // fuer die Lesefassung und das Register — zweispaltig neben einem Kopf haetten

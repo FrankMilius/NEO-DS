@@ -80,7 +80,12 @@
 // ── Variante: linksbuendig (Doku/Blog-Stil statt zentriertem Magazin-Stil) ──
 // Measure haengt am linken Rand, Breakout-Stufen wachsen nach RECHTS (full nach
 // rechts bis zur vollen Breite). Gleiche Token-Quelle wie die zentrierte Form.
-.nc-prose--left {
+// Textabschnitte im Seitenraster stehen immer so (G13, 16.12.2026). Ausnahme:
+// eingebettete Abschnitte, die sich selbst an der Seitenmitte ausrichten.
+.nc-prose--left,
+.nc-section > .container > .block > .nc-prose:not(:has(> :is(section, script))),
+.nc-grid__content > .block > .nc-prose,
+.nc-container > * > .nc-prose:not(:has(> :is(section, script, [style]))) {
   margin-inline: 0;
   grid-template-columns:
     [full-start prose-start content-start wide-start] min(var(--prose-measure), 100%) [prose-end]
@@ -123,9 +128,9 @@
   :is(h1, h2, h3, h4) { text-wrap: balance; }
 
   :is(h1, h2):where(:not([class])) {
-    font-size: var(--nc-role-section);
+    font-size: var(--nc-role-subsection);
     font-weight: var(--fnd-font-weight-bold);
-    line-height: var(--lh-heading);
+    line-height: 1.15;
     letter-spacing: -0.015em;
   }
 
@@ -166,4 +171,39 @@
 // ── Tabellen im Fliesstext auf dem Handy (13.12.2026) ──
 :is(.nc-prose, .u-prose) table {
   @include prosa-tabelle-handy;
+}
+
+// ── Kurzabschnitte in zwei Spalten (G25, 16.12.2026) ──
+// Ein Textabschnitt mit Titel und mindestens vier kurzen Punkten (Konditionen
+// der Preisseite) laeuft ab lg in zwei Spalten.
+.container--content > .block > .nc-prose:has(> h2:first-child ~ h3 ~ h3 ~ h3 ~ h3) {
+  > h2:first-child {
+    font-size: var(--nc-role-section);
+    line-height: 1.1;
+    margin-block-end: var(--nc-role-gap-content);
+  }
+
+  > h3 {
+    font-size: var(--nc-role-block);
+    font-weight: var(--fnd-font-weight-semibold);
+    line-height: 1.2;
+  }
+
+  > p:empty { display: none; }
+
+  @include respond-to('lg') {
+    display: block;
+    columns: 2;
+    column-gap: var(--fnd-spacing-10);
+
+    > h2:first-child { column-span: all; }
+
+    > h3 {
+      break-after: avoid;
+      margin-block-start: 0;
+      padding-block-start: var(--fnd-spacing-06);
+    }
+
+    > p { break-inside: avoid; }
+  }
 }

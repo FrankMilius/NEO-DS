@@ -61,7 +61,7 @@
   // dadurch auf 34,84px/LH 1,66/weight 400. Gemessen und korrigiert.
   // Seit 16.12.2026 auf den Textrollen (00-settings/_component-tokens.scss).
   --nc-block-headline-size:   var(--nc-role-section);
-  --nc-block-headline-lh:     var(--nc-type-heading-l-lh);
+  --nc-block-headline-lh:     1.1;
   --nc-block-headline-weight: var(--nc-type-heading-l-weight);
 
   // Untertitel (h3) — Karten-, Panel- und Phasentitel. Eine Stufe unter der
@@ -72,7 +72,7 @@
   --nc-block-subtitle-weight: var(--fnd-font-weight-semibold);
 
   // Tracking: grosse Titel enger als kleine.
-  --nc-block-headline-tracking: -0.015em;
+  --nc-block-headline-tracking: -0.02em;
   --nc-block-heading-tracking: var(--fnd-tracking-snug, -0.01em);
 
   // Lead — der einleitende Text unter der Headline.

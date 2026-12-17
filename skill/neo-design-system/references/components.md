@@ -1,7 +1,7 @@
 # NEO Design System — Komponenten
 
 GENERIERT von `scripts/build-skill-references.js` aus `scss/scss/`.
-Nicht von Hand aendern. Quelle: WEBSITE26 @ f46f3aec
+Nicht von Hand aendern. Quelle: WEBSITE26 @ 454fe94c
 
 Aufgefuehrt sind die BEM-Wurzelklassen je Komponente. Modifier (`--variante`)
 und Elemente (`__teil`) sind zusammengefasst, damit die Liste lesbar bleibt.
@@ -13,10 +13,11 @@ und Elemente (`__teil`) sind zusammengefasst, damit die Liste lesbar bleibt.
 |---|---|---|
 | `aspect-ratio` | `.nc-aspect-ratio` | `--1-1 --1-2 --16-9 --2-1 --2-3 --3-2` |
 | `container-intent` | `.nc-container` | `--sm` |
+| `container` | `.nc-container .nc-section .nc-section-header` | – |
 | `content` | `.nc-bleed- .nc-content .nc-prose` | – |
 | `grid` | `.nc-grid-` | `--split --with-sidebar` |
 | `media-frame` | `.nc-media-frame .nc-surface-muted` | `--flush` |
-| `prose` | `.nc-bleed-content .nc-bleed-full .nc-bleed-wide .nc-prose` | `--left` |
+| `prose` | `.nc-bleed-content .nc-bleed-full .nc-bleed-wide .nc-container` | `--left` |
 | `section` | `.nc-benefit-grid .nc-bleed-full .nc-bleed-target .nc-carousel` | `--align-end --align-start --content-ratio --full --lg --md` |
 | `video` | `.nc-video-facade .nc-video-pause` | – |
 
@@ -97,13 +98,13 @@ und Elemente (`__teil`) sind zusammengefasst, damit die Liste lesbar bleibt.
 | `radio-group` | `.nc-form-error .nc-radio .nc-radio-group` | `--disabled --error --horizontal --segmented --sm` |
 | `search` | `.nc-input .nc-search` | – |
 | `searchbar` | `.nc-searchbar` | – |
-| `section-header` | `.nc-badge-row .nc-label .nc-section-header` | `--center --flush --right` |
+| `section-header` | `.nc-badge-row .nc-cw-full .nc-label .nc-section-header` | `--center --flush --right` |
 | `security-list` | `.nc-security-list` | – |
 | `share-bar` | `.nc-button .nc-share-bar` | `--ghost --icon-only --sm` |
 | `shot` | `.nc-shot` | `--ratio --shadow` |
 | `stepper` | `.nc-icon .nc-stepper` | `--disabled --error --lg --sm` |
 | `tab-nav` | `.nc-button .nc-feature-list .nc-solution-tabs .nc-tab-nav` | – |
-| `table-block` | `.nc-compare-table .nc-table-block .nc-tbl-cell` | `--dash --full-width --sticky-col --striped` |
+| `table-block` | `.nc-compare-table .nc-container .nc-table-block .nc-tbl-cell` | `--dash --full-width --sticky-col --striped` |
 | `tabs` | `.nc-tabs .nc-tooltip` | `--contained --full-width --lg --line --scrollable --sm` |
 | `testimonial-grid` | `.nc-container .nc-section .nc-testimonial .nc-testimonial-grid` | `--carousel --cols-2 --cols-3` |
 | `testimonial` | `.nc-testimonial` | – |
@@ -121,7 +122,7 @@ und Elemente (`__teil`) sind zusammengefasst, damit die Liste lesbar bleibt.
 | `banner` | `.nc-banner` | `--accent --danger --fixed --info --sticky --success` |
 | `bento-grid` | `.nc-bento-grid` | `--cols-3` |
 | `bento-section` | `.nc-bento-section` | – |
-| `block-bundle` | `.nc-block-bundle .nc-section-header` | – |
+| `block-bundle` | `.nc-block-bundle .nc-cw- .nc-section-header` | `--with-media` |
 | `chapter-nav` | `.nc-chapter-anchor .nc-chapter-nav .nc-chapter-toc .nc-container` | `--chaptertoc` |
 | `compare-table` | `.nc-compare-table` | `--full-width --sticky-col --striped` |
 | `content-feed` | `.nc-button .nc-card .nc-card-grid .nc-chip` | `--cols- --cols-2 --featured --preview --selected` |
@@ -164,11 +165,11 @@ und Elemente (`__teil`) sind zusammengefasst, damit die Liste lesbar bleibt.
 | `story-raster` | `.nc-chip .nc-chip-group .nc-story-raster` | `--story` |
 | `table-info-modal` | `.nc-table-info-modal` | – |
 | `text-cta` | `.nc-button .nc-card .nc-feature-list .nc-prose` | `--card-left --no-card` |
-| `text-media` | `.nc-device .nc-media-frame .nc-section-header .nc-text-media` | `--dark-bg --media-right --no-media --text-center --text-right` |
+| `text-media` | `.nc-device .nc-hero .nc-media-frame .nc-section-header` | `--dark-bg --media-right --no-media --text-center --text-right` |
 | `toolbar` | `.nc-button .nc-toolbar` | – |
 | `validation-summary` | `.nc-validation-summary` | `--hidden` |
 | `video-section` | `.nc-video` | – |
 
 ---
 
-142 Komponenten erfasst.
+143 Komponenten erfasst.

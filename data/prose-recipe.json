@@ -3,7 +3,7 @@
   "meta": {
     "schemaVersion": "3.1.0",
     "component": "prose",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "status": "stable",
     "tags": [
       "layout",
@@ -17,6 +17,12 @@
       "docs": ""
     },
     "changelog": [
+      {
+        "version": "1.5.0",
+        "changes": [
+          "16.12.2026 (Feinschliff Paket 2, G13 und G25): Textabschnitte im Seitenraster beginnen auf der Seitenkante. H1 und H2 im Fliesstext folgen der neuen Stufe --nc-role-subsection. Ein Abschnitt mit Titel und mindestens vier Zwischentiteln laeuft ab lg in zwei Spalten."
+        ]
+      },
       {
         "version": "1.4.0",
         "changes": [
@@ -179,7 +185,8 @@
           "container-prose",
           "container-wide",
           "container-xwide",
-          "fnd-spacing-06"
+          "fnd-spacing-06",
+          "fnd-spacing-10"
         ]
       },
       "typography": {
@@ -197,6 +204,7 @@
           "nc-role-gap-tight",
           "nc-role-section",
           "nc-role-small",
+          "nc-role-subsection",
           "nc-role-text"
         ]
       }

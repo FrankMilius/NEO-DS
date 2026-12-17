@@ -1,5 +1,5 @@
 # prose Component Spec
-> Version 1.4.0 | Status: stable | Layer: object
+> Version 1.5.0 | Status: stable | Layer: object
 
 Tags: `layout`, `objects`, `lesen`, `editorial`
 
@@ -46,6 +46,7 @@ Base classes: `nc-prose`
 | `--container-wide` | — | — |
 | `--container-xwide` | — | — |
 | `--fnd-spacing-06` | — | — |
+| `--fnd-spacing-10` | — | — |
 
 ### Textrollen
 | Token | CSS Property | Override |
@@ -61,6 +62,7 @@ Base classes: `nc-prose`
 | `--nc-role-gap-tight` | — | — |
 | `--nc-role-section` | — | — |
 | `--nc-role-small` | — | — |
+| `--nc-role-subsection` | — | — |
 | `--nc-role-text` | — | — |
 
 ## Accessibility

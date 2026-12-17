@@ -301,3 +301,28 @@
 .nc-feature-list__media > .nc-feature-list__zoom {
   @include bild-lupe;
 }
+
+// ---------------------------------------------------------------------------
+// Liste ohne Bild: Aussage links, Punkte rechts (G23, 16.12.2026)
+// ---------------------------------------------------------------------------
+// Vorher blieb die rechte Haelfte leer. Ohne Punkte bleibt es einspaltig, ebenso
+// bei langem Text: dessen Schluss leitet die Liste ein („Benefits“).
+@media (min-width: 1024px) {
+  .nc-feature-list__content:only-child:has(> .nc-feature-list__items-host:not(:empty)):not(:has(> .nc-feature-list__text > :nth-child(3))) {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(var(--fnd-spacing-09), 6vw, var(--fnd-spacing-12));
+    align-items: start;
+    align-self: stretch;
+    inline-size: 100%;
+
+    > * { grid-column: 1; }
+
+    > .nc-feature-list__items-host {
+      grid-column: 2;
+      grid-row: 1 / span 4;
+      margin: 0;
+    }
+  }
+}

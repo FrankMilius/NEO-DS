@@ -545,9 +545,13 @@
   flex-shrink: 0;
 
   // Heroicons kommen als <svg> ohne feste Groesse — sie sollen die Box fuellen.
+  // Das Zeichen hat im Raster (24 Einheiten) links 2 Einheiten Luft; die Haelfte
+  // davon stand als Einzug vor dem Text. Jetzt beginnt es auf der Textkante (G32).
   > svg {
     width: 100%;
     height: 100%;
+    overflow: visible;
+    transform: translateX(-8.3%);
   }
 }
 

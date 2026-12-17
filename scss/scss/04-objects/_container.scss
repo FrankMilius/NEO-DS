@@ -119,3 +119,28 @@ main {
     width: 100%;
   }
 }
+
+// ---------------------------------------------------------------------------
+// Eine linke Kante (G13, 16.12.2026)
+// ---------------------------------------------------------------------------
+// Textabschnitte (.container in .nc-section) hatten einen eigenen, schmaleren
+// Rand als .nc-container: bei 1440 px 23 statt 73 px. Sie nehmen jetzt dasselbe
+// Raster. Liegt ein .nc-container darin, gibt nur einer von beiden den Rand.
+.nc-section > .container:not(:has(.nc-container)),
+.nc-section > .container:has(.nc-container) > .block:not(:has(.nc-container)) {
+  @include container-padding;
+  max-inline-size: var(--nc-container-max-width);
+}
+
+.nc-section > .container:has(.nc-container) {
+  max-inline-size: none;
+  padding-inline: 0;
+}
+
+// Zwei Textbloecke untereinander (z. B. Meldungen): Abstand statt Anschluss
+.nc-section > .container > .block + .block {
+  margin-block-start: var(--nc-role-gap-content);
+
+  // gleiche Titelstufe wie der Textblock davor
+  .nc-section-header__title { --nc-section-header-title-font-size: var(--nc-role-subsection); }
+}

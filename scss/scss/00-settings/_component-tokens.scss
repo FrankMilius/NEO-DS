@@ -73,8 +73,9 @@
   // bei 1400 px und kennt keine Aufgabe, die Rollen schon.
   --nc-role-page:       clamp(2.125rem, 1.65rem + 2.375vw, 4.5rem);    // 34 -> 72  Seitentitel (H1)
   --nc-role-page-long:  clamp(2rem, 1.725rem + 1.375vw, 3.375rem);     // 32 -> 54  Seitentitel ueber 50 Zeichen
-  --nc-role-chapter:    clamp(1.75rem, 1.475rem + 1.375vw, 3.125rem);  // 28 -> 50  H2, die mehrere Abschnitte einleitet
-  --nc-role-section:    clamp(1.5625rem, 1.375rem + .9375vw, 2.5rem);  // 25 -> 40  H2
+  --nc-role-chapter:    clamp(1.875rem, 1.425rem + 2.25vw, 4.125rem);     // 30 -> 66  H2, die mehrere Abschnitte einleitet
+  --nc-role-section:    clamp(1.625rem, 1.3rem + 1.625vw, 3.25rem);   // 26 -> 52  H2
+  --nc-role-subsection: clamp(1.375rem, 1.225rem + .75vw, 2.125rem);      // 22 -> 34  H2 unter einem Kapitel, Zwischentitel im Text
   --nc-role-block:      clamp(1.25rem, 1.175rem + .375vw, 1.625rem);   // 20 -> 26  H3, Karte
   --nc-role-small:      clamp(1.125rem, 1.1rem + .125vw, 1.25rem);     // 18 -> 20  Akkordeon, Reiter, H4
   --nc-role-lead:       clamp(1.125rem, 1.075rem + .25vw, 1.375rem);   // 18 -> 22  Einleitung
@@ -1190,7 +1191,7 @@
   // erfindet fuer die Werkzeuge eine Komponente „accordion-block", die es in
   // design-tokens.json nicht gibt — und die uebergehen sie dann stillschweigend
   // (derselbe Topf wie die 236 nicht registrierten Tokens im BACKLOG).
-  --nc-accordion-cols:         1fr 2fr;
+  --nc-accordion-cols:         minmax(0, 5fr) minmax(0, 7fr);
   --nc-accordion-voll-measure: 62ch;
 
   // ── Marke des offenen Eintrags bei Sprungzielen ───────────────────────
@@ -2480,7 +2481,7 @@
   --nc-logo-wall-align:                stretch;
 
   // -- Item (Pill) --
-  --nc-logo-wall-item-bg:              var(--fnd-color-surface-elevated);
+  --nc-logo-wall-item-bg:              var(--fnd-color-always-light);   // Kundenlogos stehen immer auf Weiss (F12)
   --nc-logo-wall-item-border:          var(--fnd-color-border-secondary);
   --nc-logo-wall-item-border-width:    var(--fnd-border-width-xs);
   --nc-logo-wall-item-radius:          var(--fnd-radius-full);
@@ -2934,7 +2935,7 @@
   --nc-timeline-node-dot-size:    1.375rem;             // 22px, Knoteninhalt „Punkt"
   // Variante A „Leiste links“ (22.11.2026): Karten ueber die volle Breite,
   // aber nicht breiter als gut lesbar.
-  --nc-timeline-rail-max-width:   68rem;
+  --nc-timeline-rail-max-width:   none;
   // Linie, Knoteninhalt und Leuchten: Anthrazit (Graphit 800) statt
   // Akzentgruen (Iteration 1, 22.11.2026). Im Dunkeln Graphit 300, s. unten.
   --nc-timeline-progress-color:   var(--fnd-neutral-800);

@@ -75,3 +75,27 @@
   --mod-card-bg: var(--fnd-color-background-tertiary);
 }
 /* <<< aufgenommen: card-grid */
+
+// Drei Spalten: mehr Luft dazwischen (G22, 16.12.2026)
+@include respond-to('lg') {
+  .nc-card-grid--cols-3 { column-gap: var(--fnd-spacing-09); }
+}
+
+// Neun Karten stehen als 3 x 3 statt 4 + 4 + 1 (G29)
+@container (min-width: 901px) {
+  .nc-card-grid--cols-4:has(> :nth-child(9):last-child) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+// Kasten heisst anklickbar (Z10): Argumente mit Symbol und ohne Link stehen
+// unter einer Linie statt in einem Kasten.
+.nc-card-grid:has(> .nc-card .nc-card__icon--summary):not(:has(a, button, input, img, video)) > .nc-card {
+  --mod-card-bg: transparent;
+  border-width: var(--nc-card-border-width) 0 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+
+  .nc-card__content { padding-inline: 0; }
+}

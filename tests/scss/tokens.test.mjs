@@ -250,7 +250,9 @@ describe('CSS Output Quality', () => {
     //
     // 14.12.2026: 162 → 164 KB (Entscheidung Frank, I30 Übersicht der
     // Success Stories). Gemessen 162,2 KB.
-    expect(gz, `CSS gzip zu groß: ${gz.toFixed(0)}KB`).toBeLessThan(164);
+    // 17.12.2026: 164 → 166 KB (Entscheidung Frank, Feinschliff Paket 2).
+    // Gemessen 164,1 KB.
+    expect(gz, `CSS gzip zu groß: ${gz.toFixed(0)}KB`).toBeLessThan(166);
   });
 
   it('Rohgröße bleibt im Rahmen', () => {
@@ -349,7 +351,9 @@ describe('CSS Output Quality', () => {
     //
     // 14.12.2026: 1335 → 1340 KB (Entscheidung Frank, I30 Übersicht der
     // Success Stories). Gemessen 1337,9 KB.
-    expect(sizeKB, `CSS zu groß: ${sizeKB.toFixed(0)}KB`).toBeLessThan(1340);
+    // 17.12.2026: 1340 → 1350 KB (Entscheidung Frank, Feinschliff Paket 2).
+    // Gemessen 1344,9 KB.
+    expect(sizeKB, `CSS zu groß: ${sizeKB.toFixed(0)}KB`).toBeLessThan(1350);
   });
 
   it('CSS Build hat keine Fehler', () => {
