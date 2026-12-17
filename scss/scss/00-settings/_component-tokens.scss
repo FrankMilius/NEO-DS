@@ -1820,10 +1820,10 @@
   --nc-chip-avatar-size: var(--nc-avatar-size-xs);      // Sync mit Avatar XS (24px → 20px)
 
   // -- Count Badge --
-  --nc-chip-count-font-size: 0.625rem;                   // 10px
-  --nc-chip-count-height: 18px;
-  --nc-chip-count-min-width: 18px;
-  --nc-chip-count-padding-x: 4px;
+  --nc-chip-count-font-size: var(--nc-mono-label-size-sm);   // 14px wie der Chip, vorher 10px (17.12.2026)
+  --nc-chip-count-height: 22px;
+  --nc-chip-count-min-width: 22px;
+  --nc-chip-count-padding-x: 6px;
   --nc-chip-count-bg: color-mix(in srgb, currentColor 15%, transparent);
   --nc-chip-count-radius: var(--fnd-radius-full);
 

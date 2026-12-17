@@ -2,6 +2,7 @@
 // Lädt das kompilierte CSS und definiert globale Decorators
 
 import '../styles.css';
+import '../docs.css';
 
 /** @type { import('@storybook/html').Preview } */
 const preview = {
