@@ -126,3 +126,33 @@
     }
   }
 }
+
+// Textlinks statt Karten (B02, 17.12.2026): Karten mit dem Merkmal
+// textlink zeigen nur Titel und Pfeil.
+// Ab 1024 px Ueberschrift links, Links rechts.
+.nc-card-grid--links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fnd-spacing-01) var(--fnd-spacing-08);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  > li { margin: 0; }
+
+  @media (max-width: 639.98px) { flex-direction: column; }
+
+  a {
+    min-block-size: 44px;
+    font-weight: var(--fnd-font-weight-semibold);
+  }
+}
+
+@media (min-width: 1024px) {
+  .nc-container:has(> .nc-card-grid--links) {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+
+    > .nc-section-header { margin-block-end: 0; }
+  }
+}

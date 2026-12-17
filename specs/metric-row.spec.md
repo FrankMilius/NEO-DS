@@ -1,5 +1,5 @@
 # metric-row Component Spec
-> Version 1.0.0 | Status: draft | Layer: molecule
+> Version 1.1.0 | Status: draft | Layer: molecule
 
 Tags: `display`, `data`, `kpi`, `success-story`, `molecules`
 
@@ -17,6 +17,7 @@ Root element: `.nc-metric-row`
 - <dl>, je Kennzahl <div class=nc-metric-row__item> mit <dt> (Beschriftung) vor <dd> (Wert). --value-first dreht nur die sichtbare Reihenfolge.
 - Spalten per auto-fit (min. --nc-metric-row-item-min), erste Kennzahl ohne Trennlinie. __item--lead: Akzentbalken (Lime) unter dem Wert.
 - Im dunklen Block (.neo-dark-theme.neo-surface) kippen die semantischen Farben mit; kein eigener Dunkel-Modifier.
+- nc-metric-row--display (G15): groessere Werte, Beschriftung in normaler Schreibung. Das Website-Twig setzt es fuer zwei bis vier Karten, die nur Zahl und Beschriftung tragen.
 
 ## Variants
 ### Reihenfolge (`order`)
