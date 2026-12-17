@@ -1,6 +1,6 @@
 {
   "$schema": "./component-registry-schema.json",
-  "generated": "2026-12-14",
+  "generated": "2026-12-17",
   "description": "Kanonisches Mapping ALLER NEO Design System Artefakte über alle 10 ITCSS-Schichten. AUTO-GENERIERT — nicht manuell bearbeiten. Neu generieren: node scripts/generate-component-registry.js",
   "foundations": {
     "typography": {
@@ -3148,6 +3148,9 @@
         ],
         "docs": null
       },
+      "dependencies": [
+        "shot"
+      ],
       "coverage": {
         "recipe": true,
         "scss": true,

@@ -1,7 +1,7 @@
 {
   "$schema": "../data/component-spec-schema.json",
   "component": "product-showcase",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "status": "stable",
   "layer": "organism",
   "tags": [
@@ -42,6 +42,18 @@
         "selector": ".nc-product-showcase__media-item",
         "required": true,
         "description": "Einzelnes Bild/Video. Sichtbar wenn zugehoerige Option selected."
+      },
+      {
+        "name": "option-heading",
+        "selector": ".nc-product-showcase__option-heading",
+        "required": false,
+        "description": "Überschrift (h3) um den Knopf, nur in der Szene."
+      },
+      {
+        "name": "points",
+        "selector": ".nc-product-showcase__points",
+        "required": false,
+        "description": "Punkteliste unter der Beschreibung, nur in der Szene."
       }
     ],
     "notes": [
@@ -150,6 +162,18 @@
           "cssModifier": "nc-product-showcase--sticky",
           "default": false,
           "label": "scroll"
+        },
+        {
+          "value": "scene",
+          "cssModifier": "nc-product-showcase--scene",
+          "default": false,
+          "label": "scene"
+        },
+        {
+          "value": "scene-wide",
+          "cssModifier": "nc-product-showcase--scene-wide",
+          "default": false,
+          "label": "scene-wide"
         }
       ]
     },

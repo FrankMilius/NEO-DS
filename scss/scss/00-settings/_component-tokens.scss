@@ -5608,6 +5608,16 @@
   --nc-shot-phone-color: var(--fnd-color-always-dark);
   --nc-shot-phone-ratio: 9 / 19.5;
 
+  // -- Buehne (Szene: Produktbild im festen Rahmen, 17.12.2026) --
+  --nc-shot-stage-bg: var(--fnd-neutral-800);
+  --nc-shot-stage-window-bg: var(--fnd-color-always-light);
+  --nc-shot-stage-radius: clamp(1rem, .8rem + 1vw, 2rem);
+  --nc-shot-stage-padding: clamp(1.25rem, .75rem + 2vw, 3rem);
+  --nc-shot-stage-window-radius: clamp(.5rem, .4rem + .5vw, 1rem);
+  --nc-shot-stage-ratio: 4 / 3;
+  --nc-shot-stage-ratio-wide: 25 / 11;
+  --nc-shot-stage-ratio-small: 4 / 5;
+
   // -- Lupe --
   --nc-shot-lens-border-width: 2px;
   --nc-shot-lens-shadow: 0 10px 40px rgba(0, 0, 0, .6);

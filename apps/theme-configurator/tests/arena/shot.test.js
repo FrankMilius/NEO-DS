@@ -85,10 +85,11 @@ describe('shot: Arena aus dem Recipe', () => {
       }
     }
     for (const a of anatomie) expect(ds.has(a), `.${a} fehlt in styles.css`).toBe(true)
-    // Regeln mit nc-shot: jeder Selektor beginnt bei einer nc-shot-Klasse
+    // Regeln mit nc-shot: jeder Selektor beginnt bei einer nc-shot-Klasse. Ausnahme:
+    // Die Szene des product-showcase setzt die Buehne (.nc-shot--stage) an ihren Platz.
     const regeln = [...text.matchAll(/(?:^|})([^{}@]*\.nc-shot[^{}]*){/g)].map((m) => m[1].trim())
     expect(regeln.length).toBeGreaterThan(20)
-    for (const sel of regeln.flatMap((r) => r.split(','))) expect(sel.trim(), sel).toMatch(/^\.nc-shot/)
+    for (const sel of regeln.flatMap((r) => r.split(','))) expect(sel.trim(), sel).toMatch(/^(\.nc-shot|\.nc-product-showcase--scene(-wide)? \.nc-shot--stage$)/)
   })
 
   it('Marker geoeffnet: die Erklaerung des ersten Markers baut das Behavior (Detail-Zoom, Titel, Text)', () => {
@@ -154,6 +155,15 @@ describe('shot: Tokens (hell = bisherige Werte, dunkel neu)', () => {
     'nc-shot-phone-radius': 'calc(var(--fnd-radius-4xl) * 2)',
     'nc-shot-phone-color': 'var(--fnd-color-always-dark)',
     'nc-shot-phone-ratio': '9 / 19.5',
+    // Buehne (17.12.2026)
+    'nc-shot-stage-bg': 'var(--fnd-neutral-800)',
+    'nc-shot-stage-window-bg': 'var(--fnd-color-always-light)',
+    'nc-shot-stage-radius': 'clamp(1rem, .8rem + 1vw, 2rem)',
+    'nc-shot-stage-padding': 'clamp(1.25rem, .75rem + 2vw, 3rem)',
+    'nc-shot-stage-window-radius': 'clamp(.5rem, .4rem + .5vw, 1rem)',
+    'nc-shot-stage-ratio': '4 / 3',
+    'nc-shot-stage-ratio-wide': '25 / 11',
+    'nc-shot-stage-ratio-small': '4 / 5',
     'nc-shot-lens-border-width': '2px',
     'nc-shot-lens-shadow': '0 10px 40px rgba(0, 0, 0, .6)',
     'nc-shot-lens-bg': '#060c12',

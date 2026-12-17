@@ -20,6 +20,10 @@
 - [Component Spec (Markdown)](../specs/product-showcase.spec.md)
 - [Component Spec (JSON)](../specs/product-showcase.spec.json)
 
+## Dependencies
+
+- [`shot`](../shot/)
+
 ## Quick Links
 
 - [Recipe JSON](../data/product-showcase-recipe.json)

@@ -3,7 +3,7 @@
   "meta": {
     "schemaVersion": "3.1.0",
     "component": "product-showcase",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "stable",
     "tags": [
       "interactive",
@@ -17,6 +17,13 @@
       "docs": "/docs/product-showcase-docs"
     },
     "changelog": [
+      {
+        "version": "1.3.0",
+        "changes": [
+          "Szene (Z02, Z04, Z07, 17.12.2026; Freigabe ausstehend): .nc-product-showcase--scene, Register links und Bühne (.nc-shot--stage) rechts, jeder Eintrag trägt sein Bild selbst. --scene-wide: Bild über das ganze Raster, Register darunter in zwei Spalten. Ohne Skript und im Druck stehen alle Einträge offen.",
+          "Verhalten Auswahl: Der gewählte Titel bleibt beim Wechsel an seiner Stelle stehen."
+        ]
+      },
       {
         "version": "1.2.0",
         "changes": [
@@ -99,6 +106,18 @@
         "element": ".nc-product-showcase__media-item",
         "optional": false,
         "description": "Einzelnes Bild/Video. Sichtbar wenn zugehoerige Option selected."
+      },
+      {
+        "name": "option-heading",
+        "element": ".nc-product-showcase__option-heading",
+        "optional": true,
+        "description": "Überschrift (h3) um den Knopf, nur in der Szene."
+      },
+      {
+        "name": "points",
+        "element": ".nc-product-showcase__points",
+        "optional": true,
+        "description": "Punkteliste unter der Beschreibung, nur in der Szene."
       }
     ],
     "convenience": [
@@ -232,6 +251,22 @@
             "sticky"
           ],
           "renderHint": "showcase-scroll"
+        },
+        "scene": {
+          "modifier": "nc-product-showcase--scene",
+          "tokenGroups": [
+            "options"
+          ],
+          "renderHint": "showcase-scene",
+          "description": "Register mit Bühne: Klick öffnet den Eintrag, rechts steht sein Produktbild (ab 1200 px), darunter am Handy."
+        },
+        "scene-wide": {
+          "modifier": "nc-product-showcase--scene-wide",
+          "tokenGroups": [
+            "options"
+          ],
+          "renderHint": "showcase-scene-wide",
+          "description": "Immer zusammen mit --scene: breite Bühne über dem Register ab 1200 px."
         }
       }
     },

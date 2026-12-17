@@ -20,7 +20,7 @@
 // .nc-feature-list__zoom im Medienbereich, der mit data-lightbox-flaeche als
 // Ganzes die Lightbox oeffnet; der Dialog steht am Ende der Section, ohne
 // Direktlink (wie story-gallery).
-import { BILD_SRC, HAKEN_KREIS } from './_helfer.js'
+import { BILD_SRC, HAKEN_KREIS, buehne } from './_helfer.js'
 import { lightbox, LIGHTBOX_BILD } from './_lightbox.js'
 import { vorgabe, SCREEN_SRC, desktop } from './_bloecke-1.js'
 
@@ -31,8 +31,23 @@ const PUNKTE = [
   'Kopplung an bestehende Nutzerkonten von neo workplace'
 ]
 
+/** Szene (17.12.2026): Kopf, Inhalt und Buehne direkt im Innenrahmen. */
+const szene = (m) => `
+<section class="nc-section ${m.klassen.join(' ')}"${m.attrs}>
+<div class="nc-container nc-feature-list__inner">
+<div class="nc-section-header nc-section-header--flush">
+<h2 class="nc-section-header__title">Sicherer Zugang für jeden Mitarbeitenden</h2>
+</div>
+<div class="nc-feature-list__content"><div class="nc-feature-list__items-host"><ul class="nc-feature-list__items">
+${PUNKTE.map((p) => `<li class="nc-feature-list__item"><span class="nc-feature-list__icon">${HAKEN_KREIS}</span><span class="nc-feature-list__item-text">${p}</span></li>`).join('\n')}
+</ul></div></div>
+${buehne('Anmeldemaske')}
+</div>
+</section>`
+
 const vorlage = (zelle, m) => {
   const v = m.wert('variante') || 'default'
+  if (v === 'scene') return szene(m)
   const medium = v !== 'default'
   const klassen = [...m.klassen]
   if (medium) {

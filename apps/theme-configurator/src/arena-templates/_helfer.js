@@ -62,3 +62,12 @@ export const FREMDE_ZUSTANDSKLASSEN = ['is-disabled', 'is-active', 'is-selected'
 
 /** Attribute des Modells, die die Vorlage nativ setzt (disabled, readonly, checked). */
 export const NATIVE_ARIA = ['aria-disabled', 'aria-readonly', 'aria-selected', 'aria-invalid']
+
+/**
+ * Bildbuehne nc-shot--stage (17.12.2026), wie misc/nc-shot-stage.html.twig in
+ * neo_fe. `breit` ergaenzt das Fenster der breiten Buehne.
+ */
+export const buehne = (alt, { hoch = false, breit = false } = {}) => {
+  const fenster = (art, x, y, w) => `<div class="nc-shot__window${art}" style="--shot-x: ${x}; --shot-y: ${y}; --shot-w: ${w}"><img class="nc-shot__crop" src="${BILD_SRC}" width="1600" height="900" alt="${alt}" decoding="async"></div>`
+  return `<div class="nc-shot nc-shot--stage">${fenster(hoch ? ' nc-shot__window--tall' : '', 10, 0, 60)}${breit ? fenster(' nc-shot__window--wide', 0, 0, 100) : ''}</div>`
+}

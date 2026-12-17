@@ -11,7 +11,7 @@
 // ueber der Bildmitte (Lage fest, unter dem Zeiger setzt sie das Verhalten).
 // „Ausprobieren": unbewegtes Markup, die Arena bindet das Behavior shot.
 import { shotBauen, shotAufbauen } from 'neo-behaviors'
-import { BILD_SRC } from './_helfer.js'
+import { BILD_SRC, buehne } from './_helfer.js'
 
 /** Zweites Bild fuer den Vergleich: dasselbe Motiv, andere Flaeche. */
 export const BILD_SRC_2 = BILD_SRC.replace('%23c9ced6', '%239fb7c9').replaceAll('%23aab1bc', '%23587386')
@@ -53,6 +53,8 @@ export function optionen (m) {
 }
 
 export default (zelle, m) => {
+  // Buehne: server-gerendert, ohne Verhalten
+  if (m.wert('darstellung') === 'stage') return `\n${buehne('Produktbild auf der Bühne')}\n`
   const huelle = document.createElement('div')
   const opts = optionen(m)
   if (m.ausprobieren || (!m.hat('open') && !m.hat('hover'))) {
