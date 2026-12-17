@@ -1,6 +1,6 @@
 // ============================================================
 // MetricRow — Auto-generated from metric-row-recipe.json
-// Version: 1.0.0 | Status: draft
+// Version: 1.2.0 | Status: draft
 // DO NOT EDIT DIRECTLY — run: npm run generate:stories
 // ============================================================
 
@@ -10,7 +10,7 @@ export default {
   parameters: {
     docs: {
       description: {
-        component: `**MetricRow** v1.0.0 (draft)
+        component: `**MetricRow** v1.2.0 (draft)
 
 Kennzahl-Leiste: zwei bis vier grosse Kennzahlen nebeneinander, getrennt durch Haarlinien, ohne eigene Flaeche (Entwuerfe Ue-A Kopf und D-A Story).
 
@@ -52,4 +52,13 @@ export const KompaktimdunklenBlock = {
 <div class="nc-metric-row__item"><dt class="nc-metric-row__label">Go-Live</dt><dd class="nc-metric-row__value">2024</dd></div>
 </dl>
 </div>`,
+};
+
+export const Belege = {
+  name: 'Belege',
+  render: () => `<dl class="nc-metric-row nc-metric-row--display nc-metric-row--proof">
+<div class="nc-metric-row__item"><dt class="nc-metric-row__name">Festo</dt><dd class="nc-metric-row__value">20.000+</dd><dd class="nc-metric-row__label">Mitarbeitende weltweit, ein Social Intranet</dd><dd class="nc-metric-row__link"><a class="link-with-arrow" href="#">Erfolgsgeschichte lesen</a></dd></div>
+<div class="nc-metric-row__item"><dt class="nc-metric-row__name">Deutsche Rentenversicherung und NOW IT</dt><dd class="nc-metric-row__value">19.000+</dd><dd class="nc-metric-row__label">Beschäftigte, für die das Mitarbeiterportal tägliches Arbeitswerkzeug ist</dd><dd class="nc-metric-row__link"><a class="link-with-arrow" href="#">Erfolgsgeschichte lesen</a></dd></div>
+<div class="nc-metric-row__item"><dt class="nc-metric-row__name">AWO Saarland</dt><dd class="nc-metric-row__value">310</dd><dd class="nc-metric-row__label">Einrichtungen, deren Mitarbeitende und Ehrenamtliche die Plattform verbindet</dd><dd class="nc-metric-row__link"><a class="link-with-arrow" href="#">Erfolgsgeschichte lesen</a></dd></div>
+</dl>`,
 };

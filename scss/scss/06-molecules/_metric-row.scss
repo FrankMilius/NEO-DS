@@ -22,6 +22,9 @@
 //   .nc-metric-row__value           Wert (<dd>)
 //   .nc-metric-row--value-first     Wert ueber der Beschriftung
 //   .nc-metric-row--display         Blickfang eines eigenen Abschnitts
+//   .nc-metric-row--proof          Belege: Kunde, Zahl, Satz, Link (mit --display)
+//   .nc-metric-row__name            Kunde (<dt>), nur --proof
+//   .nc-metric-row__link            Weg zur Erfolgsgeschichte, nur --proof
 //   .nc-metric-row--compact         kleinere Werte (z. B. in der Leitgeschichte)
 // ==========================================================================
 
@@ -129,5 +132,50 @@
         border-inline-start: 0;
       }
     }
+  }
+
+  // Belege „Im Einsatz bei“ (B01, 17.12.2026): je Kunde eine Zahl, ein Satz,
+  // ein Link. Gleich breite Spalten; Kunde, Zahl, Satz und Link stehen ueber
+  // alle Spalten auf einer Linie, auch wenn ein Name umbricht.
+  &--proof {
+    @media (min-width: 900px) {
+      grid-auto-columns: minmax(0, 1fr);
+      grid-template-rows: repeat(4, auto);
+
+      .nc-metric-row__item {
+        display: grid;
+        grid-row: span 4;
+        grid-template-rows: subgrid;
+      }
+    }
+
+    @media (max-width: 899.98px) {
+      grid-template-columns: minmax(0, 1fr);
+
+      .nc-metric-row__item + .nc-metric-row__item {
+        margin-block-start: var(--mod-metric-row-padding-block, var(--nc-metric-row-padding-block));
+        border-block-start: var(--nc-metric-row-divider-width) solid var(--mod-metric-row-divider-color, var(--nc-metric-row-divider-color));
+      }
+    }
+  }
+
+  &__name {
+    font-family: var(--font-body);
+    font-size: var(--nc-type-body-l-size);
+    font-weight: var(--fnd-font-weight-semibold);
+    line-height: var(--lh-snug);
+  }
+
+  // Satz und Link sind hier <dd>: der Einzug der Grundregel faellt weg.
+  &__link,
+  &--proof &__label {
+    margin: 0;
+    padding: 0;
+  }
+
+  // Ganze Saetze: am Wort umbrechen, nicht trennen.
+  &--proof &__label {
+    hyphens: manual;
+    text-wrap: pretty;
   }
 }
