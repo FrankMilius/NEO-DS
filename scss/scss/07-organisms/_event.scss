@@ -35,7 +35,10 @@
 .nc-event__hero-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, color-mix(in srgb, var(--fnd-color-always-dark) 80%, transparent) 0%, color-mix(in srgb, var(--fnd-color-always-dark) 30%, transparent) 50%, color-mix(in srgb, var(--fnd-color-always-dark) 10%, transparent) 100%);
+  // Handy: Text ueber dem ganzen Foto, gleichmaessig dunkel. Ab lg nur links (G27)
+  background: linear-gradient(90deg, var(--nc-news-hero-overlay-start) var(--_text-bis, 100%), var(--nc-news-hero-overlay-end) 100%);
+
+  @include respond-to('lg') { --_text-bis: 62%; }
   z-index: 1;
 }
 

@@ -168,6 +168,13 @@
   h3:where(:not([class])) { margin-block: var(--nc-role-gap-head) var(--nc-role-gap-tight); }
 }
 
+// Eingebetteter Abschnitt „Wirtschaftlichkeit": zwei Kacheln mit 1,64 Mio €
+// passen unter 360 px nicht nebeneinander (17.12.2026)
+@media (max-width: 359px) {
+  .nc-prose [class^='nc-roi-'][class$='-stats'],
+  section [class^='nc-roi-'][class$='-stats'] { grid-template-columns: minmax(0, 1fr); }
+}
+
 // ── Tabellen im Fliesstext auf dem Handy (13.12.2026) ──
 :is(.nc-prose, .u-prose) table {
   @include prosa-tabelle-handy;

@@ -66,11 +66,19 @@
 .nc-hero__overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
+  // Erste Lage: Band hinter der Kopfzeile, die auf dem Foto liegt
+  background: linear-gradient(var(--mod-hero-overlay-start, var(--nc-hero-overlay-start)), transparent var(--fnd-spacing-13)), linear-gradient(
     var(--mod-hero-overlay-direction, var(--nc-hero-overlay-direction)),
-    var(--mod-hero-overlay-start, var(--nc-hero-overlay-start)),
-    var(--mod-hero-overlay-end, var(--nc-hero-overlay-end))
+    var(--mod-hero-overlay-start, var(--nc-hero-overlay-start)) var(--_text-bis, 100%),
+    var(--mod-hero-overlay-end, var(--nc-hero-overlay-end)) var(--_motiv-ab, 100%)
   );
+
+  // Auf dem Handy steht der Text ueber dem ganzen Foto: gleichmaessig dunkel.
+  // Ab lg nur unter der Textspalte (G27, 17.12.2026).
+  @include respond-to('lg') {
+    --_text-bis: 42%;
+    --_motiv-ab: 78%;
+  }
   z-index: 1;
   pointer-events: none;
   opacity: var(--mod-hero-overlay-visible, var(--nc-hero-overlay-visible));
@@ -1161,6 +1169,9 @@
   color: var(--nc-hero-ww-accent);
 }
 
+// Trennstelle aus den Daten bleibt ungenutzt: das Wort passt in eine Zeile (G26)
+.nc-hero__ww-break { display: none; }
+
 .nc-hero__ww-word {
   grid-area: 1 / 1;
   white-space: nowrap;
@@ -1242,7 +1253,10 @@
     width: 100%;
     height: 100%;
     max-width: none;
-    object-fit: cover;
+    // Bildschirm ganz zeigen, nicht seitlich beschneiden (G33)
+    object-fit: contain;
+    object-position: 50% 100%;
+    background: var(--fnd-color-always-light);
     opacity: 0;
 
     &.is-on { opacity: 1; }
@@ -1338,8 +1352,6 @@
 
     .nc-hero__content { gap: var(--nc-hero-ww-text-gap-mobile); }
   }
-
-  .nc-hero__ww-break { display: none; }
 
   .nc-hero__ww-screens {
     justify-self: stretch;

@@ -19312,7 +19312,7 @@
             0,
             0
           ],
-          "alpha": 0.3,
+          "alpha": 0.2,
           "hex": "#000000"
         },
         "$extensions": {
@@ -19323,7 +19323,7 @@
         }
       },
       "nc-hero-overlay-direction": {
-        "$value": "135deg",
+        "$value": "90deg",
         "$extensions": {
           "de.neocosmo": {
             "label": "Overlay Direction",
@@ -25028,11 +25028,40 @@
           "icon": "components"
         }
       },
-      "nc-news-hero-overlay-background": {
-        "$value": "linear-gradient(180deg,\n    color-mix(in srgb, #000 55%, transparent) 0%,\n    color-mix(in srgb, #000 22%, transparent) 45%,\n    color-mix(in srgb, #000 62%, transparent) 100%)",
+      "nc-news-hero-overlay-start": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.76,
+          "hex": "#000000"
+        },
         "$extensions": {
           "de.neocosmo": {
-            "label": "Hero Overlay Background",
+            "label": "Hero Overlay Start",
+            "cssType": "color"
+          }
+        }
+      },
+      "nc-news-hero-overlay-end": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.3,
+          "hex": "#000000"
+        },
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Hero Overlay End",
             "cssType": "color"
           }
         }

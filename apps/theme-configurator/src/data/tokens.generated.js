@@ -11859,13 +11859,13 @@ export const componentTokenGroups = [
         "id": "nc-hero-overlay-end",
         "label": "Overlay End",
         "type": "color",
-        "default": "rgba(0, 0, 0, 0.3)"
+        "default": "rgba(0, 0, 0, 0.2)"
       },
       {
         "id": "nc-hero-overlay-direction",
         "label": "Overlay Direction",
         "type": "color",
-        "default": "135deg"
+        "default": "90deg"
       },
       {
         "id": "nc-hero-kicker-family",
@@ -16251,7 +16251,8 @@ export const componentTokenGroups = [
         "id": "alle",
         "label": "Alle Tokens",
         "tokenIds": [
-          "nc-news-hero-overlay-background",
+          "nc-news-hero-overlay-start",
+          "nc-news-hero-overlay-end",
           "nc-news-eyebrow-gap",
           "nc-news-title-font-weight",
           "nc-news-title-font-size",
@@ -16264,10 +16265,16 @@ export const componentTokenGroups = [
     ],
     "tokens": [
       {
-        "id": "nc-news-hero-overlay-background",
-        "label": "Hero Overlay Background",
+        "id": "nc-news-hero-overlay-start",
+        "label": "Hero Overlay Start",
         "type": "color",
-        "default": "linear-gradient(180deg,\n    color-mix(in srgb, #000 55%, transparent) 0%,\n    color-mix(in srgb, #000 22%, transparent) 45%,\n    color-mix(in srgb, #000 62%, transparent) 100%)"
+        "default": "rgba(0, 0, 0, .76)"
+      },
+      {
+        "id": "nc-news-hero-overlay-end",
+        "label": "Hero Overlay End",
+        "type": "color",
+        "default": "rgba(0, 0, 0, .3)"
       },
       {
         "id": "nc-news-eyebrow-gap",

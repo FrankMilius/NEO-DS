@@ -3598,8 +3598,8 @@
   // -- Overlay --
   --nc-hero-overlay-visible:       1;                                  // 1 = sichtbar, 0 = ausgeblendet
   --nc-hero-overlay-start:         rgba(0, 0, 0, 0.7);
-  --nc-hero-overlay-end:           rgba(0, 0, 0, 0.3);
-  --nc-hero-overlay-direction:     135deg;
+  --nc-hero-overlay-end:           rgba(0, 0, 0, 0.2);
+  --nc-hero-overlay-direction:     90deg;                              // dunkel unter dem Text, frei auf dem Motiv (G27)
 
   // -- Kicker / Badge --
   // Hero: steht ueber einer DISPLAY-Headline und traegt deshalb eine Stufe
@@ -3697,8 +3697,8 @@
   // Kopfzeile (64 px + 1 px Linie), Rahmen, Buehnenbreite, Claim-Groesse.
   --nc-hero-ww-viewport:        calc(100svh - var(--nc-nav-height) - 1px);
   --nc-hero-ww-accent:          var(--fnd-color-background-accent);   // Lime
-  // Claim: 5,8 % der Rasterbreite, hoechstens 11 % der sichtbaren Hoehe, 40–88 px
-  --nc-hero-ww-claim-size:      clamp(2.5rem, min(5.8cqi, calc(var(--nc-hero-ww-viewport) * 0.11)), 5.5rem);
+  // Claim: jede Wechselzeile bleibt einzeilig, auch „zusammenarbeiten" (G26, 17.12.2026)
+  --nc-hero-ww-claim-size:      clamp(1.75rem, min(4.3cqi, calc(var(--nc-hero-ww-viewport) * 0.11)), 4.125rem);
   --nc-hero-ww-claim-size-mobile: clamp(2rem, 9.4cqi, 4.5rem);
   --nc-hero-ww-claim-weight:    var(--fnd-font-weight-semibold);
   --nc-hero-ww-claim-tracking:  -0.045em;

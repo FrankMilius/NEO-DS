@@ -1,5 +1,5 @@
 # hero Component Spec
-> Version 2.9.0 | Status: stable | Layer: organism
+> Version 2.10.0 | Status: stable | Layer: organism
 
 Tags: `display`, `content`, `hero`, `landing`
 
