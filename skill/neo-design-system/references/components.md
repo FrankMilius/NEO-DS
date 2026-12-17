@@ -1,7 +1,7 @@
 # NEO Design System — Komponenten
 
 GENERIERT von `scripts/build-skill-references.js` aus `scss/scss/`.
-Nicht von Hand aendern. Quelle: WEBSITE26 @ 454fe94c
+Nicht von Hand aendern. Quelle: WEBSITE26 @ 668a022e
 
 Aufgefuehrt sind die BEM-Wurzelklassen je Komponente. Modifier (`--variante`)
 und Elemente (`__teil`) sind zusammengefasst, damit die Liste lesbar bleibt.
@@ -13,7 +13,7 @@ und Elemente (`__teil`) sind zusammengefasst, damit die Liste lesbar bleibt.
 |---|---|---|
 | `aspect-ratio` | `.nc-aspect-ratio` | `--1-1 --1-2 --16-9 --2-1 --2-3 --3-2` |
 | `container-intent` | `.nc-container` | `--sm` |
-| `container` | `.nc-container .nc-section .nc-section-header` | – |
+| `container` | `.nc-bleed-full .nc-container .nc-prose .nc-section` | – |
 | `content` | `.nc-bleed- .nc-content .nc-prose` | – |
 | `grid` | `.nc-grid-` | `--split --with-sidebar` |
 | `media-frame` | `.nc-media-frame .nc-surface-muted` | `--flush` |
