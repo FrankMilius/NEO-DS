@@ -1,7 +1,7 @@
 # NEO Design System — Komponenten
 
 GENERIERT von `scripts/build-skill-references.js` aus `scss/scss/`.
-Nicht von Hand aendern. Quelle: WEBSITE26 @ 935e8393
+Nicht von Hand aendern. Quelle: WEBSITE26 @ e02d3a5b
 
 Aufgefuehrt sind die BEM-Wurzelklassen je Komponente. Modifier (`--variante`)
 und Elemente (`__teil`) sind zusammengefasst, damit die Liste lesbar bleibt.
@@ -87,7 +87,7 @@ und Elemente (`__teil`) sind zusammengefasst, damit die Liste lesbar bleibt.
 | `item` | `.nc-avatar .nc-item .nc-item-group .nc-item-separator` | `--align-start --compact --interactive --loose --muted --outline` |
 | `logo-wall` | `.nc-logo-bar .nc-logo-pill .nc-logo-wall .nc-section-header` | `--bar --boxed --cluster --fadein --info --lg` |
 | `marquee` | `.nc-logo-wall .nc-marquee` | – |
-| `metric-row` | `.nc-metric .nc-metric-row` | `--compact --display --value-first` |
+| `metric-row` | `.nc-metric .nc-metric-row` | `--compact --display --proof --value-first` |
 | `metric` | `.nc-container .nc-metric .nc-metric-grid` | `--md --subtle --trend-down --trend-neutral --trend-up --xl` |
 | `multiselect` | `.nc-input .nc-multiselect` | – |
 | `nav-molecules` | `.nc-header .nc-icon .nc-lang-toggle .nc-mobile-item` | – |
@@ -101,7 +101,7 @@ und Elemente (`__teil`) sind zusammengefasst, damit die Liste lesbar bleibt.
 | `section-header` | `.nc-badge-row .nc-cw-full .nc-label .nc-section-header` | `--center --flush --right` |
 | `security-list` | `.nc-security-list` | – |
 | `share-bar` | `.nc-button .nc-share-bar` | `--ghost --icon-only --sm` |
-| `shot` | `.nc-shot` | `--ratio --shadow` |
+| `shot` | `.nc-shot` | `--ratio --shadow --stage` |
 | `stepper` | `.nc-icon .nc-stepper` | `--disabled --error --lg --sm` |
 | `tab-nav` | `.nc-button .nc-feature-list .nc-solution-tabs .nc-tab-nav` | – |
 | `table-block` | `.nc-compare-table .nc-container .nc-table-block .nc-tbl-cell` | `--dash --full-width --sticky-col --striped` |
@@ -134,7 +134,7 @@ und Elemente (`__teil`) sind zusammengefasst, damit die Liste lesbar bleibt.
 | `expanding-panels` | `.nc-expanding-panels` | – |
 | `fade-gallery` | `.nc-device-figure .nc-fade-gallery .nc-gallery` | – |
 | `feature-accordion` | `.nc-feature-accordeon` | – |
-| `feature-list` | `.nc-button .nc-device .nc-feature-list .nc-media-frame` | `--check --media-left --media-right --valign-bottom --valign-middle --valign-top` |
+| `feature-list` | `.nc-button .nc-device .nc-feature-list .nc-media-frame` | `--check --media-left --media-right --scene --stage --valign-bottom` |
 | `fieldset` | `.nc-checkbox-group .nc-fieldset .nc-form-field .nc-radio-group` | `--borderless --card --compact --disabled --legend-center --loose` |
 | `footer` | `.nc-button .nc-footer` | `--2-col --3-col --4-col` |
 | `form-actions` | `.nc-button .nc-form-actions` | `--bordered --center --end --spread --stacked --start` |
@@ -165,7 +165,7 @@ und Elemente (`__teil`) sind zusammengefasst, damit die Liste lesbar bleibt.
 | `story-raster` | `.nc-chip .nc-chip-group .nc-story-raster` | `--story` |
 | `table-info-modal` | `.nc-table-info-modal` | – |
 | `text-cta` | `.nc-button .nc-card .nc-feature-list .nc-prose` | `--card-left --no-card` |
-| `text-media` | `.nc-device .nc-hero .nc-media-frame .nc-section-header` | `--dark-bg --media-right --no-media --text-center --text-right` |
+| `text-media` | `.nc-card-grid .nc-card-grid-cq .nc-device .nc-hero` | `--dark-bg --media-right --no-media --text-center --text-right` |
 | `toolbar` | `.nc-button .nc-toolbar` | – |
 | `validation-summary` | `.nc-validation-summary` | `--hidden` |
 | `video-section` | `.nc-video` | – |

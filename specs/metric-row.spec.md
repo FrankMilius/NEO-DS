@@ -1,5 +1,5 @@
 # metric-row Component Spec
-> Version 1.1.0 | Status: draft | Layer: molecule
+> Version 1.2.0 | Status: draft | Layer: molecule
 
 Tags: `display`, `data`, `kpi`, `success-story`, `molecules`
 
@@ -11,6 +11,8 @@ Root element: `.nc-metric-row`
 | item | `.nc-metric-row__item` | Yes | — |
 | label | `.nc-metric-row__label` | Yes | — |
 | value | `.nc-metric-row__value` | Yes | — |
+| name | `.nc-metric-row__name` | No | — |
+| link | `.nc-metric-row__link` | No | — |
 
 ### DOM Notes
 - Kennzahl-Leiste: zwei bis vier grosse Kennzahlen nebeneinander, getrennt durch Haarlinien, ohne eigene Flaeche (Entwuerfe Ue-A Kopf und D-A Story).
@@ -18,6 +20,7 @@ Root element: `.nc-metric-row`
 - Spalten per auto-fit (min. --nc-metric-row-item-min), erste Kennzahl ohne Trennlinie. __item--lead: Akzentbalken (Lime) unter dem Wert.
 - Im dunklen Block (.neo-dark-theme.neo-surface) kippen die semantischen Farben mit; kein eigener Dunkel-Modifier.
 - nc-metric-row--display (G15): groessere Werte, Beschriftung in normaler Schreibung. Das Website-Twig setzt es fuer zwei bis vier Karten, die nur Zahl und Beschriftung tragen.
+- nc-metric-row--proof (B01, zusammen mit --display): je Kunde <dt class=nc-metric-row__name>, dann <dd> Zahl, <dd> Satz, <dd> Link. Ab 900 px stehen die vier Zeilen ueber alle Spalten auf einer Linie. Das Website-Twig setzt es fuer bis zu drei Karten mit Kicker (Kunde), Zahl, Satz und Link.
 
 ## Variants
 ### Reihenfolge (`order`)

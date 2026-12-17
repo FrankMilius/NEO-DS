@@ -3,8 +3,14 @@
   "meta": {
     "schemaVersion": "3.1.0",
     "component": "metric-row",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "changelog": [
+      {
+        "version": "1.2.0",
+        "changes": [
+          "Startseite, Schritt 3 (17.12.2026, Freigabe erteilt): nc-metric-row--proof fuer Belege „Im Einsatz bei“ (B01): je Kunde Name, Zahl, Satz und Link zur Erfolgsgeschichte."
+        ]
+      },
       {
         "version": "1.1.0",
         "changes": [
@@ -61,6 +67,16 @@
         "name": "value",
         "element": ".nc-metric-row__value",
         "optional": false
+      },
+      {
+        "name": "name",
+        "element": ".nc-metric-row__name",
+        "optional": true
+      },
+      {
+        "name": "link",
+        "element": ".nc-metric-row__link",
+        "optional": true
       }
     ],
     "convenience": [],
@@ -69,7 +85,8 @@
       "<dl>, je Kennzahl <div class=nc-metric-row__item> mit <dt> (Beschriftung) vor <dd> (Wert). --value-first dreht nur die sichtbare Reihenfolge.",
       "Spalten per auto-fit (min. --nc-metric-row-item-min), erste Kennzahl ohne Trennlinie. __item--lead: Akzentbalken (Lime) unter dem Wert.",
       "Im dunklen Block (.neo-dark-theme.neo-surface) kippen die semantischen Farben mit; kein eigener Dunkel-Modifier.",
-      "nc-metric-row--display (G15): groessere Werte, Beschriftung in normaler Schreibung. Das Website-Twig setzt es fuer zwei bis vier Karten, die nur Zahl und Beschriftung tragen."
+      "nc-metric-row--display (G15): groessere Werte, Beschriftung in normaler Schreibung. Das Website-Twig setzt es fuer zwei bis vier Karten, die nur Zahl und Beschriftung tragen.",
+      "nc-metric-row--proof (B01, zusammen mit --display): je Kunde <dt class=nc-metric-row__name>, dann <dd> Zahl, <dd> Satz, <dd> Link. Ab 900 px stehen die vier Zeilen ueber alle Spalten auf einer Linie. Das Website-Twig setzt es fuer bis zu drei Karten mit Kicker (Kunde), Zahl, Satz und Link."
     ]
   },
   "axes": {
@@ -222,6 +239,13 @@
       "render": {
         "label": "{order}"
       }
+    }
+  ],
+  "komposition": [
+    {
+      "art": "enthaelt",
+      "recipe": "link-with-arrow",
+      "hinweis": "Nur Belege (--proof): Link zur Erfolgsgeschichte"
     }
   ]
 }
