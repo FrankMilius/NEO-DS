@@ -21,6 +21,7 @@
 //   .nc-metric-row__label           Beschriftung (<dt>)
 //   .nc-metric-row__value           Wert (<dd>)
 //   .nc-metric-row--value-first     Wert ueber der Beschriftung
+//   .nc-metric-row--display         Blickfang eines eigenen Abschnitts
 //   .nc-metric-row--compact         kleinere Werte (z. B. in der Leitgeschichte)
 // ==========================================================================
 
@@ -101,5 +102,32 @@
   &--compact {
     --nc-metric-row-value-size: var(--nc-metric-row-compact-value-size);
     --nc-metric-row-item-min: var(--nc-metric-row-compact-item-min);
+  }
+
+  // Zahlen als Blickfang eines eigenen Abschnitts (G15, 17.12.2026). Die
+  // Beschriftung behaelt ihre Schreibweise: Versalien machten aus
+  // „MitarbeiterInnen“ die weibliche Form.
+  &--display {
+    --nc-metric-row-value-size: clamp(3rem, 1.5rem + 4vw, 5.5rem);
+    --nc-metric-row-value-weight: var(--fnd-font-weight-bold);
+    --nc-metric-row-item-min: min(18rem, 100%);
+    --nc-metric-row-label-family: var(--font-body);
+    --nc-metric-row-label-size: var(--nc-type-body-l-size);
+    --nc-metric-row-label-tracking: normal;
+    --nc-metric-row-label-transform: none;
+
+    // Eine Zeile, Spalten so breit wie ihre Zahl; darunter zwei oder eine
+    // Spalte ohne Trennlinien.
+    @media (min-width: 900px) {
+      grid-auto-flow: column;
+      grid-template-columns: none;
+    }
+
+    @media (max-width: 899.98px) {
+      .nc-metric-row__item {
+        padding-inline-start: 0;
+        border-inline-start: 0;
+      }
+    }
   }
 }

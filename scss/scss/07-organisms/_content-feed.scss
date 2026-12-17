@@ -46,6 +46,15 @@
     align-items: end;
     justify-content: space-between;
     gap: var(--fnd-spacing-04);
+
+    // „Alle anzeigen“ steht auf der Grundlinie der Ueberschrift: Der Abstand
+    // nach unten gehoert der Zeile, nicht dem Titel (17.12.2026).
+    &:has(> .nc-section-header) {
+      align-items: last baseline;
+      margin-block-end: var(--nc-section-header-gap);
+
+      > .nc-section-header { margin-block-end: 0; }
+    }
   }
 
   &__filters {

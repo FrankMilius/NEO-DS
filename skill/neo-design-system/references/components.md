@@ -1,7 +1,7 @@
 # NEO Design System — Komponenten
 
 GENERIERT von `scripts/build-skill-references.js` aus `scss/scss/`.
-Nicht von Hand aendern. Quelle: WEBSITE26 @ a5f1184d
+Nicht von Hand aendern. Quelle: WEBSITE26 @ 935e8393
 
 Aufgefuehrt sind die BEM-Wurzelklassen je Komponente. Modifier (`--variante`)
 und Elemente (`__teil`) sind zusammengefasst, damit die Liste lesbar bleibt.
@@ -70,7 +70,7 @@ und Elemente (`__teil`) sind zusammengefasst, damit die Liste lesbar bleibt.
 | `card-cta` | `.nc-card-cta .nc-card-grid-cta` | – |
 | `card-grid-cq` | `.nc-card-grid-cq` | – |
 | `card-grid-cta` | `.nc-card-grid-cta` | – |
-| `card-grid` | `.nc-card .nc-card-grid` | `--cols-2 --cols-3 --cols-4 --cols-5 --cols-6 --lines` |
+| `card-grid` | `.nc-card .nc-card-grid .nc-container .nc-section-header` | `--cols-2 --cols-3 --cols-4 --cols-5 --cols-6 --lines` |
 | `card` | `.nc-bento-grid .nc-card .nc-card-grid .nc-hero` | `--action --display --expandable --featured --navigational --preview` |
 | `carousel` | `.nc-carousel .nc-range .nc-slider` | `--media` |
 | `checkbox-group` | `.nc-checkbox .nc-checkbox-group .nc-form-error` | `--disabled --error --horizontal` |
@@ -87,7 +87,7 @@ und Elemente (`__teil`) sind zusammengefasst, damit die Liste lesbar bleibt.
 | `item` | `.nc-avatar .nc-item .nc-item-group .nc-item-separator` | `--align-start --compact --interactive --loose --muted --outline` |
 | `logo-wall` | `.nc-logo-bar .nc-logo-pill .nc-logo-wall .nc-section-header` | `--bar --boxed --cluster --fadein --info --lg` |
 | `marquee` | `.nc-logo-wall .nc-marquee` | – |
-| `metric-row` | `.nc-metric .nc-metric-row` | `--compact --value-first` |
+| `metric-row` | `.nc-metric .nc-metric-row` | `--compact --display --value-first` |
 | `metric` | `.nc-container .nc-metric .nc-metric-grid` | `--md --subtle --trend-down --trend-neutral --trend-up --xl` |
 | `multiselect` | `.nc-input .nc-multiselect` | – |
 | `nav-molecules` | `.nc-header .nc-icon .nc-lang-toggle .nc-mobile-item` | – |
