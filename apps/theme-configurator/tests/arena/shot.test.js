@@ -54,8 +54,8 @@ describe('shot: Arena aus dem Recipe', () => {
     expect(z.filter((c) => c.fehler)).toEqual([])
     const recipe = normalisiereRecipe(rohesRecipe(ID))
     expect(recipe.arena.hinweise).toEqual([])
-    expect(recipe.specimens.map((s) => s.id)).toEqual(['darstellungen', 'rahmen', 'marker', 'lupe', 'vergleich', 'ken-burns', 'dunkel'])
-    expect(z.length).toBe(6 + 4 + 2 + 2 + 1 + 1 + 2)
+    expect(recipe.specimens.map((s) => s.id)).toEqual(['darstellungen', 'rahmen', 'marker', 'lupe', 'vergleich', 'ken-burns', 'buehne', 'dunkel'])
+    expect(z.length).toBe(6 + 4 + 2 + 2 + 1 + 1 + 1 + 2)
     expect(MIT_VERHALTEN).toContain(ID)
   })
 

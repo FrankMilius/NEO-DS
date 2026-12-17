@@ -1,5 +1,5 @@
 # shot Component Spec
-> Version 1.4.0 | Status: stable | Layer: molecule
+> Version 1.4.1 | Status: stable | Layer: molecule
 
 Tags: `molecules`, `media`, `image`, `interactive`, `website`
 

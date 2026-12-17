@@ -3,7 +3,7 @@
   "meta": {
     "schemaVersion": "3.1.0",
     "component": "shot",
-    "version": "1.4.0",
+    "version": "1.4.1",
     "status": "stable",
     "label": "Shot (Medien-Bauteil)",
     "description": "Ein Master-Bild, viele Ausspielungen: je Instanz Fokuspunkt, Zoom und Format; darueber die Darstellungen Standard, Browser-Rahmen, Ken-Burns-Fahrt, Lupe, Marker mit Erklaerung und Vorher/Nachher-Vergleich.",
@@ -21,6 +21,12 @@
       "docs": ""
     },
     "changelog": [
+      {
+        "version": "1.4.1",
+        "changes": [
+          "Musterbeispiel „Bühne“ (17.12.2026; Freigabe ausstehend): Die Regler der Bühne zeigen im Theme-Konfigurator ihre Wirkung."
+        ]
+      },
       {
         "version": "1.4.0",
         "changes": [
@@ -747,6 +753,37 @@
       "layout": "row",
       "render": {
         "label": "Ken-Burns"
+      }
+    },
+    {
+      "id": "buehne",
+      "label": "Bühne",
+      "description": "Produktbild im festen Rahmen, unten angeschnitten. Server-gerendert, ohne Verhalten (Register und feste Szene setzen sie ein).",
+      "matrix": {
+        "axes": {
+          "darstellung": [
+            "stage"
+          ],
+          "rahmen": [
+            "browser"
+          ],
+          "schatten": [
+            "mit"
+          ],
+          "format": [
+            "ratio"
+          ]
+        },
+        "states": [
+          "default"
+        ]
+      },
+      "focusTokenGroups": [
+        "buehne"
+      ],
+      "layout": "row",
+      "render": {
+        "label": "Bühne"
       }
     },
     {
