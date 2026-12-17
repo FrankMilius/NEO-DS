@@ -130,7 +130,7 @@
 // Textlinks statt Karten (B02, 17.12.2026): Karten mit dem Merkmal
 // textlink zeigen nur Titel und Pfeil.
 // Ab 1024 px Ueberschrift links, Links rechts.
-.nc-card-grid--links {
+.nc-card-grid--textlinks {
   display: flex;
   flex-wrap: wrap;
   gap: var(--fnd-spacing-01) var(--fnd-spacing-08);
@@ -149,7 +149,7 @@
 }
 
 @media (min-width: 1024px) {
-  .nc-container:has(> .nc-card-grid--links) {
+  .nc-container:has(> .nc-card-grid--textlinks) {
     display: grid;
     grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
 
