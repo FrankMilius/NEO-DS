@@ -13393,11 +13393,7 @@
         }
       },
       "nc-chip-count-font-size": {
-        "$type": "dimension",
-        "$value": {
-          "value": 0.625,
-          "unit": "rem"
-        },
+        "$value": "{components.mono.nc-mono-label-size-sm}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Count Font Size",
@@ -13408,7 +13404,7 @@
       "nc-chip-count-height": {
         "$type": "dimension",
         "$value": {
-          "value": 18,
+          "value": 22,
           "unit": "px"
         },
         "$extensions": {
@@ -13421,7 +13417,7 @@
       "nc-chip-count-min-width": {
         "$type": "dimension",
         "$value": {
-          "value": 18,
+          "value": 22,
           "unit": "px"
         },
         "$extensions": {
@@ -13434,7 +13430,7 @@
       "nc-chip-count-padding-x": {
         "$type": "dimension",
         "$value": {
-          "value": 4,
+          "value": 6,
           "unit": "px"
         },
         "$extensions": {

@@ -225,7 +225,10 @@
 // gross wie der Seitentitel, nie groesser (G12, 16.12.2026).
 article:has(.nc-hero__title--long) { --_schluss: var(--nc-role-page-long); }
 
-article > :last-child > :last-child .nc-text-media--no-media .nc-section-header__title {
+// Dasselbe fuer „Wie möchten Sie starten?“: Karten als Schlussaufruf. Raster mit
+// fester Spaltenzahl (--cols-n) sind Inhalt, kein Aufruf, und bleiben Abschnitt.
+article > :last-child > :last-child .nc-text-media--no-media .nc-section-header__title,
+article > :last-child > :last-child .nc-card-grid-cq:has(> .nc-card-grid:not([class*='--cols-'])) .nc-section-header__title {
   --nc-section-header-title-font-size: var(--_schluss, var(--nc-role-page));
   --nc-section-header-title-line-height: 1.05;
 }
