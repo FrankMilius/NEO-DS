@@ -1485,3 +1485,8 @@
     --mod-hero-subtitle-color: var(--nc-hero-title-color);
   }
 }
+
+// Aufruf am Seitenende (Hero ohne Seitentitel): gleichmaessiger Abstand (G21)
+.nc-hero:not(:has(h1)) {
+  --nc-hero-padding-block: clamp(5.5rem, 9vw, 10rem);
+}

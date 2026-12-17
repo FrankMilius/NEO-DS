@@ -1,6 +1,6 @@
 // AUTO-GENERATED from data/design-tokens.json — DO NOT EDIT DIRECTLY.
 // Token Contract v2.0.0 — Theme Configurator App Data Model
-// Generated: 2026-12-16
+// Generated: 2026-12-17
 
 // ==========================================================================
 // NEO Theme Configurator — Token Data Model (Generated)
@@ -2386,7 +2386,7 @@ export const componentTokenGroups = [
         "id": "nc-accordion-cols",
         "label": "Cols",
         "type": "generic",
-        "default": "1fr 2fr"
+        "default": "minmax(0, 5fr) minmax(0, 7fr)"
       },
       {
         "id": "nc-accordion-voll-measure",
@@ -14548,7 +14548,7 @@ export const componentTokenGroups = [
         "id": "nc-logo-wall-item-bg",
         "label": "Item BG",
         "type": "color",
-        "ref": "background-base"
+        "default": "var(--fnd-color-always-light)"
       },
       {
         "id": "nc-logo-wall-item-border",
@@ -23052,7 +23052,7 @@ export const componentTokenGroups = [
         "id": "nc-timeline-rail-max-width",
         "label": "Rail Max Width",
         "type": "size",
-        "default": "68rem"
+        "default": "none"
       }
     ],
     "subgroups": [
@@ -26137,6 +26137,7 @@ export const componentTokenGroups = [
           "nc-role-page-long",
           "nc-role-chapter",
           "nc-role-section",
+          "nc-role-subsection",
           "nc-role-block",
           "nc-role-small",
           "nc-role-lead",
@@ -26173,13 +26174,19 @@ export const componentTokenGroups = [
         "id": "nc-role-chapter",
         "label": "Kapitel (H2)",
         "type": "size",
-        "default": "clamp(1.75rem, 1.475rem + 1.375vw, 3.125rem)"
+        "default": "clamp(1.875rem, 1.425rem + 2.25vw, 4.125rem)"
       },
       {
         "id": "nc-role-section",
         "label": "Abschnitt (H2)",
         "type": "size",
-        "default": "clamp(1.5625rem, 1.375rem + .9375vw, 2.5rem)"
+        "default": "clamp(1.625rem, 1.3rem + 1.625vw, 3.25rem)"
+      },
+      {
+        "id": "nc-role-subsection",
+        "label": "Unterabschnitt (H2/H3)",
+        "type": "size",
+        "default": "clamp(1.375rem, 1.225rem + .75vw, 2.125rem)"
       },
       {
         "id": "nc-role-block",

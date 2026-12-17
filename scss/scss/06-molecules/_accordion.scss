@@ -190,6 +190,9 @@
     }
   }
 
+  // Antworttext: lesbare Zeilenlaenge (G11, 16.12.2026)
+  &__text { max-inline-size: min(100%, 56ch); }
+
   // -- Media Slot --
   &__media {
     border-radius: var(--mod-accordion-media-radius, var(--nc-accordion-media-radius));

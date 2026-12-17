@@ -3606,7 +3606,7 @@
           "description": "Target Width"
         },
         "nc-accordion-cols": {
-          "value": "1fr 2fr",
+          "value": "minmax(0, 5fr) minmax(0, 7fr)",
           "type": "other",
           "description": "Cols"
         },
@@ -10900,7 +10900,7 @@
           "description": "Align"
         },
         "nc-logo-wall-item-bg": {
-          "value": "{semantic.background-base}",
+          "value": "{primitives.foundation.white.shades.100}",
           "type": "color",
           "description": "Item BG"
         },
@@ -16235,7 +16235,7 @@
           "description": "Node Glow Strength"
         },
         "nc-timeline-rail-max-width": {
-          "value": "68rem",
+          "value": "none",
           "type": "sizing",
           "description": "Rail Max Width"
         }
@@ -18110,14 +18110,19 @@
           "description": "Seitentitel lang (über 50 Zeichen)"
         },
         "nc-role-chapter": {
-          "value": "clamp(1.75rem, 1.475rem + 1.375vw, 3.125rem)",
+          "value": "clamp(1.875rem, 1.425rem + 2.25vw, 4.125rem)",
           "type": "other",
           "description": "Kapitel (H2)"
         },
         "nc-role-section": {
-          "value": "clamp(1.5625rem, 1.375rem + .9375vw, 2.5rem)",
+          "value": "clamp(1.625rem, 1.3rem + 1.625vw, 3.25rem)",
           "type": "other",
           "description": "Abschnitt (H2)"
+        },
+        "nc-role-subsection": {
+          "value": "clamp(1.375rem, 1.225rem + .75vw, 2.125rem)",
+          "type": "other",
+          "description": "Unterabschnitt (H2/H3)"
         },
         "nc-role-block": {
           "value": "clamp(1.25rem, 1.175rem + .375vw, 1.625rem)",

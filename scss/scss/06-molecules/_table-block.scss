@@ -175,7 +175,7 @@
 
     .nc-compare-table :is(th, td):first-child {
       position: static;
-      width: 46%;
+      width: 42%;   // 46 %: „Standard“ stiess bei 320 px an die Spaltenlinie
 
       &::after { content: none; } // Schattenkante der haftenden Spalte
 
@@ -242,4 +242,15 @@ $tbl-breit-erste: 30%;
   .nc-table-block:not([data-scroll-active="true"]) > .nc-compare-table--full-width:has(thead th:nth-child(#{$n})) table {
     min-width: calc(#{$n - 1} * var(--nc-table-block-col-min-width) / #{1 - math.div($tbl-breit-erste, 100%)});
   }
+}
+
+// Im Seitenraster beginnt die Tabelle auf der Seitenkante (G13, 16.12.2026).
+// Damit klebt auch die feste Spalte ohne Versatz. Die eigene Ebene haelt die
+// klebenden Kopfzellen unter dem Seitenkopf: sie lagen mit z-index 200 darueber.
+.nc-table-block { isolation: isolate; }
+
+.nc-container > .nc-table-block {
+  padding-inline: 0;
+
+  .nc-compare-table--sticky-col :is(th, td):first-child { left: 0; }
 }

@@ -350,6 +350,7 @@ $timeline-node-ring:
 .nc-timeline--rail {
   --_tl-x: calc(var(--nc-timeline-alt-node-size) / 2);
   max-inline-size: var(--mod-timeline-rail-max-width, var(--nc-timeline-rail-max-width));
+  margin-inline: 0;   // beginnt auf der Seitenkante (G13, 16.12.2026)
 
   .nc-timeline__item {
     grid-template-columns: var(--nc-timeline-alt-node-size) minmax(0, 1fr);
@@ -731,6 +732,32 @@ $timeline-node-ring:
       margin: 0;
     }
     .nc-timeline__cta { margin-block-start: auto; }
+  }
+}
+
+// Bis vier Schritte: ab 1280 px stehen alle nebeneinander, nichts ist
+// angeschnitten (G14, 16.12.2026). Mehr Schritte rollen wie bisher.
+@media (min-width: 80em) {
+  .nc-timeline--horizontal:not(:has(> :nth-child(5))) {
+    gap: var(--fnd-spacing-06);
+    padding-inline: 0;
+
+    &:is(.is-more-start, .is-more-end) { mask-image: none; }
+
+    .nc-timeline__item {
+      flex: 1 1 0;
+      min-inline-size: 0;
+    }
+
+    .nc-timeline__content { padding-inline: var(--fnd-spacing-06); }
+
+    .nc-timeline__meta {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--fnd-spacing-03);
+    }
+
+    .nc-timeline__meta-end { margin: 0; }
   }
 }
 

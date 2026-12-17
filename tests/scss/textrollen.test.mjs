@@ -8,7 +8,7 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import { vollCss } from '../_hilfen/voll-css.mjs';
 
-const ROLLEN = ['page', 'page-long', 'chapter', 'section', 'block', 'small', 'lead', 'text', 'meta', 'kicker'];
+const ROLLEN = ['page', 'page-long', 'chapter', 'section', 'subsection', 'block', 'small', 'lead', 'text', 'meta', 'kicker'];
 let css = '';
 
 beforeAll(() => {

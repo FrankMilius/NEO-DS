@@ -55,9 +55,12 @@
   --_block-tracking: var(--nc-section-header-title-letter-spacing);   // Weiche für die Block-Typografie (R14, 21.10.2026)
   letter-spacing: var(--_block-tracking);
   color: var(--nc-section-header-title-color);
-  max-width: min(100%, 30ch);
+  max-width: min(100%, 24ch);
   margin: 0;
   @include titel-umbruch;
+
+  // Am Desktop ist Platz fuer ganze Woerter: erst ab 22 Buchstaben trennen
+  @media (min-width: 75em) { hyphenate-limit-chars: 22 7 7; }
 }
 
 .nc-section-header__subtitle {
@@ -132,4 +135,12 @@
   .nc-section-header__label {
     font-weight: var(--fnd-font-weight-bold);
   }
+}
+
+// Randlose Bloecke: Der Kopf bleibt auf der Seitenkante, auch wenn das
+// Band darunter ueber die volle Breite laeuft (G13, 16.12.2026).
+// Vor der Story-Galerie gilt deren eigene Kante (I16).
+.nc-cw-full .nc-section-header:not(:has(+ .nc-story-gallery)) {
+  max-inline-size: calc(var(--nc-container-max-width) - 2 * var(--container-pad, 0px));
+  margin-inline: auto;
 }

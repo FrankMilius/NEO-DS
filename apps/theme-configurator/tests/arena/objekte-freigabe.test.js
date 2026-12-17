@@ -125,7 +125,15 @@ const OBJEKTE = {
     namensraum: /^(nc-prose|nc-bleed-)/,
     // Umbruch langer Woerter in Ueberschriften gilt auch im Prosa-Wrapper der
     // News/Events (Restpunkte 09.10.2026, prosa-umbruch)
-    fremdeKlassen: { 'u-prose': 'Prosa-Wrapper (10-utilities/_visibility.scss), News- und Event-Body' },
+    fremdeKlassen: {
+      'u-prose': 'Prosa-Wrapper (10-utilities/_visibility.scss), News- und Event-Body',
+      'nc-section': 'Rahmen der Textabschnitte im Seitenraster (Feinschliff Paket 2, 16.12.2026)',
+      'nc-container': 'Rahmen der Textabschnitte im Seitenraster (Feinschliff Paket 2, 16.12.2026)',
+      'nc-grid__content': 'Rahmen der Textabschnitte im Seitenraster (Feinschliff Paket 2, 16.12.2026)',
+      container: 'Rahmen der Textabschnitte im Seitenraster (Feinschliff Paket 2, 16.12.2026)',
+      'container--content': 'Rahmen der Textabschnitte im Seitenraster (Feinschliff Paket 2, 16.12.2026)',
+      block: 'Rahmen der Textabschnitte im Seitenraster (Feinschliff Paket 2, 16.12.2026)'
+    },
     intern: ['prose-measure', 'prose-gutter'],
     attribute: { 'nc-bleed-content': 'data-bleed=content', 'nc-bleed-wide': 'data-bleed=wide', 'nc-bleed-full': 'data-bleed=full' },
     website: [

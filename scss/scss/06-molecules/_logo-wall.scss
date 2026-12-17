@@ -360,7 +360,7 @@
 .nc-logo-wall--cluster {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   gap: var(--mod-logo-wall-gap, var(--nc-logo-wall-gap));
   // grid-template-columns nicht benötigt
   grid-template-columns: none;
@@ -474,7 +474,7 @@
 
 .nc-section-header--stat .nc-section-header__title {
   display: grid;
-  justify-items: center;
+  justify-items: start;
   gap: var(--fnd-spacing-03);
 }
 

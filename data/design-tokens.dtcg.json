@@ -7671,7 +7671,7 @@
         }
       },
       "nc-accordion-cols": {
-        "$value": "1fr 2fr",
+        "$value": "minmax(0, 5fr) minmax(0, 7fr)",
         "$extensions": {
           "de.neocosmo": {
             "label": "Cols",
@@ -22871,12 +22871,11 @@
         }
       },
       "nc-logo-wall-item-bg": {
-        "$value": "{semantic.background-base}",
+        "$value": "{primitives.foundation.white.shades.100}",
         "$extensions": {
           "de.neocosmo": {
             "label": "Item BG",
-            "cssType": "color",
-            "ref": "background-base"
+            "cssType": "color"
           }
         }
       },
@@ -33605,11 +33604,7 @@
         }
       },
       "nc-timeline-rail-max-width": {
-        "$type": "dimension",
-        "$value": {
-          "value": 68,
-          "unit": "rem"
-        },
+        "$value": "none",
         "$extensions": {
           "de.neocosmo": {
             "label": "Rail Max Width",
@@ -37371,7 +37366,7 @@
         }
       },
       "nc-role-chapter": {
-        "$value": "clamp(1.75rem, 1.475rem + 1.375vw, 3.125rem)",
+        "$value": "clamp(1.875rem, 1.425rem + 2.25vw, 4.125rem)",
         "$extensions": {
           "de.neocosmo": {
             "label": "Kapitel (H2)",
@@ -37380,10 +37375,19 @@
         }
       },
       "nc-role-section": {
-        "$value": "clamp(1.5625rem, 1.375rem + .9375vw, 2.5rem)",
+        "$value": "clamp(1.625rem, 1.3rem + 1.625vw, 3.25rem)",
         "$extensions": {
           "de.neocosmo": {
             "label": "Abschnitt (H2)",
+            "cssType": "size"
+          }
+        }
+      },
+      "nc-role-subsection": {
+        "$value": "clamp(1.375rem, 1.225rem + .75vw, 2.125rem)",
+        "$extensions": {
+          "de.neocosmo": {
+            "label": "Unterabschnitt (H2/H3)",
             "cssType": "size"
           }
         }

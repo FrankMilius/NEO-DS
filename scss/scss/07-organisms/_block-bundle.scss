@@ -43,3 +43,12 @@
 .nc-block-bundle__header:last-child {
   margin-block-end: 0;
 }
+
+// Bild-Text-Abschnitte nach einem Bundle gehoeren zu dessen Kapitel: ihr Titel
+// steht eine Stufe tiefer (G12, 16.12.2026). Bloecke stehen direkt oder in
+// einer Breiten-Huelle (.nc-cw-*) nebeneinander.
+:is(.nc-block-bundle, :has(> .nc-block-bundle)) ~ :is(.nc-feature-list--with-media, :has(> .nc-feature-list--with-media)) .nc-section-header__title {
+  --nc-section-header-title-font-size: var(--nc-role-subsection);
+  --nc-section-header-title-line-height: 1.15;
+  --nc-section-header-title-letter-spacing: -0.015em;
+}
